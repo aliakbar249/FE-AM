@@ -39,7 +39,7 @@ const ProfileMenu = () => {
         </Stack>
       </Button>
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
-        <MenuItem disableRipple disabled>
+        <MenuItem disableRipple disabled sx={{ display: { xs: 'block', sm: 'none' } }}>
           <Stack mx={1} textAlign={'left'}>
             <Typography variant='subtitle2' fontWeight={600}>
               Moni Roy
