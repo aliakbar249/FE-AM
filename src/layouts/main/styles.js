@@ -59,7 +59,7 @@ export const DesktopNavLinksContainer = styled(Box)(({ theme }) => ({
   overflowY: 'auto',
   position: 'sticky',
   top: 4,
-  height: 'calc(100vh - 32px)',
+  height: 'calc(100vh - 85.888px)',
 }));
 
 
