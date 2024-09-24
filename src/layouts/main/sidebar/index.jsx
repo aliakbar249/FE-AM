@@ -15,17 +15,16 @@ import { SIDEBAR_WIDTH } from 'config';
 
 // @icons
 import { IconLayoutDashboard } from '@tabler/icons-react';
+import { useLayout } from '../context';
 
 const Sidebar = () => {
-  const [mobileNav, setMobileNav] = React.useState(true);
-
-  const toggleDrawer = () => setMobileNav((prev) => !prev);
+  const { navVisibility, toggleNav } = useLayout();
 
   return (
     <>
       <StyledSidebar sx={{ display: { xs: 'none', md: 'block' } }}>
         <Box p={2}>
-          <Button sx={{ height: '53.888px' }} onClick={toggleDrawer}>
+          <Button sx={{ height: '53.888px' }} onClick={toggleNav}>
             Logo Container
           </Button>
         </Box>
@@ -44,9 +43,9 @@ const Sidebar = () => {
           </List>
         </DesktopNavLinksContainer>
       </StyledSidebar>
-      <Drawer open={mobileNav} onClose={toggleDrawer} sx={{ width: `${SIDEBAR_WIDTH}px` }}>
+      <Drawer open={navVisibility} onClose={toggleNav} sx={{ width: `${SIDEBAR_WIDTH}px` }}>
         <Box p={2}>
-          <Button sx={{ height: '53.888px' }} onClick={toggleDrawer}>
+          <Button sx={{ height: '53.888px' }}>
             Logo Container
           </Button>
         </Box>

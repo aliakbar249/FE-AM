@@ -28,15 +28,25 @@ const ProfileMenu = () => {
     <>
       <Button onClick={handleClick}>
         <Avatar title='N' sizes={'small'} />
-        <Stack mx={1} textAlign={'left'}>
+        <Stack mx={1} textAlign={'left'} sx={{ display: { xs: 'none', sm: 'flex' } }}>
           <Typography variant='subtitle2' fontWeight={600}>
             Moni Roy
           </Typography>
           <Typography variant='caption'>Admin</Typography>
         </Stack>
-        <IconSelector />
+        <Stack sx={{ display: { xs: 'none', sm: 'flex' } }}>
+          <IconSelector />
+        </Stack>
       </Button>
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+        <MenuItem disableRipple disabled>
+          <Stack mx={1} textAlign={'left'}>
+            <Typography variant='subtitle2' fontWeight={600}>
+              Moni Roy
+            </Typography>
+            <Typography variant='caption'>Admin</Typography>
+          </Stack>
+        </MenuItem>
         <MenuItem onClick={handleClose}>
           <ListItemIcon>
             <IconSettings />

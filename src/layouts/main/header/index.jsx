@@ -11,16 +11,18 @@ import GlobalSearch from './global-search';
 import Notifications from './notifications';
 import LanguageSelector from './language-selector';
 import ProfileMenu from './profile-menu';
+import { useLayout } from '../context';
 
 // @icons
 import { IconMenu2 } from '@tabler/icons-react';
 
 const Header = () => {
+  const { toggleNav } = useLayout();
   return (
     <StyledHeader>
-      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} pr={2}>
+      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} pl={{ xs: 2, md: 0 }} pr={2}>
         <Stack direction={'row'} alignItems={'center'}>
-          <IconButton color='secondary'>
+          <IconButton color='secondary' onClick={toggleNav} sx={{ display: { xs: 'flex', md: 'none' } }}>
             <IconMenu2 />
           </IconButton>
           <GlobalSearch />
