@@ -126,7 +126,7 @@ const AuthLogin = ({ ...others }) => {
             </Stack> */}
             <Link
               component={NavLink}
-              color='secondary'
+              color={palette.mode === 'light' ? 'secondary' : 'primary'}
               size='small'
               sx={{ ml: 'auto', textTransform: 'unset', textDecoration: 'underline', fontSize: pxToRem(15) }}
             >

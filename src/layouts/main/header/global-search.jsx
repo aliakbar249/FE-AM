@@ -17,8 +17,8 @@ export const StyledSeachField = styled(InputBase)(({ theme }) => ({
   maxWidth: '100%',
   borderRadius: '99px',
   border: '1px solid',
-  borderColor: '#D5D5D5',
-  backgroundColor: '#F5F6FA',
+  borderColor: theme.palette.mode === 'light' ? '#D5D5D5' : theme.palette.action.disabled,
+  backgroundColor: theme.palette.mode === 'light' ? '#F5F6FA' : 'transparent',
   '&:focus-within': {
     borderColor: theme.palette.action.active,
   },

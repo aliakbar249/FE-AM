@@ -1,7 +1,6 @@
 import Box from '@mui/material/Box';
-import { styled } from '@mui/material';
+import { styled, alpha } from '@mui/material';
 import ListItemButton from '@mui/material/ListItemButton';
-import ListItem from '@mui/material/ListItem';
 
 // @project
 import { SIDEBAR_WIDTH } from 'config';
@@ -69,11 +68,15 @@ export const StyledListItemButton = styled(ListItemButton, {
   position: 'relative',
   textTransform: 'capitalize',
   gap: '5px',
-  background: isActive ? 'linear-gradient(0deg, #88510E 24.72%, #A36D2A 93.75%)' : 'transparent',
-  color: isActive ? theme.palette.common.white : theme.palette.text.primary,
+  background: isActive
+    ? theme.palette.mode === 'dark'
+      ? alpha(theme.palette.primary.main, 0.4)
+      : theme.palette.customColors.primaryGradient
+    : 'transparent',
+  // color: isActive ? theme.palette.common.white : theme.palette.text.primary,
+  color: isActive ? (theme.palette.mode === 'dark' ? theme.palette.primary.main : theme.palette.common.white) : theme.palette.text.primary,
+  '& .MuiListItemText-primary': { fontSize: '14px', fontWeight: 600, transform: 'translateY(2px)' },
   '& *': {
-    fontSize: '14px',
-    fontWeight: 600,
     color: 'inherit !important',
   },
   '& .MuiListItemIcon-root': {
@@ -93,6 +96,6 @@ export const StyledListItemButton = styled(ListItemButton, {
     height: '100%',
     width: '30px',
     borderRadius: '8px',
-    backgroundColor: theme.palette.primary.main,
+    backgroundColor: theme.palette.mode === 'dark' ? alpha(theme.palette.primary.main, 0.4) : theme.palette.primary.main,
   },
 }));

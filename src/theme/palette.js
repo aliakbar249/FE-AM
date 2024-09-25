@@ -29,10 +29,10 @@ const DefaultPalette = (mode) => {
   };
 
   const defaultBgColor = () => {
-    return mode === 'light' ? 'rgba(163, 109, 42, 0.08)' : '#211608';
+    return mode === 'light' ? 'rgba(163, 109, 42, 0.08)' : '#222022';
   };
   const paperColor = () => {
-    return mode === 'light' ? '#fff' : '#222022';
+    return mode === 'light' ? '#fff' : '#363336';
   };
   return {
     customColors: {
