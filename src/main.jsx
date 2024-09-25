@@ -1,10 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+
+
+// @project-files
+import App from './App.jsx';
 import './i18n';
+import { ThemeConfigProvider } from 'context/theme-provider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <ThemeConfigProvider>
+      <App />
+    </ThemeConfigProvider>
+  </StrictMode>
+);

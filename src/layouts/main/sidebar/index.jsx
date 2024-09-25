@@ -1,5 +1,5 @@
 import React from 'react';
-
+import { NavLink } from 'react-router-dom';
 // @mui
 import List from '@mui/material/List';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -14,11 +14,29 @@ import { DesktopNavLinksContainer, StyledListItemButton, StyledSidebar } from '.
 import { SIDEBAR_WIDTH } from 'config';
 
 // @icons
-import { IconLayoutDashboard } from '@tabler/icons-react';
 import { useLayout } from '../context';
+import { navigation } from 'layouts/navigation';
 
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
+
+  const list = navigation.map((item) => {
+    const Icon = item.icon;
+    return (
+      <ListItem key={item.id} sx={{ position: 'relative', mt: 0 }}>
+        <NavLink to={item.path} style={{ textDecoration: 'none', width: '100%' }} end>
+          {({ isActive }) => (
+            <StyledListItemButton disableRipple isActive={isActive}>
+              <ListItemIcon>
+                <Icon />
+              </ListItemIcon>
+              <ListItemText>{item.label}</ListItemText>
+            </StyledListItemButton>
+          )}
+        </NavLink>
+      </ListItem>
+    );
+  });
 
   return (
     <>
@@ -29,38 +47,14 @@ const Sidebar = () => {
           </Button>
         </Box>
         <DesktopNavLinksContainer>
-          <List>
-            {[1, 2, 3, 4, 5, 6].map((item, index) => (
-              <ListItem key={item} sx={{ position: 'relative', mt: 0 }}>
-                <StyledListItemButton isActive={index === 0} disableRipple>
-                  <ListItemIcon>
-                    <IconLayoutDashboard />
-                  </ListItemIcon>
-                  <ListItemText>Dashboard</ListItemText>
-                </StyledListItemButton>
-              </ListItem>
-            ))}
-          </List>
+          <List>{list}</List>
         </DesktopNavLinksContainer>
       </StyledSidebar>
       <Drawer open={navVisibility} onClose={toggleNav} sx={{ width: `${SIDEBAR_WIDTH}px` }}>
         <Box p={2}>
-          <Button sx={{ height: '53.888px' }}>
-            Logo Container
-          </Button>
+          <Button sx={{ height: '53.888px' }}>Logo Container</Button>
         </Box>
-        <List>
-          {[1, 2, 3, 4, 5, 6].map((item, index) => (
-            <ListItem key={item} sx={{ position: 'relative', mt: 0 }}>
-              <StyledListItemButton isActive={index === 0} disableRipple>
-                <ListItemIcon>
-                  <IconLayoutDashboard />
-                </ListItemIcon>
-                <ListItemText>Dashboard</ListItemText>
-              </StyledListItemButton>
-            </ListItem>
-          ))}
-        </List>
+        <List>{list}</List>
       </Drawer>
     </>
   );

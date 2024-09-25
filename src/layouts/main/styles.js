@@ -24,7 +24,7 @@ export const StyledMainLayout = styled(Box)(({ theme }) => ({
       gridTemplateColumns: `1fr ${SIDEBAR_WIDTH}px`,
     },
   }),
-}))
+}));
 
 export const StyledSidebar = styled(Box)(({ theme }) => ({
   background: theme.palette.background.paper,
@@ -62,14 +62,16 @@ export const DesktopNavLinksContainer = styled(Box)(({ theme }) => ({
   height: 'calc(100vh - 85.888px)',
 }));
 
-
 export const StyledListItemButton = styled(ListItemButton, {
   shouldForwardProp: (prop) => prop !== 'isActive',
 })(({ theme, isActive }) => ({
   borderRadius: '8px',
   position: 'relative',
   background: isActive ? 'linear-gradient(0deg, #88510E 24.72%, #A36D2A 93.75%)' : 'transparent',
-  color: isActive ? theme.palette.common.white : 'inherit',
+  color: isActive ? theme.palette.common.white : theme.palette.text.primary,
+  '& *': {
+    color: 'inherit !important',
+  },
   '& .MuiListItemIcon-root': {
     color: isActive ? theme.palette.common.white : 'inherit',
   },
@@ -83,7 +85,7 @@ export const StyledListItemButton = styled(ListItemButton, {
     top: 0,
     left: 0,
     transform: 'translateX(-136%)',
-    height: '48px',
+    height: '100%',
     width: '30px',
     borderRadius: '8px',
     backgroundColor: theme.palette.primary.main,

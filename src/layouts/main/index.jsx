@@ -1,4 +1,5 @@
 import React from 'react';
+import { Outlet } from 'react-router-dom';
 
 // @project
 import Sidebar from './sidebar';
@@ -7,14 +8,16 @@ import { DashboardContainer, StyledMainLayout } from './styles';
 import Header from './header';
 import { LayoutProvider } from './context';
 
-const MainLayout = ({ children }) => {
+const MainLayout = () => {
   return (
     <LayoutProvider>
       <StyledMainLayout>
         <Sidebar />
         <DashboardContainer>
           <Header />
-          <Dashboard>{children}</Dashboard>
+          <Dashboard>
+            <Outlet />
+          </Dashboard>
         </DashboardContainer>
       </StyledMainLayout>
     </LayoutProvider>
