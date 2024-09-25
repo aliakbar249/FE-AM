@@ -17,7 +17,6 @@ function App() {
     { code: 'en', Label: 'English' },
     { code: 'de', Label: 'German' },
   ];
-
   return (
     <ThemeProvider theme={getTheme(state.mode, state.direction)}>
       <CssBaseline />
