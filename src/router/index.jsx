@@ -1,15 +1,22 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainLayout from 'layouts/main';
+import MinimalLayout from 'layouts/minimal';
 
 // @pages
 import { dashboard } from './dashboard';
 import { noMatch } from './404';
 import { setup } from './setup';
+import { login } from './login';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <MainLayout />,
     children: [dashboard, noMatch, setup],
+  },
+  {
+    path: '/auth',
+    element: <MinimalLayout />,
+    children: [login],
   },
 ]);

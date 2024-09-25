@@ -1,7 +1,8 @@
 import React from 'react';
+import { Outlet } from 'react-router-dom';
 
 const MinimalLayout = () => {
-  return <div>MinimalLayout</div>;
+  return <Outlet />;
 };
 
 export default MinimalLayout;

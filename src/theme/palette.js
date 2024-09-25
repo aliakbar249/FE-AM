@@ -20,7 +20,7 @@
 
 const DefaultPalette = (mode) => {
   // ** Vars
-  const lightColor = '58, 53, 65';
+  const lightColor = '32, 34, 36';
   const darkColor = '231, 227, 252';
   const mainColor = mode === 'light' ? lightColor : darkColor;
 
@@ -114,7 +114,7 @@ const DefaultPalette = (mode) => {
       A700: '#303030',
     },
     text: {
-      primary: `rgba(${mainColor}, 0.87)`,
+      primary: `rgba(${mainColor}, 1)`,
       secondary: `rgba(${mainColor}, 0.68)`,
       disabled: `rgba(${mainColor}, 0.38)`,
     },

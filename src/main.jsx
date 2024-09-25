@@ -1,10 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-
 // @project-files
 import App from './App.jsx';
 import './i18n';
+import './index.css';
+
 import { ThemeConfigProvider } from 'context/theme-provider.jsx';
 
 createRoot(document.getElementById('root')).render(

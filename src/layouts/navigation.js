@@ -49,4 +49,9 @@ export const preventiveMaintenance = {
   icon: IconBuildings,
 };
 
+export const login = {
+  id: 'login',
+  path: 'login',
+};
+
 export const navigation = [dashboard, setup, location, assets, inventory, workOrder, preventiveMaintenance];

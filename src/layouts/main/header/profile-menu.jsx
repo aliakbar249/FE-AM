@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // @mui
 import Menu from '@mui/material/Menu';
@@ -15,6 +16,7 @@ import { IconSelector, IconSettings, IconLogout } from '@tabler/icons-react';
 
 const ProfileMenu = () => {
   const [anchorEl, setAnchorEl] = useState(null);
+  const navigate = useNavigate();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -53,7 +55,12 @@ const ProfileMenu = () => {
           </ListItemIcon>
           <ListItemText>Profile Settings</ListItemText>
         </MenuItem>
-        <MenuItem onClick={handleClose}>
+        <MenuItem
+          onClick={() => {
+            handleClose();
+            navigate('/auth/login');
+          }}
+        >
           <ListItemIcon>
             <IconLogout />
           </ListItemIcon>
