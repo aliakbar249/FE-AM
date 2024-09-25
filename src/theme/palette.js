@@ -29,9 +29,11 @@ const DefaultPalette = (mode) => {
   };
 
   const defaultBgColor = () => {
-    return mode === 'light' ? 'rgba(163, 109, 42, 0.08)' : '#28243D';
+    return mode === 'light' ? 'rgba(163, 109, 42, 0.08)' : '#211608';
   };
-
+  const paperColor = () => {
+    return mode === 'light' ? '#fff' : '#222022';
+  };
   return {
     customColors: {
       dark: `rgba(${darkColor},1)`,
@@ -120,7 +122,7 @@ const DefaultPalette = (mode) => {
     },
     divider: `rgba(${mainColor}, 0.12)`,
     background: {
-      paper: mode === 'light' ? '#FFF' : '#312D4B',
+      paper: paperColor(),
       default: defaultBgColor(),
     },
     action: {

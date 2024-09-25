@@ -12,6 +12,7 @@ import Notifications from './notifications';
 import LanguageSelector from './language-selector';
 import ProfileMenu from './profile-menu';
 import { useLayout } from '../context';
+import ThemeSwitcher from './theme-switcher';
 
 // @icons
 import { IconMenu2 } from '@tabler/icons-react';
@@ -30,6 +31,7 @@ const Header = () => {
         <Stack direction={'row'} alignItems={'center'}>
           <Notifications />
           <LanguageSelector />
+          <ThemeSwitcher />
           <ProfileMenu />
         </Stack>
       </Stack>

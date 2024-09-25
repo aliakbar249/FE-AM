@@ -115,7 +115,7 @@ const AuthLogin = ({ ...others }) => {
             />
           </FormControl>
           <Stack direction='row' mt={1} alignItems={'center'}>
-            <Stack direction='row' alignItems='center' justifyContent='space-between' spacing={1}>
+            {/* <Stack direction='row' alignItems='center' justifyContent='space-between' spacing={1}>
               <FormControlLabel
                 sx={{ textDecoration: 'underline', '& .MuiTypography-root': { fontSize: pxToRem(15) } }}
                 control={
@@ -123,14 +123,14 @@ const AuthLogin = ({ ...others }) => {
                 }
                 label='Remember Password'
               />
-            </Stack>
+            </Stack> */}
             <Link
               component={NavLink}
               color='secondary'
               size='small'
               sx={{ ml: 'auto', textTransform: 'unset', textDecoration: 'underline', fontSize: pxToRem(15) }}
             >
-              Forget Password?
+              Forgot Password?
             </Link>
           </Stack>
         </Grid>
@@ -144,12 +144,18 @@ const AuthLogin = ({ ...others }) => {
               size='large'
               type='submit'
               variant='contained'
-              sx={{ textDecoration: 'underline', background: palette.customColors.primaryGradient, textTransform: 'unset' }}
+              sx={{
+                background: palette.customColors.primaryGradient,
+                textTransform: 'unset',
+                '&:hover': {
+                  background: 'linear-gradient(45deg, #88510E 10.72%, #A36D2A 60.75%)',
+                },
+              }}
             >
               <Show.When isTrue={isPending}>
                 <CircularProgress size={25} color='grey' sx={{ mr: 1 }} />
               </Show.When>
-              Sign In
+              Log In
             </Button>
           </Box>
         </Grid>

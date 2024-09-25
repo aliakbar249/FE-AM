@@ -5,6 +5,7 @@ import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 
 // @project
 import RawLanguages from 'utils/languages.json';
@@ -37,25 +38,24 @@ const LanguageSelector = () => {
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
   const languageList = useMemo(() => {
-    return Object.keys(RawLanguages).filter((lang) =>
-      RawLanguages[lang].name.toLowerCase().includes(debouncedSearchTerm.toLowerCase())
-    );
+    return Object.keys(RawLanguages).filter((lang) => RawLanguages[lang].name.toLowerCase().includes(debouncedSearchTerm.toLowerCase()));
   }, [debouncedSearchTerm]);
 
   return (
     <div>
-      <IconButton
-        color="secondary"
-        id="language-button"
-        aria-controls={open ? 'language-menu' : undefined}
-        aria-haspopup="true"
-        aria-expanded={open ? 'true' : undefined}
-        onClick={handleClick}
-      >
-        <IconLanguage />
-      </IconButton>
+      <Tooltip title='Language'>
+        <IconButton
+          id='language-button'
+          aria-controls={open ? 'language-menu' : undefined}
+          aria-haspopup='true'
+          aria-expanded={open ? 'true' : undefined}
+          onClick={handleClick}
+        >
+          <IconLanguage />
+        </IconButton>
+      </Tooltip>
       <Menu
-        id="language-menu"
+        id='language-menu'
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
@@ -73,13 +73,7 @@ const LanguageSelector = () => {
       >
         {/* Filter input */}
         <MenuItem disableRipple>
-          <TextField
-            variant="standard"
-            placeholder="Search language"
-            fullWidth
-            value={searchTerm}
-            onChange={handleSearchChange}
-          />
+          <TextField variant='standard' placeholder='Search language' fullWidth value={searchTerm} onChange={handleSearchChange} />
         </MenuItem>
 
         {/* Filtered language list */}
