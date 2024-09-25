@@ -41,14 +41,16 @@ const Sidebar = () => {
   return (
     <>
       <StyledSidebar sx={{ display: { xs: 'none', md: 'block' } }}>
-        <Box p={2}>
-          <Button sx={{ height: '53.888px' }} onClick={toggleNav}>
-            Logo Container
-          </Button>
+        <Box sx={{ position: 'sticky', top: 0 }}>
+          <Box p={2}>
+            <Button sx={{ height: '53.888px' }} onClick={toggleNav}>
+              Logo Container
+            </Button>
+          </Box>
+          <DesktopNavLinksContainer>
+            <List>{list}</List>
+          </DesktopNavLinksContainer>
         </Box>
-        <DesktopNavLinksContainer>
-          <List>{list}</List>
-        </DesktopNavLinksContainer>
       </StyledSidebar>
       <Drawer open={navVisibility} onClose={toggleNav} sx={{ width: `${SIDEBAR_WIDTH}px` }}>
         <Box p={2}>

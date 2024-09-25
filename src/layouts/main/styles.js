@@ -27,7 +27,6 @@ export const StyledMainLayout = styled(Box)(({ theme }) => ({
 
 export const StyledSidebar = styled(Box)(({ theme }) => ({
   background: theme.palette.background.paper,
-  // padding: '0 16px 0',
   direction: 'ltr',
   // Adjust for RTL layout
   ...(theme.direction === 'rtl' && {
@@ -49,15 +48,13 @@ export const MainDasboardArea = styled(Box)(({ theme }) => ({
   padding: theme.spacing(2),
 }));
 
-export const StyledHeader = styled(Box)(({ theme }) => ({
+export const StyledHeader = styled("header")(({ theme }) => ({
   background: theme.palette.background.paper,
   padding: '16px 0',
 }));
 
 export const DesktopNavLinksContainer = styled(Box)(({ theme }) => ({
   overflowY: 'auto',
-  position: 'sticky',
-  top: 4,
   height: 'calc(100vh - 85.888px)',
 }));
 
