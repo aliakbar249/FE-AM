@@ -1,4 +1,4 @@
-import React, { useReducer, useContext, createContext } from 'react';
+import React, { useReducer, useContext, createContext, useEffect } from 'react';
 import { useMediaQuery } from '@mui/material';
 
 // Define default values
@@ -30,7 +30,7 @@ const actionTypes = {
 const themeReducer = (state, action) => {
   switch (action.type) {
     case actionTypes.SET_SYSTEM_MODE:
-      return { ...state, mode: action.payload };
+      return { ...state, mode: action.payload.mode, settedTheme: action.payload.settedTheme };
     case actionTypes.SET_MODE:
       return { ...state, mode: action.payload.mode, settedTheme: action.payload.settedTheme };
     case actionTypes.SET_DIRECTION:
@@ -45,18 +45,46 @@ const themeReducer = (state, action) => {
 // Create the provider component
 function ThemeConfigProvider({ children }) {
   const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
-  const [state, dispatch] = useReducer(themeReducer, {
-    mode: 'light',
-    settedTheme: 'light',
-    direction: 'ltr',
-    language: 'en',
-  });
+
+  // Check localStorage for user preferences on initial load
+  const getStoredPreferences = () => {
+    const storedPreferences = localStorage.getItem('user-theme-preferences');
+    if (storedPreferences) {
+      return JSON.parse(storedPreferences);
+    }
+    return {
+      mode: 'light',
+      settedTheme: 'light',
+      direction: 'ltr',
+      language: 'en',
+    };
+  };
+
+  // Initialize state with stored preferences or defaults
+  const [state, dispatch] = useReducer(themeReducer, getStoredPreferences());
+
+  // Save preferences to localStorage when state changes
+  useEffect(() => {
+    localStorage.setItem('user-theme-preferences', JSON.stringify(state));
+  }, [state]);
 
   const systemMode = prefersDarkMode ? 'dark' : 'light';
-  const setSystemMode = () => dispatch({ type: actionTypes.SET_MODE, payload: { mode: systemMode, settedTheme: 'system' } });
-  const setMode = (mode) => dispatch({ type: actionTypes.SET_MODE, payload: { mode, settedTheme: mode } });
-  const setDirection = (direction) => dispatch({ type: actionTypes.SET_DIRECTION, payload: direction });
-  const setLanguage = (language) => dispatch({ type: actionTypes.SET_LANGUAGE, payload: language });
+
+  const setSystemMode = () => {
+    dispatch({ type: actionTypes.SET_MODE, payload: { mode: systemMode, settedTheme: 'system' } });
+  };
+
+  const setMode = (mode) => {
+    dispatch({ type: actionTypes.SET_MODE, payload: { mode, settedTheme: mode } });
+  };
+
+  const setDirection = (direction) => {
+    dispatch({ type: actionTypes.SET_DIRECTION, payload: direction });
+  };
+
+  const setLanguage = (language) => {
+    dispatch({ type: actionTypes.SET_LANGUAGE, payload: language });
+  };
 
   return <ThemeContext.Provider value={{ state, setMode, setDirection, setLanguage, setSystemMode }}>{children}</ThemeContext.Provider>;
 }
