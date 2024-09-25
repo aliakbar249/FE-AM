@@ -67,12 +67,17 @@ export const StyledListItemButton = styled(ListItemButton, {
 })(({ theme, isActive }) => ({
   borderRadius: '8px',
   position: 'relative',
+  textTransform: 'capitalize',
+  gap: '5px',
   background: isActive ? 'linear-gradient(0deg, #88510E 24.72%, #A36D2A 93.75%)' : 'transparent',
   color: isActive ? theme.palette.common.white : theme.palette.text.primary,
   '& *': {
+    fontSize: '14px',
+    fontWeight: 600,
     color: 'inherit !important',
   },
   '& .MuiListItemIcon-root': {
+    minWidth: 'auto',
     color: isActive ? theme.palette.common.white : 'inherit',
   },
   '&:hover': {
