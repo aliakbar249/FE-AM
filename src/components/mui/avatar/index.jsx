@@ -6,7 +6,7 @@ import MuiAvatar from '@mui/material/Avatar';
 import { lighten, useTheme } from '@mui/material/styles';
 
 // ** Hooks Imports
-import useBgColor from 'src/@core/hooks/useBgColor';
+import useBgColor from 'hooks/useBgColors';
 
 const Avatar = forwardRef((props, ref) => {
   // ** Props

@@ -3,7 +3,7 @@ import React from 'react';
 import MuiChip from '@mui/material/Chip';
 
 // ** Hooks Imports
-import useBgColor from 'hooks/useBgColor';
+import useBgColor from 'hooks/useBgColors';
 
 const Chip = (props) => {
   // ** Props
