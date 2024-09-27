@@ -3,6 +3,7 @@ import { MaterialReactTable } from 'material-react-table';
 
 // @mui
 import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Avatar from '@mui/material/Avatar';
 
 // @project
@@ -134,7 +135,11 @@ const Table = () => {
     columns,
     enableRowSelection: true
   });
-  return <MaterialReactTable table={table} />;
+  return (
+    <Box>
+      <MaterialReactTable table={table} />
+    </Box>
+  );
 };
 
 export default Table;

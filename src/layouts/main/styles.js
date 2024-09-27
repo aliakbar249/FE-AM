@@ -8,7 +8,7 @@ import { SIDEBAR_WIDTH } from 'config';
 export const StyledMainLayout = styled(Box)(({ theme }) => ({
   display: 'grid',
   gridTemplateColumns: '1fr',
-
+  width: '100%',
   [theme.breakpoints.up('md')]: {
     gridTemplateColumns: `${SIDEBAR_WIDTH}px 1fr`
   },
@@ -37,6 +37,9 @@ export const StyledSidebar = styled(Box)(({ theme }) => ({
 
 export const DashboardContainer = styled('main')(({ theme }) => ({
   direction: 'ltr',
+  width: '100%', // Take full width
+  maxWidth: '100vw', // Ensure no horizontal overflow
+  overflowX: 'hidden', // Prevent horizontal scrolling
   // Adjust for RTL layout
   ...(theme.direction === 'rtl' && {
     order: 1,

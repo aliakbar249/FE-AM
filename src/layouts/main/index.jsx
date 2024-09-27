@@ -3,11 +3,9 @@ import { Outlet } from 'react-router-dom';
 
 // @project
 import Sidebar from './sidebar';
-import Dashboard from './dashboard';
-import { DashboardContainer, StyledMainLayout } from './styles';
+import { DashboardContainer, MainDasboardArea, StyledMainLayout } from './styles';
 import Header from './header';
 import { LayoutProvider } from './context';
-import ScrollToTop from 'layouts/scroll-to-top';
 
 const MainLayout = () => {
   return (
@@ -16,12 +14,11 @@ const MainLayout = () => {
         <Sidebar />
         <DashboardContainer>
           <Header />
-          <Dashboard>
+          <MainDasboardArea>
             <Outlet />
-          </Dashboard>
+          </MainDasboardArea>
         </DashboardContainer>
       </StyledMainLayout>
-      <ScrollToTop />
     </LayoutProvider>
   );
 };

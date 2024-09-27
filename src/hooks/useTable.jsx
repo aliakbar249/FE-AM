@@ -1,16 +1,12 @@
-import React from 'react';
 // @mui
 import { useTheme } from '@mui/material';
-import { useMaterialReactTable, MRT_ActionMenuItem } from 'material-react-table';
-
-// @icons
-import { IconTrash, IconEdit } from '@tabler/icons-react';
+import { useMaterialReactTable } from 'material-react-table';
 
 function useTable(props) {
   const { palette } = useTheme();
 
   const table = useMaterialReactTable({
-    layoutMode: 'grid',
+    layoutMode: 'semantic',
     enableColumnActions: false,
     positionActionsColumn: 'last',
     // enableDensityToggle: false,
@@ -21,20 +17,10 @@ function useTable(props) {
         size: 80
       },
       'mrt-row-expand': {
-        size: 20
+        size: 80
       }
     },
     positionToolbarAlertBanner: 'bottom',
-    renderRowActionMenuItems: ({ table }) => [
-      <MRT_ActionMenuItem //or just use a normal MUI MenuItem component
-        icon={<IconEdit />}
-        key="edit"
-        label="Edit"
-        onClick={() => console.info('Edit')}
-        table={table}
-      />,
-      <MRT_ActionMenuItem icon={<IconTrash />} key="delete" label="Delete" onClick={() => console.info('Delete')} table={table} />
-    ],
     enableFullScreenToggle: false,
     muiTablePaperProps: {
       elevation: 0,
@@ -78,6 +64,12 @@ function useTable(props) {
     muiPaginationProps: {
       sx: {
         backgroundColor: 'transparent'
+      }
+    },
+    muiTableContainerProps: {
+      sx: {
+        overflowX: 'auto',
+        maxWidth: '100%'
       }
     },
     initialState: {
