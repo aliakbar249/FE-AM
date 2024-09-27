@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { lazy } from 'react';
+
 import { workOrder as workOrderObj } from 'layouts/navigation';
-import WorkOrders from '../pages/work-orders';
+import Loadable from './loadable';
+const WorkOrders = Loadable(lazy(() => import('pages/work-orders')));
 
 export const workOrders = {
   path: workOrderObj.path,
