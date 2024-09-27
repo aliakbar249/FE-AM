@@ -101,7 +101,7 @@ const Table = () => {
       {
         accessorKey: 'description',
         header: 'Work Description',
-        size: 150
+        size: 200
       },
       {
         accessorKey: 'category',
