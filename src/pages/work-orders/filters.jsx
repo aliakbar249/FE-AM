@@ -76,10 +76,10 @@ const Tabs = () => {
         </Grid>
         <Grid size={12}>
           <Stack direction={'row'} alignItems={'center'} justifyContent={'flex-end'} gap={1}>
-            <Button variant="outlined" startIcon={<IconFilter />}>
+            <Button variant="outlined" startIcon={<IconRestore />}>
               Reset
             </Button>
-            <Button variant="contained" startIcon={<IconRestore />}>
+            <Button variant="contained" startIcon={<IconFilter />}>
               Filter
             </Button>
           </Stack>

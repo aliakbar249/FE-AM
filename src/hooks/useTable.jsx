@@ -12,14 +12,19 @@ function useTable(props) {
   const table = useMaterialReactTable({
     layoutMode: 'grid',
     enableColumnActions: false,
+    positionActionsColumn: 'last',
     // enableDensityToggle: false,
     // enableColumnFilters: false,
     displayColumnDefOptions: {
       'mrt-row-actions': {
         // header: 'Change Account Settings', //change header text
         size: 80
+      },
+      'mrt-row-expand': {
+        size: 20
       }
     },
+    positionToolbarAlertBanner: 'bottom',
     renderRowActionMenuItems: ({ table }) => [
       <MRT_ActionMenuItem //or just use a normal MUI MenuItem component
         icon={<IconEdit />}

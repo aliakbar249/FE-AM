@@ -9,12 +9,13 @@ import { noMatch } from './404';
 import { setup } from './setup';
 import { login } from './login';
 import { workOrders } from './work-orders';
+import { locations } from './locations';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <MainLayout />,
-    children: [dashboard, noMatch, setup, workOrders]
+    children: [dashboard, noMatch, setup, workOrders, locations]
   },
   {
     path: '/auth',

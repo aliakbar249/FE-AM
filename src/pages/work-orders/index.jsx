@@ -38,9 +38,7 @@ const WorkOrders = () => {
             <Filters />
           </CardContent>
           <Divider />
-          {/* <CardContent> */}
           <Table />
-          {/* </CardContent> */}
         </Card>
       </Stack>
     </div>
