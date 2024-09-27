@@ -27,10 +27,10 @@ const ListItemWrapper = styled(Box)(({ theme }) => ({
   borderColor: theme.palette.divider,
   cursor: 'pointer',
   '&:hover': {
-    backgroundColor: theme.palette.background.paper
+    backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[800] : theme.palette.grey[200]
   },
   // Add different colors based on theme mode
-  backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[800] : theme.palette.grey[200],
+  backgroundColor: theme.palette.background.paper,
   color: theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black
 }));
 // ==============================|| NOTIFICATION LIST ITEM ||============================== //
