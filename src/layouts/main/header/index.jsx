@@ -7,7 +7,7 @@ import IconButton from '@mui/material/IconButton';
 // @project
 import { StyledHeader } from '../styles';
 import GlobalSearch from './global-search';
-import Notifications from './notifications';
+import Notifications from './notification-section';
 import LanguageSelector from './language-selector';
 import ProfileMenu from './profile-menu';
 import { useLayout } from '../context';
