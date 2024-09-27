@@ -11,12 +11,13 @@ import { login } from './login';
 import { workOrders } from './work-orders';
 import { locations } from './locations';
 import { inventory } from './inventory';
+import { assets } from './assets';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <MainLayout />,
-    children: [dashboard, noMatch, setup, workOrders, locations, inventory]
+    children: [dashboard, noMatch, setup, workOrders, locations, inventory, assets]
   },
   {
     path: '/auth',

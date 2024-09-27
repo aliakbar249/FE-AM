@@ -151,8 +151,8 @@ const Table = () => {
         <IconButton onClick={() => console.info('Bookmarked')}>
           <IconBookmark />
         </IconButton>
-        <IconButton>
-          <IconDotsVertical onClick={handleMenuOpen} />
+        <IconButton onClick={handleMenuOpen}>
+          <IconDotsVertical />
         </IconButton>
       </Box>
     )

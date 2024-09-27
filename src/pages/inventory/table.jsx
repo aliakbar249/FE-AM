@@ -50,7 +50,7 @@ const Table = () => {
       {
         accessorKey: 'SKU',
         header: 'SKU',
-        size: 60
+        size: 90
       },
       {
         accessorKey: 'condition',
