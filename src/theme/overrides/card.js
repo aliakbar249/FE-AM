@@ -15,12 +15,12 @@ const Card = (theme, skin) => {
     MuiCardHeader: {
       styleOverrides: {
         root: {
-          padding: theme.spacing(5),
           '& + .MuiCardContent-root, & + .MuiCollapse-root .MuiCardContent-root': {
             paddingTop: 0
           },
           '& .MuiCardHeader-subheader': {
-            fontSize: '0.875rem'
+            fontSize: '0.875rem',
+            fontWeight: 600
           }
         },
         title: {
@@ -38,7 +38,6 @@ const Card = (theme, skin) => {
     MuiCardContent: {
       styleOverrides: {
         root: {
-          padding: theme.spacing(5),
           '& + .MuiCardContent-root': {
             paddingTop: 0
           },
@@ -54,7 +53,6 @@ const Card = (theme, skin) => {
     MuiCardActions: {
       styleOverrides: {
         root: {
-          padding: theme.spacing(5),
           '&.card-action-dense': {
             padding: theme.spacing(0, 2.5, 2.5),
             '.MuiCard-root .MuiCardMedia-root + &': {
