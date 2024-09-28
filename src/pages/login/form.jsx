@@ -69,8 +69,8 @@ const AuthLogin = ({ ...others }) => {
               control={control}
               render={({ field }) => (
                 <TextField
-                  id="standard-phone-login"
-                  type="username"
+                  id="standard-username-login"
+                  type="text"
                   {...field}
                   label="Username"
                   variant="outlined"
