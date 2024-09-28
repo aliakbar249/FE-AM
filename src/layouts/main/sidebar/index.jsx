@@ -16,11 +16,19 @@ import { HEADER_HEIGHT, SIDEBAR_WIDTH } from 'config';
 // @icons
 import { useLayout } from '../context';
 import { navigation } from 'layouts/navigation';
+import Collapsible from './collapsible';
 
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
 
   const list = navigation.map((item) => {
+    if (item.children) {
+      return (
+        <ListItem key={item.id} sx={{ position: 'relative', mt: 0 }}>
+          <Collapsible item={item} />
+        </ListItem>
+      );
+    }
     const Icon = item.icon;
     return (
       <ListItem key={item.id} sx={{ position: 'relative', mt: 0 }}>

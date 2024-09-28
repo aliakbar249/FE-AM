@@ -20,11 +20,18 @@ export const dashboard = {
   icon: IconLayoutDashboard
 };
 
-export const setup = {
-  id: 'setup',
-  path: '/setup',
-  label: 'setup',
-  icon: IconSettings
+export const assets = {
+  id: 'assets',
+  path: '/assets',
+  label: 'assets',
+  icon: IconCube
+};
+
+export const inventory = {
+  id: 'inventory',
+  path: '/inventory',
+  label: 'inventory',
+  icon: IconRocket
 };
 
 export const location = {
@@ -32,6 +39,14 @@ export const location = {
   path: '/location',
   label: 'location',
   icon: IconLocation
+};
+
+export const setup = {
+  id: 'setup',
+  path: '/setup',
+  label: 'setup',
+  icon: IconSettings,
+  children: [location, assets, inventory]
 };
 
 export const types = {
@@ -46,20 +61,6 @@ export const type_add = {
   id: 'type_add',
   path: '/add',
   label: 'add type'
-};
-
-export const assets = {
-  id: 'assets',
-  path: '/assets',
-  label: 'assets',
-  icon: IconCube
-};
-
-export const inventory = {
-  id: 'inventory',
-  path: '/inventory',
-  label: 'inventory',
-  icon: IconRocket
 };
 
 export const workOrder = {
@@ -81,4 +82,4 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, types, location, assets, inventory, workOrder, preventiveMaintenance];
+export const navigation = [dashboard, setup, types, workOrder, preventiveMaintenance];

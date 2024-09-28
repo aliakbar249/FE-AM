@@ -1,0 +1,70 @@
+import React, { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+
+// @mui
+import List from '@mui/material/List';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import ListItem from '@mui/material/ListItem';
+import Collapse from '@mui/material/Collapse';
+
+// @project
+import { StyledListItemButton } from '../styles';
+
+// @icons
+import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
+
+const Collapsible = ({ item }) => {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  const toggleCollapse = () => setOpen((prev) => !prev);
+
+  useEffect(() => {
+    const isActive = item.children.some((child) => location.pathname.includes(child.path));
+    setOpen(isActive);
+  }, [item.children, location.pathname]);
+
+  const list = item.children.map((child) => {
+    const Icon = child.icon;
+    return (
+      <ListItem key={child.id} sx={{ position: 'relative', mt: 0 }}>
+        <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
+          {({ isActive }) => (
+            <StyledListItemButton
+              disableRipple
+              isActive={isActive}
+              sx={{
+                '&::before': {
+                  transform: 'translateX(-180%)'
+                }
+              }}
+            >
+              <ListItemIcon>
+                <Icon />
+              </ListItemIcon>
+              <ListItemText>{child.label}</ListItemText>
+            </StyledListItemButton>
+          )}
+        </NavLink>
+      </ListItem>
+    );
+  });
+  const Icon = item.icon;
+  return (
+    <div style={{ width: '100%' }}>
+      <StyledListItemButton onClick={toggleCollapse}>
+        <ListItemIcon>
+          <Icon />
+        </ListItemIcon>
+        <ListItemText primary={item.label} />
+        {open ? <IconChevronUp /> : <IconChevronDown />}
+      </StyledListItemButton>
+      <Collapse in={open} timeout="auto" unmountOnExit>
+        <List>{list}</List>
+      </Collapse>
+    </div>
+  );
+};
+
+export default Collapsible;
