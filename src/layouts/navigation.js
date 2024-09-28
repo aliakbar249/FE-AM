@@ -6,7 +6,8 @@ import {
   IconRocket,
   IconBriefcase2,
   IconBuildings,
-  IconNut
+  IconNut,
+  IconStairs
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -63,6 +64,20 @@ export const type_add = {
   label: 'add type'
 };
 
+export const status = {
+  id: 'status',
+  path: '/status',
+  label: 'status',
+  icon: IconStairs
+};
+
+export const status_add = {
+  parent: status,
+  id: 'status_add',
+  path: '/add',
+  label: 'add status'
+};
+
 export const workOrder = {
   id: 'workOrder',
   path: '/work-order',
@@ -82,4 +97,4 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, types, workOrder, preventiveMaintenance];
+export const navigation = [dashboard, setup, types, status, workOrder, preventiveMaintenance];

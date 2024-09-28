@@ -19,13 +19,15 @@ import { CircularProgress } from '@mui/material';
 import Show from 'components/utils/show';
 
 // ============================|| Add Type ||============================ //
+const entities = ['location', 'asset', 'inventory'];
 const validationSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
   code: Yup.string().required('Code is required'),
-  status: Yup.string().oneOf(['active', 'inActive']).required('Status is required')
+  status: Yup.string().oneOf(['active', 'inActive']).required('Status is required'),
+  entity: Yup.string().oneOf(entities).required('Entity is required')
 });
 
-const defaultValues = { name: '', code: '', status: 'active' };
+const defaultValues = { name: '', code: '', status: 'active', entity: '' };
 
 const Form = ({ onSubmit, isPending, onCancel, children }) => {
   const {
@@ -82,7 +84,7 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={12}>
+              <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.status)}>
                   <InputLabel id="status-select-label">Status</InputLabel>
                   <Controller
@@ -103,6 +105,32 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
                     )}
                   />
                   <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
+                </FormControl>
+              </Grid>
+              <Grid size={6}>
+                <FormControl fullWidth error={Boolean(errors.entity)}>
+                  <InputLabel id="entity-select-label">Entity</InputLabel>
+                  <Controller
+                    name="entity"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        labelId="entity-select-label"
+                        id="entity-select"
+                        {...field}
+                        variant="outlined"
+                        color="secondary"
+                        label="Entity"
+                      >
+                        {entities.map((item) => (
+                          <MenuItem key={item} value="active">
+                            {item}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    )}
+                  />
+                  <FormHelperText>{errors.entity ? errors.entity.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
               <Grid size={12}>
