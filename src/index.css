@@ -1,42 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@200;300;400;500;600;900&display=swap');
 
+/* scrollbar */
 
-:root {
-  --grey500: '#697586';
-}
-.scrollbar-container .ps__rail-y:hover > .ps__thumb-y,
-.scrollbar-container .ps__rail-y:focus > .ps__thumb-y,
-.scrollbar-container .ps__rail-y.ps--clicking .ps__thumb-y {
-  background-color: var(--grey500); /* Replace with the actual hex value */
-  width: 5px;
+/* width */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.scrollbar-container .ps__thumb-y {
-  background-color: var(--grey500); /* Replace with the actual hex value */
-  border-radius: 6px;
-  width: 5px;
-  right: 0;
+/* Track */
+::-webkit-scrollbar-track {
+  background: #bfbfc3;
 }
 
-.scrollbar-container.ps,
-.scrollbar-container > .ps {
-  /* Active state for the scrollbar */
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #6b6b72;
+  border-radius: 99999px;
 }
 
-.scrollbar-container.ps.ps--active-y > .ps__rail-y {
-  width: 5px;
-  background-color: transparent !important;
-  z-index: 999;
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #55555e;
 }
 
-.scrollbar-container.ps.ps--active-y > .ps__rail-y:hover,
-.scrollbar-container.ps.ps--active-y > .ps__rail-y.ps--clicking {
-  width: 5px;
-  background-color: transparent;
-}
-
-.scrollbar-container.ps.ps--scrolling-y > .ps__rail-y,
-.scrollbar-container.ps.ps--scrolling-x > .ps__rail-x {
-  opacity: 0.4;
-  background-color: transparent;
-}
+/* scrollbar end */

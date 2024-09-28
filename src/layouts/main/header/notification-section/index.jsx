@@ -19,9 +19,6 @@ import Badge from '@mui/material/Badge';
 import Tooltip from '@mui/material/Tooltip';
 import Card from '@mui/material/Card';
 
-// third-party
-import PerfectScrollbar from 'react-perfect-scrollbar';
-
 // project imports
 import Transitions from 'components/utils/transition';
 import NotificationList from './notification-list';
@@ -103,14 +100,14 @@ const NotificationSection = () => {
                       </Grid>
                     </Grid>
                     <Grid size={12}>
-                      <PerfectScrollbar style={{ height: '100%', maxHeight: 'calc(100vh - 205px)', overflowX: 'hidden' }}>
+                      <Box sx={{ height: '100%', maxHeight: 'calc(100vh - 205px)', overflowX: 'hidden' }}>
                         <Grid container direction="column" spacing={2}>
                           <Grid size={12} p={0}>
                             <Divider sx={{ my: 0 }} />
                           </Grid>
                         </Grid>
                         <NotificationList />
-                      </PerfectScrollbar>
+                      </Box>
                     </Grid>
                   </Grid>
                   <Divider />
