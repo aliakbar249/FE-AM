@@ -1,5 +1,8 @@
+import React from 'react';
 import { RouterProvider } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Toaster } from 'sonner';
+// import { useTranslation } from 'react-i18next';
 
 // @mui
 import CssBaseline from '@mui/material/CssBaseline';
@@ -10,18 +13,23 @@ import { router } from './router/index';
 import { getTheme } from 'theme';
 import { useThemeConfig } from 'context/theme-provider';
 
+const queryClient = new QueryClient();
+
 function App() {
   const { state } = useThemeConfig();
-  const { t, i18n } = useTranslation();
-  const languages = [
-    { code: 'en', Label: 'English' },
-    { code: 'de', Label: 'German' },
-  ];
+  // const { t, i18n } = useTranslation();
+  // const languages = [
+  //   { code: 'en', Label: 'English' },
+  //   { code: 'de', Label: 'German' }
+  // ];
   return (
-    <ThemeProvider theme={getTheme(state.mode, state.direction)}>
-      <CssBaseline />
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <Toaster richColors position="top-right" />
+      <ThemeProvider theme={getTheme(state.mode, state.direction)}>
+        <CssBaseline />
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }
 

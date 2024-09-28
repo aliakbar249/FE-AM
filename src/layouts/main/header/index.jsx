@@ -35,7 +35,7 @@ const Header = () => {
           <GlobalSearch />
         </Stack>
         <Stack direction={'row'} alignItems={'center'}>
-          <Notifications />
+          <Notifications settings={{ direction: 'ltr' }} />
           <LanguageSelector />
           <ThemeSwitcher />
           <ProfileMenu />

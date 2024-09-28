@@ -1,8 +1,17 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { Outlet, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+
+// @project
+import { loginService } from 'services/auth';
+import { tokenName } from 'config';
+import { useUser } from 'hooks/useUser';
+import { login as loginRouteObj } from 'layouts/navigation';
 
 // Default values for the context
 const defaultValues = {
-  user: null,
+  Authenticated: null,
   login: () => {},
   logout: () => {}
 };
@@ -19,24 +28,51 @@ export const useAuth = () => {
 };
 
 // AuthProvider component
-const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+const AuthProvider = () => {
+  const navigate = useNavigate();
+  const { clearUser } = useUser();
 
-  const login = (userData) => {
-    setUser(userData);
-  };
+  const [Authenticated, setAuthenticated] = useState(null);
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem(tokenName);
+    if (storedToken) {
+      setAuthenticated(true);
+    } else {
+      setAuthenticated(false);
+    }
+  }, []);
+
+  const { mutate: login, isPending } = useMutation({
+    mutationFn: async (body) => {
+      return await loginService(body);
+    },
+    onSuccess: (response) => {
+      setAuthenticated(true);
+      toast.success('Loged In Successfully');
+      localStorage.setItem(tokenName, response);
+      navigate('/', { replace: true });
+    }
+  });
 
   const logout = () => {
-    setUser(null);
+    clearUser();
+    setAuthenticated(null);
+    navigate(loginRouteObj.path);
   };
 
   const value = {
-    user,
+    Authenticated,
     login,
-    logout
+    logout,
+    isPending
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      <Outlet />
+    </AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;

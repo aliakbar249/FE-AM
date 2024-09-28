@@ -3,6 +3,7 @@ import DefaultPalette from './palette';
 import Typography from './typography';
 import Shadows from './shadows';
 import Avatar from './overrides/avatars';
+import Button from './overrides/button';
 
 export function getTheme(mode = 'light', direction) {
   const theme = createTheme({
@@ -18,7 +19,8 @@ export function getTheme(mode = 'light', direction) {
     ...theme,
     typography: Typography(theme),
     components: {
-      ...Avatar(theme)
+      ...Avatar(theme),
+      ...Button(theme)
     }
   });
 }
