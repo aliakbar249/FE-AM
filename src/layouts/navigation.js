@@ -51,7 +51,7 @@ export const preventiveMaintenance = {
 
 export const login = {
   id: 'login',
-  path: 'login'
+  path: '/auth/login'
 };
 
 export const navigation = [dashboard, setup, location, assets, inventory, workOrder, preventiveMaintenance];

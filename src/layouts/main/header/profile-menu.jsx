@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 // @mui
 import Menu from '@mui/material/Menu';
@@ -17,10 +16,17 @@ import { useTheme } from '@mui/material';
 // @icon
 import { IconSelector, IconSettings, IconLogout } from '@tabler/icons-react';
 
+// @project
+import { useUser } from 'hooks/useUser';
+import { useAuth } from 'context/auth-provider';
+
 const ProfileMenu = () => {
   const [anchorEl, setAnchorEl] = useState(null);
-  const navigate = useNavigate();
+
   const theme = useTheme();
+  const { user } = useUser();
+  const { logout } = useAuth();
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -32,13 +38,13 @@ const ProfileMenu = () => {
   return (
     <>
       <Button onClick={handleClick} variant="outlined">
-        <Avatar title="N" sizes={'small'} color="primary" />
+        <Avatar sizes={'small'}>{user?.userName[0]}</Avatar>
         <Stack mx={1} textAlign={'left'} sx={{ display: { xs: 'none', sm: 'flex' } }}>
           <Typography variant="subtitle2" fontWeight={600} letterSpacing={1} color="primary">
-            Moni Roy
+            {user?.userName}
           </Typography>
           <Typography variant="caption" letterSpacing={0.5}>
-            Admin
+            {user?.roleName}
           </Typography>
         </Stack>
         <Stack sx={{ display: { xs: 'none', sm: 'flex' } }}>
@@ -50,7 +56,7 @@ const ProfileMenu = () => {
           <Stack direction="row" spacing={0.5} alignItems="center">
             <Typography variant="h6">{'Good Evening'},</Typography>
             <Typography component="span" variant="h6" sx={{ fontWeight: 400 }}>
-              {'Ali'}
+              {user?.userName}
             </Typography>
           </Stack>
         </Box>
@@ -77,7 +83,7 @@ const ProfileMenu = () => {
               </ListItemIcon>
               <ListItemText>Profile Settings</ListItemText>
             </ListItemButton>
-            <ListItemButton onClick={() => navigate('/auth/login')}>
+            <ListItemButton onClick={logout}>
               <ListItemIcon>
                 <IconLogout stroke={1.5} size="1.3rem" />
               </ListItemIcon>
