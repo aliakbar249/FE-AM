@@ -37,7 +37,7 @@ const ProfileMenu = () => {
 
   return (
     <>
-      <Button onClick={handleClick} variant="outlined">
+      <Button onClick={handleClick} variant="outlined" sx={{ py: 0.43, px: 1 }}>
         <Avatar sizes={'small'}>{user?.userName[0]}</Avatar>
         <Stack mx={1} textAlign={'left'} sx={{ display: { xs: 'none', sm: 'flex' } }}>
           <Typography variant="subtitle2" fontWeight={600} letterSpacing={1} color="primary">

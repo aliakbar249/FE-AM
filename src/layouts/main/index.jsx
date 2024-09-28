@@ -10,10 +10,10 @@ import { LayoutProvider } from './context';
 const MainLayout = () => {
   return (
     <LayoutProvider>
+      <Header />
       <StyledMainLayout>
         <Sidebar />
         <DashboardContainer>
-          <Header />
           <MainDasboardArea>
             <Outlet />
           </MainDasboardArea>

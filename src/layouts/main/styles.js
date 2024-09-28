@@ -3,7 +3,7 @@ import { styled, alpha } from '@mui/material';
 import ListItemButton from '@mui/material/ListItemButton';
 
 // @project
-import { SIDEBAR_WIDTH } from 'config';
+import { HEADER_HEIGHT, SIDEBAR_WIDTH } from 'config';
 
 export const StyledMainLayout = styled(Box)(({ theme }) => ({
   display: 'grid',
@@ -53,7 +53,11 @@ export const MainDasboardArea = styled(Box)(({ theme }) => ({
 
 export const StyledHeader = styled('header')(({ theme }) => ({
   background: theme.palette.background.paper,
-  padding: '16px 0'
+  padding: theme.spacing(1.34, 0),
+  position: 'sticky',
+  top: 0,
+  zIndex: 1000,
+  minHeight: HEADER_HEIGHT
 }));
 
 export const DesktopNavLinksContainer = styled(Box)(() => ({

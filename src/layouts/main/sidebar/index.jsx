@@ -11,7 +11,7 @@ import Drawer from '@mui/material/Drawer';
 
 // @project
 import { DesktopNavLinksContainer, StyledListItemButton, StyledSidebar } from '../styles';
-import { SIDEBAR_WIDTH } from 'config';
+import { HEADER_HEIGHT, SIDEBAR_WIDTH } from 'config';
 
 // @icons
 import { useLayout } from '../context';
@@ -41,12 +41,7 @@ const Sidebar = () => {
   return (
     <>
       <StyledSidebar sx={{ display: { xs: 'none', md: 'block' } }}>
-        <Box sx={{ position: 'sticky', top: 0 }}>
-          <Box p={2}>
-            <Button sx={{ height: '53.888px' }} onClick={toggleNav}>
-              Logo Container
-            </Button>
-          </Box>
+        <Box sx={{ position: 'sticky', top: HEADER_HEIGHT }}>
           <DesktopNavLinksContainer>
             <List>{list}</List>
           </DesktopNavLinksContainer>
