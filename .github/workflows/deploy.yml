@@ -1,0 +1,52 @@
+name: React CI
+
+on:
+  push:
+    branches:
+      - "develop"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [22.x]
+    
+    steps:
+      - uses: actions/checkout@v1
+      # - name: Use .env variable
+      #   env:
+      #     GENERATE_SOURCEMAP: ${{ secrets.GENERATE_SOURCEMAP }}
+      #     VITE_APP_BASE_NAME: ${{ secrets.VITE_APP_BASE_NAME }}
+      #     VITE_APP_DEV_BASE_URL: ${{ secrets.VITE_APP_DEV_BASE_URL }}
+      #     VITE_APP_PROD_BASE_URL: ${{ secrets.VITE_APP_PROD_BASE_URL }}
+      #     VITE_APP_ENVIROMENT: ${{ secrets.VITE_APP_ENVIROMENT }}
+      #     VITE_APP_STUDENT_PICTURE: ${{ secrets.VITE_APP_STUDENT_PICTURE }}
+      #   run: |
+      #     echo "VITE_APP_DEV_BASE_URL=${VITE_APP_DEV_BASE_URL}" >> .env
+      #     echo "VITE_APP_ENVIROMENT=${VITE_APP_ENVIROMENT}" >> .env
+      # Install dependencies
+      - name: Install dependencies
+        run: npm install
+      - run: npm run build
+      - name: Deploy to Firebase
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KEY }}
+          channelId: live
+          projectId: ds-asset-mgt
+      - name: Determine Build Status
+        id: check_build_status
+        run: echo "::set-output name=build_status::${{ job.status }}"
+      - name: Send Slack Notification
+        if: always() # Always run this step, regardless of previous step's result
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          status="succeeded"
+          if [ "${{ steps.check_build_status.outputs.build_status }}" != "success" ]; then
+            status="failed"
+          fi
+          curl -X POST -H 'Content-type: application/json' --data "{\"text\":\"Workflow *Asset Management Develop build * has $status.\"}" $SLACK_WEBHOOK_URL
