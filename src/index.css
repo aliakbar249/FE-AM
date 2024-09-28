@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@200;300;400;500;600;900&display=swap');
+
+/* scrollbar */
+
+/* width */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #bfbfc3;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #6b6b72;
+  border-radius: 99999px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #55555e;
+}
+
+/* scrollbar end */
