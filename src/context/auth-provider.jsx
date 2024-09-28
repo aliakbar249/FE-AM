@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { loginService } from 'services/auth';
 import { tokenName } from 'config';
 import { useUser } from 'hooks/useUser';
+import { login as loginRouteObj } from 'layouts/navigation';
 
 // Default values for the context
 const defaultValues = {
@@ -57,6 +58,7 @@ const AuthProvider = () => {
   const logout = () => {
     clearUser();
     setAuthenticated(null);
+    navigate(loginRouteObj.path);
   };
 
   const value = {
