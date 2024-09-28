@@ -27,7 +27,7 @@ const validationSchema = Yup.object().shape({
 
 const defaultValues = { name: '', code: '', status: 'active' };
 
-const Form = ({ onSubmit, isPending, children }) => {
+const Form = ({ onSubmit, isPending, onCancel, children }) => {
   const {
     control,
     handleSubmit,
@@ -107,7 +107,9 @@ const Form = ({ onSubmit, isPending, children }) => {
               </Grid>
               <Grid size={12}>
                 <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-                  <Button variant="outlined">Cancel</Button>
+                  <Button variant="outlined" disabled={isPending} onClick={onCancel}>
+                    Cancel
+                  </Button>
                   <Button variant="contained" disabled={isPending}>
                     <Show.When isTrue={isPending}>
                       <CircularProgress />

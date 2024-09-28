@@ -33,7 +33,7 @@ function MinimalHeader({ heading, onClose, onCancel, onSave, createBtnCaption = 
       <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} gap={1} width={'100%'}>
         <Stack direction={'row'} alignItems={'center'} flex={1} gap={1}>
           <Box>
-            <IconButton onClick={onClose}>
+            <IconButton color="primary" onClick={onClose}>
               <IconX />
             </IconButton>
           </Box>

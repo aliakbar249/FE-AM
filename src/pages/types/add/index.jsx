@@ -20,7 +20,7 @@ const AddTypes = () => {
     }
   });
   return (
-    <Form onSubmit={submit} isPending={isPending}>
+    <Form onSubmit={submit} onCancel={handleBack} isPending={isPending}>
       <MinimalHeader heading={'Add Type'} onClose={handleBack} createBtnCaption="Create Type" />
     </Form>
   );
