@@ -1,0 +1,25 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_7_96)">
+<rect width="1920" height="1080" fill="white"/>
+<rect width="1920" height="1080" fill="#A36D2A" fill-opacity="0.3"/>
+<g opacity="0.6">
+<g opacity="0.9">
+<mask id="mask0_7_96" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+<rect width="1920" height="1080" fill="black"/>
+</mask>
+<g mask="url(#mask0_7_96)">
+<path d="M0.652839 -182L0.652772 1262M240.571 -182L240.571 1262M480.49 -182L480.49 1262M720.408 -182L720.408 1262M960.326 -182L960.326 1262M1200.24 -182L1200.24 1262M1440.16 -182L1440.16 1262M1680.08 -182L1680.08 1262M1920 -182L1920 1262M0 1221.63H1919.35M0 994.448L1919.35 994.448M0 767.27L1919.35 767.27M0 540.092L1919.35 540.092M0 312.914L1919.35 312.914M0 85.7358L1919.35 85.7359M0 -141.442L1919.35 -141.442" stroke="url(#paint0_radial_7_96)" stroke-opacity="0.5"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_7_96" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 540) rotate(90) scale(722 821.691)">
+<stop/>
+<stop offset="1" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_7_96">
+<rect width="1920" height="1080" fill="white"/>
+</clipPath>
+</defs>
+</svg>
