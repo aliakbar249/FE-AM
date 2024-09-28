@@ -1,4 +1,17 @@
-import { IconLayoutDashboard, IconSettings, IconLocation, IconCube, IconRocket, IconBriefcase2, IconBuildings } from '@tabler/icons-react';
+import {
+  IconLayoutDashboard,
+  IconSettings,
+  IconLocation,
+  IconCube,
+  IconRocket,
+  IconBriefcase2,
+  IconBuildings,
+  IconNut
+} from '@tabler/icons-react';
+
+export function removeLeadingSlash(route) {
+  return route.replace(/^\/+/, '');
+}
 
 export const dashboard = {
   id: '/',
@@ -19,6 +32,20 @@ export const location = {
   path: '/location',
   label: 'location',
   icon: IconLocation
+};
+
+export const types = {
+  id: 'types',
+  path: '/types',
+  label: 'types',
+  icon: IconNut
+};
+
+export const type_add = {
+  parent: types,
+  id: 'type_add',
+  path: '/add',
+  label: 'add type'
 };
 
 export const assets = {
@@ -54,4 +81,4 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, location, assets, inventory, workOrder, preventiveMaintenance];
+export const navigation = [dashboard, setup, types, location, assets, inventory, workOrder, preventiveMaintenance];
