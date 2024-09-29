@@ -15,8 +15,9 @@ import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
-import CircularProgress from '@mui/material/CircularProgress';
-import Show from 'components/utils/show';
+
+// @project
+import LoadButton from 'components/load-button';
 
 // ============================|| Add Type ||============================ //
 const entities = ['location', 'asset', 'inventory'];
@@ -29,7 +30,7 @@ const validationSchema = Yup.object().shape({
 
 const defaultValues = { name: '', code: '', status: 'active', entity: '' };
 
-const Form = ({ onSubmit, isPending, onCancel, children }) => {
+const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
   const {
     control,
     handleSubmit,
@@ -41,18 +42,24 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
     resolver: yupResolver(validationSchema)
   });
 
-  // Watch the name field
   const nameValue = watch('name');
 
-  // Effect to update code when name changes
   React.useEffect(() => {
     if (nameValue) {
-      // Set code to name value, or transform as needed
       setValue('code', nameValue);
     } else {
-      setValue('code', ''); // Clear code if name is empty
+      setValue('code', '');
     }
   }, [nameValue, setValue]);
+
+  React.useEffect(() => {
+    if (editObject) {
+      setValue('name', editObject.name);
+      setValue('code', editObject.code);
+      setValue('status', editObject.status);
+      setValue('entity', editObject.entity);
+    }
+  }, [editObject, setValue]);
 
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
@@ -153,12 +160,9 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
                   <Button variant="outlined" disabled={isPending} onClick={onCancel}>
                     Cancel
                   </Button>
-                  <Button variant="contained" disabled={isPending} type="submit">
-                    <Show.When isTrue={isPending}>
-                      <CircularProgress />
-                    </Show.When>
-                    <span>Create Type</span>
-                  </Button>
+                  <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
+                    {editObject ? 'Save Status' : 'Create Status'}
+                  </LoadButton>
                 </Stack>
               </Grid>
             </Grid>
