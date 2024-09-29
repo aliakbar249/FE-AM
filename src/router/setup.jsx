@@ -7,8 +7,9 @@ import { types } from './types';
 import { status } from './status';
 import { measurement } from './measurement';
 import { meter } from './meter';
+import { safety } from './safety';
 
 export const setup = {
   path: setupPathObj.path,
-  children: [locations, assets, inventory, types, status, measurement, meter]
+  children: [locations, assets, inventory, types, status, measurement, meter, safety]
 };
