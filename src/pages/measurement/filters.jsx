@@ -8,53 +8,61 @@ import Select from '@mui/material/Select';
 import Grid from '@mui/material/Grid2';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
+import Skeleton from '@mui/material/Skeleton';
+import Show from 'components/utils/show';
 
 // @project
 import { useUnit } from './context';
 
 // @icons
 import { IconX } from '@tabler/icons-react';
-const entities = ['location', 'asset', 'inventory'];
 
 const Filter = () => {
-  const { entityFilter, setEntityFilter, statusFilter, setStatusFilter } = useUnit();
+  const { codeFilter, setCodeFilter, statusFilter, setStatusFilter, isPending, rawData } = useUnit();
 
-  const handleClearEntity = () => setEntityFilter('');
+  const handleClearEntity = () => setCodeFilter('');
   const handleClearStatus = () => setStatusFilter('');
 
   return (
     <Box component={'form'} width={'100%'}>
       <Grid container spacing={1}>
         <Grid size={6}>
-          <FormControl fullWidth>
-            <InputLabel id="entity-select-label">Entity</InputLabel>
-            <Select
-              labelId="entity-select-label"
-              id="entity-select"
-              value={entityFilter}
-              label="Entity"
-              onChange={(e) => setEntityFilter(e.target.value)}
-            >
-              {entities.map((option, index) => (
-                <MenuItem key={index} value={option}>
-                  {option}
-                </MenuItem>
-              ))}
-            </Select>
-            <IconButton
-              onClick={handleClearEntity}
-              size="small"
-              sx={{
-                position: 'absolute',
-                right: 25,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                visibility: entityFilter === '' ? 'hidden' : 'visible'
-              }}
-            >
-              <IconX fontSize="small" />
-            </IconButton>
-          </FormControl>
+          <Show>
+            <Show.When isTrue={isPending}>
+              <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth>
+                <InputLabel id="entity-select-label">Code</InputLabel>
+                <Select
+                  labelId="code-select-label"
+                  id="code-select"
+                  value={codeFilter}
+                  label="Code"
+                  onChange={(e) => setCodeFilter(e.target.value)}
+                >
+                  {rawData.map((option) => (
+                    <MenuItem key={option._id} value={option.code}>
+                      {option.code}
+                    </MenuItem>
+                  ))}
+                </Select>
+                <IconButton
+                  onClick={handleClearEntity}
+                  size="small"
+                  sx={{
+                    position: 'absolute',
+                    right: 25,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    visibility: codeFilter === '' ? 'hidden' : 'visible'
+                  }}
+                >
+                  <IconX fontSize="small" />
+                </IconButton>
+              </FormControl>
+            </Show.Else>
+          </Show>
         </Grid>
         <Grid size={6}>
           <FormControl fullWidth>
