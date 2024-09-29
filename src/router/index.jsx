@@ -44,8 +44,8 @@ export const router = createBrowserRouter([
       },
       {
         path: '/minimal',
-        element: <MinimalLayout />,
-        children: [type_add, status_add]
+        element: <ProtectedRoute />,
+        children: [{ index: '/', children: [type_add, status_add] }]
       }
     ]
   }

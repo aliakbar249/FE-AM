@@ -15,5 +15,8 @@ export const types = {
 
 export const type_add = {
   path: removeLeadingSlash(type_addObj.parent.path),
-  children: [{ path: removeLeadingSlash(type_addObj.path), element: <AddTypes /> }]
+  children: [
+    { path: removeLeadingSlash(type_addObj.path), element: <AddTypes /> },
+    { path: `${removeLeadingSlash(type_addObj.path)}/:id`, element: <AddTypes /> }
+  ]
 };

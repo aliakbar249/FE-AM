@@ -3,7 +3,7 @@ import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { NavLink } from 'react-router-dom';
-import { useTheme } from '@mui/material';
+import { styled, useTheme } from '@mui/material';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -24,6 +24,18 @@ import { useAuth } from 'context/auth-provider';
 
 // @icons
 import { IconEye, IconEyeOff } from '@tabler/icons-react';
+
+// Define your styled button
+const StyledButton = styled(Button)(({ theme, disabled }) => ({
+  disableElevation: true,
+  fullWidth: true,
+  size: 'large',
+  textTransform: 'unset',
+  background: disabled ? theme.palette.action.disabled : theme.palette.customColors.primaryGradient,
+  '&:hover': {
+    background: !disabled ? 'linear-gradient(45deg, #88510E 10.72%, #A36D2A 60.75%)' : 'transparent'
+  }
+}));
 
 // ============================|| LOGIN ||============================ //
 const validationSchema = Yup.object().shape({
@@ -137,26 +149,12 @@ const AuthLogin = ({ ...others }) => {
 
         <Grid item xs={12}>
           <Box maxWidth={420} mx="auto">
-            <Button
-              disableElevation
-              disabled={isPending}
-              fullWidth
-              size="large"
-              type="submit"
-              variant="contained"
-              sx={{
-                background: palette.customColors.primaryGradient,
-                textTransform: 'unset',
-                '&:hover': {
-                  background: 'linear-gradient(45deg, #88510E 10.72%, #A36D2A 60.75%)'
-                }
-              }}
-            >
+            <StyledButton fullWidth size="large" type="submit" variant="contained" disabled={isPending}>
               <Show.When isTrue={isPending}>
                 <CircularProgress size={25} color="grey" sx={{ mr: 1 }} />
               </Show.When>
               Log In
-            </Button>
+            </StyledButton>
           </Box>
         </Grid>
       </Grid>

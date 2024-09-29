@@ -15,7 +15,7 @@ import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
-import { CircularProgress } from '@mui/material';
+import CircularProgress from '@mui/material/CircularProgress';
 import Show from 'components/utils/show';
 
 // ============================|| Add Type ||============================ //
@@ -33,11 +33,26 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
   const {
     control,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors }
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
   });
+
+  // Watch the name field
+  const nameValue = watch('name');
+
+  // Effect to update code when name changes
+  React.useEffect(() => {
+    if (nameValue) {
+      // Set code to name value, or transform as needed
+      setValue('code', nameValue);
+    } else {
+      setValue('code', ''); // Clear code if name is empty
+    }
+  }, [nameValue, setValue]);
 
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
@@ -46,6 +61,32 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
         <Card sx={{ width: '100%', maxWidth: 'md' }}>
           <CardContent>
             <Grid container spacing={2}>
+              <Grid size={6}>
+                <FormControl fullWidth error={Boolean(errors.entity)}>
+                  <InputLabel id="entity-select-label">Entity</InputLabel>
+                  <Controller
+                    name="entity"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        labelId="entity-select-label"
+                        id="entity-select"
+                        {...field}
+                        variant="outlined"
+                        color="secondary"
+                        label="Entity"
+                      >
+                        {entities.map((item) => (
+                          <MenuItem key={item} value={item}>
+                            {item}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    )}
+                  />
+                  <FormHelperText>{errors.entity ? errors.entity.message : ''}</FormHelperText>
+                </FormControl>
+              </Grid>
               <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.name)}>
                   <Controller
@@ -65,7 +106,7 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid size={6}>
+              {/* <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.code)}>
                   <Controller
                     name="code"
@@ -83,8 +124,8 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
                     )}
                   />
                 </FormControl>
-              </Grid>
-              <Grid size={6}>
+              </Grid> */}
+              <Grid size={12}>
                 <FormControl fullWidth error={Boolean(errors.status)}>
                   <InputLabel id="status-select-label">Status</InputLabel>
                   <Controller
@@ -107,38 +148,12 @@ const Form = ({ onSubmit, isPending, onCancel, children }) => {
                   <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.entity)}>
-                  <InputLabel id="entity-select-label">Entity</InputLabel>
-                  <Controller
-                    name="entity"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        labelId="entity-select-label"
-                        id="entity-select"
-                        {...field}
-                        variant="outlined"
-                        color="secondary"
-                        label="Entity"
-                      >
-                        {entities.map((item) => (
-                          <MenuItem key={item} value="active">
-                            {item}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                  <FormHelperText>{errors.entity ? errors.entity.message : ''}</FormHelperText>
-                </FormControl>
-              </Grid>
               <Grid size={12}>
                 <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
                   <Button variant="outlined" disabled={isPending} onClick={onCancel}>
                     Cancel
                   </Button>
-                  <Button variant="contained" disabled={isPending}>
+                  <Button variant="contained" disabled={isPending} type="submit">
                     <Show.When isTrue={isPending}>
                       <CircularProgress />
                     </Show.When>
