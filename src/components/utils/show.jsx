@@ -1,5 +1,4 @@
-import { Children } from 'react';
-import PropTypes from 'prop-types';
+import React, { Children } from 'react';
 
 const Show = ({ children }) => {
   let when = null;
@@ -19,24 +18,11 @@ const Show = ({ children }) => {
   return when || otherwise;
 };
 
-Show.propTypes = {
-  children: PropTypes.node.isRequired
-};
-
 Show.When = ({ isTrue, children }) => (isTrue ? children : null);
-
-Show.When.propTypes = {
-  isTrue: PropTypes.bool,
-  children: PropTypes.node
-};
+Show.When.displayName = 'ShowWhen';
 
 Show.Else = ({ render, children }) => {
   return render ? render() : children;
-};
-
-Show.Else.propTypes = {
-  render: PropTypes.func, // Expect render to be a function returning a node
-  children: PropTypes.node
 };
 
 export default Show;

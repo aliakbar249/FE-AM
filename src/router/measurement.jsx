@@ -9,7 +9,7 @@ const Measurement = Loadable(lazy(() => import('pages/measurement')));
 const AddMeasurement = Loadable(lazy(() => import('pages/measurement/add')));
 
 export const measurement = {
-  path: measurementObj.path,
+  path: removeLeadingSlash(measurementObj.path),
   element: <Measurement />
 };
 

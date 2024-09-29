@@ -9,7 +9,7 @@ const Types = Loadable(lazy(() => import('pages/types')));
 const AddTypes = Loadable(lazy(() => import('pages/types/add')));
 
 export const types = {
-  path: typesObj.path,
+  path: removeLeadingSlash(typesObj.path),
   element: <Types />
 };
 

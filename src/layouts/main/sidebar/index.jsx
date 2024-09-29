@@ -1,5 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import PerfectScrollBar from 'react-perfect-scrollbar';
+
 // @mui
 import List from '@mui/material/List';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -51,7 +53,9 @@ const Sidebar = () => {
       <StyledSidebar sx={{ display: { xs: 'none', md: 'block' } }}>
         <Box sx={{ position: 'sticky', top: HEADER_HEIGHT }}>
           <DesktopNavLinksContainer>
-            <List>{list}</List>
+            <PerfectScrollBar>
+              <List>{list}</List>
+            </PerfectScrollBar>
           </DesktopNavLinksContainer>
         </Box>
       </StyledSidebar>

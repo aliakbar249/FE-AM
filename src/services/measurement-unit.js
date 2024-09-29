@@ -8,6 +8,10 @@ export const getUnits = async () => {
   return (await axiosInstance.get('/measurement-unit-config')).data;
 };
 
+export const getActiveUnits = async () => {
+  return (await axiosInstance.get('/measurement-unit-config/active/all')).data;
+};
+
 export const getUnit = async (id) => {
   return (await axiosInstance.get(`/measurement-unit-config/${id}`)).data;
 };
