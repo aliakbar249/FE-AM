@@ -7,13 +7,20 @@ import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import Grid from '@mui/material/Grid2';
 import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
 
 // @project
-import { useTypes } from './context';
+import { useStatus } from './context';
+
+// @icons
+import { IconX } from '@tabler/icons-react';
 const entities = ['location', 'asset', 'inventory'];
 
-const Tabs = () => {
-  const { entityFilter, setEntityFilter, statusFilter, setStatusFilter } = useTypes();
+const Filter = () => {
+  const { entityFilter, setEntityFilter, statusFilter, setStatusFilter } = useStatus();
+
+  const handleClearEntity = () => setEntityFilter('');
+  const handleClearStatus = () => setStatusFilter('');
 
   return (
     <Box component={'form'} width={'100%'}>
@@ -34,6 +41,19 @@ const Tabs = () => {
                 </MenuItem>
               ))}
             </Select>
+            <IconButton
+              onClick={handleClearEntity}
+              size="small"
+              sx={{
+                position: 'absolute',
+                right: 25,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                visibility: entityFilter === '' ? 'hidden' : 'visible'
+              }}
+            >
+              <IconX fontSize="small" />
+            </IconButton>
           </FormControl>
         </Grid>
         <Grid size={6}>
@@ -49,6 +69,19 @@ const Tabs = () => {
               <MenuItem value={'active'}>Active</MenuItem>
               <MenuItem value={'inActive'}>In-Active</MenuItem>
             </Select>
+            <IconButton
+              onClick={handleClearStatus}
+              size="small"
+              sx={{
+                position: 'absolute',
+                right: 25,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                visibility: statusFilter === '' ? 'hidden' : 'visible'
+              }}
+            >
+              <IconX fontSize="small" />
+            </IconButton>
           </FormControl>
         </Grid>
       </Grid>
@@ -56,4 +89,4 @@ const Tabs = () => {
   );
 };
 
-export default Tabs;
+export default Filter;

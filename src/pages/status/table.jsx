@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @project
 import useTable from 'hooks/useTable';
-import { useTypes } from './context';
+import { useStatus } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
@@ -14,7 +14,7 @@ import { IconPencil } from '@tabler/icons-react';
 import { status_add } from 'layouts/navigation';
 
 const Table = () => {
-  const { filterdData, isPending } = useTypes();
+  const { filterdData, isPending } = useStatus();
   const navigate = useNavigate();
   const columns = useMemo(() => {
     const statusEnum = {

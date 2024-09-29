@@ -13,7 +13,7 @@ import Divider from '@mui/material/Divider';
 import { Heading } from 'components/heading';
 import Filters from './filters';
 import { status_add } from 'layouts/navigation';
-import TypeProvider from './context';
+import StatusProvider from './context';
 import Table from './table';
 import Modal from 'components/mui/modal';
 
@@ -30,7 +30,7 @@ const Status = () => {
   const closeCreateForm = () => setCreateFormVisibility(false);
 
   return (
-    <TypeProvider>
+    <StatusProvider>
       <div>
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Status</Heading>
@@ -50,7 +50,7 @@ const Status = () => {
         </Stack>
         <Modal open={createFormVisbility} onClose={closeCreateForm} />
       </div>
-    </TypeProvider>
+    </StatusProvider>
   );
 };
 

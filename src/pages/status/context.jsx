@@ -11,17 +11,17 @@ const defaultValues = {
   entityFilter: '',
   setEntityFilter: () => null
 };
-const TypeContext = createContext(defaultValues);
+const StatusContext = createContext(defaultValues);
 
-export const useTypes = () => {
-  const context = useContext(TypeContext);
+export const useStatus = () => {
+  const context = useContext(StatusContext);
   if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 };
 
-const TypeProvider = ({ children }) => {
+const StatusProvider = ({ children }) => {
   const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
   const [entityFilter, setEntityFilter] = useState(defaultValues.entityFilter);
 
@@ -51,7 +51,7 @@ const TypeProvider = ({ children }) => {
     filterdData: filterdData ?? [],
     ...response
   };
-  return <TypeContext.Provider value={value}>{children}</TypeContext.Provider>;
+  return <StatusContext.Provider value={value}>{children}</StatusContext.Provider>;
 };
 
-export default TypeProvider;
+export default StatusProvider;
