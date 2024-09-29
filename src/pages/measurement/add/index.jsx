@@ -1,0 +1,92 @@
+import React from 'react';
+import { toast } from 'sonner';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { useParams } from 'react-router-dom';
+
+// @mui
+import Stack from '@mui/material/Stack';
+import Skeleton from '@mui/material/Skeleton';
+import Grid from '@mui/material/Grid2';
+import { CardContent, Card } from '@mui/material';
+
+// @project
+import MinimalHeader from 'layouts/minimal/header';
+import Form from './form';
+import useBack from 'hooks/useBack';
+import { addUnit, putUnit, getUnit } from 'services/measurement-unit';
+
+const AddStatus = () => {
+  const handleBack = useBack();
+  const { id } = useParams();
+
+  const {
+    data: editObject,
+    isLoading,
+    isError,
+    error
+  } = useQuery({
+    queryKey: ['type_edit', id],
+    queryFn: async () => {
+      return await getUnit(id);
+    },
+    enabled: !!id
+  });
+
+  const { mutate: submit, isPending } = useMutation({
+    mutationFn: async (body) => {
+      if (id) {
+        return await putUnit(id, body);
+      }
+      return await addUnit(body);
+    },
+    onSuccess: () => {
+      toast.success(`Unit ${id ? 'edited' : 'created'} successfully`);
+      handleBack();
+    }
+  });
+
+  // Error handling for the query
+  if (isError) {
+    return (
+      <div>
+        <MinimalHeader heading={'Add Unit'} onClose={handleBack} />
+        <p>Error fetching type data: {error.message}</p>
+        <button onClick={handleBack}>Go Back</button>
+      </div>
+    );
+  }
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div>
+        <MinimalHeader heading={'Edit Unit'} onClose={handleBack} />
+        <Stack justifyContent={'center'} alignItems={'center'} height={'calc(100vh - 82px)'}>
+          <Card sx={{ width: '100%', maxWidth: 'md' }}>
+            <CardContent>
+              <Grid container spacing={2}>
+                <Grid size={6}>
+                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
+                </Grid>
+                <Grid size={6}>
+                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
+                </Grid>
+                <Grid size={12}>
+                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+        </Stack>
+      </div>
+    );
+  }
+
+  return (
+    <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject}>
+      <MinimalHeader heading={id ? 'Edit Unit' : 'Add Unit'} onClose={handleBack} />
+    </Form>
+  );
+};
+
+export default AddStatus;

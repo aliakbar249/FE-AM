@@ -40,7 +40,7 @@ const AddStatus = () => {
       return await addStatus(body);
     },
     onSuccess: () => {
-      toast.success(`Type ${id ? 'edited' : 'created'} successfully`);
+      toast.success(`Status ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
   });

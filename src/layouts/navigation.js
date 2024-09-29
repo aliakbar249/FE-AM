@@ -7,7 +7,8 @@ import {
   IconBriefcase2,
   IconBuildings,
   IconNut,
-  IconStairs
+  IconStairs,
+  IconRulerMeasure
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -78,6 +79,20 @@ export const status_add = {
   label: 'add status'
 };
 
+export const measurement = {
+  id: 'measurement',
+  path: '/measurement',
+  label: 'measurement unit',
+  icon: IconRulerMeasure
+};
+
+export const measurement_add = {
+  parent: measurement,
+  id: 'measurement_add',
+  path: '/add',
+  label: 'add measurement'
+};
+
 export const workOrder = {
   id: 'workOrder',
   path: '/work-order',
@@ -97,4 +112,4 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, types, status, workOrder, preventiveMaintenance];
+export const navigation = [dashboard, setup, types, status, measurement, workOrder, preventiveMaintenance];

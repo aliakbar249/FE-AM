@@ -26,7 +26,7 @@ const StatusProvider = ({ children }) => {
   const [entityFilter, setEntityFilter] = useState(defaultValues.entityFilter);
 
   const response = useQuery({
-    queryKey: ['types-list'],
+    queryKey: ['status-list'],
     queryFn: async () => {
       return await getStatuses();
     }
