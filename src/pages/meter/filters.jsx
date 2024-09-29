@@ -13,7 +13,6 @@ import Skeleton from '@mui/material/Skeleton';
 // @project
 import { meterTypeEnum, readingTypeEnum, useMeter } from './context';
 import Show from 'components/utils/show';
-import List from 'components/utils/list';
 import useActiveUnits from 'hooks/data-hooks/useActiveUnits';
 
 // @icons
@@ -55,15 +54,11 @@ const Filter = () => {
                   label="Unit"
                   onChange={(e) => setUnitFilter(e.target.value)}
                 >
-                  <List
-                    data={units}
-                    getKey={(item) => item._id}
-                    getItem={(option) => (
-                      <MenuItem key={option._id} value={option._id}>
-                        {option.name} ({option.code})
-                      </MenuItem>
-                    )}
-                  />
+                  {units?.map((option) => (
+                    <MenuItem key={option._id} value={option._id}>
+                      {option.name} ({option.code})
+                    </MenuItem>
+                  ))}
                 </Select>
                 <IconButton
                   onClick={handleClearEntity}
@@ -92,7 +87,11 @@ const Filter = () => {
               label="Meter Type"
               onChange={(e) => setMeterTypeFilter(e.target.value)}
             >
-              <List data={meterTypeEnum} getKey={(item) => item} getItem={(item) => <MenuItem value={item}>{item}</MenuItem>} />
+              {meterTypeEnum.map((option) => (
+                <MenuItem key={option} value={option}>
+                  {option}
+                </MenuItem>
+              ))}
             </Select>
             <IconButton
               onClick={handleClearMeter}
@@ -119,7 +118,11 @@ const Filter = () => {
               label="Reading Type"
               onChange={(e) => setReadingTypeFilter(e.target.value)}
             >
-              <List data={readingTypeEnum} getKey={(item) => item} getItem={(item) => <MenuItem value={item}>{item}</MenuItem>} />
+              {readingTypeEnum.map((option) => (
+                <MenuItem key={option} value={option}>
+                  {option}
+                </MenuItem>
+              ))}
             </Select>
             <IconButton
               onClick={handleClearReading}
