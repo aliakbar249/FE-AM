@@ -43,8 +43,8 @@ const MeterProvider = ({ children }) => {
 
   const filterdData = useMemo(() => {
     if (statusFilter === '' && unitFilter === '' && readingTypeFilter && meterTypeFilter) return response.data;
-    console.log({ statusFilter, unitFilter, readingTypeFilter, meterTypeFilter });
-    return response.data.filter((item) => {
+
+    return response?.data?.filter((item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
       const matchesUnit = unitFilter ? item.uomId === unitFilter : true;
       const matchesReading = readingTypeFilter ? item.readingType === readingTypeFilter : true;

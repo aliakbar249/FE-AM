@@ -84,7 +84,7 @@ const AddTypes = () => {
 
   return (
     <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject}>
-      <MinimalHeader heading={'Add Type'} onClose={handleBack} />
+      <MinimalHeader heading={id ? 'Edit Type' : 'Add Type'} onClose={handleBack} />
     </Form>
   );
 };
