@@ -22,6 +22,7 @@ import { status_add } from './status';
 import { measurement_add } from './measurement';
 import { meter_add } from './meter';
 import { safety_add } from './safety';
+import { store_add } from './store';
 
 export const router = createBrowserRouter([
   {
@@ -48,7 +49,7 @@ export const router = createBrowserRouter([
       {
         path: '/minimal',
         element: <ProtectedRoute />,
-        children: [{ index: '/', children: [type_add, status_add, measurement_add, meter_add, safety_add] }]
+        children: [{ index: '/', children: [type_add, status_add, measurement_add, meter_add, safety_add, store_add] }]
       }
     ]
   }
