@@ -13,7 +13,7 @@ import Divider from '@mui/material/Divider';
 import { Heading } from 'components/heading';
 import Filters from './filters';
 import { meter_add } from 'layouts/navigation';
-import UnitProvider from './context';
+import MeterProvider from './context';
 import Table from './table';
 
 // @icon
@@ -27,7 +27,7 @@ const Status = () => {
   };
 
   return (
-    <UnitProvider>
+    <MeterProvider>
       <div>
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Meter</Heading>
@@ -46,7 +46,7 @@ const Status = () => {
           </Card>
         </Stack>
       </div>
-    </UnitProvider>
+    </MeterProvider>
   );
 };
 

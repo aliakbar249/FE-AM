@@ -35,6 +35,24 @@ const Table = () => {
         grow: true
       },
       {
+        accessorFn: (row) => `${row['unitConfig'].name} (${row['unitConfig'].code})`,
+        header: 'Unit of measurement',
+        size: 150,
+        grow: true
+      },
+      {
+        accessorKey: 'readingType',
+        header: 'Reading Type',
+        size: 100,
+        grow: true
+      },
+      {
+        accessorKey: 'meterType',
+        header: 'Meter Type',
+        size: 100,
+        grow: true
+      },
+      {
         accessorFn: (row) => statusEnum[row.status],
         header: 'Status',
         size: 150,

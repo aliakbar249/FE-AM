@@ -33,7 +33,7 @@ const Filter = () => {
             </Show.When>
             <Show.Else>
               <FormControl fullWidth>
-                <InputLabel id="entity-select-label">Code</InputLabel>
+                <InputLabel id="code-select-label">Code</InputLabel>
                 <Select
                   labelId="code-select-label"
                   id="code-select"

@@ -19,10 +19,9 @@ import Button from '@mui/material/Button';
 // @project
 import LoadButton from 'components/load-button';
 import useActiveUnits from 'hooks/data-hooks/useActiveUnits';
+import { meterTypeEnum, readingTypeEnum } from '../context';
 
 // ============================|| Add Type ||============================ //
-const readingTypeEnum = ['actual', 'delta'];
-const meterTypeEnum = ['continuous', 'characteristics', 'guage'];
 
 const validationSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
@@ -52,12 +51,17 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
       setValue('name', editObject.name);
       setValue('code', editObject.code);
       setValue('status', editObject.status);
-      setValue('uomId', editObject.uomId);
       setValue('meterType', editObject.meterType);
       setValue('readingType', editObject.readingType);
     }
   }, [editObject, setValue]);
-  console.log({ units, isUnitPending });
+
+  React.useEffect(() => {
+    if (!isUnitPending) {
+      setValue('uomId', editObject.uomId);
+    }
+  }, [isUnitPending, editObject, setValue]);
+
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       {children}
@@ -81,7 +85,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                         label="Unit of measurement"
                       >
                         {units?.map((unit) => (
-                          <MenuItem key={unit.id} value={unit._id}>
+                          <MenuItem key={unit._id} value={unit._id}>
                             {unit.name} ({unit.code})
                           </MenuItem>
                         ))}
