@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // @mui
@@ -15,19 +15,16 @@ import Filters from './filters';
 import { status_add } from 'layouts/navigation';
 import StatusProvider from './context';
 import Table from './table';
-import Modal from 'components/mui/modal';
 
 // @icon
 import { IconPlus } from '@tabler/icons-react';
 
 const Status = () => {
   const navigate = useNavigate();
-  const [createFormVisbility, setCreateFormVisibility] = useState(false);
 
   const openCreateForm = () => {
     navigate(`/minimal${status_add.parent.path + status_add.path}`);
   };
-  const closeCreateForm = () => setCreateFormVisibility(false);
 
   return (
     <StatusProvider>
@@ -48,7 +45,6 @@ const Status = () => {
             <Table />
           </Card>
         </Stack>
-        <Modal open={createFormVisbility} onClose={closeCreateForm} />
       </div>
     </StatusProvider>
   );

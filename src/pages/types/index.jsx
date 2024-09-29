@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // @mui
@@ -15,19 +15,16 @@ import Filters from './filters';
 import { type_add } from 'layouts/navigation';
 import TypeProvider from './context';
 import Table from './table';
-import Modal from 'components/mui/modal';
 
 // @icon
 import { IconPlus } from '@tabler/icons-react';
 
 const Types = () => {
   const navigate = useNavigate();
-  const [createFormVisbility, setCreateFormVisibility] = useState(false);
 
   const openCreateForm = () => {
     navigate(`/minimal${type_add.parent.path + type_add.path}`);
   };
-  const closeCreateForm = () => setCreateFormVisibility(false);
 
   return (
     <TypeProvider>
@@ -48,7 +45,6 @@ const Types = () => {
             <Table />
           </Card>
         </Stack>
-        <Modal open={createFormVisbility} onClose={closeCreateForm} />
       </div>
     </TypeProvider>
   );

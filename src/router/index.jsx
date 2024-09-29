@@ -19,6 +19,7 @@ import { preventiveMaintenance } from './preventive-maintenance';
 import ProtectedRoute from './protected';
 import { type_add, types } from './types';
 import { status, status_add } from './status';
+import { measurement, measurement_add } from './measurement';
 
 export const router = createBrowserRouter([
   {
@@ -33,7 +34,7 @@ export const router = createBrowserRouter([
           {
             path: '/',
             element: <ProtectedRoute />,
-            children: [dashboard, setup, workOrders, locations, inventory, assets, preventiveMaintenance, types, status]
+            children: [dashboard, setup, workOrders, locations, inventory, assets, preventiveMaintenance, types, status, measurement]
           }
         ]
       },
@@ -45,7 +46,7 @@ export const router = createBrowserRouter([
       {
         path: '/minimal',
         element: <ProtectedRoute />,
-        children: [{ index: '/', children: [type_add, status_add] }]
+        children: [{ index: '/', children: [type_add, status_add, measurement_add] }]
       }
     ]
   }

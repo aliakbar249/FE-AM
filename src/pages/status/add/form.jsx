@@ -148,7 +148,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                         label="Status"
                       >
                         <MenuItem value="active">Active</MenuItem>
-                        <MenuItem value="inactive">Inactive</MenuItem>
+                        <MenuItem value="inActive">Inactive</MenuItem>
                       </Select>
                     )}
                   />
