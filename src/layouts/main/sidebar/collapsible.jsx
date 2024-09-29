@@ -7,12 +7,19 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import ListItem from '@mui/material/ListItem';
 import Collapse from '@mui/material/Collapse';
+import Divider from '@mui/material/Divider';
+import { styled } from '@mui/material';
 
 // @project
 import { StyledListItemButton } from '../styles';
 
 // @icons
 import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
+
+const DottedDivider = styled(Divider)({
+  borderWidth: '2px',
+  borderStyle: 'dashed'
+});
 
 const Collapsible = ({ item }) => {
   const [open, setOpen] = useState(false);
@@ -63,6 +70,7 @@ const Collapsible = ({ item }) => {
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List>{list}</List>
       </Collapse>
+      <DottedDivider />
     </div>
   );
 };
