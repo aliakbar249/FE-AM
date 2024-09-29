@@ -15,5 +15,8 @@ export const status = {
 
 export const status_add = {
   path: removeLeadingSlash(status_addObj.parent.path),
-  children: [{ path: removeLeadingSlash(status_addObj.path), element: <AddStatus /> }]
+  children: [
+    { path: removeLeadingSlash(status_addObj.path), element: <AddStatus /> },
+    { path: `${removeLeadingSlash(status_addObj.path)}/:id`, element: <AddStatus /> }
+  ]
 };
