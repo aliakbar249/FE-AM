@@ -11,21 +11,36 @@ function useTable(props) {
     positionActionsColumn: 'last',
     // enableDensityToggle: false,
     // enableColumnFilters: false,
+    muiSkeletonProps: {
+      animation: 'wave',
+      sx: {}
+    },
     displayColumnDefOptions: {
       'mrt-row-actions': {
-        // header: 'Change Account Settings', //change header text
-        size: 80
+        // header: 'Change Account Settings',
+        size: 140,
+        grow: true
       },
       'mrt-row-expand': {
-        size: 80
+        size: 50
+      },
+      'mrt-row-select': {
+        size: 50
       }
     },
     positionToolbarAlertBanner: 'bottom',
     enableFullScreenToggle: false,
+    muiTableContainerProps: {
+      sx: {
+        '& .MuiBox-root': {
+          backgroundColor: 'transparent'
+        }
+      }
+    },
     muiTablePaperProps: {
       elevation: 0,
       sx: {
-        background: 'transparent'
+        backgroundColor: 'transparent'
       }
     },
     muiTopToolbarProps: {
@@ -64,12 +79,6 @@ function useTable(props) {
     muiPaginationProps: {
       sx: {
         backgroundColor: 'transparent'
-      }
-    },
-    muiTableContainerProps: {
-      sx: {
-        overflowX: 'auto',
-        maxWidth: '100%'
       }
     },
     initialState: {

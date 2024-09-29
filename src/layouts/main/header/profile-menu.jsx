@@ -6,7 +6,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 import List from '@mui/material/List';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Avatar from '@mui/material/Avatar';
 import Stack from '@mui/material/Stack';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -17,6 +16,7 @@ import { useTheme } from '@mui/material';
 import { IconSelector, IconSettings, IconLogout } from '@tabler/icons-react';
 
 // @project
+import Avatar from 'components/mui/avatar';
 import { useUser } from 'hooks/useUser';
 import { useAuth } from 'context/auth-provider';
 
@@ -37,8 +37,8 @@ const ProfileMenu = () => {
 
   return (
     <>
-      <Button onClick={handleClick} variant="outlined">
-        <Avatar sizes={'small'}>{user?.userName[0]}</Avatar>
+      <Button onClick={handleClick} variant="outlined" sx={{ py: 0.43, px: 1 }}>
+        <Avatar sizes={'small'} skin="light" color="secondary" alt={user?.userName} src="/assets/user_img.jpg" />
         <Stack mx={1} textAlign={'left'} sx={{ display: { xs: 'none', sm: 'flex' } }}>
           <Typography variant="subtitle2" fontWeight={600} letterSpacing={1} color="primary">
             {user?.userName}

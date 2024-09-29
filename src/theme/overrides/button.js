@@ -25,12 +25,13 @@ const Button = (theme) => {
           }
         },
         sizeLarge: {
-          padding: `${theme.spacing(2.125, 5.5)}`,
+          fontSize: '1.2rem',
+          padding: `${theme.spacing(1.125, 3.5)}`,
           '&.MuiButton-contained': {
-            padding: `${theme.spacing(2.125, 6.5)}`
+            padding: `${theme.spacing(1.125, 3.5)}`
           },
           '&.MuiButton-outlined': {
-            padding: `${theme.spacing(1.875, 6.25)}`
+            padding: `${theme.spacing(1.875, 3.25)}`
           }
         }
       }

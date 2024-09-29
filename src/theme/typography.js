@@ -1,9 +1,9 @@
-const Typography = theme => {
+const Typography = (theme) => {
   return {
     fontFamily: "'Fira Sans', sans-serif",
     h1: {
       fontWeight: 500,
-      letterSpacing: '-1.5px',
+      letterSpacing: '-1px',
       color: theme.palette.text.primary
     },
     h2: {
@@ -39,7 +39,7 @@ const Typography = theme => {
       color: theme.palette.text.secondary
     },
     body1: {
-      letterSpacing: '0.15px',
+      letterSpacing: '0.45px',
       color: theme.palette.text.primary
     },
     body2: {
@@ -59,7 +59,7 @@ const Typography = theme => {
       letterSpacing: '1px',
       color: theme.palette.text.secondary
     }
-  }
-}
+  };
+};
 
-export default Typography
+export default Typography;

@@ -84,7 +84,7 @@ const Table = () => {
       {
         accessorKey: 'due',
         header: 'Due',
-        size: 140
+        size: 180
       },
       {
         accessorKey: 'workOrder',
@@ -112,7 +112,7 @@ const Table = () => {
       {
         accessorKey: 'location',
         header: 'Location',
-        size: 150
+        size: 190
       },
       {
         accessorFn: (row) => row.assets.join(', '),
@@ -122,7 +122,7 @@ const Table = () => {
       {
         accessorKey: 'lastUpdate',
         header: 'Last Update',
-        size: 140
+        size: 180
       }
     ];
   }, []);
@@ -145,7 +145,6 @@ const Table = () => {
     columns,
     enableRowSelection: true,
     enableRowActions: true,
-    positionActionsColumn: 'last',
     renderRowActions: () => (
       <Box>
         <IconButton onClick={() => console.info('Bookmarked')}>

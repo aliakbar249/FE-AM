@@ -3,7 +3,7 @@ import { styled, alpha } from '@mui/material';
 import ListItemButton from '@mui/material/ListItemButton';
 
 // @project
-import { SIDEBAR_WIDTH } from 'config';
+import { HEADER_HEIGHT, SIDEBAR_WIDTH } from 'config';
 
 export const StyledMainLayout = styled(Box)(({ theme }) => ({
   display: 'grid',
@@ -53,7 +53,11 @@ export const MainDasboardArea = styled(Box)(({ theme }) => ({
 
 export const StyledHeader = styled('header')(({ theme }) => ({
   background: theme.palette.background.paper,
-  padding: '16px 0'
+  padding: theme.spacing(1.34, 0),
+  position: 'sticky',
+  top: 0,
+  zIndex: 1000,
+  minHeight: HEADER_HEIGHT
 }));
 
 export const DesktopNavLinksContainer = styled(Box)(() => ({
@@ -73,7 +77,6 @@ export const StyledListItemButton = styled(ListItemButton, {
       ? alpha(theme.palette.primary.main, 0.4)
       : theme.palette.customColors.primaryGradient
     : 'transparent',
-  // color: isActive ? theme.palette.common.white : theme.palette.text.primary,
   color: isActive ? (theme.palette.mode === 'dark' ? theme.palette.primary.main : theme.palette.common.white) : theme.palette.text.primary,
   '& .MuiListItemText-primary': { fontSize: '14px', fontWeight: 600, transform: 'translateY(2px)' },
   '& *': {

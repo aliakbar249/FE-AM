@@ -1,24 +1,24 @@
-import { IconLayoutDashboard, IconSettings, IconLocation, IconCube, IconRocket, IconBriefcase2, IconBuildings } from '@tabler/icons-react';
+import {
+  IconLayoutDashboard,
+  IconSettings,
+  IconLocation,
+  IconCube,
+  IconRocket,
+  IconBriefcase2,
+  IconBuildings,
+  IconNut,
+  IconStairs
+} from '@tabler/icons-react';
+
+export function removeLeadingSlash(route) {
+  return route.replace(/^\/+/, '');
+}
 
 export const dashboard = {
   id: '/',
   path: '/',
   label: 'dashboard',
   icon: IconLayoutDashboard
-};
-
-export const setup = {
-  id: 'setup',
-  path: '/setup',
-  label: 'setup',
-  icon: IconSettings
-};
-
-export const location = {
-  id: 'location',
-  path: '/location',
-  label: 'location',
-  icon: IconLocation
 };
 
 export const assets = {
@@ -33,6 +33,49 @@ export const inventory = {
   path: '/inventory',
   label: 'inventory',
   icon: IconRocket
+};
+
+export const location = {
+  id: 'location',
+  path: '/location',
+  label: 'location',
+  icon: IconLocation
+};
+
+export const setup = {
+  id: 'setup',
+  path: '/setup',
+  label: 'setup',
+  icon: IconSettings,
+  children: [location, assets, inventory]
+};
+
+export const types = {
+  id: 'types',
+  path: '/types',
+  label: 'types',
+  icon: IconNut
+};
+
+export const type_add = {
+  parent: types,
+  id: 'type_add',
+  path: '/add',
+  label: 'add type'
+};
+
+export const status = {
+  id: 'status',
+  path: '/status',
+  label: 'status',
+  icon: IconStairs
+};
+
+export const status_add = {
+  parent: status,
+  id: 'status_add',
+  path: '/add',
+  label: 'add status'
 };
 
 export const workOrder = {
@@ -54,4 +97,4 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, location, assets, inventory, workOrder, preventiveMaintenance];
+export const navigation = [dashboard, setup, types, status, workOrder, preventiveMaintenance];

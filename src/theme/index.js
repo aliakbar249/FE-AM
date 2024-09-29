@@ -4,6 +4,7 @@ import Typography from './typography';
 import Shadows from './shadows';
 import Avatar from './overrides/avatars';
 import Button from './overrides/button';
+import Card from './overrides/card';
 
 export function getTheme(mode = 'light', direction) {
   const theme = createTheme({
@@ -20,7 +21,8 @@ export function getTheme(mode = 'light', direction) {
     typography: Typography(theme),
     components: {
       ...Avatar(theme),
-      ...Button(theme)
+      ...Button(theme),
+      ...Card(theme)
     }
   });
 }

@@ -11,16 +11,24 @@ import Drawer from '@mui/material/Drawer';
 
 // @project
 import { DesktopNavLinksContainer, StyledListItemButton, StyledSidebar } from '../styles';
-import { SIDEBAR_WIDTH } from 'config';
+import { HEADER_HEIGHT, SIDEBAR_WIDTH } from 'config';
 
 // @icons
 import { useLayout } from '../context';
 import { navigation } from 'layouts/navigation';
+import Collapsible from './collapsible';
 
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
 
   const list = navigation.map((item) => {
+    if (item.children) {
+      return (
+        <ListItem key={item.id} sx={{ position: 'relative', mt: 0 }}>
+          <Collapsible item={item} />
+        </ListItem>
+      );
+    }
     const Icon = item.icon;
     return (
       <ListItem key={item.id} sx={{ position: 'relative', mt: 0 }}>
@@ -41,12 +49,7 @@ const Sidebar = () => {
   return (
     <>
       <StyledSidebar sx={{ display: { xs: 'none', md: 'block' } }}>
-        <Box sx={{ position: 'sticky', top: 0 }}>
-          <Box p={2}>
-            <Button sx={{ height: '53.888px' }} onClick={toggleNav}>
-              Logo Container
-            </Button>
-          </Box>
+        <Box sx={{ position: 'sticky', top: HEADER_HEIGHT }}>
           <DesktopNavLinksContainer>
             <List>{list}</List>
           </DesktopNavLinksContainer>
