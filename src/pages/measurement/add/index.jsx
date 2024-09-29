@@ -25,7 +25,7 @@ const AddStatus = () => {
     isError,
     error
   } = useQuery({
-    queryKey: ['type_edit', id],
+    queryKey: ['unit_edit', id],
     queryFn: async () => {
       return await getUnit(id);
     },
