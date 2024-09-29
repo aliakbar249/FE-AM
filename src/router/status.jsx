@@ -9,7 +9,7 @@ const Status = Loadable(lazy(() => import('pages/status')));
 const AddStatus = Loadable(lazy(() => import('pages/status/add')));
 
 export const status = {
-  path: statusObj.path,
+  path: removeLeadingSlash(statusObj.path),
   element: <Status />
 };
 

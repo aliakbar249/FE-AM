@@ -43,14 +43,6 @@ export const location = {
   icon: IconLocation
 };
 
-export const setup = {
-  id: 'setup',
-  path: '/setup',
-  label: 'setup',
-  icon: IconSettings,
-  children: [location, assets, inventory]
-};
-
 export const types = {
   id: 'types',
   path: '/types',
@@ -93,6 +85,14 @@ export const measurement_add = {
   label: 'add measurement'
 };
 
+export const setup = {
+  id: 'setup',
+  path: '/setup',
+  label: 'setup',
+  icon: IconSettings,
+  children: [location, assets, inventory, types, status, measurement]
+};
+
 export const workOrder = {
   id: 'workOrder',
   path: '/work-order',
@@ -112,4 +112,4 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, types, status, measurement, workOrder, preventiveMaintenance];
+export const navigation = [dashboard, setup, workOrder, preventiveMaintenance];
