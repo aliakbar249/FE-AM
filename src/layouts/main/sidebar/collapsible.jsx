@@ -70,7 +70,7 @@ const Collapsible = ({ item }) => {
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List>{list}</List>
       </Collapse>
-      <DottedDivider />
+      <DottedDivider sx={{ mt: 2 }} />
     </div>
   );
 };

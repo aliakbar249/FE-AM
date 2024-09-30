@@ -11,7 +11,8 @@ import {
   IconRulerMeasure,
   IconGauge,
   IconShieldHalf,
-  IconBuildingWarehouse
+  IconBuildingWarehouse,
+  IconTir
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -130,12 +131,26 @@ export const store_add = {
   label: 'add store'
 };
 
+export const supplier = {
+  id: 'supplier',
+  path: '/supplier',
+  label: 'supplier',
+  icon: IconTir
+};
+
+export const supplier_add = {
+  parent: supplier,
+  id: 'supplier_add',
+  path: '/add',
+  label: 'add supplier'
+};
+
 export const setup = {
   id: 'setup',
   path: '/setup',
   label: 'setup',
   icon: IconSettings,
-  children: [location, assets, inventory, types, status, measurement, meter, safety, store]
+  children: [location, assets, inventory, types, status, measurement, meter, safety, store, supplier]
 };
 
 export const workOrder = {
