@@ -26,6 +26,7 @@ import { store_add } from './store';
 import { supplier_add } from './supplier';
 import { item_add } from './item';
 import { receipt_add } from './receipt';
+import { location_add } from './locations';
 
 export const router = createBrowserRouter([
   {
@@ -55,7 +56,18 @@ export const router = createBrowserRouter([
         children: [
           {
             index: '/',
-            children: [type_add, status_add, measurement_add, meter_add, safety_add, store_add, supplier_add, item_add, receipt_add]
+            children: [
+              type_add,
+              status_add,
+              measurement_add,
+              meter_add,
+              safety_add,
+              store_add,
+              supplier_add,
+              item_add,
+              receipt_add,
+              location_add
+            ]
           }
         ]
       }
