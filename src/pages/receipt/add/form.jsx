@@ -1,0 +1,251 @@
+import React from 'react';
+import { useForm, Controller, useFieldArray } from 'react-hook-form';
+import * as Yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+// @mui
+import FormControl from '@mui/material/FormControl';
+import FormHelperText from '@mui/material/FormHelperText';
+import InputLabel from '@mui/material/InputLabel';
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
+import TextField from '@mui/material/TextField';
+import Grid from '@mui/material/Grid2';
+import Stack from '@mui/material/Stack';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Button from '@mui/material/Button';
+
+// @project
+import LoadButton from 'components/load-button';
+import useItems from 'hooks/data-hooks/useItems';
+import Show from 'components/utils/show';
+import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
+import useStore from 'hooks/data-hooks/useStore';
+
+// @icon
+import { IconPlus, IconTrash } from '@tabler/icons-react';
+import { Box } from '@mui/material';
+
+const validationSchema = Yup.object().shape({
+  storeId: Yup.string().required('Store is required'),
+  status: Yup.string().oneOf(['active', 'inActive']).required('Status is required'),
+  items: Yup.array()
+    .of(
+      Yup.object().shape({
+        itemId: Yup.string()
+          .required('Item is required')
+          .test('unique-item', 'Each item must be unique', function (itemId) {
+            const items = this.parent; // Access the parent items array
+            console.log(items);
+            if (!Array.isArray(items)) return true; // Guard clause
+
+            const itemIds = items.map((item) => item.itemId); // Get itemIds from the array
+            return itemIds.indexOf(itemId) === itemIds.lastIndexOf(itemId); // Check for uniqueness
+          }),
+        quantity: Yup.number().min(1, 'Quantity must be at least 1').required('Quantity is required')
+      })
+    )
+    .required('At least one item is required')
+});
+
+const defaultValues = { storeId: '', status: 'active', items: [{ itemId: '', quantity: 1 }] };
+
+const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
+  const { data: itemsList, isPending: isItemsLoading } = useItems();
+  const { data: storesList, isPending: isStoresLoading } = useStore();
+  const {
+    control,
+    handleSubmit,
+    setError,
+    formState: { errors }
+  } = useForm({
+    defaultValues,
+    resolver: yupResolver(validationSchema)
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'items'
+  });
+
+  React.useEffect(() => {
+    if (editObject) {
+      // Handle pre-filling form with editObject data
+      // Adjust as per your editObject structure
+    }
+  }, [editObject]);
+
+  const onFormSubmit = (data) => {
+    // Check for a specific condition to trigger a manual error
+    const itemIds = data.items.map((item) => item.itemId);
+    const hasDuplicates = itemIds.some((id, index) => itemIds.indexOf(id) !== index);
+
+    if (hasDuplicates) {
+      // Manually trigger the error for the itemId field
+      itemIds.forEach((id, index) => {
+        if (itemIds.indexOf(id) !== index) {
+          setError(`items.${index}.itemId`, {
+            type: 'manual',
+            message: 'Each item must be unique'
+          });
+        }
+      });
+      return; // Prevent form submission
+    }
+
+    // If no duplicates, proceed with the normal submission
+    onSubmit(data);
+  };
+  return (
+    <Stack component={'form'} noValidate onSubmit={handleSubmit(onFormSubmit)}>
+      {children}
+      <Stack p={2} alignItems={'center'} justifyContent={'center'} height={'calc(100vh - 82px)'}>
+        <Card sx={{ width: '100%', maxWidth: 'md' }}>
+          <CardContent>
+            <Grid container spacing={2}>
+              <Grid size={6}>
+                <Show>
+                  <Show.When isTrue={isStoresLoading}>
+                    <FormFieldSkeleton />
+                  </Show.When>
+                  <Show.Else>
+                    <FormControl fullWidth error={Boolean(errors.storeId)}>
+                      <InputLabel id="store-select-label">Store</InputLabel>
+                      <Controller
+                        name="storeId"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            labelId="store-select-label"
+                            id="store-select"
+                            {...field}
+                            variant="outlined"
+                            color="secondary"
+                            label="Store"
+                          >
+                            {storesList.map((item) => (
+                              <MenuItem key={item._id} value={item._id}>
+                                {item.name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        )}
+                      />
+                      <FormHelperText>{errors.storeId ? errors.storeId.message : ''}</FormHelperText>
+                    </FormControl>
+                  </Show.Else>
+                </Show>
+              </Grid>
+              <Grid size={6}>
+                <FormControl fullWidth error={Boolean(errors.status)}>
+                  <InputLabel id="status-select-label">Status</InputLabel>
+                  <Controller
+                    name="status"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        labelId="status-select-label"
+                        id="status-select"
+                        {...field}
+                        variant="outlined"
+                        color="secondary"
+                        label="Status"
+                      >
+                        <MenuItem value="active">Active</MenuItem>
+                        <MenuItem value="inActive">Inactive</MenuItem>
+                      </Select>
+                    )}
+                  />
+                  <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
+                </FormControl>
+              </Grid>
+              {fields.map((item, index) => (
+                <Box size={12} key={item.id} width={'100%'}>
+                  <Grid container spacing={2}>
+                    <Grid size={5.5}>
+                      <Show>
+                        <Show.When isTrue={isItemsLoading}>
+                          <FormFieldSkeleton />
+                        </Show.When>
+                        <Show.Else>
+                          <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)}>
+                            <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
+                            <Controller
+                              name={`items.${index}.itemId`}
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  labelId={`item-select-label-${index}`}
+                                  id={`item-select-${index}`}
+                                  {...field}
+                                  variant="outlined"
+                                  color="secondary"
+                                  label="Item"
+                                >
+                                  {itemsList.map((item) => (
+                                    <MenuItem key={item._id} value={item._id}>
+                                      {item.name}
+                                    </MenuItem>
+                                  ))}
+                                </Select>
+                              )}
+                            />
+                            <FormHelperText>{errors.items?.[index]?.itemId ? errors.items[index].itemId.message : ''}</FormHelperText>
+                          </FormControl>
+                        </Show.Else>
+                      </Show>
+                    </Grid>
+                    <Grid size={5.5}>
+                      <FormControl fullWidth error={Boolean(errors.items?.[index]?.quantity)}>
+                        <Controller
+                          name={`items.${index}.quantity`}
+                          control={control}
+                          render={({ field }) => (
+                            <TextField
+                              id={`quantity-${index}`}
+                              type="number"
+                              {...field}
+                              label="Quantity"
+                              variant="outlined"
+                              color="secondary"
+                              helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
+                            />
+                          )}
+                        />
+                      </FormControl>
+                    </Grid>
+                    <Grid size={1} display={'flex'} alignItems={'center'}>
+                      <Button variant="outlined" color="error" disabled={fields.length <= 1} onClick={() => remove(index)}>
+                        <IconTrash />
+                      </Button>
+                    </Grid>
+                  </Grid>
+                </Box>
+              ))}
+
+              <Grid size={12}>
+                <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
+                  Add Item
+                </Button>
+              </Grid>
+
+              <Grid size={12}>
+                <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
+                  <Button variant="outlined" disabled={isPending} onClick={onCancel}>
+                    Cancel
+                  </Button>
+                  <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
+                    {editObject ? 'Save Receipt' : 'Create Receipt'}
+                  </LoadButton>
+                </Stack>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Stack>
+    </Stack>
+  );
+};
+
+export default Form;

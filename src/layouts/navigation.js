@@ -144,7 +144,7 @@ export const setup = {
   path: '/setup',
   label: 'setup',
   icon: IconSettings,
-  children: [location, assets, types, status, measurement, meter, safety, store, supplier]
+  children: [location, assets, types, status, measurement, meter, safety, supplier]
 };
 
 export const item = {
@@ -160,12 +160,27 @@ export const item_add = {
   path: '/add',
   label: 'add item'
 };
+
+export const receipt = {
+  id: 'receipt',
+  path: '/receipt',
+  label: 'receipt',
+  icon: IconSitemap
+};
+
+export const receipt_add = {
+  parent: receipt,
+  id: 'receipt_add',
+  path: '/add',
+  label: 'add receipt'
+};
+
 export const inventory = {
   id: 'inventory',
   path: '/inventory',
   label: 'inventory',
   icon: IconRocket,
-  children: [item]
+  children: [item, receipt, store]
 };
 
 export const workOrder = {

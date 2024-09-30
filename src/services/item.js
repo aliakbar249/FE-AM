@@ -7,6 +7,9 @@ export const addItem = async (body) => {
 export const getItems = async () => {
   return (await axiosInstance.get('/item-configuration')).data;
 };
+export const getActiveItems = async () => {
+  return (await axiosInstance.get('/item-configuration/active/all')).data;
+};
 
 export const getItem = async (id) => {
   return (await axiosInstance.get(`/item-configuration/${id}`)).data;

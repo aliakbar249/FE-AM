@@ -27,7 +27,7 @@ const MainLayout = () => {
         </DashboardContainer>
       </StyledMainLayout>
       <ScrollToTop>
-        <IconButton color="primary">
+        <IconButton color="primary" sx={{ bgcolor: 'primary.main', color: 'common.white', '&:hover': { bgcolor: 'primary.dark' } }}>
           <IconArrowNarrowUp />
         </IconButton>
       </ScrollToTop>
