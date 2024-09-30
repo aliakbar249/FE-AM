@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 import { useNavigate } from 'react-router-dom';
 
@@ -9,13 +9,23 @@ import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
 import { safety_add } from 'layouts/navigation';
+import { Button, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 
 // @icons
-import { IconPencil } from '@tabler/icons-react';
+import { IconPencil, IconCornerDownRightDouble } from '@tabler/icons-react';
+import Modal from 'components/mui/modal';
 
 const Table = () => {
+  const [modelProps, setModalProps] = useState({ visible: false, selectedPrecautionList: [] });
+
   const { filterdData, isPending } = useSafety();
   const navigate = useNavigate();
+
+  const handleModal = (row) => {
+    setModalProps({ visible: true, selectedPrecautionList: JSON.parse(row.precaution) });
+  };
+  const handleCloseModal = () => setModalProps({ visible: false, selectedPrecautionList: [] });
+
   const columns = useMemo(() => {
     const statusEnum = {
       active: <Chip skin="light" label="Active" color="success" />,
@@ -35,7 +45,11 @@ const Table = () => {
         grow: true
       },
       {
-        accessorKey: 'precaution',
+        accessorFn: (row) => (
+          <Button size="small" onClick={() => handleModal(row)}>
+            see more
+          </Button>
+        ),
         header: 'Precaution',
         size: 100,
         grow: true
@@ -64,7 +78,23 @@ const Table = () => {
     },
     state: { showSkeletons: isPending }
   });
-  return <MaterialReactTable table={table} />;
+  return (
+    <>
+      <MaterialReactTable table={table} />
+      <Modal onClose={handleCloseModal} open={modelProps.visible} heading={'Precautions'}>
+        <List>
+          {modelProps.selectedPrecautionList.map((item) => (
+            <ListItem key={item}>
+              <ListItemIcon>
+                <IconCornerDownRightDouble />
+              </ListItemIcon>
+              <ListItemText sx={{ textTransform: 'capitalize' }}>{item}</ListItemText>
+            </ListItem>
+          ))}
+        </List>
+      </Modal>
+    </>
+  );
 };
 
 export default Table;

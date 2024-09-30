@@ -27,7 +27,9 @@ const AddTypes = () => {
   } = useQuery({
     queryKey: ['safety_edit', id],
     queryFn: async () => {
-      return await getSafety(id);
+      const response = await getSafety(id);
+      response.precaution = JSON.parse(response.precaution);
+      return response;
     },
     enabled: !!id
   });
@@ -37,7 +39,8 @@ const AddTypes = () => {
       if (id) {
         return await putSafety(id, body);
       }
-      return await addSafety(body);
+      const precaution = JSON.stringify(body.precaution);
+      return await addSafety({ ...body, precaution });
     },
     onSuccess: () => {
       toast.success(`Safety ${id ? 'edited' : 'created'} successfully`);
