@@ -16,7 +16,7 @@ const TypeContext = createContext(defaultValues);
 export const useTypes = () => {
   const context = useContext(TypeContext);
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error('useTypes must be used within an TypeProvider');
   }
   return context;
 };

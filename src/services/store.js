@@ -7,6 +7,9 @@ export const addStore = async (body) => {
 export const getStores = async () => {
   return (await axiosInstance.get('/store-room-configuration')).data;
 };
+export const getActiveStores = async () => {
+  return (await axiosInstance.get('/store-room-configuration/active/all')).data;
+};
 
 export const getStore = async (id) => {
   return (await axiosInstance.get(`/store-room-configuration/${id}`)).data;
