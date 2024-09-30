@@ -18,16 +18,17 @@ import Button from '@mui/material/Button';
 
 // @project
 import LoadButton from 'components/load-button';
+import ChipInputField from 'components/form-fields/chip-inputfield';
 
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
   code: Yup.string().required('Code is required'),
   status: Yup.string().oneOf(['active', 'inActive']).required('Status is required'),
-  precaution: Yup.string().required('Precaution is required')
+  precaution: Yup.array().min(1, 'At least one precaution is required')
 });
 
-const defaultValues = { name: '', code: '', status: 'active', precaution: '' };
+const defaultValues = { name: '', code: '', status: 'active', precaution: [] };
 
 const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
   const {
@@ -96,21 +97,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
               </Grid>
               <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.precaution)}>
-                  <Controller
-                    name="precaution"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-precaution-type"
-                        type="text"
-                        {...field}
-                        label="Precaution"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.precaution ? errors.precaution.message : ''}
-                      />
-                    )}
-                  />
+                  <ChipInputField id="standard-precaution-type" name="precaution" control={control} label="Precaution" />
+                  <FormHelperText>{errors.precaution ? errors.precaution.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
               <Grid size={6}>
