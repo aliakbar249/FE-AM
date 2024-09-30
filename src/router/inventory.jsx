@@ -1,10 +1,7 @@
-import React, { lazy } from 'react';
-
-import { inventory as inventoryObj, removeLeadingSlash } from 'layouts/navigation';
-import Loadable from './loadable';
-const Inventory = Loadable(lazy(() => import('pages/inventory')));
+import { inventory as inventoryObj } from 'layouts/navigation';
+import { item } from './item';
 
 export const inventory = {
-  path: removeLeadingSlash(inventoryObj.path),
-  element: <Inventory />
+  path: inventoryObj.path,
+  children: [item]
 };

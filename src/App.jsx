@@ -1,6 +1,7 @@
 import React from 'react';
 import { RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { HelmetProvider } from 'react-helmet-async';
 import { Toaster } from 'sonner';
 // import { useTranslation } from 'react-i18next';
 
@@ -24,11 +25,13 @@ function App() {
   // ];
   return (
     <QueryClientProvider client={queryClient}>
-      <Toaster richColors position="top-right" />
-      <ThemeProvider theme={getTheme(state.mode, state.direction)}>
-        <CssBaseline />
-        <RouterProvider router={router} />
-      </ThemeProvider>
+      <HelmetProvider>
+        <Toaster richColors position="top-right" />
+        <ThemeProvider theme={getTheme(state.mode, state.direction)}>
+          <CssBaseline />
+          <RouterProvider router={router} />
+        </ThemeProvider>
+      </HelmetProvider>
     </QueryClientProvider>
   );
 }

@@ -1,0 +1,101 @@
+import React, { useMemo } from 'react';
+import { MaterialReactTable } from 'material-react-table';
+import { useNavigate } from 'react-router-dom';
+
+// @project
+import useTable from 'hooks/useTable';
+import { useItem } from './context';
+import Chip from 'components/mui/chip';
+import IconButton from '@mui/material/IconButton';
+import { supplier_add } from 'layouts/navigation';
+import Box from '@mui/material/Box';
+
+// @icons
+import { IconPencil } from '@tabler/icons-react';
+
+const Table = () => {
+  const { filterdData, isPending } = useItem();
+  const navigate = useNavigate();
+  const columns = useMemo(() => {
+    const statusEnum = {
+      active: <Chip skin="light" label="Active" color="success" />,
+      inActive: <Chip skin="light" label="In-Active" color="error" />
+    };
+    return [
+      {
+        accessorKey: 'name',
+        header: 'Name',
+        size: 150,
+        grow: true
+      },
+      {
+        accessorKey: 'code',
+        header: 'Code',
+        size: 100,
+        grow: true
+      },
+      {
+        accessorKey: 'description',
+        header: 'Description',
+        size: 180,
+        grow: true
+      },
+      {
+        accessorKey: 'modelName',
+        header: 'Model Name',
+        size: 180,
+        grow: true
+      },
+      {
+        accessorKey: 'orderUnitId',
+        header: 'Purchasing Unit',
+        size: 100
+      },
+      {
+        accessorKey: 'issuedUnitId',
+        header: 'Issue Unit',
+        size: 100
+      },
+      {
+        accessorKey: 'isSparePart',
+        header: 'Is Spare Part',
+        size: 100
+      },
+      {
+        accessorKey: 'isServiceItem',
+        header: 'Is Service Item',
+        size: 100
+      },
+      {
+        accessorKey: 'itemGlAccount',
+        header: 'GL Account',
+        size: 140
+      },
+      {
+        accessorFn: (row) => statusEnum[row.status],
+        header: 'Status',
+        size: 150,
+        grow: true
+      }
+    ];
+  }, []);
+
+  const table = useTable({
+    data: filterdData,
+    columns,
+    enableRowActions: true,
+    renderRowActions: ({ row }) => {
+      return (
+        <Box>
+          <IconButton onClick={() => navigate(`/minimal${supplier_add.parent.path + supplier_add.path}/${row.original._id}`)}>
+            <IconPencil />
+          </IconButton>
+        </Box>
+      );
+    },
+    state: { showSkeletons: isPending }
+  });
+  return <MaterialReactTable table={table} />;
+};
+
+export default Table;
