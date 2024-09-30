@@ -22,25 +22,21 @@ const style = {
   boxShadow: 24
 };
 
-const Modal = ({ open, onClose, ...props }) => {
+const Modal = ({ open, onClose, heading, children, ...props }) => {
   return (
     <>
       <MuiModal open={open} onClose={onClose} aria-labelledby="modal-title" aria-describedby="modal-description" {...props}>
         <Box sx={style}>
           <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} py={1} px={2}>
             <Typography id="modal-title" variant="h6" component="h2">
-              Modal Heading
+              {heading}
             </Typography>
             <IconButton onClick={onClose}>
               <IconX />
             </IconButton>
           </Stack>
           <Divider />
-          <CardContent>
-            <Typography id="modal-description" sx={{ mt: 2 }}>
-              This is the modal content.
-            </Typography>
-          </CardContent>
+          <CardContent>{children}</CardContent>
         </Box>
       </MuiModal>
     </>
