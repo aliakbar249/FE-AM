@@ -19,7 +19,7 @@ import Button from '@mui/material/Button';
 // @project
 import LoadButton from 'components/load-button';
 import countries from 'utils/country.json';
-import PhoneField from 'components/phone-input';
+import PhoneField from 'components/form-fields/phone-input';
 import { useTheme } from '@mui/material';
 // ============================|| Add Type ||============================ //
 

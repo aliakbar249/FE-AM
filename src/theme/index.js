@@ -5,6 +5,7 @@ import Shadows from './shadows';
 import Avatar from './overrides/avatars';
 import Button from './overrides/button';
 import Card from './overrides/card';
+import Input from './overrides/input';
 
 export function getTheme(mode = 'light', direction) {
   const theme = createTheme({
@@ -22,7 +23,8 @@ export function getTheme(mode = 'light', direction) {
     components: {
       ...Avatar(theme),
       ...Button(theme),
-      ...Card(theme)
+      ...Card(theme),
+      ...Input(theme)
     }
   });
 }

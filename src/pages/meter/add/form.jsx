@@ -57,7 +57,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
   }, [editObject, setValue]);
 
   React.useEffect(() => {
-    if (!isUnitPending) {
+    if (!isUnitPending && editObject) {
       setValue('uomId', editObject.uomId);
     }
   }, [isUnitPending, editObject, setValue]);
