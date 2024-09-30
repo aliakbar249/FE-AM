@@ -15,7 +15,6 @@ import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
-// import { useTheme } from '@mui/material';
 
 // @project
 import LoadButton from 'components/load-button';
@@ -26,34 +25,31 @@ import Show from 'components/utils/show';
 
 // ============================|| Add Type ||============================ //
 
-const getValidationSchema = () => {
-  return Yup.object().shape({
-    name: Yup.string().required('Name is required'),
-    code: Yup.string().required('Code is required'),
-    status: Yup.string().oneOf(['active', 'inActive']).required('Status is required'),
-    description: Yup.string().required('Description is required'),
-    specification: Yup.string().max(200).required('Specification is required'),
-    modelName: Yup.string().required('Model Name is required'),
-    itemGlAccount: Yup.string().required('GL Account is required'),
-    // Conditionally validate fields based on isSparePart
-    orderUnitId: Yup.string().when('isServiceItem', {
-      is: false, // Only require when isSparePart is false
-      then: Yup.string().required('Purchasing Unit Id is required'),
-      otherwise: Yup.string().notRequired()
-    }),
-    issuedUnitId: Yup.string().when('isServiceItem', {
-      is: false,
-      then: Yup.string().required('Issue Unit Id is required'),
-      otherwise: Yup.string().notRequired()
-    }),
-    isSparePart: Yup.string().when('isServiceItem', {
-      is: false,
-      then: Yup.boolean().required('Issue Unit Id is required'),
-      otherwise: Yup.boolean().notRequired()
-    }),
-    isServiceItem: Yup.boolean().required()
-  });
-};
+const validationSchema = Yup.object().shape({
+  name: Yup.string().required('Name is required'),
+  code: Yup.string().required('Code is required'),
+  status: Yup.string().oneOf(['active', 'inActive']).required('Status is required'),
+  description: Yup.string().required('Description is required'),
+  specification: Yup.string().max(200).required('Specification is required'),
+  modelName: Yup.string().required('Model Name is required'),
+  itemGlAccount: Yup.string().required('GL Account is required'),
+  orderUnitId: Yup.string().when('isServiceItem', {
+    is: false,
+    then: () => Yup.string().required('Purchasing Unit Id is required'),
+    otherwise: () => Yup.string().notRequired()
+  }),
+  issuedUnitId: Yup.string().when('isServiceItem', {
+    is: false,
+    then: () => Yup.string().required('Issue Unit Id is required'),
+    otherwise: () => Yup.string().notRequired()
+  }),
+  isSparePart: Yup.boolean().when('isServiceItem', {
+    is: false,
+    then: () => Yup.boolean().required('Spare Part status is required'),
+    otherwise: () => Yup.boolean().notRequired()
+  }),
+  isServiceItem: Yup.boolean().default(false)
+});
 
 const defaultValues = {
   name: '',
@@ -70,7 +66,6 @@ const defaultValues = {
 };
 
 const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
-  // const { palette } = useTheme();
   const { data: units, isPending: isUnitPending } = useActiveUnits();
   const {
     control,
@@ -81,7 +76,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
     watch
   } = useForm({
     defaultValues: defaultValues,
-    resolver: yupResolver(getValidationSchema())
+    resolver: yupResolver(validationSchema)
   });
 
   React.useEffect(() => {

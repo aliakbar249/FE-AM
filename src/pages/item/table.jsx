@@ -47,22 +47,32 @@ const Table = () => {
         grow: true
       },
       {
-        accessorKey: 'orderUnitId',
+        accessorFn: (row) => {
+          if (row?.orderUnitConfig) {
+            return `${row?.orderUnitConfig?.name} (${row?.orderUnitConfig?.code})`;
+          }
+          return 'N/A';
+        },
         header: 'Purchasing Unit',
-        size: 100
+        size: 120
       },
       {
-        accessorKey: 'issuedUnitId',
+        accessorFn: (row) => {
+          if (row?.issuedUnitConfig) {
+            return `${row?.issuedUnitConfig?.name} (${row?.issuedUnitConfig?.code})`;
+          }
+          return 'N/A';
+        },
         header: 'Issue Unit',
-        size: 100
+        size: 120
       },
       {
-        accessorKey: 'isSparePart',
+        accessorFn: (row) => String(row['isSparePart']),
         header: 'Is Spare Part',
         size: 100
       },
       {
-        accessorKey: 'isServiceItem',
+        accessorFn: (row) => String(row['isServiceItem']),
         header: 'Is Service Item',
         size: 100
       },
