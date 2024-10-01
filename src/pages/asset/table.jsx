@@ -78,7 +78,9 @@ const Table = () => {
         size: 120
       },
       {
-        accessorKey: 'typeConfig.name',
+        accessorFn: (row) => {
+          return row?.typeConfig?.name ? row?.typeConfig?.name : 'N/A';
+        },
         header: 'Type',
         size: 120
       },

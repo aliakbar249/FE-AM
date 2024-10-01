@@ -9,8 +9,13 @@ const defaultValues = {
   statusFilter: '',
   setStatusFilter: () => null,
   countryFilter: '',
-  setCountryFilter: () => null
+  setCountryFilter: () => null,
+  isSparePart: '',
+  setIsSparePart: () => null,
+  isServiceItem: '',
+  setIsServiceItem: () => null
 };
+
 const ItemContext = createContext(defaultValues);
 
 export const useItem = () => {
@@ -23,7 +28,8 @@ export const useItem = () => {
 
 const ItemProvider = ({ children }) => {
   const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
-  const [countryFilter, setCountryFilter] = useState(defaultValues.countryFilter);
+  const [isSparePart, setIsSparePart] = useState(defaultValues.isSparePart);
+  const [isServiceItem, setIsServiceItem] = useState(defaultValues.isServiceItem);
 
   const response = useQuery({
     queryKey: ['items-list'],
@@ -32,23 +38,27 @@ const ItemProvider = ({ children }) => {
     }
   });
 
-  const filterdData = useMemo(() => {
-    if (statusFilter === '' && countryFilter === '') return response.data;
+  const filteredData = useMemo(() => {
+    if (statusFilter === '' && !isSparePart && !isServiceItem) return response.data;
 
     return response.data.filter((item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesEntity = countryFilter ? item.entity === countryFilter : true;
-      return matchesStatus && matchesEntity;
+      const matchesIsSparePart = isSparePart ? item.isSparePart === isSparePart : true;
+      const matchesIsServiceItem = isServiceItem ? item.isServiceItem === isServiceItem : true;
+
+      return matchesStatus && matchesIsSparePart && matchesIsServiceItem;
     });
-  }, [statusFilter, countryFilter, response.data]);
+  }, [statusFilter, isSparePart, isServiceItem, response.data]);
 
   const value = {
     statusFilter,
     setStatusFilter,
-    countryFilter,
-    setCountryFilter,
+    isSparePart,
+    setIsSparePart,
+    isServiceItem,
+    setIsServiceItem,
     rawData: response.data ?? [],
-    filterdData: filterdData ?? [],
+    filterdData: filteredData ?? [],
     ...response
   };
   return <ItemContext.Provider value={value}>{children}</ItemContext.Provider>;
