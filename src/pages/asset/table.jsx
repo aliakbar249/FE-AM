@@ -1,144 +1,158 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MaterialReactTable } from 'material-react-table';
+import { useMutation } from '@tanstack/react-query';
 
 // @mui
-import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
-import Avatar from '@mui/material/Avatar';
+import IconButton from '@mui/material/IconButton';
+import { List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 
 // @project
 import useTable from 'hooks/useTable';
-import Chip from 'components/mui/chip';
+import { useLocation } from './context';
+import Modal from 'components/mui/modal';
+import SimpleDataTable from 'components/simple-table';
 
-const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+// @icons
+import { IconPencil } from '@tabler/icons-react';
+import { IconCornerDownRightDouble } from '@tabler/icons-react';
+import { getAssetMeters } from 'services/assets';
 
-const generateRandomBarcode = () => {
-  return String(getRandomInt(1000000, 9999999)); // Random 7-digit barcode
-};
-
-const generateRecords = (numRecords) => {
-  const records = [];
-  const itemNames = [
-    'Fabric rolls',
-    'Sewing machine parts',
-    'Electric motor',
-    'Foot pedal',
-    'Tension control',
-    'Needles',
-    'Thread',
-    'Zippers',
-    'Buttons',
-    'Elastic bands'
-  ];
-  const descriptions = [
-    'In excellent condition.',
-    'Minor wear and tear.',
-    'Like new.',
-    'In the used machine tool...',
-    'A few scratches on the surface.',
-    'Fully functional.',
-    'Needs servicing.',
-    'Unused stock.',
-    'High-quality material.',
-    'Perfect for various applications.'
-  ];
-  const categories = [
-    'Plastics Processing',
-    'Textile Manufacturing',
-    'Mechanical Parts',
-    'Electrical Components',
-    'Accessory Equipment',
-    'Tools',
-    'Raw Materials'
-  ];
-
-  for (let i = 0; i < numRecords; i++) {
-    records.push({
-      name: itemNames[getRandomInt(0, itemNames.length - 1)],
-      model: getRandomInt(1000, 9999), // Random model number
-      barcode: generateRandomBarcode(), // Random barcode
-      serial_number: getRandomInt(10000000000, 99999999999), // Random serial number
-      usefulLife: `${getRandomInt(1, 5)} years`, // Random useful life (1-5 years)
-      location: `Warehouse ${getRandomInt(1, 5)}`, // Random warehouse
-      description: descriptions[getRandomInt(0, descriptions.length - 1)],
-      category: categories[getRandomInt(0, categories.length - 1)],
-      status: Math.random() < 0.5 ? 'operational' : 'non-operational' // Random status
-    });
-  }
-  return records;
-};
-
-const data = generateRecords(40);
+const defaultSafetyModalProps = { visible: false, row: null, safetyPrecautions: [] };
+const defaultMeterModalProps = { visible: false, row: null, meters: [] };
 
 const Table = () => {
+  const [safetyModalProps, setSafetyModalProps] = useState(defaultSafetyModalProps);
+  const [meterModalProps, setMeterModalProps] = useState(defaultMeterModalProps);
+
+  const { mutate: fetchAssetMeters, isPending: isMetersLoading } = useMutation({
+    mutationFn: async (id) => {
+      return await getAssetMeters(id);
+    },
+    onSuccess: (res) => {
+      setMeterModalProps((prev) => ({ ...prev, meters: res.meters }));
+    }
+  });
+
+  const handleSafetyModalOpen = (row) => {
+    const parsedPrecautions = JSON.parse(row.safetyConfig.precaution);
+    setSafetyModalProps({ visible: true, row, safetyPrecautions: parsedPrecautions });
+  };
+  const handleSafetyModalClose = () => {
+    setSafetyModalProps(defaultSafetyModalProps);
+  };
+
+  const handleMeterModalOpen = (row) => {
+    console.log(row);
+    fetchAssetMeters(row._id);
+    setMeterModalProps({ visible: true, row });
+  };
+  const handleMeterModalClose = () => {
+    setMeterModalProps(defaultMeterModalProps);
+  };
+
+  const { filteredData, isPending } = useLocation();
+  console.log(filteredData);
+
   const columns = useMemo(() => {
-    const statusEnum = {
-      operational: <Chip label="operational" color="success" skin="light" />,
-      'non-operational': <Chip label="Non-Operational" color="error" skin="light" />
-    };
     return [
       {
-        accessorFn: (row) => (
-          <Stack direction={'row'} alignItems={'center'} gap={1}>
-            <Avatar sx={{ borderRadius: 1 }} />
-            {row.name}
-          </Stack>
-        ),
+        accessorKey: 'assetCode',
+        header: 'Code',
+        size: 100
+      },
+      {
+        accessorKey: 'assetName',
         header: 'Name',
-        size: 180
+        size: 140
       },
       {
-        accessorKey: 'model',
-        header: 'Model',
-        size: 90
-      },
-      {
-        accessorKey: 'barcode',
-        header: 'Barcode',
-        size: 150
-      },
-      {
-        accessorKey: 'serial_number',
-        header: 'Serial Number',
-        size: 150
-      },
-      {
-        accessorKey: 'usefulLife',
-        header: 'Useful Life',
-        size: 150
-      },
-      {
-        accessorKey: 'location',
+        accessorKey: 'locationConfig.name',
         header: 'Location',
-        size: 150
-      },
-      {
-        accessorKey: 'description',
-        header: 'Description',
-        size: 150
-      },
-      {
-        accessorKey: 'category',
-        header: 'Category',
         size: 200
       },
       {
-        accessorFn: (row) => statusEnum[row.status],
+        accessorKey: 'statusConfig.name',
         header: 'Status',
-        size: 150
+        size: 120
+      },
+      {
+        accessorKey: 'typeConfig.name',
+        header: 'Type',
+        size: 120
+      },
+      {
+        accessorFn: (row) => (
+          <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
+            meter
+          </Button>
+        ),
+        header: 'Meter',
+        size: 120
+      },
+      {
+        accessorFn: (row) => (
+          <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
+            {row['safetyConfig']?.name}
+          </Button>
+        ),
+        header: 'Safety',
+        size: 200
       }
     ];
   }, []);
 
   const table = useTable({
-    data,
+    data: filteredData,
     columns,
-    enableRowSelection: true
+    enableExpandAll: false,
+    enableExpanding: true,
+    state: { showSkeletons: isPending },
+    initialState: { density: 'compact', showGlobalFilter: true },
+    getSubRows: (originalRow) => originalRow.children,
+    enableRowActions: true,
+    renderRowActions: () => {
+      return (
+        <Box>
+          <IconButton disabled>
+            <IconPencil />
+          </IconButton>
+        </Box>
+      );
+    }
   });
+  const meterColumns = [
+    { accessorKey: 'name', header: 'Name' },
+    { accessorKey: 'code', header: 'Code' },
+    { accessorKey: 'readingType', header: 'Reading Type' },
+    { accessorKey: 'meterType', header: 'Meter Type' }
+  ];
   return (
-    <Box>
+    <>
       <MaterialReactTable table={table} />
-    </Box>
+      <Modal open={safetyModalProps.visible} heading={'Precautions'} onClose={handleSafetyModalClose} unmountOnExit>
+        <List>
+          {safetyModalProps.safetyPrecautions.map((item) => (
+            <ListItem key={item}>
+              <ListItemIcon>
+                <IconCornerDownRightDouble />
+              </ListItemIcon>
+              <ListItemText>{item}</ListItemText>
+            </ListItem>
+          ))}
+        </List>
+      </Modal>
+      <Modal open={meterModalProps.visible} heading={'Meter Detail'} onClose={handleMeterModalClose} unmountOnExit>
+        <SimpleDataTable
+          data={meterModalProps.meters}
+          columns={meterColumns}
+          // showPagination={false}
+          // showSearch={false}
+          loading={isMetersLoading}
+        />
+      </Modal>
+    </>
   );
 };
 
