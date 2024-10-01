@@ -203,7 +203,12 @@ export const workOrder = {
   label: 'work order',
   icon: IconBriefcase2
 };
-
+export const work_add = {
+  parent: workOrder,
+  id: 'work_add',
+  path: '/add',
+  label: 'add work order'
+};
 export const preventiveMaintenance = {
   id: 'preventiveMaintenance',
   path: '/preventive-maintenance',

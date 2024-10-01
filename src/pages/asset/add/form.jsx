@@ -143,7 +143,7 @@ const Form = ({
     control,
     name: 'items'
   });
-  console.log(errors);
+
   const handleCheckboxChange = (id) => {
     setValue('parentId', id);
   };
@@ -663,7 +663,7 @@ const Form = ({
               <Grid size={12}>
                 <Stack direction={'row'} justifyContent={'space-between'}>
                   <Button startIcon={<IconPlus />} onClick={handleOpenSpareParts}>
-                    Attach Spare Parts
+                    {'Associate Spare Parts'}
                   </Button>
                   <Stack gap={1} direction={'row'}>
                     <Button variant="outlined" disabled={isPending} onClick={onCancel}>
@@ -677,7 +677,7 @@ const Form = ({
               </Grid>
             </Grid>
           </CardContent>
-          <Modal open={sparepartModalProps.visible} heading={'Attach Spare Parts'} onClose={handleCloseSpareParts}>
+          <Modal open={sparepartModalProps.visible} heading={'Associate Spare Parts'} onClose={handleCloseSpareParts}>
             <Grid container spacing={2}>
               {fields.map((item, index) => (
                 <Grid size={12} key={item.id}>
@@ -736,7 +736,7 @@ const Form = ({
                         </FormControl>
                       </Grid>
                       <Grid size={1} display={'flex'} alignItems={'center'}>
-                        <Button variant="outlined" color="error" onClick={() => remove(index)}>
+                        <Button variant="outlined" color="error" disabled={items.length <= 1} onClick={() => remove(index)}>
                           <IconTrash />
                         </Button>
                       </Grid>
@@ -744,13 +744,11 @@ const Form = ({
                   </Box>
                 </Grid>
               ))}
-
               <Grid size={12}>
                 <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
                   Add Item
                 </Button>
               </Grid>
-
               <Grid size={12}>
                 <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
                   <Button

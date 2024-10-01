@@ -11,7 +11,7 @@ import { dashboard } from './dashboard';
 import { noMatch } from './404';
 import { setup } from './setup';
 import { login } from './login';
-import { workOrders } from './work-orders';
+import { workOrder_add, workOrders } from './work-orders';
 import { locations } from './locations';
 import { inventory } from './inventory';
 import { assets, assets_add } from './assets';
@@ -67,7 +67,8 @@ export const router = createBrowserRouter([
               item_add,
               receipt_add,
               location_add,
-              assets_add
+              assets_add,
+              workOrder_add
             ]
           }
         ]

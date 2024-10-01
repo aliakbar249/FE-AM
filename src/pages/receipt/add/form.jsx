@@ -37,7 +37,6 @@ const validationSchema = Yup.object().shape({
           .required('Item is required')
           .test('unique-item', 'Each item must be unique', function (itemId) {
             const items = this.parent; // Access the parent items array
-            console.log(items);
             if (!Array.isArray(items)) return true; // Guard clause
 
             const itemIds = items.map((item) => item.itemId); // Get itemIds from the array

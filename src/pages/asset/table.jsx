@@ -44,7 +44,6 @@ const Table = () => {
   };
 
   const handleMeterModalOpen = (row) => {
-    console.log(row);
     fetchAssetMeters(row._id);
     setMeterModalProps({ visible: true, row });
   };
@@ -53,7 +52,6 @@ const Table = () => {
   };
 
   const { filteredData, isPending } = useLocation();
-  console.log(filteredData);
 
   const columns = useMemo(() => {
     return [

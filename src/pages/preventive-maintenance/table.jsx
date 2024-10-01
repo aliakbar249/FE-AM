@@ -58,7 +58,6 @@ const generateRecords = (numRecords) => {
 };
 
 const data = generateRecords(40);
-console.log(data);
 
 const Table = () => {
   const columns = useMemo(() => {

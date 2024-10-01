@@ -38,7 +38,6 @@ const AddStatus = () => {
   });
   const { mutate: submit, isPending: isFileUploading } = useMutation({
     mutationFn: async (body) => {
-      console.log(body);
       setOverallPayload(body);
       let firstResponse;
       let secondResponse;
@@ -48,11 +47,9 @@ const AddStatus = () => {
       if (assetAttachments.length > 0) {
         secondResponse = await fileUploadMultiple(assetAttachments, bucketName.assets);
       }
-      console.log(firstResponse, secondResponse);
       return { firstResponse, secondResponse };
     },
     onSuccess: (response) => {
-      console.log('imageresponse', response);
       saveAsset(response);
     }
   });
@@ -69,7 +66,6 @@ const AddStatus = () => {
       return { response, data };
     },
     onSuccess: (response) => {
-      console.log('addAsset', response);
       if (!response.data || response?.data[0]?.itemId === '' || response.data.length === 0) {
         success();
       }
@@ -81,11 +77,9 @@ const AddStatus = () => {
     mutationFn: async (body) => {
       const data = body.data.map((item) => ({ ...item, assetId: body.response, status: 'active' }));
       const response = await addAssetSparePart(clearPayload({ data }));
-      console.log(response);
       return response;
     },
-    onSuccess: (response) => {
-      console.log('uploadSpareParts', response);
+    onSuccess: () => {
       success();
     }
   });

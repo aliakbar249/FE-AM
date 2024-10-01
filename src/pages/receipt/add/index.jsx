@@ -39,7 +39,6 @@ const AddTypes = () => {
       }
       let modifiedBody = {};
       modifiedBody.data = body.items.map((item) => ({ ...item, status: body.status, storeId: body.storeId }));
-      console.log(modifiedBody);
       return await addReceipt(modifiedBody);
     },
     onSuccess: () => {
