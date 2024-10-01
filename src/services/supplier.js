@@ -8,6 +8,10 @@ export const getSuppliers = async () => {
   return (await axiosInstance.get('/supplier-configuration')).data;
 };
 
+export const getActiveSuppliers = async () => {
+  return (await axiosInstance.get('/supplier-configuration/active/all')).data;
+};
+
 export const getSupplier = async (id) => {
   return (await axiosInstance.get(`/supplier-configuration/${id}`)).data;
 };

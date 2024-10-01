@@ -34,6 +34,13 @@ export const assets = {
   icon: IconCube
 };
 
+export const assets_add = {
+  parent: assets,
+  id: 'assets_add',
+  path: '/add',
+  label: 'add location'
+};
+
 export const location = {
   id: 'location',
   path: '/location',

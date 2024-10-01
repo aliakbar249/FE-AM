@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -15,6 +15,10 @@ import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Checkbox from '@mui/material/Checkbox';
 
 // @project
 import LoadButton from 'components/load-button';
@@ -26,6 +30,8 @@ import useActiveTypes from 'hooks/data-hooks/useType';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveStatuses from 'hooks/data-hooks/useStatus';
 
+// @icons
+import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
 // ============================|| Add Type ||============================ //
 
 const validationSchema = Yup.object().shape({
@@ -60,6 +66,16 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
   const { data: locations, isPending: isLocationsLoading } = useActiveLocations();
   const { data: statuses, isPending: isStatusesLoading } = useActiveStatuses();
 
+  // complex dropdown
+  const [openChildren, setOpenChildren] = useState({});
+
+  const handleToggle = (id) => {
+    setOpenChildren((prev) => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+
   const getLocationEntityObjects = (list) => {
     if (!list) return list;
     return list.filter((item) => item.entity === 'location');
@@ -70,12 +86,58 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
     control,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors }
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
   });
 
+  const handleCheckboxChange = (id) => {
+    setValue('parentId', id);
+  };
+
+  const renderLocations = (items) => {
+    return items.map((item) => (
+      <div key={item._id}>
+        <MenuItem>
+          <Show.When isTrue={item.children && item.children.length > 0}>
+            <IconButton
+              onClick={(e) => {
+                e.stopPropagation();
+                handleToggle(item._id);
+              }}
+            >
+              {openChildren[item._id] ? <IconChevronDown /> : <IconChevronRight />}
+            </IconButton>
+          </Show.When>
+          <ListItemIcon>
+            <Checkbox
+              checked={item._id === getValues('parentId')}
+              onChange={() => handleCheckboxChange(item._id)} // Handle checkbox change
+            />
+          </ListItemIcon>
+          <ListItemText primary={item.name} />
+        </MenuItem>
+        {openChildren[item._id] && item.children.length > 0 && <div style={{ paddingLeft: '20px' }}>{renderLocations(item.children)}</div>}
+      </div>
+    ));
+  };
+  // Function to get the name of the selected asset
+  const getSelectedLocationName = (items, selectedId) => {
+    for (const item of items) {
+      if (item._id === selectedId) {
+        return item.name; // Return the name if ID matches
+      }
+      if (item.children) {
+        const found = getSelectedLocationName(item.children, selectedId); // Search in children
+        if (found) {
+          return found; // Return if found in children
+        }
+      }
+    }
+    return ''; // Return empty string if not found
+  };
   React.useEffect(() => {
     if (editObject) {
       setValue('name', editObject.name);
@@ -99,7 +161,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                   </Show.When>
                   <Show.Else>
                     <FormControl fullWidth error={Boolean(errors.parentId)}>
-                      <InputLabel id="entity-select-label">Parent</InputLabel>
+                      <InputLabel id="parentId-select-label">Parent</InputLabel>
                       <Controller
                         name="parentId"
                         control={control}
@@ -111,15 +173,18 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                             variant="outlined"
                             color="secondary"
                             label="Parent"
+                            value={getValues('parentId') || ''}
+                            onChange={(event) => {
+                              const newValue = event.target.value;
+                              setValue('parentId', newValue);
+                              handleCheckboxChange(newValue);
+                            }}
+                            renderValue={() => getSelectedLocationName(locations, getValues('parentId'))}
                           >
-                            <MenuItem value={''} sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
+                            <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
                               No Parent
                             </MenuItem>
-                            {locations.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                {item.name}
-                              </MenuItem>
-                            ))}
+                            {renderLocations(locations)}
                           </Select>
                         )}
                       />
