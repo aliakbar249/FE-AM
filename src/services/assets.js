@@ -11,6 +11,11 @@ export const addAssetSparePart = async (body) => {
 export const getAssets = async () => {
   return (await axiosInstance.get('/asset-configuration')).data;
 };
+
+export const getAssetMeters = async (id) => {
+  return (await axiosInstance.get(`/asset-configuration/withmeters/${id}`)).data;
+};
+
 export const getActiveAssets = async () => {
   return (await axiosInstance.get('/asset-configuration/active/all')).data;
 };

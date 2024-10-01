@@ -14,6 +14,8 @@ import { Heading } from 'components/heading';
 import Filters from './filters';
 import Table from './table';
 import { assets_add } from 'layouts/navigation';
+import AssetsProvider from './context';
+
 // @icon
 import { IconPlus } from '@tabler/icons-react';
 
@@ -24,24 +26,26 @@ const Assets = () => {
     navigate(`/minimal${assets_add.parent.path + assets_add.path}`);
   };
   return (
-    <div>
-      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-        <Heading>Assets</Heading>
-        <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-          Assets
-        </Button>
-      </Stack>
-      <Stack mt={2}>
-        <Card>
-          <CardHeader subheader="Filters" />
-          <CardContent>
-            <Filters />
-          </CardContent>
-          <Divider />
-          <Table />
-        </Card>
-      </Stack>
-    </div>
+    <AssetsProvider>
+      <div>
+        <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+          <Heading>Assets</Heading>
+          <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
+            Assets
+          </Button>
+        </Stack>
+        <Stack mt={2}>
+          <Card>
+            <CardHeader subheader="Filters" />
+            <CardContent>
+              <Filters />
+            </CardContent>
+            <Divider />
+            <Table />
+          </Card>
+        </Stack>
+      </div>
+    </AssetsProvider>
   );
 };
 

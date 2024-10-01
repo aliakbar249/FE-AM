@@ -16,6 +16,7 @@ import useBack from 'hooks/useBack';
 import { addAsset, getAsset, addAssetSparePart } from 'services/assets';
 import { fileUploadSingle, fileUploadMultiple } from 'services/attachment';
 import { bucketName } from 'config';
+import { clearPayload } from 'utils/cleanPayload';
 
 const AddStatus = () => {
   const handleBack = useBack();
@@ -35,28 +36,18 @@ const AddStatus = () => {
     },
     enabled: !!id
   });
-
-  const { mutate: saveAsset, isPending: isAssetPending } = useMutation({
-    mutationFn: async (body) => {
-      const data = overallPayload.items;
-      delete overallPayload.items;
-      const payload = { ...overallPayload, assetImage: body.firstResponse };
-      payload.specification = JSON.stringify(overallPayload.specification);
-      payload.assetAttachments = JSON.stringify(body.secondResponse);
-      const response = await addAsset(payload);
-      return { response, data };
-    },
-    onSuccess: (response) => {
-      console.log('addAsset', response);
-      uploadSpareParts(response);
-    }
-  });
   const { mutate: submit, isPending: isFileUploading } = useMutation({
     mutationFn: async (body) => {
       console.log(body);
       setOverallPayload(body);
-      const firstResponse = await fileUploadSingle(assetImage, bucketName.assets);
-      const secondResponse = await fileUploadMultiple(assetAttachments, bucketName.assets);
+      let firstResponse;
+      let secondResponse;
+      if (assetImage) {
+        firstResponse = await fileUploadSingle(assetImage, bucketName.assets);
+      }
+      if (assetAttachments.length > 0) {
+        secondResponse = await fileUploadMultiple(assetAttachments, bucketName.assets);
+      }
       console.log(firstResponse, secondResponse);
       return { firstResponse, secondResponse };
     },
@@ -66,20 +57,42 @@ const AddStatus = () => {
     }
   });
 
+  const { mutate: saveAsset, isPending: isAssetPending } = useMutation({
+    mutationFn: async (body) => {
+      const data = overallPayload.items;
+      delete overallPayload.items;
+      const payload = { ...overallPayload };
+      payload.specification = JSON.stringify(overallPayload.specification);
+      payload.assetAttachments = JSON.stringify(body.secondResponse);
+      payload.assetImage = body.firstResponse;
+      const response = await addAsset(payload);
+      return { response, data };
+    },
+    onSuccess: (response) => {
+      console.log('addAsset', response);
+      if (!response.data || response?.data[0]?.itemId === '' || response.data.length === 0) {
+        success();
+      }
+      uploadSpareParts(response);
+    }
+  });
+
   const { mutate: uploadSpareParts, isPending: isSparePartsUploading } = useMutation({
     mutationFn: async (body) => {
       const data = body.data.map((item) => ({ ...item, assetId: body.response, status: 'active' }));
-      const response = await addAssetSparePart({ data });
+      const response = await addAssetSparePart(clearPayload({ data }));
       console.log(response);
       return response;
     },
     onSuccess: (response) => {
       console.log('uploadSpareParts', response);
-      toast.success(`Status ${id ? 'edited' : 'created'} successfully`);
-      handleBack();
+      success();
     }
   });
-
+  const success = () => {
+    toast.success(`Status ${id ? 'edited' : 'created'} successfully`);
+    handleBack();
+  };
   // Error handling for the query
   if (isError) {
     return (
