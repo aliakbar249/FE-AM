@@ -15,17 +15,11 @@ jobs:
     
     steps:
       - uses: actions/checkout@v1
-      # - name: Use .env variable
-      #   env:
-      #     GENERATE_SOURCEMAP: ${{ secrets.GENERATE_SOURCEMAP }}
-      #     VITE_APP_BASE_NAME: ${{ secrets.VITE_APP_BASE_NAME }}
-      #     VITE_APP_DEV_BASE_URL: ${{ secrets.VITE_APP_DEV_BASE_URL }}
-      #     VITE_APP_PROD_BASE_URL: ${{ secrets.VITE_APP_PROD_BASE_URL }}
-      #     VITE_APP_ENVIROMENT: ${{ secrets.VITE_APP_ENVIROMENT }}
-      #     VITE_APP_STUDENT_PICTURE: ${{ secrets.VITE_APP_STUDENT_PICTURE }}
-      #   run: |
-      #     echo "VITE_APP_DEV_BASE_URL=${VITE_APP_DEV_BASE_URL}" >> .env
-      #     echo "VITE_APP_ENVIROMENT=${VITE_APP_ENVIROMENT}" >> .env
+      - name: Use .env variable
+        env:
+          VITE_APP_BASE_URL: ${{ secrets.VITE_APP_BASE_URL }}
+        run: |
+          echo "VITE_APP_BASE_URL=${VITE_APP_BASE_URL}" >> .env
       # Install dependencies
       - name: Install dependencies
         run: npm install
