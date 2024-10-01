@@ -13,8 +13,16 @@ import {
   Skeleton
 } from '@mui/material';
 import useDebounce from 'hooks/useDebounce'; // Import your custom debounce hook
+import Show from './utils/show';
 
-const GeneralTable = ({ columns, data, rowsPerPageOptions = [5, 10, 25], loading = false }) => {
+const SimpleDataTable = ({
+  columns,
+  data,
+  rowsPerPageOptions = [5, 10, 25],
+  showSearch = true,
+  showPagination = true,
+  loading = false
+}) => {
   // State for pagination
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(rowsPerPageOptions[0]);
@@ -74,9 +82,11 @@ const GeneralTable = ({ columns, data, rowsPerPageOptions = [5, 10, 25], loading
   return (
     <>
       {/* Search bar */}
-      <Box sx={{ maxWidth: '33%' }}>
-        <TextField fullWidth size="small" label="Search" variant="outlined" value={searchQuery} onChange={handleSearchChange} />
-      </Box>
+      <Show.When isTrue={showSearch}>
+        <Box sx={{ maxWidth: '33%' }}>
+          <TextField fullWidth size="small" label="Search" variant="outlined" value={searchQuery} onChange={handleSearchChange} />
+        </Box>
+      </Show.When>
       <Paper sx={{ mt: 2 }}>
         {/* Table */}
         <TableContainer>
@@ -104,21 +114,23 @@ const GeneralTable = ({ columns, data, rowsPerPageOptions = [5, 10, 25], loading
           </MuiTable>
         </TableContainer>
 
-        {/* Pagination */}
-        {!loading && (
-          <TablePagination
-            component="div"
-            count={filteredData.length}
-            page={page}
-            onPageChange={handleChangePage}
-            rowsPerPage={rowsPerPage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-            rowsPerPageOptions={rowsPerPageOptions}
-          />
-        )}
+        <Show.When isTrue={showPagination}>
+          {/* Pagination */}
+          {!loading && (
+            <TablePagination
+              component="div"
+              count={filteredData.length}
+              page={page}
+              onPageChange={handleChangePage}
+              rowsPerPage={rowsPerPage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+              rowsPerPageOptions={rowsPerPageOptions}
+            />
+          )}
+        </Show.When>
       </Paper>
     </>
   );
 };
 
-export default GeneralTable;
+export default SimpleDataTable;

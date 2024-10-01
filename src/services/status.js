@@ -7,6 +7,9 @@ export const addStatus = async (body) => {
 export const getStatuses = async () => {
   return (await axiosInstance.get('/status-configuration')).data;
 };
+export const getActiveStatuses = async () => {
+  return (await axiosInstance.get('/status-configuration/active/all')).data;
+};
 
 export const getStatus = async (id) => {
   return (await axiosInstance.get(`/status-configuration/${id}`)).data;

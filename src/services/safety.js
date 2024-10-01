@@ -7,6 +7,9 @@ export const addSafety = async (body) => {
 export const getSafties = async () => {
   return (await axiosInstance.get('/safety-configuration')).data;
 };
+export const getActiveSafties = async () => {
+  return (await axiosInstance.get('/safety-configuration/active/all')).data;
+};
 
 export const getSafety = async (id) => {
   return (await axiosInstance.get(`/safety-configuration/${id}`)).data;

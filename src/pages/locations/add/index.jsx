@@ -13,7 +13,7 @@ import { CardContent, Card } from '@mui/material';
 import MinimalHeader from 'layouts/minimal/header';
 import Form from './form';
 import useBack from 'hooks/useBack';
-import { addType, getType, putType } from 'services/type';
+import { addLocation, putLocation, getLocation } from 'services/location';
 
 const AddTypes = () => {
   const handleBack = useBack();
@@ -25,9 +25,9 @@ const AddTypes = () => {
     isError,
     error
   } = useQuery({
-    queryKey: ['type_edit', id],
+    queryKey: ['location_edit', id],
     queryFn: async () => {
-      return await getType(id);
+      return await getLocation(id);
     },
     enabled: !!id
   });
@@ -35,9 +35,9 @@ const AddTypes = () => {
   const { mutate: submit, isPending } = useMutation({
     mutationFn: async (body) => {
       if (id) {
-        return await putType(id, body);
+        return await putLocation(id, body);
       }
-      return await addType(body);
+      return await addLocation(body);
     },
     onSuccess: () => {
       toast.success(`Type ${id ? 'edited' : 'created'} successfully`);

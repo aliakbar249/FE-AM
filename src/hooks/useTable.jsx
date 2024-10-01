@@ -11,6 +11,10 @@ function useTable(props) {
     positionActionsColumn: 'last',
     // enableDensityToggle: false,
     // enableColumnFilters: false,
+    initialState: {
+      showGlobalFilter: true
+    },
+    positionGlobalFilter: 'left',
     muiSkeletonProps: {
       animation: 'wave',
       sx: {}
@@ -81,10 +85,6 @@ function useTable(props) {
         backgroundColor: 'transparent'
       }
     },
-    initialState: {
-      showGlobalFilter: true
-    },
-    positionGlobalFilter: 'left',
     ...props
   });
 

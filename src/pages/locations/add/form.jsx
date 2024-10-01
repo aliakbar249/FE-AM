@@ -18,9 +18,16 @@ import Button from '@mui/material/Button';
 
 // @project
 import LoadButton from 'components/load-button';
+import useActiveMeters from 'hooks/data-hooks/useMeter';
+import Show from 'components/utils/show';
+import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
+import useActiveSafetyList from 'hooks/data-hooks/useSafety';
+import useActiveTypes from 'hooks/data-hooks/useType';
+import useActiveLocations from 'hooks/data-hooks/useLocation';
+import useActiveStatuses from 'hooks/data-hooks/useStatus';
 
 // ============================|| Add Type ||============================ //
-const entities = ['location', 'asset', 'inventory'];
+
 const validationSchema = Yup.object().shape({
   parentId: Yup.string().notRequired(),
   name: Yup.string().required('Name is required'),
@@ -34,29 +41,40 @@ const validationSchema = Yup.object().shape({
   locAddress: Yup.string().required('Address is required')
 });
 
-const defaultValues = { name: '', code: '', status: 'active', locMeterId: '', safetyTypeId: '', locGlAccount: '', typeId: '' };
+const defaultValues = {
+  name: '',
+  code: '',
+  status: 'active',
+  locMeterId: '',
+  safetyTypeId: '',
+  locGlAccount: '',
+  typeId: '',
+  locStatusVal: '',
+  parentId: ''
+};
 
 const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
+  const { data: meters, isPending: isMeterLoading } = useActiveMeters();
+  const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
+  const { data: types, isPending: isTypesLoading } = useActiveTypes();
+  const { data: locations, isPending: isLocationsLoading } = useActiveLocations();
+  const { data: statuses, isPending: isStatusesLoading } = useActiveStatuses();
+
+  const getLocationEntityObjects = (list) => {
+    if (!list) return list;
+    return list.filter((item) => item.entity === 'location');
+  };
+  const locationTypes = getLocationEntityObjects(types);
+  const locationStatuses = getLocationEntityObjects(statuses);
   const {
     control,
     handleSubmit,
-    watch,
     setValue,
     formState: { errors }
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
   });
-
-  const nameValue = watch('name');
-
-  React.useEffect(() => {
-    if (nameValue) {
-      setValue('code', nameValue);
-    } else {
-      setValue('code', '');
-    }
-  }, [nameValue, setValue]);
 
   React.useEffect(() => {
     if (editObject) {
@@ -70,35 +88,45 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       {children}
-      <Stack p={2} alignItems={'center'} justifyContent={'center'} height={'calc(100vh - 82px)'}>
+      <Stack p={2} alignItems={'center'} justifyContent={'center'} height={'100%'} sx={{ zIndex: 10 }}>
         <Card sx={{ width: '100%', maxWidth: 'md' }}>
           <CardContent>
             <Grid container spacing={2}>
               <Grid size={12}>
-                <FormControl fullWidth error={Boolean(errors.parentId)}>
-                  <InputLabel id="entity-select-label">Parent</InputLabel>
-                  <Controller
-                    name="parentId"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        labelId="parentId-select-label"
-                        id="parentId-select"
-                        {...field}
-                        variant="outlined"
-                        color="secondary"
-                        label="Parent"
-                      >
-                        {entities.map((item) => (
-                          <MenuItem key={item} value={item}>
-                            {item}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                  <FormHelperText>{errors.parentId ? errors.parentId.message : ''}</FormHelperText>
-                </FormControl>
+                <Show>
+                  <Show.When isTrue={isLocationsLoading}>
+                    <FormFieldSkeleton />
+                  </Show.When>
+                  <Show.Else>
+                    <FormControl fullWidth error={Boolean(errors.parentId)}>
+                      <InputLabel id="entity-select-label">Parent</InputLabel>
+                      <Controller
+                        name="parentId"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            labelId="parentId-select-label"
+                            id="parentId-select"
+                            {...field}
+                            variant="outlined"
+                            color="secondary"
+                            label="Parent"
+                          >
+                            <MenuItem value={''} sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
+                              No Parent
+                            </MenuItem>
+                            {locations.map((item) => (
+                              <MenuItem key={item._id} value={item._id}>
+                                {item.name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        )}
+                      />
+                      <FormHelperText>{errors.parentId ? errors.parentId.message : ''}</FormHelperText>
+                    </FormControl>
+                  </Show.Else>
+                </Show>
               </Grid>
               <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.name)}>
@@ -158,98 +186,136 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                 </FormControl>
               </Grid>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.locMeterId)}>
-                  <InputLabel id="entity-select-label">Meter</InputLabel>
-                  <Controller
-                    name="locMeterId"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        labelId="locMeterId-select-label"
-                        id="locMeterId-select"
-                        {...field}
-                        variant="outlined"
-                        color="secondary"
-                        label="Meter"
-                      >
-                        {entities.map((item) => (
-                          <MenuItem key={item} value={item}>
-                            {item}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                  <FormHelperText>{errors.locMeterId ? errors.locMeterId.message : ''}</FormHelperText>
-                </FormControl>
+                <Show>
+                  <Show.When isTrue={isMeterLoading}>
+                    <FormFieldSkeleton />
+                  </Show.When>
+                  <Show.Else>
+                    <FormControl fullWidth error={Boolean(errors.locMeterId)}>
+                      <InputLabel id="entity-select-label">Meter</InputLabel>
+                      <Controller
+                        name="locMeterId"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            labelId="locMeterId-select-label"
+                            id="locMeterId-select"
+                            {...field}
+                            variant="outlined"
+                            color="secondary"
+                            label="Meter"
+                          >
+                            {meters.map((item) => (
+                              <MenuItem key={item._id} value={item._id}>
+                                {item.name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        )}
+                      />
+                      <FormHelperText>{errors.locMeterId ? errors.locMeterId.message : ''}</FormHelperText>
+                    </FormControl>
+                  </Show.Else>
+                </Show>
               </Grid>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.safetyTypeId)}>
-                  <InputLabel id="entity-select-label">Safety</InputLabel>
-                  <Controller
-                    name="safetyTypeId"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        labelId="safetyTypeId-select-label"
-                        id="safetyTypeId-select"
-                        {...field}
-                        variant="outlined"
-                        color="secondary"
-                        label="Safety"
-                      >
-                        {entities.map((item) => (
-                          <MenuItem key={item} value={item}>
-                            {item}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                  <FormHelperText>{errors.safetyTypeId ? errors.safetyTypeId.message : ''}</FormHelperText>
-                </FormControl>
+                <Show>
+                  <Show.When isTrue={isSafetyListLoading}>
+                    <FormFieldSkeleton />
+                  </Show.When>
+                  <Show.Else>
+                    <FormControl fullWidth error={Boolean(errors.safetyTypeId)}>
+                      <InputLabel id="entity-select-label">Safety</InputLabel>
+                      <Controller
+                        name="safetyTypeId"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            labelId="safetyTypeId-select-label"
+                            id="safetyTypeId-select"
+                            {...field}
+                            variant="outlined"
+                            color="secondary"
+                            label="Safety"
+                          >
+                            {safetyList.map((item) => (
+                              <MenuItem key={item._id} value={item._id}>
+                                {item.name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        )}
+                      />
+                      <FormHelperText>{errors.safetyTypeId ? errors.safetyTypeId.message : ''}</FormHelperText>
+                    </FormControl>
+                  </Show.Else>
+                </Show>
               </Grid>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.typeId)}>
-                  <InputLabel id="entity-select-label">Type</InputLabel>
-                  <Controller
-                    name="typeId"
-                    control={control}
-                    render={({ field }) => (
-                      <Select labelId="typeId-select-label" id="typeId-select" {...field} variant="outlined" color="secondary" label="Type">
-                        {entities.map((item) => (
-                          <MenuItem key={item} value={item}>
-                            {item}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                  <FormHelperText>{errors.typeId ? errors.typeId.message : ''}</FormHelperText>
-                </FormControl>
+                <Show>
+                  <Show.When isTrue={isTypesLoading}>
+                    <FormFieldSkeleton />
+                  </Show.When>
+                  <Show.Else>
+                    <FormControl fullWidth error={Boolean(errors.typeId)}>
+                      <InputLabel id="entity-select-label">Type</InputLabel>
+                      <Controller
+                        name="typeId"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            labelId="typeId-select-label"
+                            id="typeId-select"
+                            {...field}
+                            variant="outlined"
+                            color="secondary"
+                            label="Type"
+                          >
+                            {locationTypes.map((item) => (
+                              <MenuItem key={item._id} value={item._id}>
+                                {item.name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        )}
+                      />
+                      <FormHelperText>{errors.typeId ? errors.typeId.message : ''}</FormHelperText>
+                    </FormControl>
+                  </Show.Else>
+                </Show>
               </Grid>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.locStatusVal)}>
-                  <InputLabel id="locStatusVal-select-label">Status</InputLabel>
-                  <Controller
-                    name="locStatusVal"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        labelId="locStatusVal-select-label"
-                        id="locStatusVal-select"
-                        {...field}
-                        variant="outlined"
-                        color="secondary"
-                        label="Status"
-                      >
-                        <MenuItem value="active">Active</MenuItem>
-                        <MenuItem value="inActive">Inactive</MenuItem>
-                      </Select>
-                    )}
-                  />
-                  <FormHelperText>{errors.locStatusVal ? errors.locStatusVal.message : ''}</FormHelperText>
-                </FormControl>
+                <Show>
+                  <Show.When isTrue={isStatusesLoading}>
+                    <FormFieldSkeleton />
+                  </Show.When>
+                  <Show.Else>
+                    <FormControl fullWidth error={Boolean(errors.locStatusVal)}>
+                      <InputLabel id="locStatusVal-select-label">Status</InputLabel>
+                      <Controller
+                        name="locStatusVal"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            labelId="locStatusVal-select-label"
+                            id="locStatusVal-select"
+                            {...field}
+                            variant="outlined"
+                            color="secondary"
+                            label="Status"
+                          >
+                            {locationStatuses.map((item) => (
+                              <MenuItem key={item._id} value={item.name}>
+                                {item.name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        )}
+                      />
+                      <FormHelperText>{errors.locStatusVal ? errors.locStatusVal.message : ''}</FormHelperText>
+                    </FormControl>
+                  </Show.Else>
+                </Show>
               </Grid>
               <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.status)}>
