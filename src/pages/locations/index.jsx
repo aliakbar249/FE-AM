@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -11,31 +12,41 @@ import Divider from '@mui/material/Divider';
 // @project
 import { Heading } from 'components/heading';
 import Filters from './filters';
+import LocationProvider from './context';
+import { location_add } from 'layouts/navigation';
+import Table from './table';
 
 // @icon
 import { IconPlus } from '@tabler/icons-react';
-import Table from './table';
 
 const Locations = () => {
+  const navigate = useNavigate();
+
+  const openCreateForm = () => {
+    navigate(`/minimal${location_add.parent.path + location_add.path}`);
+  };
+
   return (
-    <div>
-      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-        <Heading>Locations</Heading>
-        <Button variant="contained" startIcon={<IconPlus />}>
-          Location
-        </Button>
-      </Stack>
-      <Stack mt={2}>
-        <Card>
-          <CardHeader subheader="Filters" />
-          <CardContent>
-            <Filters />
-          </CardContent>
-          <Divider />
-          <Table />
-        </Card>
-      </Stack>
-    </div>
+    <LocationProvider>
+      <div>
+        <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+          <Heading>Locations</Heading>
+          <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
+            Location
+          </Button>
+        </Stack>
+        <Stack mt={2}>
+          <Card>
+            <CardHeader subheader="Filters" />
+            <CardContent>
+              <Filters />
+            </CardContent>
+            <Divider />
+            <Table />
+          </Card>
+        </Stack>
+      </div>
+    </LocationProvider>
   );
 };
 

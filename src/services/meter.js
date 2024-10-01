@@ -7,6 +7,9 @@ export const addMeter = async (body) => {
 export const getMeters = async () => {
   return (await axiosInstance.get('/meter-configuration')).data;
 };
+export const getActiveMeters = async () => {
+  return (await axiosInstance.get('/meter-configuration/active/all')).data;
+};
 
 export const getMeter = async (id) => {
   return (await axiosInstance.get(`/meter-configuration/${id}`)).data;

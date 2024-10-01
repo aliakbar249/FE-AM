@@ -41,6 +41,13 @@ export const location = {
   icon: IconLocation
 };
 
+export const location_add = {
+  parent: location,
+  id: 'location_add',
+  path: '/add',
+  label: 'add location'
+};
+
 export const types = {
   id: 'types',
   path: '/types',

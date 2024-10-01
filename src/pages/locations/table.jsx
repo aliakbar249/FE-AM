@@ -1,129 +1,140 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 
 // @mui
-import Avatar from '@mui/material/Avatar';
-import AvatarGroup from '@mui/material/AvatarGroup';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import { List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 
 // @project
 import useTable from 'hooks/useTable';
+import { useLocation } from './context';
+import Modal from 'components/mui/modal';
+import SimpleDataTable from 'components/simple-table';
 
-const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+// @icons
+// @icons
+import { IconPencil } from '@tabler/icons-react';
+import { IconCornerDownRightDouble } from '@tabler/icons-react';
 
-const generateRandomCustomers = () => {
-  const customers = [];
-  const customerCount = getRandomInt(1, 5); // Random number of customers (1-5)
-  for (let i = 0; i < customerCount; i++) {
-    customers.push(`Customer ${String.fromCharCode(65 + i)}`); // Customer A, B, C, etc.
-  }
-  return customers;
-};
-
-const generateRandomVendors = () => {
-  const vendors = [];
-  const vendorCount = getRandomInt(1, 5); // Random number of vendors (1-5)
-  for (let i = 0; i < vendorCount; i++) {
-    vendors.push(`Vendor ${String.fromCharCode(65 + i)}`); // Vendor A, B, C, etc.
-  }
-  return vendors;
-};
-
-const generateRecords = (numRecords) => {
-  const records = [];
-  for (let i = 0; i < numRecords; i++) {
-    const subRows = [];
-    const subRowCount = getRandomInt(1, 10); // Random number of subRows (1-10)
-
-    for (let j = 0; j < subRowCount; j++) {
-      subRows.push({
-        name: `COLABS SubRow ${j + 1}`,
-        location: `Location SubRow ${j + 1}`,
-        workers: getRandomInt(1, 20), // Random number of workers (1-20)
-        teamName: `Team SubRow ${j + 1}`,
-        customers: generateRandomCustomers(),
-        vendors: generateRandomVendors(),
-        dateCreated: new Date().toLocaleString()
-      });
-    }
-
-    records.push({
-      name: `COLABS ${i + 1}`,
-      location: `Location ${i + 1}`,
-      workers: getRandomInt(1, 20), // Random number of workers (1-20)
-      teamName: `Team ${i + 1}`,
-      customers: generateRandomCustomers(),
-      vendors: generateRandomVendors(),
-      dateCreated: new Date().toLocaleString(),
-      subRows: subRows // Add the single level of subRows here
-    });
-  }
-  return records;
-};
-
-const data = generateRecords(40);
-console.log(data);
+const defaultSafetyModalProps = { visible: false, row: null, safetyPrecautions: [] };
+const defaultMeterModalProps = { visible: false, row: null, meterConfig: {} };
 
 const Table = () => {
+  const [safetyModalProps, setSafetyModalProps] = useState(defaultSafetyModalProps);
+  const [meterModalProps, setMeterModalProps] = useState(defaultMeterModalProps);
+
+  const handleSafetyModalOpen = (row) => {
+    const parsedPrecautions = JSON.parse(row.safetyConfig.precaution);
+    setSafetyModalProps({ visible: true, row, safetyPrecautions: parsedPrecautions });
+  };
+  const handleSafetyModalClose = () => {
+    setSafetyModalProps(defaultSafetyModalProps);
+  };
+
+  const handleMeterModalOpen = (row) => {
+    setMeterModalProps({ visible: true, row, meterConfig: row.meterConfig });
+  };
+  const handleMeterModalClose = () => {
+    setMeterModalProps(defaultMeterModalProps);
+  };
+
+  const { filteredData, isPending } = useLocation();
+
   const columns = useMemo(() => {
     return [
+      {
+        accessorKey: 'code',
+        header: 'Code',
+        size: 100
+      },
       {
         accessorKey: 'name',
         header: 'Name',
         size: 140
       },
       {
-        accessorKey: 'location',
-        header: 'Location',
-        size: 150
-      },
-      {
-        accessorKey: 'workers',
-        header: 'Workers',
+        accessorKey: 'typeConfig.name',
+        header: 'Type',
         size: 100
       },
       {
-        accessorKey: 'teamName',
-        header: 'Team',
-        size: 150
+        accessorKey: 'locAddress',
+        header: 'Address',
+        size: 200
+      },
+      {
+        accessorKey: 'locStatusVal',
+        header: 'Status',
+        size: 120
       },
       {
         accessorFn: (row) => (
-          <AvatarGroup>
-            {row.customers.map((customer) => (
-              <Avatar key={customer} />
-            ))}
-          </AvatarGroup>
+          <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
+            {row.meterConfig.name}
+          </Button>
         ),
-        header: 'Customers',
-        size: 150
+        header: 'Meter',
+        size: 120
       },
       {
         accessorFn: (row) => (
-          <AvatarGroup>
-            {row.vendors.map((vendor) => (
-              <Avatar key={vendor} />
-            ))}
-          </AvatarGroup>
+          <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
+            {row['safetyConfig'].name}
+          </Button>
         ),
-        header: 'Vendors',
-        size: 150
-      },
-      {
-        accessorKey: 'dateCreated',
-        header: 'Date Created',
-        size: 140
+        header: 'Safety',
+        size: 200
       }
     ];
   }, []);
 
   const table = useTable({
-    data,
+    data: filteredData,
     columns,
-    enableRowSelection: true,
+    enableExpandAll: false,
     enableExpanding: true,
-    getSubRows: (originalRow) => originalRow.subRows
+    state: { showSkeletons: isPending },
+    initialState: { density: 'compact', showGlobalFilter: true },
+    getSubRows: (originalRow) => originalRow.children,
+    enableRowActions: true,
+    renderRowActions: () => {
+      return (
+        <Box>
+          <IconButton disabled>
+            <IconPencil />
+          </IconButton>
+        </Box>
+      );
+    }
   });
-  return <MaterialReactTable table={table} />;
+  const meterColumns = [
+    { accessorKey: 'name', header: 'Name' },
+    { accessorKey: 'code', header: 'Code' },
+    { accessorKey: 'readingType', header: 'Reading Type' },
+    { accessorKey: 'meterType', header: 'Meter Type' }
+  ];
+  return (
+    <>
+      <MaterialReactTable table={table} />
+      <Modal open={safetyModalProps.visible} heading={'Precautions'} onClose={handleSafetyModalClose} unmountOnExit>
+        <List>
+          {safetyModalProps.safetyPrecautions.map((item) => (
+            <ListItem key={item}>
+              <ListItemIcon>
+                <IconCornerDownRightDouble />
+              </ListItemIcon>
+              <ListItemText>{item}</ListItemText>
+            </ListItem>
+          ))}
+        </List>
+      </Modal>
+      <Modal open={meterModalProps.visible} heading={'Meter Detail'} onClose={handleMeterModalClose} unmountOnExit>
+        <SimpleDataTable data={[meterModalProps.meterConfig]} columns={meterColumns} showPagination={false} showSearch={false} />
+      </Modal>
+    </>
+  );
 };
 
 export default Table;

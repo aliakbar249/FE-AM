@@ -7,6 +7,9 @@ export const addType = async (body) => {
 export const getTypes = async () => {
   return (await axiosInstance.get('/type-configuration')).data;
 };
+export const getActiveTypes = async () => {
+  return (await axiosInstance.get('/type-configuration/active/all')).data;
+};
 
 export const getType = async (id) => {
   return (await axiosInstance.get(`/type-configuration/${id}`)).data;
