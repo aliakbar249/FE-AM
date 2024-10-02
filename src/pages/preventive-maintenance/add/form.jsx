@@ -23,7 +23,6 @@ import ListSubheader from '@mui/material/ListSubheader';
 
 // @project
 import LoadButton from 'components/load-button';
-import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import Show from 'components/utils/show';
 import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
@@ -94,7 +93,6 @@ const defaultValues = {
 };
 
 const Form = ({ onSubmit, isPending, editObject, children }) => {
-  const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: locations, isPending: isLocationsLoading } = useActiveLocations();
   const { data: assets, isPending: isAssetsPending } = useActiveAssets();
   const { data: users, isPending: isUsersLoading } = useActiveUsers();
@@ -310,41 +308,6 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                       />
                       {errors.asset_downtime && <FormHelperText>{errors.asset_downtime.message}</FormHelperText>}
                     </FormControl>
-                  </Grid>
-                  <Grid size={6}>
-                    <Show>
-                      <Show.When isTrue={isSafetyListLoading}>
-                        <FormFieldSkeleton />
-                      </Show.When>
-                      <Show.Else>
-                        <FormControl fullWidth error={Boolean(errors.safety_precaution)} required>
-                          <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
-                          <Controller
-                            name="safety_precaution"
-                            control={control}
-                            rules={{ required: true }}
-                            render={({ field }) => (
-                              <Select
-                                required
-                                labelId="safety_precaution-select-label"
-                                id="safety_precaution-select"
-                                {...field}
-                                variant="outlined"
-                                color="secondary"
-                                label="Safety Precautions"
-                              >
-                                {safetyList.map((item) => (
-                                  <MenuItem key={item._id} value={item._id}>
-                                    {item.name}
-                                  </MenuItem>
-                                ))}
-                              </Select>
-                            )}
-                          />
-                          <FormHelperText>{errors.safety_precaution ? errors.safety_precaution.message : ''}</FormHelperText>
-                        </FormControl>
-                      </Show.Else>
-                    </Show>
                   </Grid>
                 </>
               )}

@@ -214,11 +214,19 @@ export const work_add = {
   path: '/add',
   label: 'add work order'
 };
+
 export const preventiveMaintenance = {
   id: 'preventiveMaintenance',
   path: '/preventive-maintenance',
   label: 'Preventive Maintenance',
   icon: IconBuildings
+};
+
+export const preventiveMaintenance_add = {
+  parent: preventiveMaintenance,
+  id: 'preventiveMaintenance_add',
+  path: '/add',
+  label: 'add preventive maintenance'
 };
 
 export const tenants = {
