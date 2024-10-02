@@ -23,7 +23,10 @@ const Table = () => {
     };
     return [
       {
-        accessorKey: 'entity',
+        accessorFn: (row) => {
+          const entity = row.entity;
+          return entity.charAt(0).toUpperCase() + entity.slice(1);
+        },
         header: 'Entity',
         size: 140,
         grow: true

@@ -109,13 +109,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     <FormFieldSkeleton />
                   </Show.When>
                   <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.storeId)}>
+                    <FormControl fullWidth error={Boolean(errors.storeId)} required>
                       <InputLabel id="store-select-label">Store</InputLabel>
                       <Controller
                         name="storeId"
                         control={control}
                         render={({ field }) => (
                           <Select
+                            required
                             labelId="store-select-label"
                             id="store-select"
                             {...field}
@@ -137,13 +138,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                 </Show>
               </Grid>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.status)}>
+                <FormControl fullWidth error={Boolean(errors.status)} required>
                   <InputLabel id="status-select-label">Status</InputLabel>
                   <Controller
                     name="status"
                     control={control}
                     render={({ field }) => (
                       <Select
+                        required
                         labelId="status-select-label"
                         id="status-select"
                         {...field}
@@ -168,13 +170,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                           <FormFieldSkeleton />
                         </Show.When>
                         <Show.Else>
-                          <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)}>
+                          <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)} required>
                             <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                             <Controller
                               name={`items.${index}.itemId`}
                               control={control}
                               render={({ field }) => (
                                 <Select
+                                  required
                                   labelId={`item-select-label-${index}`}
                                   id={`item-select-${index}`}
                                   {...field}

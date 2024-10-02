@@ -69,10 +69,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
           <CardContent>
             <Grid container spacing={2}>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.entity)}>
+                <FormControl fullWidth error={Boolean(errors.entity)} required>
                   <InputLabel id="entity-select-label">Entity</InputLabel>
                   <Controller
                     name="entity"
+                    required
                     control={control}
                     render={({ field }) => (
                       <Select
@@ -101,6 +102,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        required
+                        error={Boolean(errors.name)}
                         id="standard-name-type"
                         type="text"
                         {...field}

@@ -56,31 +56,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
           <CardContent>
             <Grid container spacing={2}>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.name)}>
-                  <Controller
-                    name="name"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-name-type"
-                        type="text"
-                        {...field}
-                        label="Name"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.name ? errors.name.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.code)}>
                   <Controller
                     name="code"
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        error={Boolean(errors.code)}
+                        required
                         id="standard-code-type"
                         type="text"
                         {...field}
@@ -88,6 +71,33 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                         variant="outlined"
                         color="secondary"
                         helperText={errors.code ? errors.code.message : ''}
+                        onChange={(e) => {
+                          // Remove spaces and convert to uppercase
+                          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+                          field.onChange(upperCasedValue);
+                        }}
+                        value={field.value ? field.value.toUpperCase() : ''}
+                      />
+                    )}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={6}>
+                <FormControl fullWidth error={Boolean(errors.name)} required>
+                  <Controller
+                    name="name"
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        required
+                        error={Boolean(errors.name)}
+                        id="standard-name-type"
+                        type="text"
+                        {...field}
+                        label="Name"
+                        variant="outlined"
+                        color="secondary"
+                        helperText={errors.name ? errors.name.message : ''}
                       />
                     )}
                   />
