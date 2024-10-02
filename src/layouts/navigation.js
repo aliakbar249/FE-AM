@@ -260,10 +260,10 @@ export const properties = {
   children: [tenants, unit, invoices]
 };
 
-export const integerations = {
-  id: 'integerations',
-  path: '/integerations',
-  label: 'Integerations',
+export const integrations = {
+  id: 'integrations',
+  path: '/integrations',
+  label: 'Integrations',
   icon: IconTransformPoint,
   isInActive: true
 };
@@ -273,4 +273,4 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, inventory, workOrder, preventiveMaintenance, properties, integerations];
+export const navigation = [dashboard, setup, inventory, workOrder, preventiveMaintenance, properties, integrations];

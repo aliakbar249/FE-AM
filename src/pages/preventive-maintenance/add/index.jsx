@@ -51,7 +51,7 @@ const AddStore = () => {
       return await addWorkOrder(body);
     },
     onSuccess: () => {
-      toast.success(`Work Order ${id ? 'edited' : 'created'} successfully`);
+      toast.success(`Preventive Maintenance ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
   });
@@ -71,7 +71,7 @@ const AddStore = () => {
   if (isLoading) {
     return (
       <div>
-        <MinimalHeader heading={'Edit Work Order'} onClose={handleBack} />
+        <MinimalHeader heading={'Edit Preventive Maintenance'} onClose={handleBack} />
         <Stack justifyContent={'center'} alignItems={'center'} height={'calc(100vh - 82px)'}>
           <Card sx={{ width: '100%', maxWidth: 'md' }}>
             <CardContent>
@@ -101,7 +101,7 @@ const AddStore = () => {
 
   return (
     <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject}>
-      <MinimalHeader heading={id ? 'Edit Work Order' : 'Create Work Order'} onClose={handleBack} />
+      <MinimalHeader heading={id ? 'Edit Preventive Maintenance' : 'Create Preventive Maintenance'} onClose={handleBack} />
     </Form>
   );
 };
