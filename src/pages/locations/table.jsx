@@ -14,7 +14,6 @@ import Modal from 'components/mui/modal';
 import SimpleDataTable from 'components/simple-table';
 
 // @icons
-// @icons
 import { IconPencil } from '@tabler/icons-react';
 import { IconCornerDownRightDouble } from '@tabler/icons-react';
 
@@ -70,11 +69,15 @@ const Table = () => {
         size: 120
       },
       {
-        accessorFn: (row) => (
-          <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
-            {row.meterConfig.name}
-          </Button>
-        ),
+        accessorFn: (row) => {
+          return row?.meterConfig?.name ? (
+            <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
+              {row?.meterConfig?.name}
+            </Button>
+          ) : (
+            'N/A'
+          );
+        },
         header: 'Meter',
         size: 120
       },

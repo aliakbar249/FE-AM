@@ -1,126 +1,141 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 
 // @mui
-import Stack from '@mui/material/Stack';
-import Avatar from '@mui/material/Avatar';
+import { Avatar, AvatarGroup, Button, List, ListItem, ListItemIcon, ListItemText, Tooltip } from '@mui/material';
 
 // @project
 import useTable from 'hooks/useTable';
 import Chip from 'components/mui/chip';
+import SimpleDataTable from 'components/simple-table';
+import Modal from 'components/mui/modal';
+import { useWorkOrder } from './context';
 
-const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+// @icons
+import { IconCornerDownRightDouble } from '@tabler/icons-react';
 
-const generateRandomID = () => getRandomInt(1000000, 9999999); // Random ID
-
-const generateRecords = (numRecords) => {
-  const records = [];
-  const itemNames = [
-    'Machined Metal Parts',
-    'Plastic Components',
-    'Rubber Seals',
-    'Electrical Connectors',
-    'Welded Assemblies',
-    'Hydraulic Cylinders',
-    'Fasteners',
-    'Bearing Housings',
-    'Sheet Metal Fabrications',
-    'Cast Iron Parts'
-  ];
-  const descriptions = [
-    'In excellent condition.',
-    'Minor wear and tear.',
-    'Fully functional and ready to use.',
-    'Requires calibration.',
-    'In the used machine tool...',
-    'Ideal for custom applications.',
-    'High-quality material.',
-    'A few scratches on the surface.',
-    'Good for replacement.',
-    'New stock available.'
-  ];
-  const categories = ['Plastics Processing', 'Metal Fabrication', 'Assembly Parts', 'Machinery Components', 'Industrial Supplies'];
-  const priorities = ['Low', 'Medium', 'High'];
-
-  for (let i = 0; i < numRecords; i++) {
-    records.push({
-      name: itemNames[getRandomInt(0, itemNames.length - 1)],
-      id: generateRandomID(),
-      create_date: new Date(Date.now() - getRandomInt(0, 1000 * 60 * 60 * 24 * 30)).toLocaleDateString(), // Random date within the last 30 days
-      team: `Team ${String.fromCharCode(65 + getRandomInt(0, 3))}`, // Randomly Team A, B, C, or D
-      location: `Warehouse ${getRandomInt(1, 5)}`, // Random warehouse number
-      description: descriptions[getRandomInt(0, descriptions.length - 1)],
-      category: categories[getRandomInt(0, categories.length - 1)],
-      priority: priorities[getRandomInt(0, priorities.length - 1)]
-    });
-  }
-  return records;
-};
-
-const data = generateRecords(40);
+const tasksModalDefaultProps = { visible: false, row: null };
+const itemsModalDefaultProps = { visible: false, row: null };
 
 const Table = () => {
+  const { filterdData, isPending } = useWorkOrder();
+  const [tasksModalProps, setTasksModalProps] = useState(tasksModalDefaultProps);
+  const [itemsModalProps, setItemsModalProps] = useState(itemsModalDefaultProps);
+
+  const openTasksModal = (row) => {
+    setTasksModalProps({ visible: true, row });
+  };
+  const closeTasksModal = () => {
+    setTasksModalProps(tasksModalDefaultProps);
+  };
+
+  const openItemsModal = (row) => {
+    setItemsModalProps({ visible: true, row });
+  };
+  const closeItemsModal = () => {
+    setItemsModalProps(tasksModalDefaultProps);
+  };
+
   const columns = useMemo(() => {
     const statusEnum = {
-      High: <Chip label="High" color="error" skin="light" />,
-      Medium: <Chip label="Medium" color="warning" skin="light" />,
-      Low: <Chip label="Low" color="info" skin="light" />
+      onHold: <Chip color="secondary" skin="light" label="onHold" sx={{ py: 1, px: 2 }} />,
+      inProgress: <Chip color="infor" skin="light" label="inProgress" sx={{ py: 1, px: 2 }} />,
+      pending: <Chip color="warning" skin="light" label="pending" sx={{ py: 1, px: 2 }} />,
+      completed: <Chip color="success" skin="light" label="completed" sx={{ py: 1, px: 2 }} />
     };
     return [
       {
-        accessorFn: (row) => (
-          <Stack direction={'row'} alignItems={'center'} gap={1}>
-            <Avatar sx={{ borderRadius: 1 }} />
-            {row.name}
-          </Stack>
-        ),
-        header: 'Name',
-        size: 180
+        accessorKey: 'workorder_no',
+        header: 'WO #',
+        size: 60
       },
       {
-        accessorKey: 'id',
-        header: 'ID',
-        size: 90
-      },
-      {
-        accessorKey: 'create_date',
-        header: 'Create Date',
-        size: 150
-      },
-      {
-        accessorKey: 'team',
-        header: 'Team',
+        accessorKey: 'title',
+        header: 'Work Order Title',
         size: 150
       },
       {
         accessorKey: 'location',
-        header: 'Location',
-        size: 150
+        header: 'Location / Assets',
+        size: 190
       },
       {
-        accessorKey: 'description',
-        header: 'Work Description',
+        accessorFn: (row) => row.asset_downtime + ' hour(s)',
+        header: 'Down Time',
+        size: 100
+      },
+      {
+        accessorFn: (row) => (
+          <AvatarGroup max={3}>
+            {row.assignee.map((item) => (
+              <Tooltip key={item._id} title={item.user_name}>
+                <Avatar sizes={20} alt={item.user_name} src="/static/images/avatar/1.jpg" />
+              </Tooltip>
+            ))}
+          </AvatarGroup>
+        ),
+        header: 'Assignee(s)',
         size: 200
       },
       {
-        accessorKey: 'category',
-        header: 'Category',
-        size: 200
+        accessorFn: (row) => (
+          <Button variant="outlined" size="small" onClick={() => openItemsModal(row)}>
+            Item(s)
+          </Button>
+        ),
+        header: 'Associated Item(s)',
+        size: 100
       },
       {
-        accessorFn: (row) => statusEnum[row.priority],
+        accessorFn: (row) => (
+          <Button variant="outlined" size="small" onClick={() => openTasksModal(row)}>
+            Task(s)
+          </Button>
+        ),
+        header: 'Associated Task(s)',
+        size: 100
+      },
+      {
+        accessorFn: (row) => statusEnum[row.status],
         header: 'Status',
-        size: 150
+        size: 100
       }
     ];
   }, []);
 
   const table = useTable({
-    data,
+    data: filterdData,
     columns,
-    enableRowSelection: true
+    enableRowSelection: true,
+    state: { showSkeletons: isPending }
   });
-  return <MaterialReactTable table={table} />;
+  return (
+    <>
+      <MaterialReactTable table={table} />
+      <Modal open={tasksModalProps.visible} heading={'Associated Tasks'} onClose={closeTasksModal}>
+        <List>
+          {tasksModalProps?.row?.task_detail?.map((task) => (
+            <ListItem key={task._id}>
+              <ListItemIcon>
+                <IconCornerDownRightDouble />
+              </ListItemIcon>
+              <ListItemText>{task.task}</ListItemText>
+            </ListItem>
+          ))}
+        </List>
+      </Modal>
+      <Modal open={itemsModalProps.visible} heading={'Associated Items'} onClose={closeItemsModal}>
+        <SimpleDataTable
+          data={itemsModalProps?.row?.items}
+          columns={[
+            { accessorKey: 'item_name', header: 'Name' },
+            { accessorKey: 'request_qty', header: 'Requested Quantity' },
+            { accessKey: 'issueQty', header: 'Issued Quantity' }
+          ]}
+        />
+      </Modal>
+    </>
+  );
 };
 
 export default Table;

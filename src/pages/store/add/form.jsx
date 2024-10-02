@@ -23,8 +23,8 @@ import LoadButton from 'components/load-button';
 const validationSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
   code: Yup.string().required('Code is required'),
-  address: Yup.string().required('Address is required'),
-  glAccount: Yup.string().required('GL Account is required'),
+  address: Yup.string(),
+  glAccount: Yup.string(),
   status: Yup.string().oneOf(['active', 'inActive']).required('Status is required')
 });
 
@@ -59,31 +59,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
           <CardContent>
             <Grid container spacing={2}>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.name)}>
-                  <Controller
-                    name="name"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-name-type"
-                        type="text"
-                        {...field}
-                        label="Name"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.name ? errors.name.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.code)}>
                   <Controller
                     name="code"
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        error={Boolean(errors.code)}
+                        required
                         id="standard-code-type"
                         type="text"
                         {...field}
@@ -91,6 +74,33 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                         variant="outlined"
                         color="secondary"
                         helperText={errors.code ? errors.code.message : ''}
+                        onChange={(e) => {
+                          // Remove spaces and convert to uppercase
+                          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+                          field.onChange(upperCasedValue);
+                        }}
+                        value={field.value ? field.value.toUpperCase() : ''}
+                      />
+                    )}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={6}>
+                <FormControl fullWidth error={Boolean(errors.name)}>
+                  <Controller
+                    name="name"
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        required
+                        id="standard-name-type"
+                        error={Boolean(errors.name)}
+                        type="text"
+                        {...field}
+                        label="Name"
+                        variant="outlined"
+                        color="secondary"
+                        helperText={errors.name ? errors.name.message : ''}
                       />
                     )}
                   />

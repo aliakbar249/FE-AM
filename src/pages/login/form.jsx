@@ -43,7 +43,7 @@ const validationSchema = Yup.object().shape({
   password: Yup.string().max(255).required('Password is required')
 });
 
-const defaultValues = { username: 'admin_main', password: 'Demo@1234' };
+const defaultValues = { username: '', password: '' };
 
 const AuthLogin = ({ ...others }) => {
   const { login, isPending } = useAuth();

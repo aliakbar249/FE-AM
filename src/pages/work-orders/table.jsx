@@ -38,10 +38,10 @@ const Table = () => {
 
   const columns = useMemo(() => {
     const statusEnum = {
-      onHold: <Chip color="secondary" skin="light" label="onHold" sx={{ py: 1, px: 2 }} />,
-      inProgress: <Chip color="infor" skin="light" label="inProgress" sx={{ py: 1, px: 2 }} />,
-      pending: <Chip color="warning" skin="light" label="pending" sx={{ py: 1, px: 2 }} />,
-      completed: <Chip color="success" skin="light" label="completed" sx={{ py: 1, px: 2 }} />
+      onHold: <Chip color="secondary" skin="light" label="On Hold" sx={{ py: 1, px: 2 }} />,
+      inProgress: <Chip color="infor" skin="light" label="In Progress" sx={{ py: 1, px: 2 }} />,
+      pending: <Chip color="warning" skin="light" label="Pending" sx={{ py: 1, px: 2 }} />,
+      completed: <Chip color="success" skin="light" label="Completed" sx={{ py: 1, px: 2 }} />
     };
     return [
       {
@@ -52,10 +52,10 @@ const Table = () => {
       {
         accessorKey: 'title',
         header: 'Work Order Title',
-        size: 150
+        size: 220
       },
       {
-        accessorKey: 'location',
+        accessorKey: 'asset_or_location_name',
         header: 'Location / Assets',
         size: 190
       },
@@ -69,7 +69,7 @@ const Table = () => {
           <AvatarGroup max={3}>
             {row.assignee.map((item) => (
               <Tooltip key={item._id} title={item.user_name}>
-                <Avatar sizes={20} alt={item.user_name} src="/static/images/avatar/1.jpg" />
+                <Avatar sizes={'small'} alt={item.user_name} src="/static/images/avatar/1.jpg" />
               </Tooltip>
             ))}
           </AvatarGroup>
@@ -106,7 +106,6 @@ const Table = () => {
   const table = useTable({
     data: filterdData,
     columns,
-    enableRowSelection: true,
     state: { showSkeletons: isPending }
   });
   return (

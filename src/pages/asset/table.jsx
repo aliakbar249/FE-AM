@@ -92,11 +92,15 @@ const Table = () => {
         size: 120
       },
       {
-        accessorFn: (row) => (
-          <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
-            {row['safetyConfig']?.name}
-          </Button>
-        ),
+        accessorFn: (row) => {
+          return row['safetyConfig']?.name ? (
+            <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
+              {row['safetyConfig']?.name}
+            </Button>
+          ) : (
+            'N/A'
+          );
+        },
         header: 'Safety',
         size: 200
       }

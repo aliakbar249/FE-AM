@@ -36,7 +36,7 @@ const Filter = () => {
               onChange={(e) => setEntityFilter(e.target.value)}
             >
               {entities.map((option, index) => (
-                <MenuItem key={index} value={option}>
+                <MenuItem key={index} value={option} sx={{ textTransform: 'capitalize' }}>
                   {option}
                 </MenuItem>
               ))}

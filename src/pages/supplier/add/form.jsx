@@ -67,12 +67,40 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
           <CardContent>
             <Grid container spacing={2}>
               <Grid size={6}>
+                <FormControl fullWidth error={Boolean(errors.code)}>
+                  <Controller
+                    name="code"
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        error={Boolean(errors.code)}
+                        required
+                        id="standard-code-type"
+                        type="text"
+                        {...field}
+                        label="Code"
+                        variant="outlined"
+                        color="secondary"
+                        helperText={errors.code ? errors.code.message : ''}
+                        onChange={(e) => {
+                          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+                          field.onChange(upperCasedValue);
+                        }}
+                        value={field.value ? field.value.toUpperCase() : ''}
+                      />
+                    )}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.name)}>
                   <Controller
                     name="name"
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        required
+                        error={Boolean(errors.name)}
                         id="standard-name-type"
                         type="text"
                         {...field}
@@ -86,32 +114,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                 </FormControl>
               </Grid>
               <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.code)}>
-                  <Controller
-                    name="code"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-code-type"
-                        type="text"
-                        {...field}
-                        label="Code"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.code ? errors.code.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.country)}>
+                <FormControl fullWidth error={Boolean(errors.country)} required>
                   <InputLabel id="entity-select-label">Country</InputLabel>
                   <Controller
                     name="country"
                     control={control}
                     render={({ field }) => (
                       <Select
+                        required
                         labelId="country-select-label"
                         id="country-select"
                         {...field}
@@ -145,7 +155,9 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        required
                         id="standard-city-type"
+                        error={Boolean(errors.city)}
                         type="text"
                         {...field}
                         label="City"
@@ -164,6 +176,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        required
+                        error={Boolean(errors.address)}
                         id="standard-address-type"
                         type="text"
                         {...field}
@@ -184,6 +198,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     render={({ field }) => (
                       <PhoneField
                         {...field}
+                        inputProps={{
+                          name: 'phone',
+                          required: true
+                        }}
                         country={'us'}
                         onChange={(phone) => field.onChange(phone)}
                         inputStyle={{
@@ -197,13 +215,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                 </FormControl>
               </Grid>
               <Grid size={12}>
-                <FormControl fullWidth error={Boolean(errors.status)}>
+                <FormControl fullWidth error={Boolean(errors.status)} required>
                   <InputLabel id="status-select-label">Status</InputLabel>
                   <Controller
                     name="status"
                     control={control}
                     render={({ field }) => (
                       <Select
+                        required
                         labelId="status-select-label"
                         id="status-select"
                         {...field}

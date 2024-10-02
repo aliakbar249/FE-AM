@@ -6,6 +6,7 @@ import React from 'react';
 import App from './App.jsx';
 import './i18n';
 import './index.css';
+import 'react-perfect-scrollbar/dist/css/styles.css';
 
 import { ThemeConfigProvider } from 'context/theme-provider.jsx';
 
