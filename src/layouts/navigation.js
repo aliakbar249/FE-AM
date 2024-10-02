@@ -13,7 +13,12 @@ import {
   IconShieldHalf,
   IconBuildingWarehouse,
   IconTir,
-  IconSitemap
+  IconSitemap,
+  IconBuildingEstate,
+  IconUserExclamation,
+  IconBuildingCommunity,
+  IconInvoice,
+  IconTransformPoint
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -216,9 +221,48 @@ export const preventiveMaintenance = {
   icon: IconBuildings
 };
 
+export const tenants = {
+  id: 'tenants',
+  path: '/tenants',
+  label: 'tenants',
+  icon: IconUserExclamation,
+  isInActive: true
+};
+
+export const unit = {
+  id: 'unit',
+  path: '/unit',
+  label: 'unit',
+  icon: IconBuildingCommunity,
+  isInActive: true
+};
+export const invoices = {
+  id: 'invoices',
+  path: '/invoices',
+  label: 'invoices',
+  icon: IconInvoice,
+  isInActive: true
+};
+
+export const properties = {
+  id: 'properties',
+  path: '/properties',
+  label: 'Properties',
+  icon: IconBuildingEstate,
+  children: [tenants, unit, invoices]
+};
+
+export const integerations = {
+  id: 'integerations',
+  path: '/integerations',
+  label: 'Integerations',
+  icon: IconTransformPoint,
+  isInActive: true
+};
+
 export const login = {
   id: 'login',
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, inventory, workOrder, preventiveMaintenance];
+export const navigation = [dashboard, setup, inventory, workOrder, preventiveMaintenance, properties, integerations];

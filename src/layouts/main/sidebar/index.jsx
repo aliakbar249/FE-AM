@@ -14,11 +14,13 @@ import Drawer from '@mui/material/Drawer';
 // @project
 import { DesktopNavLinksContainer, StyledListItemButton, StyledSidebar } from '../styles';
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from 'config';
+import Chip from 'components/mui/chip';
 
 // @icons
 import { useLayout } from '../context';
 import { navigation } from 'layouts/navigation';
 import Collapsible from './collapsible';
+import Show from 'components/utils/show';
 
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
@@ -41,6 +43,9 @@ const Sidebar = () => {
                 <Icon />
               </ListItemIcon>
               <ListItemText>{item.label}</ListItemText>
+              <Show.When isTrue={item.isInActive}>
+                <Chip skin="light" size="small" label="Beta" color="info" />
+              </Show.When>
             </StyledListItemButton>
           )}
         </NavLink>

@@ -15,6 +15,8 @@ import { StyledListItemButton } from '../styles';
 
 // @icons
 import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
+import Show from 'components/utils/show';
+import Chip from 'components/mui/chip';
 
 const DottedDivider = styled(Divider)({
   borderWidth: '2px',
@@ -51,6 +53,9 @@ const Collapsible = ({ item }) => {
                 <Icon />
               </ListItemIcon>
               <ListItemText>{child.label}</ListItemText>
+              <Show.When isTrue={child.isInActive}>
+                <Chip skin="light" size="small" label="Beta" color="info" />
+              </Show.When>
             </StyledListItemButton>
           )}
         </NavLink>

@@ -1,9 +1,8 @@
-import React, { lazy } from 'react';
+import React from 'react';
 
-import Loadable from './loadable';
-const NoMatch = Loadable(lazy(() => import('pages/404')));
+import ComingSoon from 'pages/special-pages';
 
 export const noMatch = {
   path: '*',
-  element: <NoMatch />
+  element: <ComingSoon />
 };
