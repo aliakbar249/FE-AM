@@ -37,7 +37,7 @@ import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
 // ============================|| Add Type ||============================ //
 
 const validationSchema = Yup.object().shape({
-  parentId: Yup.string().notRequired(),
+  parentId: Yup.string(),
   name: Yup.string().required('Name is required'),
   code: Yup.string().required('Code is required'),
   status: Yup.string().oneOf(['active', 'inActive']).required('Status is required'),
@@ -58,7 +58,8 @@ const defaultValues = {
   locGlAccount: '',
   typeId: '',
   locStatusVal: '',
-  parentId: ''
+  parentId: '',
+  locAddress: ''
 };
 
 const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
@@ -163,6 +164,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        error={Boolean(errors.code)}
                         required
                         id="standard-code-type"
                         type="text"
@@ -189,6 +191,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        error={Boolean(errors.name)}
                         required
                         id="standard-name-type"
                         type="text"
@@ -426,6 +429,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                     control={control}
                     render={({ field }) => (
                       <TextField
+                        error={Boolean(errors.locAddress)}
                         id="standard-locAddress-type"
                         type="text"
                         multiline

@@ -18,6 +18,7 @@ import IconButton from '@mui/material/IconButton';
 import Badge from '@mui/material/Badge';
 import Tooltip from '@mui/material/Tooltip';
 import Card from '@mui/material/Card';
+import ReactPerfectScroll from 'react-perfect-scrollbar';
 
 // project imports
 import Transitions from 'components/utils/transition';
@@ -106,7 +107,9 @@ const NotificationSection = () => {
                             <Divider sx={{ my: 0 }} />
                           </Grid>
                         </Grid>
-                        <NotificationList />
+                        <ReactPerfectScroll>
+                          <NotificationList />
+                        </ReactPerfectScroll>
                       </Box>
                     </Grid>
                   </Grid>
