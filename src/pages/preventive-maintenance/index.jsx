@@ -17,7 +17,7 @@ import { Heading } from 'components/heading';
 // @icon
 import { IconPlus } from '@tabler/icons-react';
 import Table from './table';
-import { work_add } from 'layouts/navigation';
+import { preventiveMaintenance } from 'layouts/navigation';
 import WorkOrderProvider from './context';
 import Show from 'components/utils/show';
 
@@ -25,7 +25,7 @@ const WorkOrders = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${work_add.parent.path + work_add.path}`);
+    navigate(`/minimal${preventiveMaintenance.parent.path + preventiveMaintenance.path}`);
   };
 
   return (
