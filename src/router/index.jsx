@@ -15,7 +15,7 @@ import { workOrder_add, workOrders } from './work-orders';
 import { locations } from './locations';
 import { inventory } from './inventory';
 import { assets, assets_add } from './assets';
-import { preventiveMaintenance } from './preventive-maintenance';
+import { preventiveMaintenance, preventiveMaintenance_add } from './preventive-maintenance';
 import ProtectedRoute from './protected';
 import { type_add } from './types';
 import { status_add } from './status';
@@ -68,7 +68,8 @@ export const router = createBrowserRouter([
               receipt_add,
               location_add,
               assets_add,
-              workOrder_add
+              workOrder_add,
+              preventiveMaintenance_add
             ]
           }
         ]

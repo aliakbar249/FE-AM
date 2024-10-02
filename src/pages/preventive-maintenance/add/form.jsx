@@ -33,10 +33,13 @@ import useActiveUsers from 'hooks/data-hooks/useUsers';
 import { IconTrash, IconPlus } from '@tabler/icons-react';
 import useItems from 'hooks/data-hooks/useItems';
 import ChipInputField from 'components/form-fields/chip-inputfield';
+import moment from 'moment';
 
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
   title: Yup.string().required('Title is required'),
+  recurrring: Yup.string().required('recurrring is required'),
+  calender: Yup.string().required('Date is required'),
   workorder_no: Yup.string().required('Work Order is required'),
   safety_precaution: Yup.string().required('Safety is required'),
   asset_or_location_id: Yup.string().required('Asset or Location is required'),
@@ -89,7 +92,9 @@ const defaultValues = {
     }
   ],
   status: 'active',
-  task_detail: []
+  task_detail: [],
+  calender: moment().format('dddd, MMMM DD'),
+  recurrring: ''
 };
 
 const Form = ({ onSubmit, isPending, editObject, children }) => {
@@ -102,45 +107,45 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
     control,
     handleSubmit,
     formState: { errors },
-    clearErrors,
-    watch,
-    trigger
+    // clearErrors,
+    watch
+    // trigger
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
   });
 
   const [activeStep, setActiveStep] = React.useState(0);
-  const steps = ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)'];
+  const steps = ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)', 'Scheduling'];
 
   const isLastStep = activeStep === steps.length - 1;
 
   const handleNext = async () => {
-    // Define the current step fields
-    const currentStepFields = getCurrentStepFields(activeStep);
-    // Trigger validation for only the current step's fields
-    const isValid = await trigger(currentStepFields);
-    if (isValid) {
-      // Move to the next step if valid
-      setActiveStep((prevActiveStep) => prevActiveStep + 1);
-      clearErrors();
-    }
+    // // Define the current step fields
+    // const currentStepFields = getCurrentStepFields(activeStep);
+    // // Trigger validation for only the current step's fields
+    // const isValid = await trigger(currentStepFields);
+    // if (isValid) {
+    //   // Move to the next step if valid
+    //   clearErrors();
+    // }
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
 
-  const getCurrentStepFields = (step) => {
-    switch (step) {
-      case 0:
-        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'asset_downtime'];
-      case 1:
-        return ['assignee'];
-      case 2:
-        return ['items'];
-      case 3:
-        return ['task_detail'];
-      default:
-        return [];
-    }
-  };
+  // const getCurrentStepFields = (step) => {
+  //   switch (step) {
+  //     case 0:
+  //       return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'asset_downtime'];
+  //     case 1:
+  //       return ['assignee'];
+  //     case 2:
+  //       return ['items'];
+  //     case 3:
+  //       return ['task_detail'];
+  //     default:
+  //       return [];
+  //   }
+  // };
 
   const handleBack = () => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
@@ -165,6 +170,15 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
     control,
     name: 'items'
   });
+
+  // const {
+  //   fields: locations_assets,
+  //   append: appentLocationAssets,
+  //   remove: removeLocationAssets
+  // } = useFieldArray({
+  //   control,
+  //   name: 'locations_assets'
+  // });
 
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)} height={'100vh'}>
@@ -194,6 +208,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                         render={({ field }) => (
                           <TextField
                             required
+                            error={Boolean(errors.workorder_no)}
                             id="standard-workorder_no-type"
                             type="text"
                             {...field}
@@ -219,6 +234,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                         control={control}
                         render={({ field }) => (
                           <TextField
+                            error={Boolean(errors.title)}
                             id="standard-title-type"
                             required
                             type="text"
@@ -284,7 +300,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                               </Select>
                             )}
                           />
-                          <FormHelperText>{errors.safety_precaution ? errors.safety_precaution.message : ''}</FormHelperText>
+                          <FormHelperText>{errors.asset_or_location_id ? errors.asset_or_location_id.message : ''}</FormHelperText>
                         </FormControl>
                       </Show.Else>
                     </Show>
@@ -296,6 +312,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                         control={control}
                         render={({ field }) => (
                           <TextField
+                            error={Boolean(errors.asset_downtime)}
                             required
                             {...field}
                             label="Downtime(In hours)"
@@ -308,6 +325,11 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                       />
                       {errors.asset_downtime && <FormHelperText>{errors.asset_downtime.message}</FormHelperText>}
                     </FormControl>
+                  </Grid>
+                  <Grid size={12}>
+                    <Button variant="outlined" startIcon={<IconPlus />} fullWidth>
+                      Add More
+                    </Button>
                   </Grid>
                 </>
               )}
@@ -515,6 +537,69 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                       <FormControl fullWidth error={Boolean(errors.task_detail)}>
                         <ChipInputField id="standard-task_detail-type" name="task_detail" control={control} label="Tasks" />
                         <FormHelperText>{errors.task_detail ? errors.task_detail.message : ''}</FormHelperText>
+                      </FormControl>
+                    </Grid>
+                  </Grid>
+                </Box>
+              )}
+              {activeStep === 4 && (
+                <Box width={'100%'}>
+                  <Grid container spacing={2}>
+                    <Grid size={6}>
+                      <FormControl fullWidth error={Boolean(errors.calender)}>
+                        <Controller
+                          name="calender"
+                          control={control}
+                          render={({ field }) => (
+                            <TextField
+                              required
+                              error={Boolean(errors.calender)}
+                              id="standard-calender-type"
+                              type="text"
+                              {...field}
+                              label="Calender"
+                              variant="outlined"
+                              color="secondary"
+                              helperText={errors.calender ? errors.calender.message : ''}
+                              onChange={(e) => {
+                                // Remove spaces and convert to uppercase
+                                const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+                                field.onChange(upperCasedValue);
+                              }}
+                              value={field.value ? field.value.toUpperCase() : ''}
+                            />
+                          )}
+                        />
+                      </FormControl>
+                    </Grid>
+                    <Grid size={6}>
+                      <FormControl fullWidth error={Boolean(errors.recurrring)} required>
+                        <InputLabel id="status-select-label">Recurring</InputLabel>
+                        <Controller
+                          name="recurrring"
+                          control={control}
+                          render={({ field }) => (
+                            <Select
+                              required
+                              labelId="recurrring-select-label"
+                              id="recurrring-select"
+                              {...field}
+                              variant="outlined"
+                              color="secondary"
+                              label="Recurring"
+                            >
+                              <MenuItem value="Does not repeat">Does not repeat</MenuItem>
+                              <MenuItem value="Daily">Daily</MenuItem>
+                              <MenuItem value="Every week day(mon-fri)">Every week day(mon-fri)</MenuItem>
+                              <MenuItem value="Weekly">Weekly</MenuItem>
+                              <MenuItem value="WeeklyOn (Wednesday)">Weekly on Wednesday</MenuItem>
+                              <MenuItem value="Monthly on the first Wednesday">Monthly on the first Wednesday</MenuItem>
+                              <MenuItem value="Annually on October 2">Annually on October 2</MenuItem>
+                              <MenuItem value="Custom">Custom</MenuItem>
+                            </Select>
+                          )}
+                        />
+                        <FormHelperText>{errors.recurrring ? errors.recurrring.message : ''}</FormHelperText>
                       </FormControl>
                     </Grid>
                   </Grid>
