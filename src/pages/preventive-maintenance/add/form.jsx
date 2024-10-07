@@ -612,7 +612,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                   </Button>
                   {isLastStep ? (
                     <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
-                      {editObject ? 'Save Work Order' : 'Create Work Order'}
+                      {editObject ? 'Save PM' : 'Create PM'}
                     </LoadButton>
                   ) : (
                     <Button variant="contained" onClick={handleNext}>
