@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm, Controller, useFieldArray } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import moment from 'moment';
 
 // @mui
 import FormControl from '@mui/material/FormControl';
@@ -20,6 +21,9 @@ import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 import Box from '@mui/material/Box';
 import ListSubheader from '@mui/material/ListSubheader';
+import Typography from '@mui/material/Typography';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
 // @project
 import LoadButton from 'components/load-button';
@@ -28,17 +32,18 @@ import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 import useActiveUsers from 'hooks/data-hooks/useUsers';
+import ChipInputField from 'components/form-fields/chip-inputfield';
+import { generateArrayOfLength } from 'utils/helper-functions';
+import WeekDaysSelector from 'components/form-fields/week-days-selector';
+import useItems from 'hooks/data-hooks/useItems';
 
 // @icons
 import { IconTrash, IconPlus } from '@tabler/icons-react';
-import useItems from 'hooks/data-hooks/useItems';
-import ChipInputField from 'components/form-fields/chip-inputfield';
-import moment from 'moment';
 
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
   title: Yup.string().required('Title is required'),
-  recurrring: Yup.string().required('recurrring is required'),
+  recurrring: Yup.string().oneOf(['weekly', 'daily', 'monthly', 'yearly']).required('recurrring is required'),
   calender: Yup.string().required('Date is required'),
   workorder_no: Yup.string().required('Work Order is required'),
   safety_precaution: Yup.string().required('Safety is required'),
@@ -161,7 +166,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
   });
   const assigneeListValue = watch('assignee');
   const itemsListValue = watch('items');
-
+  const recurrringValue = watch('recurrring');
   const {
     fields: items,
     append: appentItems,
@@ -198,6 +203,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
         <Card sx={{ width: '100%', maxWidth: 'md' }}>
           <CardContent>
             <Grid container spacing={2}>
+              {/* region first step */}
               {activeStep === 0 && (
                 <>
                   <Grid size={6}>
@@ -333,6 +339,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                   </Grid>
                 </>
               )}
+              {/* endregion */}
               {activeStep === 1 && (
                 <Box width={'100%'}>
                   <Grid container spacing={2}>
@@ -545,34 +552,7 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
               {activeStep === 4 && (
                 <Box width={'100%'}>
                   <Grid container spacing={2}>
-                    <Grid size={6}>
-                      <FormControl fullWidth error={Boolean(errors.calender)}>
-                        <Controller
-                          name="calender"
-                          control={control}
-                          render={({ field }) => (
-                            <TextField
-                              required
-                              error={Boolean(errors.calender)}
-                              id="standard-calender-type"
-                              type="text"
-                              {...field}
-                              label="Calender"
-                              variant="outlined"
-                              color="secondary"
-                              helperText={errors.calender ? errors.calender.message : ''}
-                              onChange={(e) => {
-                                // Remove spaces and convert to uppercase
-                                const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-                                field.onChange(upperCasedValue);
-                              }}
-                              value={field.value ? field.value.toUpperCase() : ''}
-                            />
-                          )}
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid size={6}>
+                    <Grid size={12}>
                       <FormControl fullWidth error={Boolean(errors.recurrring)} required>
                         <InputLabel id="status-select-label">Recurring</InputLabel>
                         <Controller
@@ -589,17 +569,138 @@ const Form = ({ onSubmit, isPending, editObject, children }) => {
                               label="Recurring"
                             >
                               <MenuItem value="Does not repeat">Does not repeat</MenuItem>
-                              <MenuItem value="Daily">Daily</MenuItem>
-                              <MenuItem value="Every week day(mon-fri)">Every week day(mon-fri)</MenuItem>
-                              <MenuItem value="Weekly">Weekly</MenuItem>
-                              <MenuItem value="WeeklyOn (Wednesday)">Weekly on Wednesday</MenuItem>
-                              <MenuItem value="Monthly on the first Wednesday">Monthly on the first Wednesday</MenuItem>
-                              <MenuItem value="Annually on October 2">Annually on October 2</MenuItem>
-                              <MenuItem value="Custom">Custom</MenuItem>
+                              <MenuItem value="daily">Daily</MenuItem>
+                              <MenuItem value="weekly">Weekly</MenuItem>
+                              <MenuItem value="monthly">Monthly</MenuItem>
+                              <MenuItem value="yearly">Yearly</MenuItem>
                             </Select>
                           )}
                         />
                         <FormHelperText>{errors.recurrring ? errors.recurrring.message : ''}</FormHelperText>
+                      </FormControl>
+                    </Grid>
+                    <Grid size={12}>
+                      <Show>
+                        <Show.When isTrue={recurrringValue === 'weekly'}>
+                          <Grid size={12}>
+                            <FormControl>
+                              <WeekDaysSelector />
+                              <FormHelperText>Repeats every week on Monday after completion of this Work Order.</FormHelperText>
+                            </FormControl>
+                          </Grid>
+                        </Show.When>
+                        <Show.When isTrue={recurrringValue === 'daily'}>
+                          <Grid size={12}>
+                            <FormControl>
+                              <WeekDaysSelector defaultSelected={['mon', 'tue', 'fri', 'wed', 'thu', 'sat', 'sun']} />
+                              <FormHelperText>Repeats every day after completion of this Work Order.</FormHelperText>
+                            </FormControl>
+                          </Grid>
+                        </Show.When>
+                        <Show.When isTrue={recurrringValue === 'monthly'}>
+                          <Stack direction={'row'} spacing={1}>
+                            <Typography>Every</Typography>
+                            <FormControl size="small" variant="standard">
+                              <Select
+                                id="count-select"
+                                MenuProps={{
+                                  PaperProps: {
+                                    style: {
+                                      maxHeight: 200,
+                                      overflowY: 'auto'
+                                    }
+                                  }
+                                }}
+                                defaultValue={1}
+                              >
+                                {generateArrayOfLength(24, true).map((d) => (
+                                  <MenuItem key={d} value={d} divider sx={{ margin: 0 }}>
+                                    {d}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                            <Typography>month on the</Typography>
+                            <FormControl size="small" variant="standard">
+                              <Select
+                                id="date-select"
+                                MenuProps={{
+                                  PaperProps: {
+                                    style: {
+                                      maxHeight: 200,
+                                      overflowY: 'auto'
+                                    }
+                                  }
+                                }}
+                                defaultValue={'7th'}
+                              >
+                                {generateArrayOfLength(31, true).map((d) => {
+                                  if (d > 28) {
+                                    return (
+                                      <MenuItem key={d} value={`${d}th`} divider sx={{ margin: 0 }}>
+                                        {d}th (or last)
+                                      </MenuItem>
+                                    );
+                                  }
+                                  return (
+                                    <MenuItem key={d} value={`${d}th`} divider sx={{ margin: 0 }}>
+                                      {d}th
+                                    </MenuItem>
+                                  );
+                                })}
+                              </Select>
+                            </FormControl>
+                          </Stack>
+                          <FormHelperText>
+                            Repeats every month on the 7th day of the month after completion of this Work Order.
+                          </FormHelperText>
+                        </Show.When>
+                        <Show.When isTrue={recurrringValue === 'yearly'}>
+                          <Stack direction={'row'} spacing={1}>
+                            <Typography>Every</Typography>
+                            <FormControl size="small" variant="standard">
+                              <Select
+                                id="year-select"
+                                MenuProps={{
+                                  PaperProps: {
+                                    style: {
+                                      maxHeight: 200,
+                                      overflowY: 'auto'
+                                    }
+                                  }
+                                }}
+                                defaultValue={1}
+                              >
+                                {generateArrayOfLength(50, true).map((d) => (
+                                  <MenuItem key={d} value={d} divider sx={{ margin: 0 }}>
+                                    {d}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                            <Typography>year</Typography>
+                          </Stack>
+                          <FormHelperText>Repeats every year on 08/10 after completion of this Work Order.</FormHelperText>
+                        </Show.When>
+                      </Show>
+                    </Grid>
+                    <Grid size={12}>
+                      <InputLabel>Priority</InputLabel>
+                      <FormControl fullWidth>
+                        <ToggleButtonGroup exclusive aria-label="priority" fullWidth>
+                          <ToggleButton value="none" aria-label="none" disableRipple>
+                            None
+                          </ToggleButton>
+                          <ToggleButton value="low" aria-label="low" disableRipple>
+                            Low
+                          </ToggleButton>
+                          <ToggleButton value="medium" aria-label="medium" disableRipple>
+                            Medium
+                          </ToggleButton>
+                          <ToggleButton value="high" aria-label="high" disableRipple>
+                            High
+                          </ToggleButton>
+                        </ToggleButtonGroup>
                       </FormControl>
                     </Grid>
                   </Grid>
