@@ -27,6 +27,7 @@ import { supplier_add } from './supplier';
 import { item_add } from './item';
 import { receipt_add } from './receipt';
 import { location_add } from './locations';
+import { integrations } from './integrations';
 
 export const router = createBrowserRouter([
   {
@@ -41,7 +42,7 @@ export const router = createBrowserRouter([
           {
             path: '/',
             element: <ProtectedRoute />,
-            children: [dashboard, setup, inventory, workOrders, locations, inventory, assets, preventiveMaintenance]
+            children: [dashboard, setup, inventory, workOrders, locations, inventory, assets, preventiveMaintenance, integrations]
           }
         ]
       },
