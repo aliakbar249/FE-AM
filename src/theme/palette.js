@@ -11,10 +11,10 @@ const DefaultPalette = (mode) => {
   };
 
   const defaultBgColor = () => {
-    return mode === 'light' ? alpha('#1968b2', 0.08) : '#102935';
+    return mode === 'light' ? alpha('#1968b2', 0.08) : '#0f131f';
   };
   const paperColor = () => {
-    return mode === 'light' ? '#fff' : '#0A2A47';
+    return mode === 'light' ? '#fff' : '#161c2a';
   };
   return {
     customColors: {
@@ -112,7 +112,7 @@ const DefaultPalette = (mode) => {
       selected: `rgba(${mainColor}, 0.08)`,
       disabled: `rgba(${mainColor}, 0.3)`,
       disabledBackground: `rgba(${mainColor}, 0.18)`,
-      focus: `rgba(${mainColor}, 0.12)`
+      focus: mode === 'dark' ? `rgba(${mainColor}, 0.12)` : `rgba(${darkColor},0.7)`
     }
   };
 };

@@ -14,7 +14,7 @@ import Badge from '@mui/material/Badge';
 import Tooltip from '@mui/material/Tooltip';
 
 // ** Icons Imports
-import { IconBellFilled } from '@tabler/icons-react';
+import { IconBellFilled, IconBell } from '@tabler/icons-react';
 
 // ** Third Party Components
 import PerfectScrollbarComponent from 'react-perfect-scrollbar';
@@ -117,7 +117,7 @@ const NotificationDropdown = (props) => {
       <IconButton color="info" aria-haspopup="true" onClick={handleDropdownOpen} aria-controls="customized-menu">
         <Tooltip title="Notification">
           <Badge badgeContent={4} color="error">
-            <IconBellFilled />
+            {anchorEl ? <IconBellFilled /> : <IconBell />}
           </Badge>
         </Tooltip>
       </IconButton>

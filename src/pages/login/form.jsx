@@ -3,17 +3,14 @@ import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { NavLink } from 'react-router-dom';
-import { styled, useTheme } from '@mui/material';
 
 // material-ui
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import FormControl from '@mui/material/FormControl';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Grid from '@mui/material/Grid';
+import Grid from '@mui/material/Grid2';
 import CircularProgress from '@mui/material/CircularProgress';
 import Link from '@mui/material/Link';
 
@@ -24,18 +21,7 @@ import { useAuth } from 'context/auth-provider';
 
 // @icons
 import { IconEye, IconEyeOff } from '@tabler/icons-react';
-
-// Define your styled button
-const StyledButton = styled(Button)(({ theme, disabled }) => ({
-  disableElevation: true,
-  fullWidth: true,
-  size: 'large',
-  textTransform: 'unset',
-  background: disabled ? theme.palette.action.disabled : theme.palette.customColors.primaryGradient,
-  '&:hover': {
-    background: !disabled ? 'linear-gradient(45deg, #88510E 10.72%, #A36D2A 60.75%)' : 'transparent'
-  }
-}));
+import { StyledButton } from 'components/mui/gradient-button';
 
 // ============================|| LOGIN ||============================ //
 const validationSchema = Yup.object().shape({
@@ -47,7 +33,6 @@ const defaultValues = { username: '', password: '' };
 
 const AuthLogin = ({ ...others }) => {
   const { login, isPending } = useAuth();
-  const { palette } = useTheme();
 
   const [showPassword, setShowPassword] = useState(false);
   const {
@@ -73,8 +58,8 @@ const AuthLogin = ({ ...others }) => {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} {...others}>
-      <Grid container gap={6}>
-        <Grid item xs={12}>
+      <Grid container gap={3}>
+        <Grid size={12}>
           <FormControl fullWidth error={Boolean(errors.username)}>
             <Controller
               name="username"
@@ -93,7 +78,7 @@ const AuthLogin = ({ ...others }) => {
             />
           </FormControl>
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <FormControl fullWidth error={Boolean(errors.password)}>
             <Controller
               name="password"
@@ -106,20 +91,22 @@ const AuthLogin = ({ ...others }) => {
                   label="Password"
                   variant="outlined"
                   color="secondary"
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          aria-label="toggle password visibility"
-                          onClick={handleClickShowPassword}
-                          onMouseDown={handleMouseDownPassword}
-                          edge="end"
-                          size="large"
-                        >
-                          {showPassword ? <IconEye /> : <IconEyeOff />}
-                        </IconButton>
-                      </InputAdornment>
-                    )
+                  slotProps={{
+                    input: {
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            aria-label="toggle password visibility"
+                            onClick={handleClickShowPassword}
+                            onMouseDown={handleMouseDownPassword}
+                            edge="end"
+                            size="large"
+                          >
+                            {showPassword ? <IconEye /> : <IconEyeOff />}
+                          </IconButton>
+                        </InputAdornment>
+                      )
+                    }
                   }}
                   helperText={errors.password ? errors.password.message : ''}
                 />
@@ -127,35 +114,26 @@ const AuthLogin = ({ ...others }) => {
             />
           </FormControl>
           <Stack direction="row" mt={1} alignItems={'center'}>
-            {/* <Stack direction='row' alignItems='center' justifyContent='space-between' spacing={1}>
-              <FormControlLabel
-                sx={{ textDecoration: 'underline', '& .MuiTypography-root': { fontSize: pxToRem(15) } }}
-                control={
-                  <Checkbox checked={checked} onChange={(event) => setChecked(event.target.checked)} name='checked' color='secondary' />
-                }
-                label='Remember Password'
-              />
-            </Stack> */}
             <Link
               component={NavLink}
-              color={palette.mode === 'light' ? 'secondary' : 'primary'}
+              color={'text.primary'}
+              underline="none"
               size="small"
-              sx={{ ml: 'auto', textTransform: 'unset', textDecoration: 'underline', fontSize: pxToRem(15) }}
+              sx={{ ml: 'auto', fontWeight: 600, fontSize: pxToRem(15), fontStyle: 'italic' }}
             >
               Forgot Password?
             </Link>
           </Stack>
         </Grid>
-
-        <Grid item xs={12}>
-          <Box maxWidth={420} mx="auto">
-            <StyledButton fullWidth size="large" type="submit" variant="contained" disabled={isPending}>
+        <Grid size={12}>
+          <Stack alignItems={'flex-end'}>
+            <StyledButton size="large" type="submit" variant="contained" disabled={isPending}>
               <Show.When isTrue={isPending}>
                 <CircularProgress size={25} color="grey" sx={{ mr: 1 }} />
               </Show.When>
               Log In
             </StyledButton>
-          </Box>
+          </Stack>
         </Grid>
       </Grid>
     </form>

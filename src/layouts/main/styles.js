@@ -74,14 +74,10 @@ export const StyledListItemButton = styled(ListItemButton, {
   gap: '5px',
   background: isActive
     ? theme.palette.mode === 'dark'
-      ? alpha(theme.palette.primary.main, 0.4)
+      ? alpha(theme.palette.primary.main, 0.2)
       : theme.palette.customColors.primaryGradient
     : 'transparent',
-  color: isActive
-    ? theme.palette.mode === 'dark'
-      ? theme.palette.secondary.main
-      : theme.palette.common.white
-    : theme.palette.text.primary,
+  color: isActive ? (theme.palette.mode === 'dark' ? theme.palette.primary.main : theme.palette.common.white) : theme.palette.text.primary,
   '& .MuiListItemText-primary': { fontSize: '14px', fontWeight: 600, transform: 'translateY(2px)' },
   '& *': {
     color: 'inherit !important'
