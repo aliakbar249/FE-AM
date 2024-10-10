@@ -7,9 +7,9 @@ const Input = (theme) => {
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          color: `rgba(${mainColor}, 0.5)`, // Adjust this to match the desired color
+          color: `rgba(${mainColor}, 0.5)`,
           '&.Mui-focused': {
-            color: `rgba(${mainColor}, 0.5)` // Match the focused label color with border color
+            color: `rgba(${mainColor}, 0.5)`
           }
         }
       }

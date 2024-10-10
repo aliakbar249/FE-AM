@@ -13,6 +13,7 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid2';
 import CircularProgress from '@mui/material/CircularProgress';
 import Link from '@mui/material/Link';
+import { StyledButton } from 'components/mui/gradient-button';
 
 // third party
 import Show from 'components/utils/show';
@@ -21,7 +22,6 @@ import { useAuth } from 'context/auth-provider';
 
 // @icons
 import { IconEye, IconEyeOff } from '@tabler/icons-react';
-import { StyledButton } from 'components/mui/gradient-button';
 
 // ============================|| LOGIN ||============================ //
 const validationSchema = Yup.object().shape({
@@ -70,9 +70,14 @@ const AuthLogin = ({ ...others }) => {
                   type="text"
                   {...field}
                   label="Username"
-                  variant="outlined"
                   color="secondary"
+                  variant="outlined"
                   helperText={errors.username ? errors.username.message : ''}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'background.default' : 'common.white')
+                    }
+                  }}
                 />
               )}
             />
@@ -91,6 +96,11 @@ const AuthLogin = ({ ...others }) => {
                   label="Password"
                   variant="outlined"
                   color="secondary"
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'background.default' : 'common.white')
+                    }
+                  }}
                   slotProps={{
                     input: {
                       endAdornment: (
@@ -117,7 +127,7 @@ const AuthLogin = ({ ...others }) => {
             <Link
               component={NavLink}
               color={'text.primary'}
-              underline="none"
+              underline="hover"
               size="small"
               sx={{ ml: 'auto', fontWeight: 600, fontSize: pxToRem(15), fontStyle: 'italic' }}
             >
@@ -127,7 +137,7 @@ const AuthLogin = ({ ...others }) => {
         </Grid>
         <Grid size={12}>
           <Stack alignItems={'flex-end'}>
-            <StyledButton size="large" type="submit" variant="contained" disabled={isPending}>
+            <StyledButton size="large" type="submit" variant="contained" disabled={isPending} sx={{ width: 'auto' }}>
               <Show.When isTrue={isPending}>
                 <CircularProgress size={25} color="grey" sx={{ mr: 1 }} />
               </Show.When>

@@ -18,7 +18,8 @@ const Login = () => {
           borderRadius: '20px',
           px: 4,
           width: '100%',
-          maxWidth: '700px',
+          maxWidth: 'sm',
+          bgcolor: (theme) => (theme.palette.mode === 'dark' ? theme.palette.background.paper : '#ededed'),
           boxShadow: 'rgba(100, 100, 111, 0.2) 0px 7px 29px 0px'
         }}
       >
@@ -30,7 +31,7 @@ const Login = () => {
           }
           subheader={<Typography variant="p">Let’s get you to your Work Order!</Typography>}
         />
-        <CardContent>
+        <CardContent sx={{ pb: 0 }}>
           <AuthLogin />
         </CardContent>
       </Card>

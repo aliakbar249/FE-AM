@@ -9,16 +9,16 @@ import { useScrollTrigger } from '@mui/material';
 // @project
 import { StyledHeader } from '../styles';
 import GlobalSearch from './global-search';
-import Notifications from './notification-section';
 import LanguageSelector from './language-selector';
 import ProfileMenu from './profile-menu';
 import { useLayout } from '../context';
 import ThemeSwitcher from './theme-switcher';
-import LogoContainer from './logo-container';
+import LogoContainer from '../../../components/logo-container';
+import { SIDEBAR_WIDTH } from 'config';
+import NotificationDropdown from './notification';
 
 // @icons
 import { IconMenu2 } from '@tabler/icons-react';
-import { SIDEBAR_WIDTH } from 'config';
 
 const Header = () => {
   const { toggleNav } = useLayout();
@@ -32,7 +32,7 @@ const Header = () => {
     <StyledHeader sx={{ boxShadow: trigger ? 'rgba(100, 100, 111, 0.2) 16px 20px 29px' : 0 }}>
       <Stack direction={'row'} alignItems={'center'}>
         <Box minWidth={SIDEBAR_WIDTH} display={{ xs: 'none', md: 'block' }}>
-          <LogoContainer />
+          <LogoContainer sx={{ width: 120, ml: 2 }} />
         </Box>
         <Stack flex={1} direction={'row'} justifyContent={'space-between'} alignItems={'center'} pl={{ xs: 2, md: 0 }} pr={2}>
           <Stack direction={'row'} alignItems={'center'}>
@@ -42,7 +42,8 @@ const Header = () => {
             <GlobalSearch />
           </Stack>
           <Stack direction={'row'} alignItems={'center'}>
-            <Notifications settings={{ direction: 'ltr' }} />
+            {/* <Notifications settings={{ direction: 'ltr' }} /> */}
+            <NotificationDropdown settings={{ direction: 'ltr' }} />
             <LanguageSelector />
             <ThemeSwitcher />
             <ProfileMenu />
