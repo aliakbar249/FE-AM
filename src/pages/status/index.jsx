@@ -5,8 +5,6 @@ import { useNavigate } from 'react-router-dom';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardHeader from '@mui/material/CardHeader';
 import Divider from '@mui/material/Divider';
 
 // @project
@@ -25,22 +23,18 @@ const Status = () => {
   const openCreateForm = () => {
     navigate(`/minimal${status_add.parent.path + status_add.path}`);
   };
-
   return (
     <StatusProvider>
       <div>
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Status</Heading>
           <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-            Status
+            New Status
           </Button>
         </Stack>
+        <Filters />
         <Stack mt={2}>
           <Card>
-            <CardHeader subheader="Filters" />
-            <CardContent>
-              <Filters />
-            </CardContent>
             <Divider />
             <Table />
           </Card>

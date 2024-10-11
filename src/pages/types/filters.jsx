@@ -1,30 +1,61 @@
 import React from 'react';
 
 // @mui
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
-import Grid from '@mui/material/Grid2';
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
+import Stack from '@mui/material/Stack';
+import Chip from '@mui/material/Chip';
 
 // @project
 import { useTypes } from './context';
+import Autocomplete from 'components/mui/autocomplete';
 
-// @icons
-import { IconX } from '@tabler/icons-react';
+// Icons
+import { IconPresentation } from '@tabler/icons-react';
+import { status } from 'layouts/navigation';
+
 const entities = ['location', 'asset', 'inventory'];
+const statuses = ['active', 'inActive'];
 
 const Tabs = () => {
   const { entityFilter, setEntityFilter, statusFilter, setStatusFilter } = useTypes();
-
-  const handleClearEntity = () => setEntityFilter('');
-  const handleClearStatus = () => setStatusFilter('');
+  const StatusIcon = status.icon;
 
   return (
     <Box component={'form'} width={'100%'}>
-      <Grid container spacing={1}>
+      <Stack direction={'row'} spacing={1}>
+        <Autocomplete
+          buttonProps={{
+            children: 'Entity',
+            startIcon: <IconPresentation />,
+            endIcon: entityFilter.length > 0 && <Chip label={entityFilter.length} size="small" color="primary" />
+          }}
+          minWidth={'400px'}
+          autoCompleteProps={{
+            multiple: true,
+            options: entities,
+            value: entityFilter,
+            onChange: (event, newValue) => {
+              setEntityFilter(newValue);
+            }
+          }}
+        />
+        <Autocomplete
+          buttonProps={{
+            children: 'Status',
+            startIcon: <StatusIcon />,
+            endIcon: statusFilter && <Chip label={1} size="small" color="primary" />
+          }}
+          minWidth={'400px'}
+          autoCompleteProps={{
+            options: statuses,
+            value: statusFilter,
+            onChange: (event, newValue) => {
+              setStatusFilter(newValue);
+            }
+          }}
+        />
+      </Stack>
+      {/* <Grid container spacing={1}>
         <Grid size={6}>
           <FormControl fullWidth>
             <InputLabel id="entity-select-label">Entity</InputLabel>
@@ -84,7 +115,7 @@ const Tabs = () => {
             </IconButton>
           </FormControl>
         </Grid>
-      </Grid>
+      </Grid> */}
     </Box>
   );
 };

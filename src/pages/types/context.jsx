@@ -8,7 +8,7 @@ const defaultValues = {
   filterdData: [],
   statusFilter: '',
   setStatusFilter: () => null,
-  entityFilter: '',
+  entityFilter: [],
   setEntityFilter: () => null
 };
 const TypeContext = createContext(defaultValues);
@@ -33,11 +33,11 @@ const TypeProvider = ({ children }) => {
   });
 
   const filterdData = useMemo(() => {
-    if (statusFilter === '' && entityFilter === '') return response.data;
+    if (statusFilter === '' && entityFilter.length === 0) return response.data;
 
     return response.data.filter((item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesEntity = entityFilter ? item.entity === entityFilter : true;
+      const matchesEntity = entityFilter.length > 0 ? entityFilter.includes(item.entity) : true;
       return matchesStatus && matchesEntity;
     });
   }, [statusFilter, entityFilter, response.data]);

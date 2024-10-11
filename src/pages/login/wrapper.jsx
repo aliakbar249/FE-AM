@@ -25,7 +25,7 @@ const Wrapper = ({ children }) => {
       <Stack px={4} py={1} direction={'row'} justifyContent={'space-between'}>
         <LogoContainer sx={{ width: 200 }} />
         <Stack direction={'row'} alignItems={'center'} spacing={1}>
-          <Typography color={{ xs: 'primary.dark', md: 'secondary.main' }} variant="subtitle1" fontWeight={600}>
+          <Typography sx={{ color: { xs: 'primary.dark', md: 'secondary.main' } }} variant="subtitle1" fontWeight={600}>
             Don’t have an account?
           </Typography>
           <Button
