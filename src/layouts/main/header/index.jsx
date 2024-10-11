@@ -8,7 +8,7 @@ import { useScrollTrigger } from '@mui/material';
 
 // @project
 import { StyledHeader } from '../styles';
-import GlobalSearch from './global-search';
+// import GlobalSearch from './global-search';
 import LanguageSelector from './language-selector';
 import ProfileMenu from './profile-menu';
 import { useLayout } from '../context';
@@ -32,17 +32,16 @@ const Header = () => {
     <StyledHeader sx={{ boxShadow: trigger ? 'rgba(100, 100, 111, 0.2) 16px 20px 29px' : 0 }}>
       <Stack direction={'row'} alignItems={'center'}>
         <Box minWidth={SIDEBAR_WIDTH} display={{ xs: 'none', md: 'block' }}>
-          <LogoContainer sx={{ width: 120, ml: 2 }} />
+          <LogoContainer sx={{ width: 150, ml: 2, display: 'flex', alignItems: 'center' }} />
         </Box>
         <Stack flex={1} direction={'row'} justifyContent={'space-between'} alignItems={'center'} pl={{ xs: 2, md: 0 }} pr={2}>
           <Stack direction={'row'} alignItems={'center'}>
             <IconButton color="secondary" onClick={toggleNav} sx={{ display: { xs: 'flex', md: 'none' } }}>
               <IconMenu2 />
             </IconButton>
-            <GlobalSearch />
+            {/* <GlobalSearch /> */}
           </Stack>
           <Stack direction={'row'} alignItems={'center'}>
-            {/* <Notifications settings={{ direction: 'ltr' }} /> */}
             <NotificationDropdown settings={{ direction: 'ltr' }} />
             <LanguageSelector />
             <ThemeSwitcher />
