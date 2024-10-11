@@ -8,7 +8,7 @@ const defaultValues = {
   filterdData: [],
   statusFilter: '',
   setStatusFilter: () => null,
-  codeFilter: '',
+  codeFilter: [],
   setCodeFilter: () => null
 };
 const UnitContext = createContext(defaultValues);
@@ -32,13 +32,20 @@ const StatusProvider = ({ children }) => {
     }
   });
 
-  const filterdData = useMemo(() => {
-    if (statusFilter === '' && codeFilter === '') return response.data;
+  const filteredData = useMemo(() => {
+    if (!response?.data) return []; // Ensure response data exists
 
+    // Return all data if no filters are applied
+    if (statusFilter === '' && codeFilter.length === 0) return response.data;
+
+    // Extract the code values from the codeFilter array
+    const codeValues = codeFilter.map((filter) => filter.code);
+
+    // Filter the data based on statusFilter and codeFilter
     return response.data.filter((item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesEntity = codeFilter ? item.code === codeFilter : true;
-      return matchesStatus && matchesEntity;
+      const matchesCode = codeValues.length > 0 ? codeValues.includes(item.code) : true;
+      return matchesStatus && matchesCode;
     });
   }, [statusFilter, codeFilter, response.data]);
 
@@ -48,7 +55,7 @@ const StatusProvider = ({ children }) => {
     codeFilter,
     setCodeFilter,
     rawData: response.data ?? [],
-    filterdData: filterdData ?? [],
+    filterdData: filteredData,
     ...response
   };
   return <UnitContext.Provider value={value}>{children}</UnitContext.Provider>;
