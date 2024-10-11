@@ -11,7 +11,7 @@ const defaultValues = {
   filterdData: [],
   statusFilter: '',
   setStatusFilter: () => null,
-  unitFilter: '',
+  unitFilter: [],
   setUnitFilter: () => null,
   readingTypeFilter: '',
   setReadingTypeFilter: () => null,
@@ -44,12 +44,14 @@ const MeterProvider = ({ children }) => {
   const filterdData = useMemo(() => {
     if (statusFilter === '' && unitFilter === '' && readingTypeFilter && meterTypeFilter) return response.data;
 
+    const matchedUnits = unitFilter.map((option) => option._id);
+
     return response?.data?.filter((item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesUnit = unitFilter ? item.uomId === unitFilter : true;
+      const matchesUnit = unitFilter.length > 0 ? matchedUnits.includes(item.uomId) : true;
       const matchesReading = readingTypeFilter ? item.readingType === readingTypeFilter : true;
       const matchesMeter = meterTypeFilter ? item.meterType === meterTypeFilter : true;
-      return matchesStatus && matchesUnit && matchesReading && matchesMeter;
+      return matchesStatus && matchesReading && matchesMeter && matchesUnit;
     });
   }, [statusFilter, unitFilter, response.data, readingTypeFilter, meterTypeFilter]);
 

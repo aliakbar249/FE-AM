@@ -1,7 +1,6 @@
 import * as React from 'react';
 
 // @mui
-// import Chip from '@mui/material/Chip';
 import { Autocomplete as MuiAutoComplete } from '@mui/material';
 import TextField from '@mui/material/TextField';
 import CardContent from '@mui/material/CardContent';
@@ -11,8 +10,13 @@ import Grow from '@mui/material/Grow';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
+import { useTheme } from '@mui/material';
 
 export default function Autocomplete({ buttonProps, autoCompleteProps, minWidth }) {
+  const {
+    palette: { mode }
+  } = useTheme();
+
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef(null);
 
@@ -41,6 +45,7 @@ export default function Autocomplete({ buttonProps, autoCompleteProps, minWidth 
           aria-expanded={open ? 'true' : undefined}
           aria-haspopup="true"
           onClick={handleToggle}
+          color={mode === 'dark' ? 'secondary' : 'primary'}
           {...buttonProps}
         />
       </Box>
