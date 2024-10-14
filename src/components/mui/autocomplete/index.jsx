@@ -83,12 +83,3 @@ export default function Autocomplete({ buttonProps, autoCompleteProps, minWidth 
     </>
   );
 }
-
-// !Example for rendering the selected values
-// renderTags={(value, getTagProps) =>
-//   value.map((option, index) => {
-//     console.log('renderOption', option);
-//     const { key, ...tagProps } = getTagProps({ index });
-//     return <Chip variant="outlined" label={option.title} key={key} {...tagProps} />;
-//   })
-// }

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 import { useMutation } from '@tanstack/react-query';
 
@@ -10,7 +10,7 @@ import { List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 
 // @project
 import useTable from 'hooks/useTable';
-import { useLocation } from './context';
+import { useAssets } from './context';
 import Modal from 'components/mui/modal';
 import SimpleDataTable from 'components/simple-table';
 
@@ -43,15 +43,19 @@ const Table = () => {
     setSafetyModalProps(defaultSafetyModalProps);
   };
 
-  const handleMeterModalOpen = (row) => {
-    fetchAssetMeters(row._id);
-    setMeterModalProps({ visible: true, row });
-  };
+  const handleMeterModalOpen = useCallback(
+    (row) => {
+      fetchAssetMeters(row._id);
+      setMeterModalProps({ visible: true, row });
+    },
+    [fetchAssetMeters, setMeterModalProps]
+  );
+
   const handleMeterModalClose = () => {
     setMeterModalProps(defaultMeterModalProps);
   };
 
-  const { filteredData, isPending } = useLocation();
+  const { filteredData, isPending } = useAssets();
 
   const columns = useMemo(() => {
     return [
@@ -105,7 +109,7 @@ const Table = () => {
         size: 200
       }
     ];
-  }, []);
+  }, [handleMeterModalOpen]);
 
   const table = useTable({
     data: filteredData,
