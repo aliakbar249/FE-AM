@@ -30,7 +30,7 @@ const Types = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Safety</Heading>
           <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-            Safety
+            New Safety
           </Button>
         </Stack>
         <Filters />

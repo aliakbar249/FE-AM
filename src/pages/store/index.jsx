@@ -5,8 +5,6 @@ import { useNavigate } from 'react-router-dom';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardHeader from '@mui/material/CardHeader';
 import Divider from '@mui/material/Divider';
 
 // @project
@@ -19,7 +17,7 @@ import Table from './table';
 // @icon
 import { IconPlus } from '@tabler/icons-react';
 
-const Types = () => {
+const Store = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
@@ -32,15 +30,12 @@ const Types = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Store</Heading>
           <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-            Store
+            New Store
           </Button>
         </Stack>
+        <Filters />
         <Stack mt={2}>
           <Card>
-            <CardHeader subheader="Filters" />
-            <CardContent>
-              <Filters />
-            </CardContent>
             <Divider />
             <Table />
           </Card>
@@ -50,4 +45,4 @@ const Types = () => {
   );
 };
 
-export default Types;
+export default Store;

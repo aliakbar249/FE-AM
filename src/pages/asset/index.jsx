@@ -31,7 +31,7 @@ const Assets = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Assets</Heading>
           <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-            Assets
+            New Assets
           </Button>
         </Stack>
         <Stack mt={2}>

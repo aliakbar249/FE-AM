@@ -32,7 +32,7 @@ const Receipt = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Receipt</Heading>
           <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-            Receipt
+            New Receipt
           </Button>
         </Stack>
         <Stack mt={2}>

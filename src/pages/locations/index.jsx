@@ -32,7 +32,7 @@ const Locations = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Locations</Heading>
           <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-            Location
+            New Location
           </Button>
         </Stack>
         <Stack mt={2}>

@@ -30,7 +30,7 @@ const Supplier = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Heading>Supplier</Heading>
           <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
-            Supplier
+            New Supplier
           </Button>
         </Stack>
         <Filters />
