@@ -114,9 +114,9 @@ const NotificationDropdown = (props) => {
 
   return (
     <Fragment>
-      <IconButton color="info" aria-haspopup="true" onClick={handleDropdownOpen} aria-controls="customized-menu">
+      <IconButton color={anchorEl ? 'info' : undefined} aria-haspopup="true" onClick={handleDropdownOpen} aria-controls="customized-menu">
         <Tooltip title="Notification">
-          <Badge badgeContent={4} color="error">
+          <Badge badgeContent={4} color={anchorEl ? 'error' : 'primary'}>
             {anchorEl ? <IconBellFilled /> : <IconBell />}
           </Badge>
         </Tooltip>
