@@ -23,7 +23,7 @@ const TypeProvider = ({ children }) => {
   const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
 
   const response = useQuery({
-    queryKey: ['types-list'],
+    queryKey: ['safety-list'],
     queryFn: async () => {
       return await getSafties();
     }
