@@ -6,7 +6,7 @@ import { getSafties } from 'services/safety';
 const defaultValues = {
   rawData: [],
   filterdData: [],
-  statusFilter: '',
+  statusFilter: null,
   setStatusFilter: () => null
 };
 const SafetyContext = createContext(defaultValues);
@@ -30,7 +30,7 @@ const TypeProvider = ({ children }) => {
   });
 
   const filterdData = useMemo(() => {
-    if (statusFilter === '') return response.data;
+    if (!statusFilter) return response.data;
 
     return response.data.filter((item) => item.status === statusFilter);
   }, [statusFilter, response.data]);
