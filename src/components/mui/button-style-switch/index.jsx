@@ -9,7 +9,6 @@ const ToggleButton = styled(Button)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: theme.spacing(1),
-  textTransform: 'none',
   fontSize: '0.8125rem',
   fontWeight: 500,
   lineHeight: 1.71,

@@ -56,13 +56,12 @@ export const StyledHeader = styled('header')(({ theme }) => ({
   padding: theme.spacing(1.34, 0),
   position: 'sticky',
   top: 0,
-  zIndex: 1000,
-  minHeight: HEADER_HEIGHT
+  zIndex: 1000
 }));
 
 export const DesktopNavLinksContainer = styled(Box)(() => ({
   overflowY: 'auto',
-  height: 'calc(100vh - 75px)'
+  height: `calc(100vh - ${HEADER_HEIGHT}px)`
 }));
 
 export const StyledListItemButton = styled(ListItemButton, {

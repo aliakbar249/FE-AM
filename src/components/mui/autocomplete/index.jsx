@@ -66,7 +66,7 @@ export default function Autocomplete({ buttonProps, autoCompleteProps, minWidth 
               transformOrigin: placement === 'bottom-start' ? 'left top' : 'left bottom'
             }}
           >
-            <Paper>
+            <Paper elevation={4}>
               <ClickAwayListener onClickAway={handleClose}>
                 <CardContent>
                   <MuiAutoComplete

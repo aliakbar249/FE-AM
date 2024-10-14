@@ -10,11 +10,11 @@ const defaultValues = {
   filteredData: [],
   statusFilter: '',
   setStatusFilter: () => null,
-  typeFilter: '',
+  typeFilter: [],
   setTypeFilter: () => null,
-  safetyFilter: '',
+  safetyFilter: [],
   setSafetyFilter: () => null,
-  meterFilter: '',
+  meterFilter: [],
   setMeterFilter: () => null
 };
 
@@ -42,18 +42,34 @@ const AssetsProvider = ({ children }) => {
   });
 
   const filteredData = useMemo(() => {
-    if (statusFilter === '' && typeFilter === '' && safetyFilter === '' && meterFilter === '') {
+    if (statusFilter === '' && typeFilter.length === 0 && safetyFilter.length === 0 && meterFilter.length === 0) {
       return response.data;
     }
 
-    return response.data.filter((item) => {
-      const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesType = typeFilter ? item.typeId === typeFilter : true;
-      const matchesSafety = safetyFilter ? item.safetyTypeId === safetyFilter : true;
-      const matchesMeter = meterFilter ? item.locMeterId === meterFilter : true;
+    const typeFilterIdsArray = typeFilter.map((item) => item._id);
 
-      return matchesStatus && matchesType && matchesSafety && matchesMeter;
-    });
+    const matchesCriteria = (item) => {
+      const matchesStatus = statusFilter ? item.status === statusFilter : true;
+      const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
+
+      return matchesStatus && matchesType;
+    };
+
+    const deepFilter = (data) => {
+      return data.filter((item) => {
+        const matches = matchesCriteria(item);
+
+        // If the item has children, recursively filter them
+        if (item.children && item.children.length > 0) {
+          const filteredChildren = deepFilter(item.children);
+          return matches || filteredChildren.length > 0;
+        }
+
+        return matches;
+      });
+    };
+
+    return response?.data ? deepFilter(response.data) : [];
   }, [statusFilter, typeFilter, safetyFilter, meterFilter, response.data]);
 
   const value = {

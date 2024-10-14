@@ -15,7 +15,7 @@ import { status } from 'layouts/navigation';
 const entities = ['location', 'asset', 'inventory'];
 const statuses = ['active', 'inActive'];
 
-const Tabs = () => {
+const Filters = () => {
   const { entityFilter, setEntityFilter, statusFilter, setStatusFilter } = useTypes();
   const StatusIcon = status.icon;
 
@@ -56,4 +56,4 @@ const Tabs = () => {
   );
 };
 
-export default Tabs;
+export default Filters;

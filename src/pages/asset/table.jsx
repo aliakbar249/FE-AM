@@ -135,7 +135,7 @@ const Table = () => {
   return (
     <>
       <MaterialReactTable table={table} />
-      <Modal open={safetyModalProps.visible} heading={'Precautions'} onClose={handleSafetyModalClose} unmountOnExit>
+      <Modal open={safetyModalProps.visible} heading={'Precautions'} onClose={handleSafetyModalClose}>
         <List>
           {safetyModalProps.safetyPrecautions.map((item) => (
             <ListItem key={item}>
@@ -147,7 +147,7 @@ const Table = () => {
           ))}
         </List>
       </Modal>
-      <Modal open={meterModalProps.visible} heading={'Meter Detail'} onClose={handleMeterModalClose} unmountOnExit>
+      <Modal open={meterModalProps.visible} heading={'Meter Detail'} onClose={handleMeterModalClose}>
         <SimpleDataTable
           data={meterModalProps.meters}
           columns={meterColumns}

@@ -5,13 +5,11 @@ import { useNavigate } from 'react-router-dom';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-// import CardContent from '@mui/material/CardContent';
-// import CardHeader from '@mui/material/CardHeader';
 import Divider from '@mui/material/Divider';
 
 // @project
 import { Heading } from 'components/heading';
-// import Filters from './filters';
+import Filters from './filters';
 import Table from './table';
 import { assets_add } from 'layouts/navigation';
 import AssetsProvider from './context';
@@ -34,12 +32,9 @@ const Assets = () => {
             New Assets
           </Button>
         </Stack>
+        <Filters />
         <Stack mt={2}>
           <Card>
-            {/* <CardHeader subheader="Filters" />
-            <CardContent>
-              <Filters />
-            </CardContent> */}
             <Divider />
             <Table />
           </Card>

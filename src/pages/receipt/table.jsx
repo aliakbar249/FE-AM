@@ -91,7 +91,7 @@ const Table = () => {
   return (
     <>
       <MaterialReactTable table={table} />
-      <Modal onClose={handleCloseModal} open={modelProps.visible} heading={`${modelProps.row.itemName} in Store(s)`} unmountOnExit>
+      <Modal onClose={handleCloseModal} open={modelProps.visible} heading={`${modelProps.row.itemName} in Store(s)`}>
         <GeneralTable columns={modelColumns} data={modelProps.selectedItemData} loading={isItemDataLoading} />
       </Modal>
     </>

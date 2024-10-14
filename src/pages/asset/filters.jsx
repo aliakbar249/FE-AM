@@ -1,41 +1,113 @@
 import React from 'react';
 
 // @mui
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
-import Grid from '@mui/material/Grid2';
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
+import Stack from '@mui/material/Stack';
+import Chip from '@mui/material/Chip';
 
 // @project
 import useActiveMeters from 'hooks/data-hooks/useMeter';
 import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import useActiveTypes from 'hooks/data-hooks/useType';
-import Show from 'components/utils/show';
-import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
+import Autocomplete from 'components/mui/autocomplete';
 import { useLocation } from './context';
 
 // @icons
-import { IconX } from '@tabler/icons-react';
+import { status, safety, types, meter } from 'layouts/navigation';
+
+const statuses = ['active', 'inActive'];
 
 const Filters = () => {
-  const { data: meters, isPending: isMeterLoading } = useActiveMeters();
+  const { data: metersList, isPending: isMeterLoading } = useActiveMeters();
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
-  const { data: types, isPending: isTypesLoading } = useActiveTypes();
+  const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
 
   const { setMeterFilter, meterFilter, typeFilter, setTypeFilter, setStatusFilter, statusFilter, safetyFilter, setSafetyFilter } =
     useLocation();
 
-  const handleClearStatus = () => setStatusFilter('');
-  const handleClearType = () => setTypeFilter('');
-  const handleClearSafety = () => setSafetyFilter('');
-  const handleClearMeter = () => setMeterFilter('');
+  const StatusIcon = status.icon;
+  const SafetyIcon = safety.icon;
+  const TypeIcon = types.icon;
+  const MeterIcon = meter.icon;
 
   return (
     <Box component={'form'} width={'100%'}>
-      <Grid container spacing={1}>
+      <Stack direction={'row'} spacing={1}>
+        <Autocomplete
+          buttonProps={{
+            children: 'Status',
+            startIcon: <StatusIcon />,
+            endIcon: statusFilter && <Chip label={1} size="small" color="primary" />
+          }}
+          minWidth={'400px'}
+          autoCompleteProps={{
+            options: statuses,
+            value: statusFilter,
+            onChange: (event, newValue) => {
+              setStatusFilter(newValue);
+            }
+          }}
+        />
+        <Autocomplete
+          buttonProps={{
+            children: 'Type',
+            startIcon: <TypeIcon />,
+            endIcon: typeFilter.length > 0 && <Chip label={typeFilter.length} size="small" color="primary" />
+          }}
+          minWidth={'400px'}
+          autoCompleteProps={{
+            multiple: true,
+            options: typesList,
+            getOptionLabel: (option) => option.name,
+            value: typeFilter,
+            loading: isTypesLoading,
+            onChange: (event, newValue) => {
+              setTypeFilter(newValue);
+            }
+          }}
+        />
+        <Box visibility={'hidden'} sx={{ pointerEvents: 'none' }}>
+          <Autocomplete
+            buttonProps={{
+              children: 'Safety',
+              startIcon: <SafetyIcon />,
+              endIcon: safetyFilter.length > 0 && <Chip label={safetyFilter.length} size="small" color="primary" />
+            }}
+            minWidth={'400px'}
+            autoCompleteProps={{
+              multiple: true,
+              options: safetyList,
+              getOptionLabel: (option) => option.name,
+              value: safetyFilter,
+              loading: isSafetyListLoading,
+              onChange: (event, newValue) => {
+                setSafetyFilter(newValue);
+              }
+            }}
+          />
+        </Box>
+        <Box visibility={'hidden'} sx={{ pointerEvents: 'none' }}>
+          <Autocomplete
+            buttonProps={{
+              children: 'Meter',
+              startIcon: <MeterIcon />,
+              endIcon: meterFilter.length > 0 && <Chip label={meterFilter.length} size="small" color="primary" />
+            }}
+            minWidth={'400px'}
+            autoCompleteProps={{
+              multiple: true,
+              options: metersList,
+              getOptionLabel: (option) => option.name,
+              value: meterFilter,
+              loading: isMeterLoading,
+              onChange: (event, newValue) => {
+                setMeterFilter(newValue);
+              }
+            }}
+          />
+        </Box>
+      </Stack>
+      {/* <Grid container spacing={1}>
         <Grid size={3}>
           <Show>
             <Show.When isTrue={isSafetyListLoading}>
@@ -105,7 +177,7 @@ const Filters = () => {
                     }
                   }}
                 >
-                  {types?.map((item) => (
+                  {typesList?.map((item) => (
                     <MenuItem key={item._id} value={item._id}>
                       {item.name}
                     </MenuItem>
@@ -152,7 +224,7 @@ const Filters = () => {
                     }
                   }}
                 >
-                  {meters?.map((item) => (
+                  {metersList?.map((item) => (
                     <MenuItem key={item._id} value={item._id}>
                       {item.name}
                     </MenuItem>
@@ -176,44 +248,7 @@ const Filters = () => {
             </Show.Else>
           </Show>
         </Grid>
-        <Grid size={3}>
-          <FormControl fullWidth>
-            <InputLabel id="status-select-label">Status</InputLabel>
-            <Select
-              labelId="status-select-label"
-              id="status-select"
-              value={statusFilter}
-              label="Status"
-              onChange={(e) => setStatusFilter(e.target.value)}
-              MenuProps={{
-                PaperProps: {
-                  style: {
-                    maxHeight: 200, // Set max height for dropdown
-                    overflowY: 'auto' // Enable scrolling
-                  }
-                }
-              }}
-            >
-              <MenuItem value={'active'}>Active</MenuItem>
-              <MenuItem value={'inActive'}>In-Active</MenuItem>
-            </Select>
-            <IconButton
-              onClick={handleClearStatus}
-              size="small"
-              sx={{
-                position: 'absolute',
-                right: 100, // Adjust as needed
-                top: '50%',
-                transform: 'translateY(-50%)',
-                visibility: statusFilter === '' ? 'hidden' : 'visible'
-              }}
-              aria-label="Clear status filter"
-            >
-              <IconX fontSize="small" />
-            </IconButton>
-          </FormControl>
-        </Grid>
-      </Grid>
+      </Grid> */}
     </Box>
   );
 };
