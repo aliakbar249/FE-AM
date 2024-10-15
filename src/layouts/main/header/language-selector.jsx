@@ -1,91 +1,110 @@
-import React, { useMemo, useState } from 'react';
-
-// @mui
+import React, { useState } from 'react';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Tooltip from '@mui/material/Tooltip';
-
-// @project
-import RawLanguages from 'utils/languages.json';
+import { useAutocomplete } from '@mui/material';
+import PerfectScrollbar from 'react-perfect-scrollbar';
 
 // @icons
 import { IconLanguage } from '@tabler/icons-react';
-import List from 'components/utils/list';
 
-// Custom debounce hook
-import useDebounce from 'hooks/useDebounce'; // Assuming the hook is stored in hooks folder
+import languages from 'utils/languages.json';
 
 const LanguageSelector = () => {
   const [anchorEl, setAnchorEl] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
   const open = Boolean(anchorEl);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
 
-  const handleClose = () => {
+  const handleClose = (lang) => {
+    if (lang) {
+      console.log('Selected language: ', lang);
+    }
     setAnchorEl(null);
   };
 
-  const handleSearchChange = (event) => {
-    setSearchTerm(event.target.value);
-  };
-
-  // Use debounced search term with a delay of 300ms
-  const debouncedSearchTerm = useDebounce(searchTerm, 300);
-
-  const languageList = useMemo(() => {
-    return Object.keys(RawLanguages).filter((lang) => RawLanguages[lang].name.toLowerCase().includes(debouncedSearchTerm.toLowerCase()));
-  }, [debouncedSearchTerm]);
+  const { getInputProps, getListboxProps, getOptionProps, groupedOptions, inputValue } = useAutocomplete({
+    options: languages,
+    getOptionLabel: (option) => `${option.name}(${option.native})`,
+    getOptionKey: (option) => option.native,
+    onChange: (event, newValue) => {
+      if (newValue) {
+        handleClose(newValue.code);
+      }
+    },
+    filterOptions: (options, state) => {
+      return options.filter((option) => option.name.toLowerCase().includes(state.inputValue.toLowerCase()));
+    }
+  });
 
   return (
     <div>
-      <Tooltip title='Language'>
+      <Tooltip title="Language">
         <IconButton
-          id='language-button'
+          id="language-button"
           aria-controls={open ? 'language-menu' : undefined}
-          aria-haspopup='true'
+          aria-haspopup="true"
           aria-expanded={open ? 'true' : undefined}
           onClick={handleClick}
         >
           <IconLanguage />
         </IconButton>
       </Tooltip>
+
       <Menu
-        id='language-menu'
+        id="language-menu"
         anchorEl={anchorEl}
         open={open}
-        onClose={handleClose}
+        onClose={() => handleClose(null)}
         MenuListProps={{
-          'aria-labelledby': 'language-button',
+          'aria-labelledby': 'language-button'
         }}
         slotProps={{
           paper: {
             style: {
               maxHeight: 340,
-              // width: '20ch',
-            },
-          },
+              width: 300
+            }
+          }
         }}
       >
-        {/* Filter input */}
+        {/* Search input */}
         <MenuItem disableRipple>
-          <TextField variant='standard' placeholder='Search language' fullWidth value={searchTerm} onChange={handleSearchChange} />
+          <TextField variant="outlined" size="small" placeholder="Search language" fullWidth autoFocus {...getInputProps()} />
         </MenuItem>
 
-        {/* Filtered language list */}
-        <List
-          data={languageList}
-          getKey={(lang) => lang}
-          getItem={(lang) => (
-            <MenuItem key={lang} onClick={() => handleClose(lang)}>
-              {RawLanguages[lang].nativeName}
-            </MenuItem>
-          )}
-        />
+        {/* Language options list */}
+        <div>
+          <PerfectScrollbar style={{ maxHeight: 200, overflow: 'auto' }}>
+            <ul {...getListboxProps()} style={{ listStyle: 'none', padding: 0 }}>
+              {groupedOptions.length === 0 && inputValue === '' ? (
+                languages.map((option, index) => (
+                  <MenuItem
+                    key={option.code} // Extract key separately
+                    {...getOptionProps({ option, index })}
+                  >
+                    {option.name} ({option.native})
+                  </MenuItem>
+                ))
+              ) : groupedOptions.length === 0 ? (
+                <MenuItem disabled>No languages found</MenuItem>
+              ) : (
+                groupedOptions.map((option, index) => (
+                  <MenuItem
+                    key={option.code} // Fix: key applied directly
+                    {...getOptionProps({ option, index })}
+                  >
+                    {option.name} ({option.native})
+                  </MenuItem>
+                ))
+              )}
+            </ul>
+          </PerfectScrollbar>
+        </div>
       </Menu>
     </div>
   );

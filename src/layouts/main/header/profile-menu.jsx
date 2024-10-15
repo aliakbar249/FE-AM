@@ -19,6 +19,7 @@ import { IconSelector, IconSettings, IconLogout } from '@tabler/icons-react';
 import Avatar from 'components/mui/avatar';
 import { useUser } from 'hooks/useUser';
 import { useAuth } from 'context/auth-provider';
+import { greetUser } from 'utils/helper-functions';
 
 const ProfileMenu = () => {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -54,7 +55,7 @@ const ProfileMenu = () => {
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
         <Box sx={{ p: 2, pb: 0 }}>
           <Stack direction="row" spacing={0.5} alignItems="center">
-            <Typography variant="h6">{'Good Evening'},</Typography>
+            <Typography variant="h6">{greetUser()},</Typography>
             <Typography component="span" variant="h6" sx={{ fontWeight: 400 }}>
               {user?.userName}
             </Typography>
