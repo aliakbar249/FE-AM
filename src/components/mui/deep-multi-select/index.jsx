@@ -6,7 +6,6 @@ import MenuItem from '@mui/material/MenuItem';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
 import Popper from '@mui/material/Popper';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
@@ -119,14 +118,21 @@ const MultiSelectWithPopper = ({ buttonProps, minWidth, maxWidth, autoCompletePr
                 <Box>
                   <CardContent>
                     <FormControl fullWidth size="small">
-                      <InputLabel>Items</InputLabel>
                       <Select
-                        label="Items"
                         size="small"
                         multiple
                         onOpen={handleSelectOpen}
                         onClose={handleSelectClose}
+                        MenuProps={{
+                          style: {
+                            maxHeight: 400
+                          }
+                        }}
                         renderValue={(selectedItems) => {
+                          console.log({ selectedItems });
+                          if (selectedItems.length === 0) {
+                            return <em>Placeholder</em>;
+                          }
                           const selectedNames = getSelectedItemNames();
                           return (
                             <Box
@@ -143,12 +149,7 @@ const MultiSelectWithPopper = ({ buttonProps, minWidth, maxWidth, autoCompletePr
                             >
                               <Box>
                                 {selectedNames.map((name, index) => (
-                                  <Chip
-                                    size="small"
-                                    key={name} // Use name as key since IDs can repeat across levels
-                                    label={name}
-                                    sx={{ marginLeft: index === 0 ? '0' : '2px' }}
-                                  />
+                                  <Chip size="small" key={name} label={name} sx={{ marginLeft: index === 0 ? '0' : '2px' }} />
                                 ))}
                               </Box>
 
@@ -162,8 +163,8 @@ const MultiSelectWithPopper = ({ buttonProps, minWidth, maxWidth, autoCompletePr
                         }}
                         {...autoCompleteProps}
                         onChange={(event) => autoCompleteProps.onChange(event, event.target.value)}
-                        disabled={loading} // Disable Select when loading
-                        IconComponent={loading ? () => <CircularProgress /> : undefined} // Show CircularProgress when loading
+                        disabled={loading}
+                        IconComponent={loading ? () => <CircularProgress /> : undefined}
                       >
                         {renderMenuItems(autoCompleteProps.options)}
                       </Select>
