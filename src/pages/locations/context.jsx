@@ -8,13 +8,13 @@ import { getLocations } from 'services/location';
 const defaultValues = {
   rawData: [],
   filteredData: [],
-  statusFilter: '',
+  statusFilter: null,
   setStatusFilter: () => null,
-  typeFilter: '',
+  typeFilter: [],
   setTypeFilter: () => null,
-  safetyFilter: '',
+  safetyFilter: [],
   setSafetyFilter: () => null,
-  meterFilter: '',
+  meterFilter: [],
   setMeterFilter: () => null
 };
 
@@ -42,18 +42,36 @@ const LocationProvider = ({ children }) => {
   });
 
   const filteredData = useMemo(() => {
-    if (statusFilter === '' && typeFilter === '' && safetyFilter === '' && meterFilter === '') {
+    if (!statusFilter && typeFilter.length === 0 && safetyFilter.length === 0 && meterFilter.length === 0) {
       return response.data;
     }
 
-    return response.data.filter((item) => {
-      const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesType = typeFilter ? item.typeId === typeFilter : true;
-      const matchesSafety = safetyFilter ? item.safetyTypeId === safetyFilter : true;
-      const matchesMeter = meterFilter ? item.locMeterId === meterFilter : true;
+    const typeFilterIdsArray = typeFilter.map((item) => item._id);
+    const SafetyIdsArray = safetyFilter.map((item) => item._id);
+    const meterIdsArray = meterFilter.map((item) => item._id);
 
+    const matchesCriteria = (item) => {
+      const matchesStatus = statusFilter ? item.status === statusFilter : true;
+      const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
+      const matchesSafety = SafetyIdsArray.length > 0 ? SafetyIdsArray.includes(item.typeId) : true;
+      const matchesMeter = meterIdsArray.length > 0 ? meterIdsArray.includes(item.typeId) : true;
       return matchesStatus && matchesType && matchesSafety && matchesMeter;
-    });
+    };
+
+    const deepFilter = (data) => {
+      return data.filter((item) => {
+        const matches = matchesCriteria(item);
+
+        if (item.children && item.children.length > 0) {
+          const filteredChildren = deepFilter(item.children);
+          return matches || filteredChildren.length > 0;
+        }
+
+        return matches;
+      });
+    };
+
+    return response?.data ? deepFilter(response.data) : [];
   }, [statusFilter, typeFilter, safetyFilter, meterFilter, response.data]);
 
   const value = {
