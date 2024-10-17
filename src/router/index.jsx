@@ -42,22 +42,16 @@ export const router = createBrowserRouter([
           {
             path: '/',
             element: <ProtectedRoute />,
-            children: [dashboard, setup, inventory, workOrders, locations, inventory, assets, preventiveMaintenance, integrations]
-          }
-        ]
-      },
-      {
-        path: '/auth',
-        element: <MinimalLayout />,
-        children: [login]
-      },
-      {
-        path: '/minimal',
-        element: <ProtectedRoute />,
-        children: [
-          {
-            index: '/',
             children: [
+              dashboard,
+              setup,
+              inventory,
+              workOrders,
+              locations,
+              inventory,
+              assets,
+              preventiveMaintenance,
+              integrations,
               type_add,
               status_add,
               measurement_add,
@@ -74,6 +68,11 @@ export const router = createBrowserRouter([
             ]
           }
         ]
+      },
+      {
+        path: '/auth',
+        element: <MinimalLayout />,
+        children: [login]
       }
     ]
   }

@@ -2,7 +2,7 @@ import React, { lazy } from 'react';
 
 // @project
 import Loadable from './loadable';
-import { safety as safetyObj, safety_add as safety_addObj, removeLeadingSlash } from 'layouts/navigation';
+import { safety as safetyObj, safety_add as safety_addObj, removeLeadingSlash, setup } from 'layouts/navigation';
 
 // pages
 const Safety = Loadable(lazy(() => import('pages/safety')));
@@ -14,7 +14,7 @@ export const safety = {
 };
 
 export const safety_add = {
-  path: removeLeadingSlash(safety_addObj.parent.path),
+  path: removeLeadingSlash(setup.path) + safety_addObj.parent.path,
   children: [
     { path: removeLeadingSlash(safety_addObj.path), element: <AddSafety /> },
     { path: `${removeLeadingSlash(safety_addObj.path)}/:id`, element: <AddSafety /> }

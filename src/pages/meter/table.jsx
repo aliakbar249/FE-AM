@@ -8,7 +8,7 @@ import { useMeter } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
-import { meter_add } from 'layouts/navigation';
+import { meter_add, setup } from 'layouts/navigation';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
@@ -68,7 +68,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`/minimal${meter_add.parent.path + meter_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${setup.path + meter_add.parent.path + meter_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>

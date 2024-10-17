@@ -10,7 +10,7 @@ import Divider from '@mui/material/Divider';
 // @project
 import { Heading } from 'components/heading';
 import Filters from './filters';
-import { supplier_add } from 'layouts/navigation';
+import { setup, supplier_add } from 'layouts/navigation';
 import TypeProvider from './context';
 import Table from './table';
 
@@ -21,7 +21,7 @@ const Supplier = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${supplier_add.parent.path + supplier_add.path}`);
+    navigate(`${setup.path + supplier_add.parent.path + supplier_add.path}`);
   };
 
   return (

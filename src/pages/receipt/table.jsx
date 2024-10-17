@@ -12,7 +12,7 @@ import IconButton from '@mui/material/IconButton';
 import useTable from 'hooks/useTable';
 import { useReceipt } from './context';
 import Modal from 'components/mui/modal';
-import { receipt_add } from 'layouts/navigation';
+import { inventory, receipt_add } from 'layouts/navigation';
 import { getitemInStores } from 'services/receipt';
 import GeneralTable from 'components/simple-table';
 
@@ -75,7 +75,10 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton disabled onClick={() => navigate(`/minimal${receipt_add.parent.path + receipt_add.path}/${row.original._id}`)}>
+          <IconButton
+            disabled
+            onClick={() => navigate(`${inventory.path + receipt_add.parent.path + receipt_add.path}/${row.original._id}`)}
+          >
             <IconPencil />
           </IconButton>
         </Box>

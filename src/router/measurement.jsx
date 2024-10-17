@@ -2,7 +2,7 @@ import React, { lazy } from 'react';
 
 // @project
 import Loadable from './loadable';
-import { measurement as measurementObj, measurement_add as measurement_addObj, removeLeadingSlash } from 'layouts/navigation';
+import { measurement as measurementObj, measurement_add as measurement_addObj, removeLeadingSlash, setup } from 'layouts/navigation';
 
 // pages
 const Measurement = Loadable(lazy(() => import('pages/measurement')));
@@ -14,7 +14,7 @@ export const measurement = {
 };
 
 export const measurement_add = {
-  path: removeLeadingSlash(measurement_addObj.parent.path),
+  path: removeLeadingSlash(setup.path) + measurement_addObj.parent.path,
   children: [
     { path: removeLeadingSlash(measurement_addObj.path), element: <AddMeasurement /> },
     { path: `${removeLeadingSlash(measurement_addObj.path)}/:id`, element: <AddMeasurement /> }

@@ -151,7 +151,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
   }, [editObject, setValue]);
 
   return (
-    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)} height={'100vh'}>
+    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       {children}
       <Stack p={2} alignItems={'center'} justifyContent={'center'} height={'100%'} sx={{ zIndex: 10 }}>
         <Card sx={{ width: '100%', maxWidth: 'md' }}>

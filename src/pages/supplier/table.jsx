@@ -7,7 +7,7 @@ import useTable from 'hooks/useTable';
 import { useSupplier } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
-import { supplier_add } from 'layouts/navigation';
+import { setup, supplier_add } from 'layouts/navigation';
 import Box from '@mui/material/Box';
 
 // @icons
@@ -74,7 +74,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`/minimal${supplier_add.parent.path + supplier_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${setup.path + supplier_add.parent.path + supplier_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>

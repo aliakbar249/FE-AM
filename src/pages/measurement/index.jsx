@@ -10,7 +10,7 @@ import Divider from '@mui/material/Divider';
 // @project
 import { Heading } from 'components/heading';
 import Filters from './filters';
-import { measurement_add } from 'layouts/navigation';
+import { measurement_add, setup } from 'layouts/navigation';
 import UnitProvider from './context';
 import Table from './table';
 
@@ -21,7 +21,7 @@ const Status = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${measurement_add.parent.path + measurement_add.path}`);
+    navigate(`${setup.path + measurement_add.parent.path + measurement_add.path}`);
   };
 
   return (

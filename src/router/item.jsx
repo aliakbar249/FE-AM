@@ -2,7 +2,7 @@ import React, { lazy } from 'react';
 
 // @project
 import Loadable from './loadable';
-import { item as itemObj, item_add as item_addObj, removeLeadingSlash } from 'layouts/navigation';
+import { inventory, item as itemObj, item_add as item_addObj, removeLeadingSlash } from 'layouts/navigation';
 
 // pages
 const Item = Loadable(lazy(() => import('pages/item')));
@@ -14,7 +14,7 @@ export const item = {
 };
 
 export const item_add = {
-  path: removeLeadingSlash(item_addObj.parent.path),
+  path: removeLeadingSlash(inventory.path) + item_addObj.parent.path,
   children: [
     { path: removeLeadingSlash(item_addObj.path), element: <AddItem /> },
     { path: `${removeLeadingSlash(item_addObj.path)}/:id`, element: <AddItem /> }

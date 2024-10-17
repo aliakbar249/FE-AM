@@ -223,7 +223,7 @@ const Form = ({
   };
 
   return (
-    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)} height={'100vh'}>
+    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       {children}
       <Stack p={2} alignItems={'center'} justifyContent={'center'}>
         <Card sx={{ width: '100%', maxWidth: 'md' }}>

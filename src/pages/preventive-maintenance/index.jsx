@@ -25,7 +25,7 @@ const WorkOrders = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${preventiveMaintenance_add.parent.path + preventiveMaintenance_add.path}`);
+    navigate(`${preventiveMaintenance_add.parent.path + preventiveMaintenance_add.path}`);
   };
 
   return (

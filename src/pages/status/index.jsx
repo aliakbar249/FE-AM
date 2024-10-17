@@ -10,7 +10,7 @@ import Divider from '@mui/material/Divider';
 // @project
 import { Heading } from 'components/heading';
 import Filters from './filters';
-import { status_add } from 'layouts/navigation';
+import { setup, status_add } from 'layouts/navigation';
 import StatusProvider from './context';
 import Table from './table';
 
@@ -21,7 +21,7 @@ const Status = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${status_add.parent.path + status_add.path}`);
+    navigate(`${setup.path + status_add.parent.path + status_add.path}`);
   };
   return (
     <StatusProvider>

@@ -37,7 +37,7 @@ const Collapsible = ({ item }) => {
   const list = item.children.map((child) => {
     const Icon = child.icon;
     return (
-      <ListItem key={child.id} sx={{ position: 'relative', mt: 0 }}>
+      <ListItem key={child.id} sx={{ position: 'relative', mt: 0, py: 0 }}>
         <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
           {({ isActive }) => (
             <StyledListItemButton

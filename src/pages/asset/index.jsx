@@ -11,7 +11,7 @@ import Divider from '@mui/material/Divider';
 import { Heading } from 'components/heading';
 import Filters from './filters';
 import Table from './table';
-import { assets_add } from 'layouts/navigation';
+import { assets_add, setup } from 'layouts/navigation';
 import AssetsProvider from './context';
 
 // @icon
@@ -21,7 +21,7 @@ const Assets = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${assets_add.parent.path + assets_add.path}`);
+    navigate(`${setup.path + assets_add.parent.path + assets_add.path}`);
   };
   return (
     <AssetsProvider>

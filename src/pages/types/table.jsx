@@ -11,7 +11,7 @@ import Box from '@mui/material/Box';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
-import { type_add } from 'layouts/navigation';
+import { setup, type_add } from 'layouts/navigation';
 
 const Table = () => {
   const { filterdData, isPending } = useTypes();
@@ -56,7 +56,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`/minimal${type_add.parent.path + type_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${setup.path + type_add.parent.path + type_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>

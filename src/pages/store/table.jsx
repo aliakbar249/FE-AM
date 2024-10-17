@@ -11,7 +11,7 @@ import Box from '@mui/material/Box';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
-import { store_add } from 'layouts/navigation';
+import { inventory, store_add } from 'layouts/navigation';
 
 const Table = () => {
   const { filterdData, isPending } = useStore();
@@ -62,7 +62,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`/minimal${store_add.parent.path + store_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${inventory.path + store_add.parent.path + store_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>
