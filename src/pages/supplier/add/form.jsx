@@ -60,13 +60,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.code)}>
             <Controller
               name="code"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   error={Boolean(errors.code)}
                   required
                   id="standard-code-type"
@@ -86,13 +87,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.name)}>
             <Controller
               name="name"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   required
                   error={Boolean(errors.name)}
                   id="standard-name-type"
@@ -107,8 +109,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.country)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.country)} required size="small">
             <InputLabel id="entity-select-label">Country</InputLabel>
             <Controller
               name="country"
@@ -142,13 +144,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.entity ? errors.entity.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.city)}>
             <Controller
               name="city"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   required
                   id="standard-city-type"
                   error={Boolean(errors.city)}
@@ -163,13 +166,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.address)}>
             <Controller
               name="address"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   required
                   error={Boolean(errors.address)}
                   id="standard-address-type"
@@ -184,13 +188,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.phone)}>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.phone)} size="small">
             <Controller
               name="phone"
               control={control}
               render={({ field }) => (
                 <PhoneField
+                  size="small"
                   {...field}
                   inputProps={{
                     name: 'phone',
@@ -208,8 +213,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.phone ? errors.phone.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={12}>
-          <FormControl fullWidth error={Boolean(errors.status)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.status)} required size="small">
             <InputLabel id="status-select-label">Status</InputLabel>
             <Controller
               name="status"
@@ -232,7 +237,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={12}>
+        <Grid size={8}>
           <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
             <Button variant="outlined" disabled={isPending} onClick={onCancel}>
               Cancel

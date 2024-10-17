@@ -49,7 +49,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.code)}>
             <Controller
               name="code"
@@ -58,6 +58,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                 <TextField
                   error={Boolean(errors.code)}
                   required
+                  size="small"
                   id="standard-code-type"
                   type="text"
                   {...field}
@@ -76,7 +77,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.name)} required>
             <Controller
               name="name"
@@ -84,6 +85,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               render={({ field }) => (
                 <TextField
                   required
+                  size="small"
                   error={Boolean(errors.name)}
                   id="standard-name-type"
                   type="text"
@@ -97,8 +99,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={12}>
-          <FormControl fullWidth error={Boolean(errors.status)}>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.status)} size="small">
             <InputLabel id="status-select-label">Status</InputLabel>
             <Controller
               name="status"

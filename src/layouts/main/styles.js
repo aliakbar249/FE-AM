@@ -68,9 +68,9 @@ export const StyledListItemButton = styled(ListItemButton, {
   textTransform: 'capitalize',
   padding: theme.spacing(0.8, 2),
   gap: '5px',
-  background: isActive ? alpha(theme.palette.primary.main, 0.2) : 'transparent',
+  background: isActive ? alpha(theme.palette.primary.main, 0.17) : 'transparent',
   color: isActive ? theme.palette.primary.main : theme.palette.text.primary,
-  '& .MuiListItemText-primary': { fontSize: '14px', transform: 'translateY(1.1px)' },
+  '& .MuiListItemText-primary': { fontSize: '14px', fontWeight: 500, transform: 'translateY(1.1px)' },
   '& *': {
     color: 'inherit !important'
   },

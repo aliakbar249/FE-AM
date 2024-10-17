@@ -51,13 +51,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.code)}>
             <Controller
               name="code"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   error={Boolean(errors.code)}
                   required
                   id="standard-code-type"
@@ -78,13 +79,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.name)}>
             <Controller
               name="name"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   error={Boolean(errors.name)}
                   required
                   id="standard-name-type"
@@ -99,14 +101,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.precaution)} required>
-            <ChipInputField required id="standard-precaution-type" name="precaution" control={control} label="Precaution" />
-            <FormHelperText>{errors.precaution ? errors.precaution.message : ''}</FormHelperText>
-          </FormControl>
-        </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.status)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.status)} required size="small">
             <InputLabel id="status-select-label">Status</InputLabel>
             <Controller
               name="status"
@@ -129,7 +125,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={12}>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.precaution)} required>
+            <ChipInputField size="small" required id="standard-precaution-type" name="precaution" control={control} label="Precaution" />
+            <FormHelperText>{errors.precaution ? errors.precaution.message : ''}</FormHelperText>
+          </FormControl>
+        </Grid>
+        <Grid size={8}>
           <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
             <Button variant="outlined" disabled={isPending} onClick={onCancel}>
               Cancel

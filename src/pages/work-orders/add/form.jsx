@@ -182,13 +182,14 @@ const Form = ({ onSubmit, isPending, editObject }) => {
       <Grid container spacing={2}>
         {activeStep === 0 && (
           <>
-            <Grid size={6}>
+            <Grid size={4}>
               <FormControl fullWidth error={Boolean(errors.workorder_no)}>
                 <Controller
                   name="workorder_no"
                   control={control}
                   render={({ field }) => (
                     <TextField
+                      size="small"
                       required
                       id="standard-workorder_no-type"
                       type="text"
@@ -208,13 +209,14 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 />
               </FormControl>
             </Grid>
-            <Grid size={6}>
+            <Grid size={4}>
               <FormControl fullWidth error={Boolean(errors.title)}>
                 <Controller
                   name="title"
                   control={control}
                   render={({ field }) => (
                     <TextField
+                      size="small"
                       id="standard-title-type"
                       required
                       type="text"
@@ -228,13 +230,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 />
               </FormControl>
             </Grid>
-            <Grid size={6}>
+            <Grid size={4}>
               <Show>
                 <Show.When isTrue={isAssetsPending || isLocationsLoading}>
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.asset_or_location_id)} required>
+                  <FormControl fullWidth error={Boolean(errors.asset_or_location_id)} required size="small">
                     <InputLabel id="asset_or_location_id-select-label">Location / Assets</InputLabel>
                     <Controller
                       name="asset_or_location_id"
@@ -283,13 +285,14 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 </Show.Else>
               </Show>
             </Grid>
-            <Grid size={6}>
+            <Grid size={4}>
               <FormControl fullWidth error={Boolean(errors.asset_downtime)}>
                 <Controller
                   name="asset_downtime"
                   control={control}
                   render={({ field }) => (
                     <TextField
+                      size="small"
                       required
                       {...field}
                       label="Downtime(In hours)"
@@ -303,13 +306,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 {errors.asset_downtime && <FormHelperText>{errors.asset_downtime.message}</FormHelperText>}
               </FormControl>
             </Grid>
-            <Grid size={6}>
+            <Grid size={4}>
               <Show>
                 <Show.When isTrue={isSafetyListLoading}>
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} required>
+                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} required size="small">
                     <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
                     <Controller
                       name="safety_precaution"
@@ -353,7 +356,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             <FormFieldSkeleton />
                           </Show.When>
                           <Show.Else>
-                            <FormControl fullWidth error={Boolean(errors.assignee?.[index]?.user_id)} required>
+                            <FormControl fullWidth error={Boolean(errors.assignee?.[index]?.user_id)} required size="small">
                               <InputLabel id={`item-select-label-${index}`}>User</InputLabel>
                               <Controller
                                 name={`.assignee.${index}.user_id`}
@@ -390,6 +393,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             control={control}
                             render={({ field }) => (
                               <TextField
+                                size="small"
                                 required
                                 slotProps={{
                                   htmlInput: { step: 0.1 }
@@ -450,7 +454,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             <FormFieldSkeleton />
                           </Show.When>
                           <Show.Else>
-                            <FormControl fullWidth error={Boolean(errors.items?.[index]?.item_id)} required>
+                            <FormControl fullWidth error={Boolean(errors.items?.[index]?.item_id)} required size="small">
                               <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                               <Controller
                                 name={`items.${index}.item_id`}
@@ -485,6 +489,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             control={control}
                             render={({ field }) => (
                               <TextField
+                                size="small"
                                 id={`quantity-${index}`}
                                 type="number"
                                 {...field}
@@ -530,7 +535,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
             <Grid container>
               <Grid size={12}>
                 <FormControl fullWidth error={Boolean(errors.task_detail)}>
-                  <ChipInputField id="standard-task_detail-type" name="task_detail" control={control} label="Tasks" />
+                  <ChipInputField size="small" id="standard-task_detail-type" name="task_detail" control={control} label="Tasks" />
                   <FormHelperText>{errors.task_detail ? errors.task_detail.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>

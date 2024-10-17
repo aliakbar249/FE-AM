@@ -3,14 +3,14 @@ import { Switch, FormControl, FormControlLabel } from '@mui/material';
 import { styled, alpha } from '@mui/system';
 import { Controller } from 'react-hook-form';
 
-export const StyledFormControl = styled(FormControl)(({ theme }) => ({
+export const StyledFormControl = styled(FormControl)(({ theme, size }) => ({
   '& .MuiFormControlLabel-root': {
     width: '100%',
     margin: 0,
     color: theme.palette.mode === 'dark' ? alpha(theme.palette.common.white, 0.23) : alpha(theme.palette.common.black, 0.23),
     border: '1px solid',
     borderRadius: '8px',
-    padding: theme.spacing(1, 1.2),
+    padding: size === 'small' ? theme.spacing(0, 1.2) : theme.spacing(1, 1.2),
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',

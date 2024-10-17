@@ -62,8 +62,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.entity)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.entity)} required size="small">
             <InputLabel id="entity-select-label">Entity</InputLabel>
             <Controller
               name="entity"
@@ -82,14 +82,15 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.entity ? errors.entity.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.name)}>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.name)} size="small">
             <Controller
               name="name"
               control={control}
               render={({ field }) => (
                 <TextField
                   required
+                  size="small"
                   error={Boolean(errors.name)}
                   id="standard-name-type"
                   type="text"
@@ -122,8 +123,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   />
                 </FormControl>
               </Grid> */}
-        <Grid size={12}>
-          <FormControl fullWidth error={Boolean(errors.status)}>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.status)} size="small">
             <InputLabel id="status-select-label">Status</InputLabel>
             <Controller
               name="status"
