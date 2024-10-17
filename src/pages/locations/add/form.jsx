@@ -151,13 +151,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.code)}>
             <Controller
               name="code"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   error={Boolean(errors.code)}
                   required
                   id="standard-code-type"
@@ -178,13 +179,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.name)}>
             <Controller
               name="name"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   error={Boolean(errors.name)}
                   required
                   id="standard-name-type"
@@ -200,13 +202,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
           </FormControl>
         </Grid>
 
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.locGlAccount)}>
             <Controller
               name="locGlAccount"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   id="standard-locGlAccount-type"
                   type="text"
                   {...field}
@@ -219,13 +222,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <Show>
             <Show.When isTrue={isMeterLoading}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.locMeterId)}>
+              <FormControl fullWidth error={Boolean(errors.locMeterId)} size="small">
                 <InputLabel id="entity-select-label">Meter</InputLabel>
                 <Controller
                   name="locMeterId"
@@ -252,13 +255,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.Else>
           </Show>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <Show>
             <Show.When isTrue={isSafetyListLoading}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.safetyTypeId)}>
+              <FormControl fullWidth error={Boolean(errors.safetyTypeId)} size="small">
                 <InputLabel id="entity-select-label">Safety</InputLabel>
                 <Controller
                   name="safetyTypeId"
@@ -285,13 +288,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.Else>
           </Show>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <Show>
             <Show.When isTrue={isTypesLoading}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.typeId)} required>
+              <FormControl fullWidth error={Boolean(errors.typeId)} required size="small">
                 <InputLabel id="entity-select-label">Type</InputLabel>
                 <Controller
                   name="typeId"
@@ -321,7 +324,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
           </Show>
         </Grid>
         <Grid size={4}>
-          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)}>
+          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)} size="small">
             <Controller
               name={'status'}
               control={control}
@@ -348,7 +351,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.locStatusVal)} required>
+              <FormControl fullWidth error={Boolean(errors.locStatusVal)} required size="small">
                 <InputLabel id="locStatusVal-select-label">Status</InputLabel>
                 <Controller
                   name="locStatusVal"
@@ -383,7 +386,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.parentId)}>
+              <FormControl fullWidth error={Boolean(errors.parentId)} size="small">
                 <InputLabel id="parentId-select-label">Parent</InputLabel>
                 <Controller
                   name="parentId"

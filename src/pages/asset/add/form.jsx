@@ -213,13 +213,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.assetCode)}>
             <Controller
               name="assetCode"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   required
                   id="standard-code-type"
                   type="text"
@@ -239,13 +240,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.assetName)}>
             <Controller
               name="assetName"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   required
                   id="standard-assetName-type"
                   type="text"
@@ -259,13 +261,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.assetGlAccount)}>
             <Controller
               name="assetGlAccount"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   id="standard-assetGlAccount-type"
                   type="text"
                   {...field}
@@ -278,13 +281,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <Show>
             <Show.When isTrue={isSupplierPending}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.parentId)}>
+              <FormControl fullWidth error={Boolean(errors.supplierId)} size="small">
                 <InputLabel id="supplier-select-label">Supplier</InputLabel>
                 <Controller
                   name="supplierId"
@@ -311,13 +314,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.Else>
           </Show>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <Show>
             <Show.When isTrue={isMeterLoading}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.parentId)}>
+              <FormControl fullWidth error={Boolean(errors.meterIds)} size="small">
                 <InputLabel id="meter-select-label">Meters</InputLabel>
                 <Controller
                   name="meterIds"
@@ -355,13 +358,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.Else>
           </Show>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <Show>
             <Show.When isTrue={isStatusesLoading}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.statusId)}>
+              <FormControl fullWidth error={Boolean(errors.statusId)} size="small">
                 <InputLabel id="statusId-select-label">Status</InputLabel>
                 <Controller
                   name="statusId"
@@ -394,7 +397,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.parentId)}>
+              <FormControl fullWidth error={Boolean(errors.locId)} size="small">
                 <InputLabel id="locId-select-label">Location</InputLabel>
                 <Controller
                   name="locId"
@@ -420,7 +423,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.safetyId)}>
+              <FormControl fullWidth error={Boolean(errors.safetyId)} size="small">
                 <InputLabel id="entity-select-label">Safety</InputLabel>
                 <Controller
                   name="safetyId"
@@ -453,7 +456,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.parentId)}>
+              <FormControl fullWidth error={Boolean(errors.parentId)} size="small">
                 <InputLabel id="parentId-select-label">Parent</InputLabel>
                 <Controller
                   name="parentId"
@@ -480,8 +483,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.Else>
           </Show>
         </Grid>
-        <Grid size={6}>
-          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)}>
+        <Grid size={4}>
+          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)} size="small">
             <Controller
               name={'status'}
               control={control}
@@ -502,13 +505,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
           </StyledFormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.assetManufacturerName)}>
             <Controller
               name="assetManufacturerName"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   id="standard-assetManufacturerName-type"
                   type="text"
                   {...field}
@@ -521,9 +525,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth>
             <TextField
+              size="small"
               id="assetImage-display"
               label="Upload Image"
               variant="outlined"
@@ -570,9 +575,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             )}
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth>
             <TextField
+              size="small"
               id="assetAttachments-display"
               label="Upload Attachments"
               variant="outlined"
@@ -631,9 +637,9 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             )}
           </FormControl>
         </Grid>
-        <Grid size={12}>
-          <FormControl fullWidth error={Boolean(errors.specification)}>
-            <ChipInputField id="standard-specification-type" name="specification" control={control} label="Specifications" />
+        <Grid size={8}>
+          <FormControl fullWidth error={Boolean(errors.specification)} size="small">
+            <ChipInputField size="small" id="standard-specification-type" name="specification" control={control} label="Specifications" />
             <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
           </FormControl>
         </Grid>

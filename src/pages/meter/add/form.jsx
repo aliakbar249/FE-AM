@@ -63,13 +63,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.code)}>
             <Controller
               name="code"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   error={Boolean(errors.code)}
                   required
                   id="standard-code-type"
@@ -90,13 +91,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.name)}>
             <Controller
               name="name"
               control={control}
               render={({ field }) => (
                 <TextField
+                  size="small"
                   error={Boolean(errors.name)}
                   required
                   id="standard-name-type"
@@ -111,8 +113,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             />
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.uomId)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.uomId)} required size="small">
             <InputLabel id="status-select-label">Unit of measurement</InputLabel>
             <Controller
               name="uomId"
@@ -138,8 +140,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.readingType ? errors.readingType.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.readingType)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.readingType)} required size="small">
             <InputLabel id="status-select-label">Reading Type</InputLabel>
             <Controller
               name="readingType"
@@ -165,8 +167,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.readingType ? errors.readingType.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.meterType)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.meterType)} required size="small">
             <InputLabel id="status-select-label">Meter Type</InputLabel>
             <Controller
               name="meterType"
@@ -192,8 +194,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             <FormHelperText>{errors.meterType ? errors.meterType.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.status)} required>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.status)} required size="small">
             <InputLabel id="status-select-label">Status</InputLabel>
             <Controller
               name="status"
