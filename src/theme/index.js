@@ -12,7 +12,7 @@ export function getTheme(mode = 'light', direction) {
     palette: DefaultPalette(mode),
     direction,
     shape: {
-      borderRadius: '8px'
+      borderRadius: '6px'
     },
     shadows: Shadows(mode)
   });

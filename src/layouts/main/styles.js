@@ -67,17 +67,13 @@ export const DesktopNavLinksContainer = styled(Box)(() => ({
 export const StyledListItemButton = styled(ListItemButton, {
   shouldForwardProp: (prop) => prop !== 'isActive'
 })(({ theme, isActive }) => ({
-  borderRadius: '8px',
-  position: 'relative',
+  borderRadius: theme.shape.borderRadius,
   textTransform: 'capitalize',
+  padding: theme.spacing(0.8, 2),
   gap: '5px',
-  background: isActive
-    ? theme.palette.mode === 'dark'
-      ? alpha(theme.palette.primary.main, 0.2)
-      : theme.palette.customColors.primaryGradient
-    : 'transparent',
-  color: isActive ? (theme.palette.mode === 'dark' ? theme.palette.primary.main : theme.palette.common.white) : theme.palette.text.primary,
-  '& .MuiListItemText-primary': { fontSize: '14px', fontWeight: 600, transform: 'translateY(2px)' },
+  background: isActive ? alpha(theme.palette.primary.main, 0.2) : 'transparent',
+  color: isActive ? theme.palette.primary.main : theme.palette.text.primary,
+  '& .MuiListItemText-primary': { fontSize: '14px', transform: 'translateY(1.1px)' },
   '& *': {
     color: 'inherit !important'
   },
@@ -86,7 +82,7 @@ export const StyledListItemButton = styled(ListItemButton, {
     color: isActive ? theme.palette.common.white : 'inherit'
   },
   '&:hover': {
-    backgroundColor: isActive ? theme.palette.primary.dark : theme.palette.action.hover
+    backgroundColor: isActive ? alpha(theme.palette.primary.main, 0.3) : theme.palette.action.hover
   },
   '&::before': {
     display: isActive ? 'block' : 'none',
@@ -98,6 +94,6 @@ export const StyledListItemButton = styled(ListItemButton, {
     height: '100%',
     width: '30px',
     borderRadius: '8px',
-    backgroundColor: theme.palette.mode === 'dark' ? alpha(theme.palette.primary.main, 0.4) : theme.palette.primary.main
+    backgroundColor: alpha(theme.palette.primary.main, 0.4)
   }
 }));
