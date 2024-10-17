@@ -7,14 +7,13 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 
 // @assets
-import LoginBG from 'assets/login.svg';
 import LogoContainer from 'components/logo-container';
 
 const Wrapper = ({ children }) => {
   return (
     <Box
       sx={{
-        background: `url(${LoginBG})`,
+        background: `url(/login.svg)`,
         backgroundPosition: 'center center',
         backgroundSize: 'cover',
         minHeight: '100vh',
