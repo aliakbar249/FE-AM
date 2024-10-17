@@ -18,7 +18,8 @@ import {
   IconUserExclamation,
   IconBuildingCommunity,
   IconInvoice,
-  IconTransformPoint
+  IconTransformPoint,
+  IconReceipt
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -176,7 +177,7 @@ export const receipt = {
   id: 'receipt',
   path: '/receipt',
   label: 'receipt',
-  icon: IconSitemap
+  icon: IconReceipt
 };
 
 export const receipt_add = {

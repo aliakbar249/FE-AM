@@ -12,8 +12,6 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid2';
 import Stack from '@mui/material/Stack';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 
 // @project
@@ -50,7 +48,7 @@ const validationSchema = Yup.object().shape({
 
 const defaultValues = { storeId: '', status: 'active', items: [{ itemId: '', quantity: 1 }] };
 
-const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
+const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   const { data: itemsList, isPending: isItemsLoading } = useItems();
   const { data: storesList, isPending: isStoresLoading } = useStore();
   const {
@@ -98,33 +96,90 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
   };
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onFormSubmit)}>
-      {children}
-      <Stack p={2} alignItems={'center'} justifyContent={'center'} height={'calc(100vh - 82px)'}>
-        <Card sx={{ width: '100%', maxWidth: 'md' }}>
-          <CardContent>
+      <Grid container spacing={2}>
+        <Grid size={6}>
+          <Show>
+            <Show.When isTrue={isStoresLoading}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.storeId)} required>
+                <InputLabel id="store-select-label">Store</InputLabel>
+                <Controller
+                  name="storeId"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      required
+                      labelId="store-select-label"
+                      id="store-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Store"
+                    >
+                      {storesList.map((item) => (
+                        <MenuItem key={item._id} value={item._id}>
+                          {item.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  )}
+                />
+                <FormHelperText>{errors.storeId ? errors.storeId.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.status)} required>
+            <InputLabel id="status-select-label">Status</InputLabel>
+            <Controller
+              name="status"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  required
+                  labelId="status-select-label"
+                  id="status-select"
+                  {...field}
+                  variant="outlined"
+                  color="secondary"
+                  label="Status"
+                >
+                  <MenuItem value="active">Active</MenuItem>
+                  <MenuItem value="inActive">Inactive</MenuItem>
+                </Select>
+              )}
+            />
+            <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
+          </FormControl>
+        </Grid>
+        {fields.map((item, index) => (
+          <Box size={12} key={item.id} width={'100%'}>
             <Grid container spacing={2}>
-              <Grid size={6}>
+              <Grid size={5.5}>
                 <Show>
-                  <Show.When isTrue={isStoresLoading}>
+                  <Show.When isTrue={isItemsLoading}>
                     <FormFieldSkeleton />
                   </Show.When>
                   <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.storeId)} required>
-                      <InputLabel id="store-select-label">Store</InputLabel>
+                    <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)} required>
+                      <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                       <Controller
-                        name="storeId"
+                        name={`items.${index}.itemId`}
                         control={control}
                         render={({ field }) => (
                           <Select
                             required
-                            labelId="store-select-label"
-                            id="store-select"
+                            labelId={`item-select-label-${index}`}
+                            id={`item-select-${index}`}
                             {...field}
                             variant="outlined"
                             color="secondary"
-                            label="Store"
+                            label="Item"
                           >
-                            {storesList.map((item) => (
+                            {itemsList.map((item) => (
                               <MenuItem key={item._id} value={item._id}>
                                 {item.name}
                               </MenuItem>
@@ -132,120 +187,56 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
                           </Select>
                         )}
                       />
-                      <FormHelperText>{errors.storeId ? errors.storeId.message : ''}</FormHelperText>
+                      <FormHelperText>{errors.items?.[index]?.itemId ? errors.items[index].itemId.message : ''}</FormHelperText>
                     </FormControl>
                   </Show.Else>
                 </Show>
               </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.status)} required>
-                  <InputLabel id="status-select-label">Status</InputLabel>
+              <Grid size={5.5}>
+                <FormControl fullWidth error={Boolean(errors.items?.[index]?.quantity)}>
                   <Controller
-                    name="status"
+                    name={`items.${index}.quantity`}
                     control={control}
                     render={({ field }) => (
-                      <Select
-                        required
-                        labelId="status-select-label"
-                        id="status-select"
+                      <TextField
+                        id={`quantity-${index}`}
+                        type="number"
                         {...field}
+                        label="Quantity"
                         variant="outlined"
                         color="secondary"
-                        label="Status"
-                      >
-                        <MenuItem value="active">Active</MenuItem>
-                        <MenuItem value="inActive">Inactive</MenuItem>
-                      </Select>
+                        helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
+                      />
                     )}
                   />
-                  <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
-              {fields.map((item, index) => (
-                <Box size={12} key={item.id} width={'100%'}>
-                  <Grid container spacing={2}>
-                    <Grid size={5.5}>
-                      <Show>
-                        <Show.When isTrue={isItemsLoading}>
-                          <FormFieldSkeleton />
-                        </Show.When>
-                        <Show.Else>
-                          <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)} required>
-                            <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
-                            <Controller
-                              name={`items.${index}.itemId`}
-                              control={control}
-                              render={({ field }) => (
-                                <Select
-                                  required
-                                  labelId={`item-select-label-${index}`}
-                                  id={`item-select-${index}`}
-                                  {...field}
-                                  variant="outlined"
-                                  color="secondary"
-                                  label="Item"
-                                >
-                                  {itemsList.map((item) => (
-                                    <MenuItem key={item._id} value={item._id}>
-                                      {item.name}
-                                    </MenuItem>
-                                  ))}
-                                </Select>
-                              )}
-                            />
-                            <FormHelperText>{errors.items?.[index]?.itemId ? errors.items[index].itemId.message : ''}</FormHelperText>
-                          </FormControl>
-                        </Show.Else>
-                      </Show>
-                    </Grid>
-                    <Grid size={5.5}>
-                      <FormControl fullWidth error={Boolean(errors.items?.[index]?.quantity)}>
-                        <Controller
-                          name={`items.${index}.quantity`}
-                          control={control}
-                          render={({ field }) => (
-                            <TextField
-                              id={`quantity-${index}`}
-                              type="number"
-                              {...field}
-                              label="Quantity"
-                              variant="outlined"
-                              color="secondary"
-                              helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
-                            />
-                          )}
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid size={1} display={'flex'} alignItems={'center'}>
-                      <Button variant="outlined" color="error" disabled={fields.length <= 1} onClick={() => remove(index)}>
-                        <IconTrash />
-                      </Button>
-                    </Grid>
-                  </Grid>
-                </Box>
-              ))}
-
-              <Grid size={12}>
-                <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
-                  Add Item
+              <Grid size={1} display={'flex'} alignItems={'center'}>
+                <Button variant="outlined" color="error" disabled={fields.length <= 1} onClick={() => remove(index)}>
+                  <IconTrash />
                 </Button>
               </Grid>
-
-              <Grid size={12}>
-                <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-                  <Button variant="outlined" disabled={isPending} onClick={onCancel}>
-                    Cancel
-                  </Button>
-                  <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
-                    {editObject ? 'Save Receipt' : 'Create Receipt'}
-                  </LoadButton>
-                </Stack>
-              </Grid>
             </Grid>
-          </CardContent>
-        </Card>
-      </Stack>
+          </Box>
+        ))}
+
+        <Grid size={12}>
+          <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
+            Add Item
+          </Button>
+        </Grid>
+
+        <Grid size={12}>
+          <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
+            <Button variant="outlined" disabled={isPending} onClick={onCancel}>
+              Cancel
+            </Button>
+            <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
+              {editObject ? 'Save Receipt' : 'Create Receipt'}
+            </LoadButton>
+          </Stack>
+        </Grid>
+      </Grid>
     </Stack>
   );
 };

@@ -12,8 +12,6 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid2';
 import Stack from '@mui/material/Stack';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 
 // @project
@@ -30,7 +28,7 @@ const validationSchema = Yup.object().shape({
 
 const defaultValues = { name: '', code: '', status: 'active', address: '', glAccount: '' };
 
-const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
+const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   const {
     control,
     handleSubmit,
@@ -53,134 +51,120 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, children }) => {
 
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
-      {children}
-      <Stack p={2} alignItems={'center'} justifyContent={'center'} height={'calc(100vh - 82px)'}>
-        <Card sx={{ width: '100%', maxWidth: 'md' }}>
-          <CardContent>
-            <Grid container spacing={2}>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.code)}>
-                  <Controller
-                    name="code"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        error={Boolean(errors.code)}
-                        required
-                        id="standard-code-type"
-                        type="text"
-                        {...field}
-                        label="Code"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.code ? errors.code.message : ''}
-                        onChange={(e) => {
-                          // Remove spaces and convert to uppercase
-                          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-                          field.onChange(upperCasedValue);
-                        }}
-                        value={field.value ? field.value.toUpperCase() : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.name)}>
-                  <Controller
-                    name="name"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        required
-                        id="standard-name-type"
-                        error={Boolean(errors.name)}
-                        type="text"
-                        {...field}
-                        label="Name"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.name ? errors.name.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.address)}>
-                  <Controller
-                    name="address"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-address-type"
-                        type="text"
-                        {...field}
-                        label="Address"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.address ? errors.address.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.glAccount)}>
-                  <Controller
-                    name="glAccount"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-glAccount-type"
-                        type="text"
-                        {...field}
-                        label="GL Account"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.glAccount ? errors.glAccount.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={12}>
-                <FormControl fullWidth error={Boolean(errors.status)}>
-                  <InputLabel id="status-select-label">Status</InputLabel>
-                  <Controller
-                    name="status"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        labelId="status-select-label"
-                        id="status-select"
-                        {...field}
-                        variant="outlined"
-                        color="secondary"
-                        label="Status"
-                      >
-                        <MenuItem value="active">Active</MenuItem>
-                        <MenuItem value="inActive">Inactive</MenuItem>
-                      </Select>
-                    )}
-                  />
-                  <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
-                </FormControl>
-              </Grid>
-              <Grid size={12}>
-                <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-                  <Button variant="outlined" disabled={isPending} onClick={onCancel}>
-                    Cancel
-                  </Button>
-                  <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
-                    {editObject ? 'Save Store' : 'Create Store'}
-                  </LoadButton>
-                </Stack>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Stack>
+      <Grid container spacing={2}>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.code)}>
+            <Controller
+              name="code"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  error={Boolean(errors.code)}
+                  required
+                  id="standard-code-type"
+                  type="text"
+                  {...field}
+                  label="Code"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.code ? errors.code.message : ''}
+                  onChange={(e) => {
+                    // Remove spaces and convert to uppercase
+                    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+                    field.onChange(upperCasedValue);
+                  }}
+                  value={field.value ? field.value.toUpperCase() : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.name)}>
+            <Controller
+              name="name"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  required
+                  id="standard-name-type"
+                  error={Boolean(errors.name)}
+                  type="text"
+                  {...field}
+                  label="Name"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.name ? errors.name.message : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.address)}>
+            <Controller
+              name="address"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  id="standard-address-type"
+                  type="text"
+                  {...field}
+                  label="Address"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.address ? errors.address.message : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.glAccount)}>
+            <Controller
+              name="glAccount"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  id="standard-glAccount-type"
+                  type="text"
+                  {...field}
+                  label="GL Account"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.glAccount ? errors.glAccount.message : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={12}>
+          <FormControl fullWidth error={Boolean(errors.status)}>
+            <InputLabel id="status-select-label">Status</InputLabel>
+            <Controller
+              name="status"
+              control={control}
+              render={({ field }) => (
+                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status">
+                  <MenuItem value="active">Active</MenuItem>
+                  <MenuItem value="inActive">Inactive</MenuItem>
+                </Select>
+              )}
+            />
+            <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
+          </FormControl>
+        </Grid>
+        <Grid size={12}>
+          <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
+            <Button variant="outlined" disabled={isPending} onClick={onCancel}>
+              Cancel
+            </Button>
+            <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
+              {editObject ? 'Save Store' : 'Create Store'}
+            </LoadButton>
+          </Stack>
+        </Grid>
+      </Grid>
     </Stack>
   );
 };
