@@ -11,7 +11,7 @@ import Divider from '@mui/material/Divider';
 import { Heading } from 'components/heading';
 import Filters from './filters';
 import LocationProvider from './context';
-import { location_add, setup } from 'layouts/navigation';
+import { location_add } from 'layouts/navigation';
 import Table from './table';
 
 // @icon
@@ -21,7 +21,7 @@ const Locations = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`${setup.path + location_add.parent.path + location_add.path}`);
+    navigate(`${location_add.parent.path + location_add.path}`);
   };
 
   return (

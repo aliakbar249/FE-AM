@@ -2,7 +2,7 @@ import React, { lazy } from 'react';
 
 // @project
 import Loadable from './loadable';
-import { supplier as supplierObj, supplier_add as supplier_addObj, removeLeadingSlash, setup } from 'layouts/navigation';
+import { supplier as supplierObj, supplier_add as supplier_addObj, removeLeadingSlash } from 'layouts/navigation';
 
 // pages
 const Supplier = Loadable(lazy(() => import('pages/supplier')));
@@ -14,7 +14,7 @@ export const supplier = {
 };
 
 export const supplier_add = {
-  path: removeLeadingSlash(setup.path) + supplier_addObj.parent.path,
+  path: removeLeadingSlash(supplier_addObj.parent.path),
   children: [
     { path: removeLeadingSlash(supplier_addObj.path), element: <AddSupplier /> },
     { path: `${removeLeadingSlash(supplier_addObj.path)}/:id`, element: <AddSupplier /> }

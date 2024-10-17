@@ -10,7 +10,7 @@ import Divider from '@mui/material/Divider';
 // @project
 import { Heading } from 'components/heading';
 import Filters from './filters';
-import { safety_add, setup } from 'layouts/navigation';
+import { safety_add } from 'layouts/navigation';
 import SafetyProvider from './context';
 import Table from './table';
 
@@ -21,7 +21,7 @@ const Types = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`${setup.path + safety_add.parent.path + safety_add.path}`);
+    navigate(`${safety_add.parent.path + safety_add.path}`);
   };
 
   return (

@@ -2,7 +2,7 @@ import React, { lazy } from 'react';
 
 // @project
 import Loadable from './loadable';
-import { status as statusObj, status_add as status_addObj, removeLeadingSlash, setup } from 'layouts/navigation';
+import { status as statusObj, status_add as status_addObj, removeLeadingSlash, configuration } from 'layouts/navigation';
 
 // pages
 const Status = Loadable(lazy(() => import('pages/status')));
@@ -14,7 +14,7 @@ export const status = {
 };
 
 export const status_add = {
-  path: removeLeadingSlash(setup.path) + status_addObj.parent.path,
+  path: removeLeadingSlash(configuration.path) + status_addObj.parent.path,
   children: [
     { path: removeLeadingSlash(status_addObj.path), element: <AddStatus /> },
     { path: `${removeLeadingSlash(status_addObj.path)}/:id`, element: <AddStatus /> }

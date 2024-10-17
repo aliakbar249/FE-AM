@@ -10,7 +10,7 @@ import Divider from '@mui/material/Divider';
 // @project
 import { Heading } from 'components/heading';
 import Filters from './filters';
-import { meter_add, setup } from 'layouts/navigation';
+import { meter_add } from 'layouts/navigation';
 import MeterProvider from './context';
 import Table from './table';
 
@@ -21,7 +21,7 @@ const Status = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`${setup.path + meter_add.parent.path + meter_add.path}`);
+    navigate(`${meter_add.parent.path + meter_add.path}`);
   };
 
   return (

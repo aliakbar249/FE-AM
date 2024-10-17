@@ -28,7 +28,7 @@ const Sidebar = () => {
   const list = navigation.map((item) => {
     if (item.children) {
       return (
-        <ListItem key={item.id} sx={{ position: 'relative', my: 0, py: 0 }}>
+        <ListItem key={item.id} sx={{ position: 'relative', my: 0, py: 0.5 }}>
           <Collapsible item={item} />
         </ListItem>
       );
@@ -36,7 +36,7 @@ const Sidebar = () => {
     const Icon = item.icon;
     return (
       <>
-        <ListItem key={item.id} sx={{ position: 'relative', mt: 0, py: 0 }}>
+        <ListItem key={item.id} sx={{ position: 'relative', mt: 0, py: 0.5 }}>
           <NavLink to={item.path} style={{ textDecoration: 'none', width: '100%' }} end>
             {({ isActive }) => (
               <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path)}>

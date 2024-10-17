@@ -11,7 +11,7 @@ import Box from '@mui/material/Box';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
-import { measurement_add, setup } from 'layouts/navigation';
+import { measurement_add, configuration } from 'layouts/navigation';
 
 const Table = () => {
   const { filterdData, isPending } = useUnit();
@@ -50,7 +50,9 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`${setup.path + measurement_add.parent.path + measurement_add.path}/${row.original._id}`)}>
+          <IconButton
+            onClick={() => navigate(`${configuration.path + measurement_add.parent.path + measurement_add.path}/${row.original._id}`)}
+          >
             <IconPencil />
           </IconButton>
         </Box>

@@ -8,7 +8,7 @@ import { useSafety } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
-import { safety_add, setup } from 'layouts/navigation';
+import { safety_add } from 'layouts/navigation';
 import { Button, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 
 // @icons
@@ -70,7 +70,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`${setup.path + safety_add.parent.path + safety_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${safety_add.parent.path + safety_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>
