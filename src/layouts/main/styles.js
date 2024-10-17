@@ -38,6 +38,7 @@ export const StyledSidebar = styled(Box)(({ theme }) => ({
 export const DashboardContainer = styled('main')(({ theme }) => ({
   direction: 'ltr',
   width: '100%', // Take full width
+  padding: theme.spacing(2),
   maxWidth: '100vw', // Ensure no horizontal overflow
   overflowX: 'hidden', // Prevent horizontal scrolling
   // Adjust for RTL layout
@@ -45,10 +46,6 @@ export const DashboardContainer = styled('main')(({ theme }) => ({
     order: 1,
     direction: 'rtl'
   })
-}));
-
-export const MainDasboardArea = styled(Box)(({ theme }) => ({
-  padding: theme.spacing(2)
 }));
 
 export const StyledHeader = styled('header')(({ theme }) => ({

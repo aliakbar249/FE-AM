@@ -6,7 +6,7 @@ import IconButton from '@mui/material/IconButton';
 
 // @project
 import Sidebar from './sidebar';
-import { DashboardContainer, MainDasboardArea, StyledMainLayout } from './styles';
+import { DashboardContainer, StyledMainLayout } from './styles';
 import Header from './header';
 import { LayoutProvider } from './context';
 import ScrollToTop from 'layouts/scroll-to-top';
@@ -21,9 +21,7 @@ const MainLayout = () => {
       <StyledMainLayout>
         <Sidebar />
         <DashboardContainer>
-          <MainDasboardArea>
-            <Outlet />
-          </MainDasboardArea>
+          <Outlet />
         </DashboardContainer>
       </StyledMainLayout>
       <ScrollToTop>
