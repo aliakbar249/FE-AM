@@ -61,7 +61,7 @@ export const StyledHeader = styled('header')(({ theme }) => ({
 
 export const DesktopNavLinksContainer = styled(Box)(() => ({
   overflowY: 'auto',
-  height: `calc(100vh - ${HEADER_HEIGHT}px)`
+  height: `calc(100vh - ${HEADER_HEIGHT}px - 1px)`
 }));
 
 export const StyledListItemButton = styled(ListItemButton, {
