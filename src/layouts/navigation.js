@@ -1,13 +1,13 @@
 import {
   IconLayoutDashboard,
   IconSettings,
-  IconLocation,
+  IconMapPin,
   IconCube,
   IconRocket,
   IconBriefcase2,
   IconBuildings,
   IconNut,
-  IconStairs,
+  IconSquareRotatedForbid2,
   IconRulerMeasure,
   IconGauge,
   IconShieldHalf,
@@ -50,7 +50,7 @@ export const location = {
   id: 'location',
   path: '/location',
   label: 'location',
-  icon: IconLocation
+  icon: IconMapPin
 };
 
 export const location_add = {
@@ -78,7 +78,7 @@ export const status = {
   id: 'status',
   path: '/status',
   label: 'status',
-  icon: IconStairs
+  icon: IconSquareRotatedForbid2
 };
 
 export const status_add = {

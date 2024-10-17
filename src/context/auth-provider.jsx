@@ -30,7 +30,7 @@ export const useAuth = () => {
 // AuthProvider component
 const AuthProvider = () => {
   const navigate = useNavigate();
-  const { clearUser } = useUser();
+  const { clearUser, refetch } = useUser();
 
   const [Authenticated, setAuthenticated] = useState(null);
 
@@ -51,6 +51,7 @@ const AuthProvider = () => {
       setAuthenticated(true);
       toast.success('Loged In Successfully');
       localStorage.setItem(tokenName, response);
+      refetch();
       navigate('/', { replace: true });
     }
   });

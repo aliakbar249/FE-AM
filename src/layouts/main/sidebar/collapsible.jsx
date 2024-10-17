@@ -65,7 +65,7 @@ const Collapsible = ({ item }) => {
   const Icon = item.icon;
   return (
     <div style={{ width: '100%' }}>
-      <StyledListItemButton onClick={toggleCollapse}>
+      <StyledListItemButton onClick={toggleCollapse} disableRipple>
         <ListItemIcon>
           <Icon />
         </ListItemIcon>

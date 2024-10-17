@@ -6,9 +6,9 @@ import { getSuppliers } from 'services/supplier';
 const defaultValues = {
   rawData: [],
   filterdData: [],
-  statusFilter: '',
+  statusFilter: null,
   setStatusFilter: () => null,
-  countryFilter: '',
+  countryFilter: [],
   setCountryFilter: () => null
 };
 const SupplierContext = createContext(defaultValues);
@@ -33,12 +33,14 @@ const SupplierProvider = ({ children }) => {
   });
 
   const filterdData = useMemo(() => {
-    if (statusFilter === '' && countryFilter === '') return response.data;
+    if (statusFilter === '' && countryFilter.length === 0) return response.data;
 
-    return response.data.filter((item) => {
+    console.log({ countryFilter });
+    const countyCodeList = countryFilter.map((item) => item.code);
+    return response?.data?.filter((item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesEntity = countryFilter ? item.entity === countryFilter : true;
-      return matchesStatus && matchesEntity;
+      const matchesCountry = countryFilter.length > 0 ? countyCodeList.includes(item.country) : true;
+      return matchesStatus && matchesCountry;
     });
   }, [statusFilter, countryFilter, response.data]);
 

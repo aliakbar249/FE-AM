@@ -1,99 +1,64 @@
 import React from 'react';
 
 // @mui
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
-import Grid from '@mui/material/Grid2';
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
+import Stack from '@mui/material/Stack';
+import Chip from '@mui/material/Chip';
 
 // @project
 import { useSupplier } from './context';
 import countries from 'utils/country.json';
-// @icons
-import { IconX } from '@tabler/icons-react';
+import Autocomplete from 'components/mui/autocomplete';
 
-const Tabs = () => {
+// @icons
+import { IconWorld } from '@tabler/icons-react';
+import { status } from 'layouts/navigation';
+
+const statuses = ['active', 'inActive'];
+
+const Filters = () => {
   const { countryFilter, setCountryFilter, statusFilter, setStatusFilter } = useSupplier();
 
-  const handleClearEntity = () => setCountryFilter('');
-  const handleClearStatus = () => setStatusFilter('');
+  const StatusIcon = status.icon;
 
   return (
     <Box component={'form'} width={'100%'}>
-      <Grid container spacing={1}>
-        <Grid size={6}>
-          <FormControl fullWidth>
-            <InputLabel id="country-select-label">Country</InputLabel>
-            <Select
-              labelId="country-select-label"
-              id="country-select"
-              value={countryFilter}
-              label="Country"
-              onChange={(e) => setCountryFilter(e.target.value)}
-              MenuProps={{
-                PaperProps: {
-                  style: {
-                    maxHeight: 200, // Set max height for dropdown
-                    overflowY: 'auto' // Enable scrolling
-                  }
-                }
-              }}
-            >
-              {countries.map((option) => (
-                <MenuItem key={option.code} value={option.code}>
-                  {option.name}
-                </MenuItem>
-              ))}
-            </Select>
-            <IconButton
-              onClick={handleClearEntity}
-              size="small"
-              sx={{
-                position: 'absolute',
-                right: 25,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                visibility: countryFilter === '' ? 'hidden' : 'visible'
-              }}
-            >
-              <IconX fontSize="small" />
-            </IconButton>
-          </FormControl>
-        </Grid>
-        <Grid size={6}>
-          <FormControl fullWidth>
-            <InputLabel id="status-select-label">Status</InputLabel>
-            <Select
-              labelId="status-select-label"
-              id="status-select"
-              value={statusFilter}
-              label="Status"
-              onChange={(e) => setStatusFilter(e.target.value)}
-            >
-              <MenuItem value={'active'}>Active</MenuItem>
-              <MenuItem value={'inActive'}>In-Active</MenuItem>
-            </Select>
-            <IconButton
-              onClick={handleClearStatus}
-              size="small"
-              sx={{
-                position: 'absolute',
-                right: 25,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                visibility: statusFilter === '' ? 'hidden' : 'visible'
-              }}
-            >
-              <IconX fontSize="small" />
-            </IconButton>
-          </FormControl>
-        </Grid>
-      </Grid>
+      <Stack direction={'row'} spacing={1}>
+        <Autocomplete
+          buttonProps={{
+            children: 'Country',
+            startIcon: <IconWorld />,
+            endIcon: countryFilter.length > 0 && <Chip label={countryFilter.length} size="small" color="primary" />
+          }}
+          minWidth={'400px'}
+          autoCompleteProps={{
+            multiple: true,
+            getOptionLabel: (option) => option.name,
+            options: countries,
+            value: countryFilter,
+            onChange: (event, newValue) => {
+              setCountryFilter(newValue);
+            }
+          }}
+        />
+        <Autocomplete
+          buttonProps={{
+            children: 'Status',
+            startIcon: <StatusIcon />,
+            endIcon: statusFilter && <Chip label={1} size="small" color="primary" />
+          }}
+          minWidth={'400px'}
+          autoCompleteProps={{
+            options: statuses,
+            value: statusFilter,
+            onChange: (event, newValue) => {
+              setStatusFilter(newValue);
+            }
+          }}
+        />
+      </Stack>
     </Box>
   );
 };
 
-export default Tabs;
+export default Filters;

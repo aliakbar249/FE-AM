@@ -1,22 +1,4 @@
-// export const text = {
-//   primary: '#202224',
-//   secondary: '#797979',
-//   disabled: '#b3b3b3',
-// };
-
-// export const LightModeActions = {
-//   active: 'rgba(0, 0, 0, 0.54)',
-//   hover: 'rgba(0, 0, 0, 0.04)',
-//   hoverOpacity: 0.04,
-//   selected: 'rgba(0, 0, 0, 0.08)',
-//   selectedOpacity: 0.08,
-//   disabled: 'rgba(0, 0, 0, 0.26)',
-//   disabledBackground: 'rgba(0, 0, 0, 0.12)',
-//   disabledOpacity: 0.38,
-//   focus: 'rgba(0, 0, 0, 0.12)',
-//   focusOpacity: 0.12,
-//   activatedOpacity: 0.12,
-// };
+import { alpha } from '@mui/material';
 
 const DefaultPalette = (mode) => {
   // ** Vars
@@ -25,14 +7,14 @@ const DefaultPalette = (mode) => {
   const mainColor = mode === 'light' ? lightColor : darkColor;
 
   const primaryGradient = () => {
-    return 'linear-gradient(0deg, #88510E 24.72%, #A36D2A 93.75%)';
+    return 'linear-gradient(0deg, #14538e 24.72%, #1968b2 93.75%)';
   };
 
   const defaultBgColor = () => {
-    return mode === 'light' ? 'rgba(163, 109, 42, 0.08)' : '#222022';
+    return mode === 'light' ? alpha('#1968b2', 0.08) : '#0f131f';
   };
   const paperColor = () => {
-    return mode === 'light' ? '#fff' : '#363336';
+    return mode === 'light' ? '#fff' : '#161c2a';
   };
   return {
     customColors: {
@@ -51,29 +33,28 @@ const DefaultPalette = (mode) => {
     },
     mode: mode,
     primary: {
-      lighter: '#fff8e6',
-      100: '#ede2d4',
-      light: '#dac5aa',
-      300: '#c8a77f',
-      400: '#b58a55',
-      main: '#a36d2a',
-      600: '#825722',
-      dark: '#624119',
-      800: '#412c11',
-      darker: '#211608',
+      lighter: '#d1e1f0',
+      light: '#a3c3e0',
+      300: '#75a4d1',
+      400: '#4786c1',
+      main: '#1968b2',
+      600: '#14538e',
+      dark: '#0f3e6b',
+      800: '#0a2a47',
+      darker: '#051524',
       contrastText: '#ffffff'
     },
     secondary: {
-      lighter: '#dddddd',
-      200: '#bbbbbb',
-      light: '#9a9a9a',
-      400: '#787878',
-      main: '#565656',
-      600: '#454545',
-      700: '#343434',
-      dark: '#222222',
-      darker: '#111111',
-      contrastText: '#ffffff'
+      lighter: '#fdfdfd',
+      light: '#fbfbfc',
+      300: '#f9f9fa',
+      400: '#f7f7f9',
+      main: '#f5f5f7',
+      600: '#c4c4c6',
+      dark: '#939394',
+      800: '#626263',
+      darker: '#313131',
+      contrastText: '#1968b2'
     },
     success: {
       light: '#6AD01F',
@@ -131,7 +112,7 @@ const DefaultPalette = (mode) => {
       selected: `rgba(${mainColor}, 0.08)`,
       disabled: `rgba(${mainColor}, 0.3)`,
       disabledBackground: `rgba(${mainColor}, 0.18)`,
-      focus: `rgba(${mainColor}, 0.12)`
+      focus: mode === 'dark' ? `rgba(${mainColor}, 0.12)` : `rgba(${darkColor},0.7)`
     }
   };
 };

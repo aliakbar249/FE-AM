@@ -6,7 +6,7 @@ import { getSafties } from 'services/safety';
 const defaultValues = {
   rawData: [],
   filterdData: [],
-  statusFilter: '',
+  statusFilter: null,
   setStatusFilter: () => null
 };
 const SafetyContext = createContext(defaultValues);
@@ -23,14 +23,14 @@ const TypeProvider = ({ children }) => {
   const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
 
   const response = useQuery({
-    queryKey: ['types-list'],
+    queryKey: ['safety-list'],
     queryFn: async () => {
       return await getSafties();
     }
   });
 
   const filterdData = useMemo(() => {
-    if (statusFilter === '') return response.data;
+    if (!statusFilter) return response.data;
 
     return response.data.filter((item) => item.status === statusFilter);
   }, [statusFilter, response.data]);
