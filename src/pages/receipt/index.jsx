@@ -12,7 +12,7 @@ import Divider from '@mui/material/Divider';
 // @project
 import { Heading } from 'components/heading';
 // import Filters from './filters';
-import { receipt_add } from 'layouts/navigation';
+import { inventory, receipt_add } from 'layouts/navigation';
 import ReceiptProvider from './context';
 import Table from './table';
 
@@ -23,7 +23,7 @@ const Receipt = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${receipt_add.parent.path + receipt_add.path}`);
+    navigate(`${inventory.path + receipt_add.parent.path + receipt_add.path}`);
   };
 
   return (

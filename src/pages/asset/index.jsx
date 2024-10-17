@@ -21,7 +21,7 @@ const Assets = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${assets_add.parent.path + assets_add.path}`);
+    navigate(`${assets_add.parent.path + assets_add.path}`);
   };
   return (
     <AssetsProvider>

@@ -5,7 +5,7 @@ import {
   IconCube,
   IconRocket,
   IconBriefcase2,
-  IconBuildings,
+  // IconBuildings,
   IconNut,
   IconSquareRotatedForbid2,
   IconRulerMeasure,
@@ -18,7 +18,8 @@ import {
   IconUserExclamation,
   IconBuildingCommunity,
   IconInvoice,
-  IconTransformPoint
+  IconTransformPoint,
+  IconReceipt
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -91,7 +92,7 @@ export const status_add = {
 export const measurement = {
   id: 'measurement',
   path: '/measurement',
-  label: 'measurement unit',
+  label: 'unit',
   icon: IconRulerMeasure
 };
 
@@ -158,14 +159,6 @@ export const supplier_add = {
   label: 'add supplier'
 };
 
-export const setup = {
-  id: 'setup',
-  path: '/setup',
-  label: 'setup',
-  icon: IconSettings,
-  children: [location, assets, types, status, measurement, meter, safety, supplier]
-};
-
 export const item = {
   id: 'item',
   path: '/item',
@@ -184,7 +177,7 @@ export const receipt = {
   id: 'receipt',
   path: '/receipt',
   label: 'receipt',
-  icon: IconSitemap
+  icon: IconReceipt
 };
 
 export const receipt_add = {
@@ -192,14 +185,6 @@ export const receipt_add = {
   id: 'receipt_add',
   path: '/add',
   label: 'add receipt'
-};
-
-export const inventory = {
-  id: 'inventory',
-  path: '/inventory',
-  label: 'inventory',
-  icon: IconRocket,
-  children: [item, receipt, store]
 };
 
 export const workOrder = {
@@ -213,20 +198,6 @@ export const work_add = {
   id: 'work_add',
   path: '/add',
   label: 'add work order'
-};
-
-export const preventiveMaintenance = {
-  id: 'preventiveMaintenance',
-  path: '/preventive-maintenance',
-  label: 'Preventive Maintenance',
-  icon: IconBuildings
-};
-
-export const preventiveMaintenance_add = {
-  parent: preventiveMaintenance,
-  id: 'preventiveMaintenance_add',
-  path: '/add',
-  label: 'add preventive maintenance'
 };
 
 export const tenants = {
@@ -252,6 +223,20 @@ export const invoices = {
   isInActive: true
 };
 
+export const configuration = {
+  id: 'configuration',
+  path: '/configuration',
+  label: 'configuration',
+  icon: IconSettings,
+  children: [types, status, measurement]
+};
+export const inventory = {
+  id: 'inventory',
+  path: '/inventory',
+  label: 'inventory',
+  icon: IconRocket,
+  children: [item, receipt, store]
+};
 export const properties = {
   id: 'properties',
   path: '/properties',
@@ -273,4 +258,16 @@ export const login = {
   path: '/auth/login'
 };
 
-export const navigation = [dashboard, setup, inventory, workOrder, preventiveMaintenance, properties, integrations];
+export const navigation = [
+  dashboard,
+  workOrder,
+  assets,
+  location,
+  meter,
+  safety,
+  supplier,
+  configuration,
+  inventory,
+  properties,
+  integrations
+];

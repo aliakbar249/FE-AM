@@ -9,24 +9,22 @@ import MinimalLayout from 'layouts/minimal';
 // @pages
 import { dashboard } from './dashboard';
 import { noMatch } from './404';
-import { setup } from './setup';
+import { configuration } from './configuration';
 import { login } from './login';
 import { workOrder_add, workOrders } from './work-orders';
-import { locations } from './locations';
+import { locations, location_add } from './locations';
 import { inventory } from './inventory';
 import { assets, assets_add } from './assets';
-import { preventiveMaintenance, preventiveMaintenance_add } from './preventive-maintenance';
 import ProtectedRoute from './protected';
 import { type_add } from './types';
 import { status_add } from './status';
 import { measurement_add } from './measurement';
-import { meter_add } from './meter';
-import { safety_add } from './safety';
+import { meter_add, meter } from './meter';
+import { safety, safety_add } from './safety';
 import { store_add } from './store';
-import { supplier_add } from './supplier';
+import { supplier, supplier_add } from './supplier';
 import { item_add } from './item';
 import { receipt_add } from './receipt';
-import { location_add } from './locations';
 import { integrations } from './integrations';
 
 export const router = createBrowserRouter([
@@ -42,22 +40,18 @@ export const router = createBrowserRouter([
           {
             path: '/',
             element: <ProtectedRoute />,
-            children: [dashboard, setup, inventory, workOrders, locations, inventory, assets, preventiveMaintenance, integrations]
-          }
-        ]
-      },
-      {
-        path: '/auth',
-        element: <MinimalLayout />,
-        children: [login]
-      },
-      {
-        path: '/minimal',
-        element: <ProtectedRoute />,
-        children: [
-          {
-            index: '/',
             children: [
+              dashboard,
+              locations,
+              assets,
+              meter,
+              safety,
+              supplier,
+              configuration,
+              inventory,
+              workOrders,
+              inventory,
+              integrations,
               type_add,
               status_add,
               measurement_add,
@@ -69,11 +63,15 @@ export const router = createBrowserRouter([
               receipt_add,
               location_add,
               assets_add,
-              workOrder_add,
-              preventiveMaintenance_add
+              workOrder_add
             ]
           }
         ]
+      },
+      {
+        path: '/auth',
+        element: <MinimalLayout />,
+        children: [login]
       }
     ]
   }

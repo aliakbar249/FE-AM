@@ -21,7 +21,7 @@ const Locations = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${location_add.parent.path + location_add.path}`);
+    navigate(`${location_add.parent.path + location_add.path}`);
   };
 
   return (

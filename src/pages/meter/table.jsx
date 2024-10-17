@@ -68,7 +68,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`/minimal${meter_add.parent.path + meter_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${meter_add.parent.path + meter_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>

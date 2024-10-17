@@ -21,7 +21,7 @@ const Supplier = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${supplier_add.parent.path + supplier_add.path}`);
+    navigate(`${supplier_add.parent.path + supplier_add.path}`);
   };
 
   return (

@@ -17,6 +17,7 @@ import { addAsset, getAsset, addAssetSparePart } from 'services/assets';
 import { fileUploadSingle, fileUploadMultiple } from 'services/attachment';
 import { bucketName } from 'config';
 import { clearPayload } from 'utils/cleanPayload';
+import MainCard from 'components/main-card';
 
 const AddStatus = () => {
   const handleBack = useBack();
@@ -125,18 +126,18 @@ const AddStatus = () => {
   }
 
   return (
-    <Form
-      onSubmit={submit}
-      onCancel={handleBack}
-      isPending={isFileUploading || isAssetPending || isSparePartsUploading}
-      assetImage={assetImage}
-      assetAttachments={assetAttachments}
-      setAssetAttachments={setAssetAttachments}
-      setAssetImage={setAssetImage}
-      editObject={editObject}
-    >
-      <MinimalHeader heading={id ? 'Edit Asset' : 'Add Asset'} onClose={handleBack} />
-    </Form>
+    <MainCard header={<MinimalHeader heading={id ? 'Edit Asset' : 'Add Asset'} onClose={handleBack} />}>
+      <Form
+        onSubmit={submit}
+        onCancel={handleBack}
+        isPending={isFileUploading || isAssetPending || isSparePartsUploading}
+        assetImage={assetImage}
+        assetAttachments={assetAttachments}
+        setAssetAttachments={setAssetAttachments}
+        setAssetImage={setAssetImage}
+        editObject={editObject}
+      />
+    </MainCard>
   );
 };
 

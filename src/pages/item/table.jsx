@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import useTable from 'hooks/useTable';
 import { useItem } from './context';
 import Chip from 'components/mui/chip';
-import { supplier_add } from 'layouts/navigation';
+import { inventory, item_add } from 'layouts/navigation';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
 
@@ -97,7 +97,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`/minimal${supplier_add.parent.path + supplier_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${inventory.path + item_add.parent.path + item_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>

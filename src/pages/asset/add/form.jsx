@@ -12,8 +12,6 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid2';
 import Stack from '@mui/material/Stack';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import Switch from '@mui/material/Switch';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -86,17 +84,7 @@ const defaultValues = {
   items: [{ itemId: '', quantity: 1 }]
 };
 
-const Form = ({
-  onSubmit,
-  isPending,
-  onCancel,
-  editObject,
-  assetImage,
-  setAssetImage,
-  assetAttachments,
-  setAssetAttachments,
-  children
-}) => {
+const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetImage, assetAttachments, setAssetAttachments }) => {
   const { data: assets, isPending: isAssetsPending } = useActiveAssets();
   const { data: supplier, isPending: isSupplierPending } = useActiveSupplier();
   const { data: meters, isPending: isMeterLoading } = useActiveMeters();
@@ -223,552 +211,539 @@ const Form = ({
   };
 
   return (
-    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)} height={'100vh'}>
-      {children}
-      <Stack p={2} alignItems={'center'} justifyContent={'center'}>
-        <Card sx={{ width: '100%', maxWidth: 'md' }}>
-          <CardContent>
-            <Grid container spacing={2}>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.assetCode)}>
-                  <Controller
-                    name="assetCode"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        required
-                        id="standard-code-type"
-                        type="text"
-                        {...field}
-                        label="Code"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.assetCode ? errors.assetCode.message : ''}
-                        onChange={(e) => {
-                          // Remove spaces and convert to uppercase
-                          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-                          field.onChange(upperCasedValue);
-                        }}
-                        value={field.value ? field.value.toUpperCase() : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.assetName)}>
-                  <Controller
-                    name="assetName"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        required
-                        id="standard-assetName-type"
-                        type="text"
-                        {...field}
-                        label="Name"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.assetName ? errors.assetName.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.assetGlAccount)}>
-                  <Controller
-                    name="assetGlAccount"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-assetGlAccount-type"
-                        type="text"
-                        {...field}
-                        label="GL Account"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.assetGlAccount ? errors.assetGlAccount.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <Show>
-                  <Show.When isTrue={isSupplierPending}>
-                    <FormFieldSkeleton />
-                  </Show.When>
-                  <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.parentId)}>
-                      <InputLabel id="supplier-select-label">Supplier</InputLabel>
-                      <Controller
-                        name="supplierId"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            labelId="supplier-select-label"
-                            id="supplier-select"
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Supplier"
-                          >
-                            {supplier.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                {item.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                      />
-                      <FormHelperText>{errors.supplierId ? errors.supplierId.message : ''}</FormHelperText>
-                    </FormControl>
-                  </Show.Else>
-                </Show>
-              </Grid>
-              <Grid size={6}>
-                <Show>
-                  <Show.When isTrue={isMeterLoading}>
-                    <FormFieldSkeleton />
-                  </Show.When>
-                  <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.parentId)}>
-                      <InputLabel id="meter-select-label">Meters</InputLabel>
-                      <Controller
-                        name="meterIds"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            multiple
-                            input={<OutlinedInput label="Meters" />}
-                            renderValue={(selected) => {
-                              // Map selected IDs to their corresponding names
-                              const selectedNames = selected.map((id) => {
-                                const item = meters.find((meter) => meter._id === id);
-                                return item ? item.name : '';
-                              });
-                              return selectedNames.join(', ');
-                            }}
-                            labelId="meter-select-label"
-                            id="meter-select"
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Meters"
-                          >
-                            {meters.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                <Checkbox checked={meterIds.includes(item._id)} />
-                                <ListItemText>{item.name}</ListItemText>
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                      />
-                      <FormHelperText>{errors.meterIds ? errors.meterIds.message : ''}</FormHelperText>
-                    </FormControl>
-                  </Show.Else>
-                </Show>
-              </Grid>
-              <Grid size={6}>
-                <Show>
-                  <Show.When isTrue={isStatusesLoading}>
-                    <FormFieldSkeleton />
-                  </Show.When>
-                  <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.statusId)}>
-                      <InputLabel id="statusId-select-label">Status</InputLabel>
-                      <Controller
-                        name="statusId"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            labelId="statusId-select-label"
-                            id="statusId-select"
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Status"
-                          >
-                            {assetStatuses.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                {item.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                      />
-                      <FormHelperText>{errors.statusId ? errors.statusId.message : ''}</FormHelperText>
-                    </FormControl>
-                  </Show.Else>
-                </Show>
-              </Grid>
-              <Grid size={4}>
-                <Show>
-                  <Show.When isTrue={isLocationsLoading}>
-                    <FormFieldSkeleton />
-                  </Show.When>
-                  <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.parentId)}>
-                      <InputLabel id="locId-select-label">Location</InputLabel>
-                      <Controller
-                        name="locId"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            labelId="locId-select-label"
-                            id="locId-select"
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Location"
-                          >
-                            {locations.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                {item.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                      />
-                      <FormHelperText>{errors.locId ? errors.locId.message : ''}</FormHelperText>
-                    </FormControl>
-                  </Show.Else>
-                </Show>
-              </Grid>
-              <Grid size={4}>
-                <Show>
-                  <Show.When isTrue={isSafetyListLoading}>
-                    <FormFieldSkeleton />
-                  </Show.When>
-                  <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.safetyId)}>
-                      <InputLabel id="entity-select-label">Safety</InputLabel>
-                      <Controller
-                        name="safetyId"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            labelId="safetyId-select-label"
-                            id="safetyId-select"
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Safety"
-                          >
-                            {safetyList.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                {item.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                      />
-                      <FormHelperText>{errors.safetyId ? errors.safetyId.message : ''}</FormHelperText>
-                    </FormControl>
-                  </Show.Else>
-                </Show>
-              </Grid>
-              <Grid size={4}>
-                <Show>
-                  <Show.When isTrue={isAssetsPending}>
-                    <FormFieldSkeleton />
-                  </Show.When>
-                  <Show.Else>
-                    <FormControl fullWidth error={Boolean(errors.parentId)}>
-                      <InputLabel id="parentId-select-label">Parent</InputLabel>
-                      <Controller
-                        name="parentId"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            labelId="parentId-select-label"
-                            id="parentId-select"
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Parent"
-                            renderValue={() => getSelectedAssetName(assets, getValues('parentId'))}
-                          >
-                            <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
-                              No Parent
-                            </MenuItem>
-                            {renderAssets(assets)}
-                          </Select>
-                        )}
-                      />
-                      <FormHelperText>{errors.parentId ? errors.parentId.message : ''}</FormHelperText>
-                    </FormControl>
-                  </Show.Else>
-                </Show>
-              </Grid>
-              <Grid size={6}>
-                <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)}>
-                  <Controller
-                    name={'status'}
-                    control={control}
-                    render={({ field: { value, onChange } }) => (
-                      <FormControlLabel
-                        control={
-                          <Switch
-                            checked={value === 'active'}
-                            onChange={(event) => onChange(event.target.checked ? 'active' : 'inActive')}
-                            color="primary"
-                          />
-                        }
-                        label={'isActive'}
-                        labelPlacement="start"
-                      />
-                    )}
-                  />
-                  <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
-                </StyledFormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth error={Boolean(errors.assetManufacturerName)}>
-                  <Controller
-                    name="assetManufacturerName"
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        id="standard-assetManufacturerName-type"
-                        type="text"
-                        {...field}
-                        label="Manufacturer Name"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.assetManufacturerName ? errors.assetManufacturerName.message : ''}
-                      />
-                    )}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth>
-                  <TextField
-                    id="assetImage-display"
-                    label="Upload Image"
-                    variant="outlined"
-                    value={assetImage ? assetImage.name : ''}
-                    InputProps={{
-                      endAdornment: (
-                        <Button variant="contained" component="label" size="small" color="secondary">
-                          Browse
-                          <input
-                            type="file"
-                            hidden
-                            accept="image/*"
-                            onChange={(e) => {
-                              const file = e.target.files[0];
-                              setAssetImage(file);
-                            }}
-                          />
-                        </Button>
-                      )
-                    }}
-                  />
-                  {/* Display image preview */}
-                  {assetImage && (
-                    <Box sx={{ borderRadius: 1, overflow: 'hidden', border: 1, width: '100px', mt: 1, position: 'relative' }}>
-                      <img src={URL.createObjectURL(assetImage)} alt="Preview" style={{ maxWidth: '100%', objectFit: 'contain' }} />
-                      <IconButton
-                        size="small"
-                        color="error"
-                        onClick={() => handleDeleteSingleAttachment()}
-                        sx={{
-                          position: 'absolute',
-                          top: 0,
-                          right: 0,
-                          bgcolor: 'error.main',
-                          color: 'common.white',
-                          '&:hover': {
-                            bgcolor: 'error.dark'
-                          }
-                        }}
-                      >
-                        <IconX size={10} />
-                      </IconButton>
-                    </Box>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid size={6}>
-                <FormControl fullWidth>
-                  <TextField
-                    id="assetAttachments-display"
-                    label="Upload Attachments"
-                    variant="outlined"
-                    value={assetAttachments.length ? `${assetAttachments.length} files selected` : ''}
-                    InputProps={{
-                      endAdornment: (
-                        <Button variant="contained" component="label" size="small" color="secondary">
-                          Browse
-                          <input
-                            type="file"
-                            hidden
-                            accept="image/*"
-                            multiple
-                            onChange={(e) => {
-                              const files = Array.from(e.target.files); // Get selected files as an array
-                              setAssetAttachments((prevFiles) => [...prevFiles, ...files]); // Append new files to existing ones
-                            }}
-                          />
-                        </Button>
-                      )
-                    }}
-                  />
-
-                  {/* Display selected files with the option to delete */}
-                  {assetAttachments.length > 0 && (
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 1 }}>
-                      {assetAttachments.map((file, index) => (
-                        <Box key={index} sx={{ borderRadius: 1, overflow: 'hidden', border: 1, width: '100px', position: 'relative' }}>
-                          {/* Image preview */}
-                          <img
-                            src={URL.createObjectURL(file)}
-                            alt={`Attachment ${index + 1}`}
-                            style={{ maxWidth: '100%', objectFit: 'contain' }}
-                          />
-                          {/* Delete button */}
-                          <IconButton
-                            size="small"
-                            color="error"
-                            onClick={() => handleDeleteAttachments(index)}
-                            sx={{
-                              position: 'absolute',
-                              top: 0,
-                              right: 0,
-                              bgcolor: 'error.main',
-                              color: 'common.white',
-                              '&:hover': {
-                                bgcolor: 'error.dark'
-                              }
-                            }}
-                          >
-                            <IconX size={10} />
-                          </IconButton>
-                        </Box>
+    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
+      <Grid container spacing={2}>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.assetCode)}>
+            <Controller
+              name="assetCode"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  required
+                  id="standard-code-type"
+                  type="text"
+                  {...field}
+                  label="Code"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.assetCode ? errors.assetCode.message : ''}
+                  onChange={(e) => {
+                    // Remove spaces and convert to uppercase
+                    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+                    field.onChange(upperCasedValue);
+                  }}
+                  value={field.value ? field.value.toUpperCase() : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.assetName)}>
+            <Controller
+              name="assetName"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  required
+                  id="standard-assetName-type"
+                  type="text"
+                  {...field}
+                  label="Name"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.assetName ? errors.assetName.message : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.assetGlAccount)}>
+            <Controller
+              name="assetGlAccount"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  id="standard-assetGlAccount-type"
+                  type="text"
+                  {...field}
+                  label="GL Account"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.assetGlAccount ? errors.assetGlAccount.message : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <Show>
+            <Show.When isTrue={isSupplierPending}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.parentId)}>
+                <InputLabel id="supplier-select-label">Supplier</InputLabel>
+                <Controller
+                  name="supplierId"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      labelId="supplier-select-label"
+                      id="supplier-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Supplier"
+                    >
+                      {supplier.map((item) => (
+                        <MenuItem key={item._id} value={item._id}>
+                          {item.name}
+                        </MenuItem>
                       ))}
-                    </Box>
+                    </Select>
                   )}
-                </FormControl>
-              </Grid>
-              <Grid size={12}>
-                <FormControl fullWidth error={Boolean(errors.specification)}>
-                  <ChipInputField id="standard-specification-type" name="specification" control={control} label="Specifications" />
-                  <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
-                </FormControl>
-              </Grid>
-              <Grid size={12}>
-                <Stack direction={'row'} justifyContent={'space-between'}>
-                  <Button startIcon={<IconPlus />} onClick={handleOpenSpareParts}>
-                    {'Associate Spare Parts'}
+                />
+                <FormHelperText>{errors.supplierId ? errors.supplierId.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
+        <Grid size={6}>
+          <Show>
+            <Show.When isTrue={isMeterLoading}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.parentId)}>
+                <InputLabel id="meter-select-label">Meters</InputLabel>
+                <Controller
+                  name="meterIds"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      multiple
+                      input={<OutlinedInput label="Meters" />}
+                      renderValue={(selected) => {
+                        // Map selected IDs to their corresponding names
+                        const selectedNames = selected.map((id) => {
+                          const item = meters.find((meter) => meter._id === id);
+                          return item ? item.name : '';
+                        });
+                        return selectedNames.join(', ');
+                      }}
+                      labelId="meter-select-label"
+                      id="meter-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Meters"
+                    >
+                      {meters.map((item) => (
+                        <MenuItem key={item._id} value={item._id}>
+                          <Checkbox checked={meterIds.includes(item._id)} />
+                          <ListItemText>{item.name}</ListItemText>
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  )}
+                />
+                <FormHelperText>{errors.meterIds ? errors.meterIds.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
+        <Grid size={6}>
+          <Show>
+            <Show.When isTrue={isStatusesLoading}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.statusId)}>
+                <InputLabel id="statusId-select-label">Status</InputLabel>
+                <Controller
+                  name="statusId"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      labelId="statusId-select-label"
+                      id="statusId-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Status"
+                    >
+                      {assetStatuses.map((item) => (
+                        <MenuItem key={item._id} value={item._id}>
+                          {item.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  )}
+                />
+                <FormHelperText>{errors.statusId ? errors.statusId.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
+        <Grid size={4}>
+          <Show>
+            <Show.When isTrue={isLocationsLoading}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.parentId)}>
+                <InputLabel id="locId-select-label">Location</InputLabel>
+                <Controller
+                  name="locId"
+                  control={control}
+                  render={({ field }) => (
+                    <Select labelId="locId-select-label" id="locId-select" {...field} variant="outlined" color="secondary" label="Location">
+                      {locations.map((item) => (
+                        <MenuItem key={item._id} value={item._id}>
+                          {item.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  )}
+                />
+                <FormHelperText>{errors.locId ? errors.locId.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
+        <Grid size={4}>
+          <Show>
+            <Show.When isTrue={isSafetyListLoading}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.safetyId)}>
+                <InputLabel id="entity-select-label">Safety</InputLabel>
+                <Controller
+                  name="safetyId"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      labelId="safetyId-select-label"
+                      id="safetyId-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Safety"
+                    >
+                      {safetyList.map((item) => (
+                        <MenuItem key={item._id} value={item._id}>
+                          {item.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  )}
+                />
+                <FormHelperText>{errors.safetyId ? errors.safetyId.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
+        <Grid size={4}>
+          <Show>
+            <Show.When isTrue={isAssetsPending}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.parentId)}>
+                <InputLabel id="parentId-select-label">Parent</InputLabel>
+                <Controller
+                  name="parentId"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      labelId="parentId-select-label"
+                      id="parentId-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Parent"
+                      renderValue={() => getSelectedAssetName(assets, getValues('parentId'))}
+                    >
+                      <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
+                        No Parent
+                      </MenuItem>
+                      {renderAssets(assets)}
+                    </Select>
+                  )}
+                />
+                <FormHelperText>{errors.parentId ? errors.parentId.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
+        <Grid size={6}>
+          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)}>
+            <Controller
+              name={'status'}
+              control={control}
+              render={({ field: { value, onChange } }) => (
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={value === 'active'}
+                      onChange={(event) => onChange(event.target.checked ? 'active' : 'inActive')}
+                      color="primary"
+                    />
+                  }
+                  label={'isActive'}
+                  labelPlacement="start"
+                />
+              )}
+            />
+            <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
+          </StyledFormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth error={Boolean(errors.assetManufacturerName)}>
+            <Controller
+              name="assetManufacturerName"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  id="standard-assetManufacturerName-type"
+                  type="text"
+                  {...field}
+                  label="Manufacturer Name"
+                  variant="outlined"
+                  color="secondary"
+                  helperText={errors.assetManufacturerName ? errors.assetManufacturerName.message : ''}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth>
+            <TextField
+              id="assetImage-display"
+              label="Upload Image"
+              variant="outlined"
+              value={assetImage ? assetImage.name : ''}
+              InputProps={{
+                endAdornment: (
+                  <Button variant="contained" component="label" size="small" color="secondary">
+                    Browse
+                    <input
+                      type="file"
+                      hidden
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files[0];
+                        setAssetImage(file);
+                      }}
+                    />
                   </Button>
-                  <Stack gap={1} direction={'row'}>
-                    <Button variant="outlined" disabled={isPending} onClick={onCancel}>
-                      Cancel
-                    </Button>
-                    <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
-                      {editObject ? 'Save Asset' : 'Add Asset'}
-                    </LoadButton>
-                  </Stack>
-                </Stack>
-              </Grid>
-            </Grid>
-          </CardContent>
-          <Modal open={sparepartModalProps.visible} heading={'Associate Spare Parts'} onClose={handleCloseSpareParts}>
-            <Grid container spacing={2}>
-              {fields.map((item, index) => (
-                <Grid size={12} key={item.id}>
-                  <Box width={'100%'}>
-                    <Grid container spacing={2}>
-                      <Grid size={5.5}>
-                        <Show>
-                          <Show.When isTrue={isItemsLoading}>
-                            <FormFieldSkeleton />
-                          </Show.When>
-                          <Show.Else>
-                            <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)}>
-                              <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
-                              <Controller
-                                name={`items.${index}.itemId`}
-                                control={control}
-                                render={({ field }) => (
-                                  <Select
-                                    labelId={`item-select-label-${index}`}
-                                    id={`item-select-${index}`}
-                                    {...field}
-                                    variant="outlined"
-                                    color="secondary"
-                                    label="Item"
-                                  >
-                                    {spareParts.map((item) => (
-                                      <MenuItem key={item._id} value={item._id}>
-                                        {item.name}
-                                      </MenuItem>
-                                    ))}
-                                  </Select>
-                                )}
-                              />
-                              {/* <FormHelperText>{errors.items?.[index]?.itemId ? errors.items[index].itemId.message : ''}</FormHelperText> */}
-                            </FormControl>
-                          </Show.Else>
-                        </Show>
-                      </Grid>
-                      <Grid size={5.5}>
-                        <FormControl fullWidth error={Boolean(errors.items?.[index]?.quantity)}>
+                )
+              }}
+            />
+            {/* Display image preview */}
+            {assetImage && (
+              <Box sx={{ borderRadius: 1, overflow: 'hidden', border: 1, width: '100px', mt: 1, position: 'relative' }}>
+                <img src={URL.createObjectURL(assetImage)} alt="Preview" style={{ maxWidth: '100%', objectFit: 'contain' }} />
+                <IconButton
+                  size="small"
+                  color="error"
+                  onClick={() => handleDeleteSingleAttachment()}
+                  sx={{
+                    position: 'absolute',
+                    top: 0,
+                    right: 0,
+                    bgcolor: 'error.main',
+                    color: 'common.white',
+                    '&:hover': {
+                      bgcolor: 'error.dark'
+                    }
+                  }}
+                >
+                  <IconX size={10} />
+                </IconButton>
+              </Box>
+            )}
+          </FormControl>
+        </Grid>
+        <Grid size={6}>
+          <FormControl fullWidth>
+            <TextField
+              id="assetAttachments-display"
+              label="Upload Attachments"
+              variant="outlined"
+              value={assetAttachments.length ? `${assetAttachments.length} files selected` : ''}
+              InputProps={{
+                endAdornment: (
+                  <Button variant="contained" component="label" size="small" color="secondary">
+                    Browse
+                    <input
+                      type="file"
+                      hidden
+                      accept="image/*"
+                      multiple
+                      onChange={(e) => {
+                        const files = Array.from(e.target.files); // Get selected files as an array
+                        setAssetAttachments((prevFiles) => [...prevFiles, ...files]); // Append new files to existing ones
+                      }}
+                    />
+                  </Button>
+                )
+              }}
+            />
+
+            {/* Display selected files with the option to delete */}
+            {assetAttachments.length > 0 && (
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 1 }}>
+                {assetAttachments.map((file, index) => (
+                  <Box key={index} sx={{ borderRadius: 1, overflow: 'hidden', border: 1, width: '100px', position: 'relative' }}>
+                    {/* Image preview */}
+                    <img
+                      src={URL.createObjectURL(file)}
+                      alt={`Attachment ${index + 1}`}
+                      style={{ maxWidth: '100%', objectFit: 'contain' }}
+                    />
+                    {/* Delete button */}
+                    <IconButton
+                      size="small"
+                      color="error"
+                      onClick={() => handleDeleteAttachments(index)}
+                      sx={{
+                        position: 'absolute',
+                        top: 0,
+                        right: 0,
+                        bgcolor: 'error.main',
+                        color: 'common.white',
+                        '&:hover': {
+                          bgcolor: 'error.dark'
+                        }
+                      }}
+                    >
+                      <IconX size={10} />
+                    </IconButton>
+                  </Box>
+                ))}
+              </Box>
+            )}
+          </FormControl>
+        </Grid>
+        <Grid size={12}>
+          <FormControl fullWidth error={Boolean(errors.specification)}>
+            <ChipInputField id="standard-specification-type" name="specification" control={control} label="Specifications" />
+            <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
+          </FormControl>
+        </Grid>
+        <Grid size={12}>
+          <Stack direction={'row'} justifyContent={'space-between'}>
+            <Button startIcon={<IconPlus />} onClick={handleOpenSpareParts}>
+              {'Associate Spare Parts'}
+            </Button>
+            <Stack gap={1} direction={'row'}>
+              <Button variant="outlined" disabled={isPending} onClick={onCancel}>
+                Cancel
+              </Button>
+              <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
+                {editObject ? 'Save Asset' : 'Add Asset'}
+              </LoadButton>
+            </Stack>
+          </Stack>
+        </Grid>
+      </Grid>
+
+      <Modal open={sparepartModalProps.visible} heading={'Associate Spare Parts'} onClose={handleCloseSpareParts}>
+        <Grid container spacing={2}>
+          {fields.map((item, index) => (
+            <Grid size={12} key={item.id}>
+              <Box width={'100%'}>
+                <Grid container spacing={2}>
+                  <Grid size={5.5}>
+                    <Show>
+                      <Show.When isTrue={isItemsLoading}>
+                        <FormFieldSkeleton />
+                      </Show.When>
+                      <Show.Else>
+                        <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)}>
+                          <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                           <Controller
-                            name={`items.${index}.quantity`}
+                            name={`items.${index}.itemId`}
                             control={control}
                             render={({ field }) => (
-                              <TextField
-                                id={`quantity-${index}`}
-                                type="number"
+                              <Select
+                                labelId={`item-select-label-${index}`}
+                                id={`item-select-${index}`}
                                 {...field}
-                                label="Quantity"
                                 variant="outlined"
                                 color="secondary"
-                                helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
-                              />
+                                label="Item"
+                              >
+                                {spareParts.map((item) => (
+                                  <MenuItem key={item._id} value={item._id}>
+                                    {item.name}
+                                  </MenuItem>
+                                ))}
+                              </Select>
                             )}
                           />
+                          {/* <FormHelperText>{errors.items?.[index]?.itemId ? errors.items[index].itemId.message : ''}</FormHelperText> */}
                         </FormControl>
-                      </Grid>
-                      <Grid size={1} display={'flex'} alignItems={'center'}>
-                        <Button variant="outlined" color="error" disabled={items.length <= 1} onClick={() => remove(index)}>
-                          <IconTrash />
-                        </Button>
-                      </Grid>
-                    </Grid>
-                  </Box>
+                      </Show.Else>
+                    </Show>
+                  </Grid>
+                  <Grid size={5.5}>
+                    <FormControl fullWidth error={Boolean(errors.items?.[index]?.quantity)}>
+                      <Controller
+                        name={`items.${index}.quantity`}
+                        control={control}
+                        render={({ field }) => (
+                          <TextField
+                            id={`quantity-${index}`}
+                            type="number"
+                            {...field}
+                            label="Quantity"
+                            variant="outlined"
+                            color="secondary"
+                            helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
+                          />
+                        )}
+                      />
+                    </FormControl>
+                  </Grid>
+                  <Grid size={1} display={'flex'} alignItems={'center'}>
+                    <Button variant="outlined" color="error" disabled={items.length <= 1} onClick={() => remove(index)}>
+                      <IconTrash />
+                    </Button>
+                  </Grid>
                 </Grid>
-              ))}
-              <Grid size={12}>
-                <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
-                  Add Item
-                </Button>
-              </Grid>
-              <Grid size={12}>
-                <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-                  <Button
-                    variant="outlined"
-                    onClick={() => {
-                      replace([{ itemId: '', quantity: 1 }]);
-                      handleCloseSpareParts();
-                    }}
-                  >
-                    Cancel
-                  </Button>
-                  <Button variant="contained" onClick={checkingDuplicates}>
-                    Save
-                  </Button>
-                </Stack>
-              </Grid>
+              </Box>
             </Grid>
-          </Modal>
-        </Card>
-      </Stack>
+          ))}
+          <Grid size={12}>
+            <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
+              Add Item
+            </Button>
+          </Grid>
+          <Grid size={12}>
+            <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
+              <Button
+                variant="outlined"
+                onClick={() => {
+                  replace([{ itemId: '', quantity: 1 }]);
+                  handleCloseSpareParts();
+                }}
+              >
+                Cancel
+              </Button>
+              <Button variant="contained" onClick={checkingDuplicates}>
+                Save
+              </Button>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Modal>
     </Stack>
   );
 };

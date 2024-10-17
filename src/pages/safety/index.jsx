@@ -21,7 +21,7 @@ const Types = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${safety_add.parent.path + safety_add.path}`);
+    navigate(`${safety_add.parent.path + safety_add.path}`);
   };
 
   return (

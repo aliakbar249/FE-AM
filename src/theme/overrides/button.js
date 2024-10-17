@@ -1,6 +1,9 @@
 const Button = (theme) => {
   return {
     MuiButton: {
+      defaultProps: {
+        disableRipple: true
+      },
       styleOverrides: {
         root: {
           fontWeight: 500,

@@ -21,7 +21,7 @@ const Status = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${meter_add.parent.path + meter_add.path}`);
+    navigate(`${meter_add.parent.path + meter_add.path}`);
   };
 
   return (

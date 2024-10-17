@@ -6,21 +6,16 @@ import IconButton from '@mui/material/IconButton';
 import Divider from '@mui/material/Divider';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import { useScrollTrigger } from '@mui/material';
 
 // styled
 import { StyledHeader } from './styles';
 import { Heading } from 'components/heading';
 
 // @icons
-import { IconX } from '@tabler/icons-react';
+import { IconArrowLeft } from '@tabler/icons-react';
 import Show from 'components/utils/show';
 
 function MinimalHeader({ heading, onClose, onCancel, onSave, createBtnCaption = 'Save', cancelBtnCaption = 'Cancel', showActionBtns }) {
-  const trigger = useScrollTrigger({
-    disableHysteresis: true,
-    threshold: 10
-  });
   function handleCancel() {
     if (!onCancel) {
       onClose();
@@ -29,12 +24,12 @@ function MinimalHeader({ heading, onClose, onCancel, onSave, createBtnCaption = 
     onCancel();
   }
   return (
-    <StyledHeader sx={{ boxShadow: trigger ? 'rgba(100, 100, 111, 0.2) 16px 20px 29px' : 0 }}>
+    <StyledHeader>
       <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} gap={1} width={'100%'}>
         <Stack direction={'row'} alignItems={'center'} flex={1} gap={1}>
           <Box>
             <IconButton color="primary" onClick={onClose}>
-              <IconX />
+              <IconArrowLeft />
             </IconButton>
           </Box>
           <Divider orientation="vertical" />

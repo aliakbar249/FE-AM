@@ -25,7 +25,7 @@ const WorkOrders = () => {
   const navigate = useNavigate();
 
   const openCreateForm = () => {
-    navigate(`/minimal${work_add.parent.path + work_add.path}`);
+    navigate(`${work_add.parent.path + work_add.path}`);
   };
 
   return (

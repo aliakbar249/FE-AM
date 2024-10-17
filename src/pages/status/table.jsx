@@ -8,10 +8,10 @@ import { useStatus } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
+import { configuration, status_add } from 'layouts/navigation';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
-import { status_add } from 'layouts/navigation';
 
 const Table = () => {
   const { filterdData, isPending } = useStatus();
@@ -56,7 +56,7 @@ const Table = () => {
     renderRowActions: ({ row }) => {
       return (
         <Box>
-          <IconButton onClick={() => navigate(`/minimal${status_add.parent.path + status_add.path}/${row.original._id}`)}>
+          <IconButton onClick={() => navigate(`${configuration.path + status_add.parent.path + status_add.path}/${row.original._id}`)}>
             <IconPencil />
           </IconButton>
         </Box>

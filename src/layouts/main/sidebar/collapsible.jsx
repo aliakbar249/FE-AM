@@ -7,25 +7,21 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import ListItem from '@mui/material/ListItem';
 import Collapse from '@mui/material/Collapse';
-import Divider from '@mui/material/Divider';
-import { styled } from '@mui/material';
+import Box from '@mui/material/Box';
 
 // @project
 import { StyledListItemButton } from '../styles';
-
-// @icons
-import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import Show from 'components/utils/show';
 import Chip from 'components/mui/chip';
+import useParentActive from 'layouts/useParentActive';
 
-const DottedDivider = styled(Divider)({
-  borderWidth: '2px',
-  borderStyle: 'dashed'
-});
+// @icons
+import { IconChevronDown } from '@tabler/icons-react';
 
 const Collapsible = ({ item }) => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { checkChildActivation } = useParentActive();
 
   const toggleCollapse = () => setOpen((prev) => !prev);
 
@@ -37,45 +33,50 @@ const Collapsible = ({ item }) => {
   const list = item.children.map((child) => {
     const Icon = child.icon;
     return (
-      <ListItem key={child.id} sx={{ position: 'relative', mt: 0 }}>
-        <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
-          {({ isActive }) => (
-            <StyledListItemButton
-              disableRipple
-              isActive={isActive}
-              sx={{
-                '&::before': {
-                  transform: 'translateX(-180%)'
-                }
-              }}
-            >
-              <ListItemIcon>
-                <Icon />
-              </ListItemIcon>
-              <ListItemText>{child.label}</ListItemText>
-              <Show.When isTrue={child.isInActive}>
-                <Chip skin="light" size="small" label="Beta" color="info" />
-              </Show.When>
-            </StyledListItemButton>
-          )}
-        </NavLink>
-      </ListItem>
+      <>
+        <ListItem key={child.id} sx={{ position: 'relative', mt: 0, p: 0, py: 0.5 }}>
+          <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
+            {({ isActive }) => (
+              <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path + child.path)}>
+                <ListItemIcon>
+                  <Icon size={'20px'} />
+                </ListItemIcon>
+                <ListItemText>{child.label}</ListItemText>
+                <Show.When isTrue={child.isInActive}>
+                  <Chip skin="light" size="small" label="Beta" color="info" />
+                </Show.When>
+              </StyledListItemButton>
+            )}
+          </NavLink>
+        </ListItem>
+      </>
     );
   });
+
   const Icon = item.icon;
   return (
     <div style={{ width: '100%' }}>
       <StyledListItemButton onClick={toggleCollapse} disableRipple>
         <ListItemIcon>
-          <Icon />
+          <Icon size={'20px'} />
         </ListItemIcon>
         <ListItemText primary={item.label} />
-        {open ? <IconChevronUp /> : <IconChevronDown />}
+        <Box
+          sx={{
+            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+            transition: 'transform 300ms ease',
+            transformOrigin: 'center',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
+          <IconChevronDown />
+        </Box>
       </StyledListItemButton>
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List>{list}</List>
       </Collapse>
-      <DottedDivider sx={{ mt: 2 }} />
     </div>
   );
 };

@@ -14,6 +14,7 @@ import MinimalHeader from 'layouts/minimal/header';
 import Form from './form';
 import useBack from 'hooks/useBack';
 import { addStatus, getStatus, putStatus } from 'services/status';
+import MainCard from 'components/main-card';
 
 const AddStatus = () => {
   const handleBack = useBack();
@@ -83,9 +84,9 @@ const AddStatus = () => {
   }
 
   return (
-    <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject}>
-      <MinimalHeader heading={id ? 'Edit Status' : 'Add Status'} onClose={handleBack} />
-    </Form>
+    <MainCard header={<MinimalHeader heading={id ? 'Edit Status' : 'Add Status'} onClose={handleBack} />}>
+      <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject} />
+    </MainCard>
   );
 };
 
