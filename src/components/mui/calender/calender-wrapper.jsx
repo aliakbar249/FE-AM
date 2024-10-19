@@ -89,6 +89,20 @@ const CalendarWrapper = styled(Box)(({ theme }) => ({
           '& + div': {
             marginLeft: 0
           }
+        },
+        '.fc-dayGridMonth-button, .fc-timeGridWeek-button, .fc-timeGridDay-button, & .fc-listMonth-button': {
+          padding: theme.spacing(1, 3),
+          '&:last-of-type, &:first-of-type': {
+            borderRadius: theme.shape.borderRadius
+          },
+          '&:first-of-type': {
+            borderTopRightRadius: 0,
+            borderBottomRightRadius: 0
+          },
+          '&:last-of-type': {
+            borderTopLeftRadius: 0,
+            borderBottomLeftRadius: 0
+          }
         }
       },
       '& > * > :not(:first-of-type)': {

@@ -20,12 +20,13 @@ import { navigation } from 'layouts/navigation';
 import { useLayout } from '../context';
 import Show from 'components/utils/show';
 import Collapsible from './collapsible';
+import { Divider } from '@mui/material';
 
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
   const { checkChildActivation } = useParentActive();
 
-  const list = navigation.map((item) => {
+  const list = navigation.map((item, index) => {
     if (item.children) {
       return (
         <ListItem key={item.id} sx={{ position: 'relative', my: 0, py: 0.5 }}>
@@ -51,6 +52,9 @@ const Sidebar = () => {
             )}
           </NavLink>
         </ListItem>
+        <Show.When isTrue={index === 2}>
+          <Divider />
+        </Show.When>
       </>
     );
   });
