@@ -313,7 +313,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                         </Select>
                       )}
                     />
-                    <FormHelperText>{errors.safety_precaution ? errors.safety_precaution.message : ''}</FormHelperText>
+                    <FormHelperText>{errors.asset_or_location_id ? errors.asset_or_location_id.message : ''}</FormHelperText>
                   </FormControl>
                 </Show.Else>
               </Show>
