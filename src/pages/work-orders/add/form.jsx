@@ -32,10 +32,13 @@ import useActiveUsers from 'hooks/data-hooks/useUsers';
 import { IconTrash, IconPlus } from '@tabler/icons-react';
 import useItems from 'hooks/data-hooks/useItems';
 import ChipInputField from 'components/form-fields/chip-inputfield';
+import DatePicker from 'components/mui/date-pciker';
+import moment from 'moment';
 
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
   title: Yup.string().required('Title is required'),
+  due_date: Yup.date().required('Due date is required'),
   workorder_no: Yup.string().required('Work Order is required'),
   safety_precaution: Yup.string().required('Safety is required'),
   asset_or_location_id: Yup.string().required('Asset or Location is required'),
@@ -71,6 +74,7 @@ const validationSchema = Yup.object().shape({
 
 const defaultValues = {
   title: '',
+  due_date: moment(),
   workorder_no: '',
   safety_precaution: '',
   asset_or_location_id: '',
@@ -165,7 +169,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     control,
     name: 'items'
   });
-
+  console.log(errors.due_date);
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Stack direction={'row'} justifyContent={'center'} p={4}>
@@ -183,13 +187,14 @@ const Form = ({ onSubmit, isPending, editObject }) => {
         {activeStep === 0 && (
           <>
             <Grid size={4}>
-              <FormControl fullWidth error={Boolean(errors.workorder_no)}>
+              <FormControl fullWidth>
                 <Controller
                   name="workorder_no"
                   control={control}
                   render={({ field }) => (
                     <TextField
                       size="small"
+                      error={Boolean(errors.workorder_no)}
                       required
                       id="standard-workorder_no-type"
                       type="text"
@@ -210,12 +215,40 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               </FormControl>
             </Grid>
             <Grid size={4}>
-              <FormControl fullWidth error={Boolean(errors.title)}>
+              <FormControl fullWidth>
+                <Controller
+                  name="due_date"
+                  control={control}
+                  render={({ field }) => (
+                    <DatePicker
+                      disablePast
+                      required
+                      id="standard-due_date"
+                      {...field}
+                      label="Due Date"
+                      variant="outlined"
+                      color="secondary"
+                      helperText={errors.due_date ? errors.due_date.message : ''}
+                      slotProps={{
+                        textField: {
+                          size: 'small',
+                          helperText: errors.due_date ? errors.due_date.message : '',
+                          error: Boolean(errors.due_date)
+                        }
+                      }}
+                    />
+                  )}
+                />
+              </FormControl>
+            </Grid>
+            <Grid size={4}>
+              <FormControl fullWidth>
                 <Controller
                   name="title"
                   control={control}
                   render={({ field }) => (
                     <TextField
+                      error={Boolean(errors.title)}
                       size="small"
                       id="standard-title-type"
                       required
@@ -286,12 +319,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               </Show>
             </Grid>
             <Grid size={4}>
-              <FormControl fullWidth error={Boolean(errors.asset_downtime)}>
+              <FormControl fullWidth>
                 <Controller
                   name="asset_downtime"
                   control={control}
                   render={({ field }) => (
                     <TextField
+                      error={Boolean(errors.asset_downtime)}
                       size="small"
                       required
                       {...field}
@@ -300,10 +334,10 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       slotProps={{ htmlInput: { step: '0.01' } }}
                       variant="outlined"
                       color="secondary"
+                      helperText={errors.asset_downtime ? errors.asset_downtime.message : ''}
                     />
                   )}
                 />
-                {errors.asset_downtime && <FormHelperText>{errors.asset_downtime.message}</FormHelperText>}
               </FormControl>
             </Grid>
             <Grid size={4}>

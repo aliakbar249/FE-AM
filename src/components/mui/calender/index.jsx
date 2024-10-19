@@ -10,23 +10,10 @@ import CalendarWrapper from './calender-wrapper';
 
 // @mui
 import Box from '@mui/material/Box';
-import { useMediaQuery } from '@mui/material';
-
-const events = [
-  { title: 'Personal', date: '2024-10-01' },
-  { title: 'Business', date: '2024-10-01' },
-  { title: 'Personal', date: '2024-10-01' },
-  { title: 'Holiday', date: '2024-10-01' },
-  { title: 'Business', date: '2024-10-02' },
-  { title: 'Work order 3', date: '2024-10-05' },
-  { title: 'Holiday', date: '2024-10-08' },
-  { title: 'Work order 5', date: '2024-10-10' },
-  { title: 'Family', date: '2024-10-12' },
-  { title: 'Work order 7', date: '2024-10-15' },
-  { title: 'Work order 8', date: '2024-10-18' },
-  { title: 'Work order 9', date: '2024-10-20' },
-  { title: 'ETC', date: '2024-10-25' }
-];
+import Stack from '@mui/material/Stack';
+import Skeleton from '@mui/material/Skeleton';
+import Show from 'components/utils/show';
+import { Card, CardContent } from '@mui/material';
 
 const calendarsColor = {
   Personal: 'error',
@@ -50,14 +37,13 @@ const blankEvent = {
   }
 };
 
-const Calender = () => {
-  const mdAbove = useMediaQuery((theme) => theme.breakpoints.up('md'));
+const Calender = (props) => {
   function handleSelectEvent(info) {
     console.log(info);
   }
   const calenderOptions = {
-    events,
     plugins: [interactionPlugin, dayGridPlugin, timeGridPlugin, listPlugin],
+    navLinks: true,
     dateClick(info) {
       const ev = { ...blankEvent };
       ev.start = info.date;
@@ -83,21 +69,43 @@ const Calender = () => {
         boxShadow: 6
       }}
     >
-      <Box
-        sx={{
-          padding: 5,
-          flexGrow: 1,
-          borderRadius: 1,
-          paddingBottom: 0,
-          boxShadow: 'none',
-          backgroundColor: 'background.paper',
-          ...(mdAbove ? { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 } : {})
-        }}
-      >
-        <FullCalendar {...calenderOptions} />
-      </Box>
+      <Show>
+        <Show.When isTrue={props.loading}>
+          <CalendarSkeleton />
+        </Show.When>
+        <Show.Else>
+          <Box
+            sx={{
+              padding: 5,
+              flexGrow: 1,
+              borderRadius: 1,
+              boxShadow: 'none',
+              backgroundColor: 'background.paper'
+            }}
+          >
+            <FullCalendar {...calenderOptions} {...props} />
+          </Box>
+        </Show.Else>
+      </Show>
     </CalendarWrapper>
   );
 };
 
 export default Calender;
+
+const CalendarSkeleton = () => (
+  <Card sx={{ width: '100%' }}>
+    <CardContent>
+      <Skeleton variant="rectangular" width={'100%'} height={100} />
+      <Stack height={'100%'} width={'100%'} spacing={1} mt={2}>
+        {[1, 2, 4, 5, 6, 7, 8, 9, 10, 11].map((row) => (
+          <Stack key={row} direction={'row'} justifyContent={'space-between'} spacing={1} sx={{ width: '100%', height: '100%' }}>
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
+              <Skeleton key={item} variant="rectangular" width={'100%'} height={100} />
+            ))}
+          </Stack>
+        ))}
+      </Stack>
+    </CardContent>
+  </Card>
+);
