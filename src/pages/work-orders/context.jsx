@@ -3,13 +3,17 @@ import { useQuery } from '@tanstack/react-query';
 import { createContext } from 'react';
 import { getWorkOrders } from 'services/work-order';
 
+const viewEnum = { list: 'list', calender: 'calender' };
 const defaultValues = {
   rawData: [],
   filterdData: [],
   statusFilter: '',
   setStatusFilter: () => null,
   countryFilter: '',
-  setCountryFilter: () => null
+  setCountryFilter: () => null,
+  viewType: 'list',
+  setViewType: () => null,
+  viewEnum
 };
 const WorkOrderContext = createContext(defaultValues);
 
@@ -24,6 +28,7 @@ export const useWorkOrder = () => {
 const WorkOrderProvider = ({ children }) => {
   const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
   const [countryFilter, setCountryFilter] = useState(defaultValues.countryFilter);
+  const [viewType, setViewType] = useState(defaultValues.viewType);
 
   const response = useQuery({
     queryKey: ['work-orders-list'],
@@ -49,6 +54,9 @@ const WorkOrderProvider = ({ children }) => {
     setCountryFilter,
     rawData: response.data ?? [],
     filterdData: filterdData ?? [],
+    viewType,
+    setViewType,
+    viewEnum,
     ...response
   };
   return <WorkOrderContext.Provider value={value}>{children}</WorkOrderContext.Provider>;

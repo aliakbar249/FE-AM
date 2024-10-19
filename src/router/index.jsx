@@ -26,6 +26,7 @@ import { supplier, supplier_add } from './supplier';
 import { item_add } from './item';
 import { receipt_add } from './receipt';
 import { integrations } from './integrations';
+import { preventiveMaintenance, preventiveMaintenance_add } from './preventive-maintenance';
 
 export const router = createBrowserRouter([
   {
@@ -63,7 +64,9 @@ export const router = createBrowserRouter([
               receipt_add,
               location_add,
               assets_add,
-              workOrder_add
+              workOrder_add,
+              preventiveMaintenance,
+              preventiveMaintenance_add
             ]
           }
         ]

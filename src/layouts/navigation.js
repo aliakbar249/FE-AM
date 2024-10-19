@@ -5,7 +5,7 @@ import {
   IconCube,
   IconRocket,
   IconBriefcase2,
-  // IconBuildings,
+  IconBuildings,
   IconNut,
   IconSquareRotatedForbid2,
   IconRulerMeasure,
@@ -200,6 +200,19 @@ export const work_add = {
   label: 'add work order'
 };
 
+export const preventiveMaintenance = {
+  id: 'preventiveMaintenance',
+  path: '/preventive-maintenance',
+  label: 'PM',
+  icon: IconBuildings
+};
+export const preventiveMaintenance_add = {
+  parent: preventiveMaintenance,
+  id: 'preventiveMaintenance_add',
+  path: '/add',
+  label: 'Preventive Maintenance Add'
+};
+
 export const tenants = {
   id: 'tenants',
   path: '/tenants',
@@ -261,6 +274,7 @@ export const login = {
 export const navigation = [
   dashboard,
   workOrder,
+  preventiveMaintenance,
   assets,
   location,
   meter,

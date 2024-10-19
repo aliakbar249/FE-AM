@@ -1,8 +1,16 @@
 import React, { useMemo, useState } from 'react';
-import { MaterialReactTable } from 'material-react-table';
+import { MaterialReactTable, MRT_ShowHideColumnsButton, MRT_ToggleFullScreenButton, MRT_ToggleFiltersButton } from 'material-react-table';
 
 // @mui
-import { Avatar, AvatarGroup, Button, List, ListItem, ListItemIcon, ListItemText, Tooltip } from '@mui/material';
+import Avatar from '@mui/material/Avatar';
+import AvatarGroup from '@mui/material/AvatarGroup';
+import Button from '@mui/material/Button';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Tooltip from '@mui/material/Tooltip';
+import IconButton from '@mui/material/IconButton';
 
 // @project
 import useTable from 'hooks/useTable';
@@ -12,13 +20,13 @@ import Modal from 'components/mui/modal';
 import { useWorkOrder } from './context';
 
 // @icons
-import { IconCornerDownRightDouble } from '@tabler/icons-react';
+import { IconCornerDownRightDouble, IconCalendarMonth } from '@tabler/icons-react';
 
 const tasksModalDefaultProps = { visible: false, row: null };
 const itemsModalDefaultProps = { visible: false, row: null };
 
 const Table = () => {
-  const { filterdData, isPending } = useWorkOrder();
+  const { filterdData, isPending, setViewType, viewEnum } = useWorkOrder();
   const [tasksModalProps, setTasksModalProps] = useState(tasksModalDefaultProps);
   const [itemsModalProps, setItemsModalProps] = useState(itemsModalDefaultProps);
 
@@ -106,7 +114,19 @@ const Table = () => {
   const table = useTable({
     data: filterdData,
     columns,
-    state: { showSkeletons: isPending }
+    state: { showSkeletons: isPending },
+    renderToolbarInternalActions: ({ table }) => (
+      <>
+        <Tooltip title="Toggle calender view">
+          <IconButton onClick={() => setViewType(viewEnum.calender)}>
+            <IconCalendarMonth />
+          </IconButton>
+        </Tooltip>
+        <MRT_ToggleFiltersButton table={table} />
+        <MRT_ShowHideColumnsButton table={table} />
+        <MRT_ToggleFullScreenButton table={table} />
+      </>
+    )
   });
   return (
     <>
