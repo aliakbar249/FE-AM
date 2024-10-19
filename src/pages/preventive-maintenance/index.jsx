@@ -12,14 +12,14 @@ import Card from '@mui/material/Card';
 
 // @project
 import { Heading } from 'components/heading';
-// import Filters from './filters';
-
-// @icon
-import { IconPlus } from '@tabler/icons-react';
+// import Filters from './filters';'
 import Table from './table';
 import { preventiveMaintenance_add } from 'layouts/navigation';
 import WorkOrderProvider from './context';
 import Show from 'components/utils/show';
+
+// @icon
+import { IconPlus } from '@tabler/icons-react';
 
 const WorkOrders = () => {
   const navigate = useNavigate();

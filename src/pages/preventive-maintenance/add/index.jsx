@@ -16,6 +16,7 @@ import useBack from 'hooks/useBack';
 import { addWorkOrder, getWorkOrder } from 'services/work-order';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
+import MainCard from 'components/main-card';
 
 const AddStore = () => {
   const handleBack = useBack();
@@ -100,9 +101,11 @@ const AddStore = () => {
   }
 
   return (
-    <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject}>
-      <MinimalHeader heading={id ? 'Edit Preventive Maintenance' : 'Create Preventive Maintenance'} onClose={handleBack} />
-    </Form>
+    <MainCard
+      header={<MinimalHeader heading={id ? 'Edit Preventive Maintenance' : 'Create Preventive Maintenance'} onClose={handleBack} />}
+    >
+      <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject} />
+    </MainCard>
   );
 };
 
