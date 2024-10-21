@@ -19,7 +19,8 @@ import {
   IconBuildingCommunity,
   IconInvoice,
   IconTransformPoint,
-  IconReceipt
+  IconReceipt,
+  IconBriefcase
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -265,6 +266,13 @@ export const integrations = {
   icon: IconTransformPoint,
   isInActive: true
 };
+export const jobplan = {
+  id: 'job-plan',
+  path: '/job-plan',
+  label: 'Job Plan',
+  icon: IconBriefcase,
+  isInActive: true
+};
 
 export const login = {
   id: 'login',
@@ -281,6 +289,7 @@ export const navigation = [
   safety,
   supplier,
   inventory,
+  jobplan,
   configuration,
   properties,
   integrations

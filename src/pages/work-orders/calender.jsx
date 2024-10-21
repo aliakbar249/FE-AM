@@ -4,13 +4,12 @@ import React, { useMemo } from 'react';
 import Calender from 'components/mui/calender';
 import { useWorkOrder } from './context';
 
-const statusEnum = {
-  onHold: 'error',
-  inProgress: 'info',
-  pending: 'warning',
-  completed: 'success'
+const PriorityEnum = {
+  none: 'primary',
+  L: 'success',
+  M: 'warning',
+  H: 'error'
 };
-
 const CalenderView = () => {
   const { filterdData, isPending, viewEnum, setViewType } = useWorkOrder();
 
@@ -33,7 +32,7 @@ const CalenderView = () => {
       }}
       headerToolbar={{ start: 'prev, next, title, listToggler', end: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth' }}
       eventClassNames={function ({ event: calendarEvent }) {
-        return `bg-${statusEnum[calendarEvent.extendedProps.status]}`;
+        return `bg-${PriorityEnum[calendarEvent.extendedProps.priority]}`;
       }}
     />
   );

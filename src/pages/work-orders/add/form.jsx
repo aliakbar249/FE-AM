@@ -18,6 +18,8 @@ import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 import Box from '@mui/material/Box';
 import ListSubheader from '@mui/material/ListSubheader';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import ToggleButton from '@mui/material/ToggleButton';
 
 // @project
 import LoadButton from 'components/load-button';
@@ -42,6 +44,9 @@ const validationSchema = Yup.object().shape({
   workorder_no: Yup.string().required('Work Order is required'),
   safety_precaution: Yup.string().required('Safety is required'),
   asset_or_location_id: Yup.string().required('Asset or Location is required'),
+  priority: Yup.string()
+    .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
+    .required('Priority is required'),
   asset_downtime: Yup.number()
     .typeError('Must be a number')
     .positive('Must be a positive number')
@@ -79,6 +84,7 @@ const defaultValues = {
   safety_precaution: '',
   asset_or_location_id: '',
   asset_downtime: '0.0',
+  priority: 'none',
   assignee: [
     {
       user_id: '',
@@ -134,7 +140,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const getCurrentStepFields = (step) => {
     switch (step) {
       case 0:
-        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'asset_downtime'];
+        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'asset_downtime', 'priority'];
       case 1:
         return ['assignee'];
       case 2:
@@ -169,7 +175,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     control,
     name: 'items'
   });
-  console.log(errors.due_date);
+  console.log(errors);
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Stack direction={'row'} justifyContent={'center'} p={4}>
@@ -374,6 +380,39 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   </FormControl>
                 </Show.Else>
               </Show>
+            </Grid>
+            <Grid size={12}>
+              <InputLabel>Priority</InputLabel>
+              <FormControl fullWidth>
+                <Controller
+                  name="priority"
+                  control={control}
+                  defaultValue="none" // Set the default value as needed
+                  render={({ field: { onChange, value } }) => (
+                    <ToggleButtonGroup
+                      exclusive
+                      aria-label="priority"
+                      value={value}
+                      onChange={(_, newValue) => onChange(newValue)}
+                      fullWidth
+                    >
+                      <ToggleButton value="none" aria-label="none" disableRipple color="primary">
+                        None
+                      </ToggleButton>
+                      <ToggleButton value="L" aria-label="low" disableRipple color="success">
+                        Low
+                      </ToggleButton>
+                      <ToggleButton value="M" aria-label="medium" disableRipple color="warning">
+                        Medium
+                      </ToggleButton>
+                      <ToggleButton value="H" aria-label="high" disableRipple color="error">
+                        High
+                      </ToggleButton>
+                    </ToggleButtonGroup>
+                  )}
+                />
+                <FormHelperText color="error.main">{errors.priority ? errors.priority.message : ''}</FormHelperText>
+              </FormControl>
             </Grid>
           </>
         )}

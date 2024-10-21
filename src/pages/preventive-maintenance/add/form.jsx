@@ -100,6 +100,7 @@ const itemsDefaultValue = {
 const defaultValues = {
   pm_title: '',
   pm_no: '',
+  priority: 'none',
   location_asset_detail: [setupsDefaultValue],
   start_date: moment(),
   end_date: moment().add(1, 'day'),
@@ -691,6 +692,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     render={({ field }) => (
                       <DatePicker
                         disablePast
+                        disabled={recurrringValue === 'no_repeat'}
                         id="standard-start_date"
                         {...field}
                         label="Start Date"
@@ -718,6 +720,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     render={({ field }) => (
                       <DatePicker
                         disablePast
+                        disabled={recurrringValue === 'no_repeat'}
                         id="standard-end_date"
                         {...field}
                         label="End Date"

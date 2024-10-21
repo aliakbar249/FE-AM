@@ -17,6 +17,7 @@ import { addWorkOrder, getWorkOrder } from 'services/work-order';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 import MainCard from 'components/main-card';
+import { getPayloadDate } from 'utils/date-formatter';
 
 const AddStore = () => {
   const handleBack = useBack();
@@ -49,6 +50,7 @@ const AddStore = () => {
       }
       body.task_detail = body.task_detail.map((item) => ({ task: item }));
       body.status = 'pending';
+      body.due_date = getPayloadDate(body.due_date);
       return await addWorkOrder(body);
     },
     onSuccess: () => {
