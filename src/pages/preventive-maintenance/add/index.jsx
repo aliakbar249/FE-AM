@@ -13,10 +13,11 @@ import { CardContent, Card } from '@mui/material';
 import MinimalHeader from 'layouts/minimal/header';
 import Form from './form';
 import useBack from 'hooks/useBack';
-import { addWorkOrder, getWorkOrder } from 'services/work-order';
+import { getPreventiveMaintenance, addPreventiveMaintenance } from 'services/pm';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 import MainCard from 'components/main-card';
+import { getPayloadDate } from 'utils/date-formatter';
 
 const AddStore = () => {
   const handleBack = useBack();
@@ -32,24 +33,31 @@ const AddStore = () => {
   } = useQuery({
     queryKey: ['work_order_edit', id],
     queryFn: async () => {
-      return await getWorkOrder(id);
+      return await getPreventiveMaintenance(id);
     },
     enabled: !!id
   });
 
   const { mutate: submit, isPending } = useMutation({
     mutationFn: async (body) => {
-      const assetExists = assets.some((asset) => asset._id === body.asset_or_location_id);
-      const locationExists = locations.some((location) => location._id === body.asset_or_location_id);
-      if (assetExists) {
-        body.workorder_against_asset_or_location = '0';
-      }
-      if (locationExists) {
-        body.workorder_against_asset_or_location = '1';
-      }
-      body.task_detail = body.task_detail.map((item) => ({ task: item }));
-      body.status = 'pending';
-      return await addWorkOrder(body);
+      console.log('in the submit handle');
+      body.location_asset_detail = body.location_asset_detail.map((detail) => {
+        const assetExists = assets.some((asset) => asset._id === detail.asset_or_location_id);
+        const locationExists = locations.some((location) => location._id === detail.asset_or_location_id);
+        let flag;
+        if (assetExists) {
+          flag = '0';
+        }
+        if (locationExists) {
+          flag = '1';
+        }
+        return { ...detail, workorder_against_asset_or_location: flag };
+      });
+      body.procedures = body.procedures.map((item) => ({ task: item }));
+      body.start_date = getPayloadDate(body.start_date);
+      body.end_date = getPayloadDate(body.end_date);
+      console.log('submit body=>', body);
+      return await addPreventiveMaintenance(body);
     },
     onSuccess: () => {
       toast.success(`Preventive Maintenance ${id ? 'edited' : 'created'} successfully`);

@@ -69,7 +69,7 @@ const Table = () => {
           <AvatarGroup max={3}>
             {row.assignee.map((item) => (
               <Tooltip key={item._id} title={item.user_name}>
-                <Avatar sizes={20} alt={item.user_name} src="/static/images/avatar/1.jpg" />
+                <Avatar sizes={'20px'} alt={item.user_name} src="/static/images/avatar/1.jpg" />
               </Tooltip>
             ))}
           </AvatarGroup>
