@@ -51,6 +51,12 @@ const Table = () => {
       pending: <Chip color="warning" skin="light" label="Pending" sx={{ py: 1, px: 2 }} />,
       completed: <Chip color="success" skin="light" label="Completed" sx={{ py: 1, px: 2 }} />
     };
+    const PriorityEnum = {
+      none: <Chip color="primary" skin="light" label="None" sx={{ py: 1, px: 2 }} />,
+      L: <Chip color="success" skin="light" label="Low" sx={{ py: 1, px: 2 }} />,
+      M: <Chip color="warning" skin="light" label="Medium" sx={{ py: 1, px: 2 }} />,
+      H: <Chip color="error" skin="light" label="High" sx={{ py: 1, px: 2 }} />
+    };
     return [
       {
         accessorKey: 'workorder_no',
@@ -70,6 +76,11 @@ const Table = () => {
       {
         accessorFn: (row) => row.asset_downtime + ' hour(s)',
         header: 'Down Time',
+        size: 100
+      },
+      {
+        accessorFn: (row) => PriorityEnum[row.priority],
+        header: 'Priority',
         size: 100
       },
       {
