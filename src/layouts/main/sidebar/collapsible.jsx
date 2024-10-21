@@ -34,7 +34,7 @@ const Collapsible = ({ item }) => {
     const Icon = child.icon;
     return (
       <>
-        <ListItem key={child.id} sx={{ position: 'relative', mt: 0, p: 0, py: 0.5 }}>
+        <ListItem key={`${item.id}-${child.id}`} sx={{ position: 'relative', mt: 0, p: 0, py: 0.5 }}>
           <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
             {({ isActive }) => (
               <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path + child.path)}>

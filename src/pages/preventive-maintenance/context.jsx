@@ -1,7 +1,7 @@
 import React, { useContext, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { createContext } from 'react';
-import { getWorkOrders } from 'services/work-order';
+import { getPreventiveMaintenances } from 'services/pm';
 
 const defaultValues = {
   rawData: [],
@@ -26,9 +26,9 @@ const WorkOrderProvider = ({ children }) => {
   const [countryFilter, setCountryFilter] = useState(defaultValues.countryFilter);
 
   const response = useQuery({
-    queryKey: ['work-orders-list'],
+    queryKey: ['pm-list'],
     queryFn: async () => {
-      return await getWorkOrders();
+      return await getPreventiveMaintenances();
     }
   });
 

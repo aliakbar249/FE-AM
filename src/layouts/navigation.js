@@ -280,8 +280,8 @@ export const navigation = [
   meter,
   safety,
   supplier,
-  configuration,
   inventory,
+  configuration,
   properties,
   integrations
 ];

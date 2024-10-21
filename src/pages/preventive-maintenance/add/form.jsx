@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useForm, Controller, useFieldArray } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -36,7 +36,7 @@ import { generateArrayOfLength } from 'utils/helper-functions';
 import WeekDaysSelector from 'components/form-fields/week-days-selector';
 import useItems from 'hooks/data-hooks/useItems';
 import useActiveSafetyList from 'hooks/data-hooks/useSafety';
-import DatePicker from 'components/mui/date-pciker';
+import DatePicker from 'components/mui/date-picker';
 
 // @icons
 import { IconTrash, IconPlus } from '@tabler/icons-react';
@@ -44,8 +44,8 @@ import { IconTrash, IconPlus } from '@tabler/icons-react';
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
   pm_no: Yup.string().required('Work Order is required'),
-  title: Yup.string().required('Title is required'),
-  setups: Yup.array()
+  pm_title: Yup.string().required('Title is required'),
+  location_asset_detail: Yup.array()
     .of(
       Yup.object().shape({
         asset_or_location_id: Yup.string().required('Asset or Location is required'),
@@ -57,8 +57,8 @@ const validationSchema = Yup.object().shape({
       })
     )
     .min(1, 'At least one entry is required'),
-  recurrring: Yup.string().oneOf(['weekly', 'daily', 'monthly', 'yearly']).required('recurrring is required'),
-  calender: Yup.string().required('Date is required'),
+  recurring_type: Yup.string().oneOf(['no_repeat', 'weekly', 'daily', 'monthly', 'yearly']).required('recurring_type is required'),
+  priority: Yup.string().oneOf(['none', 'L', 'M', 'H']).required('Priority is required'),
   safety_precaution: Yup.string().required('Safety is required'),
   end_date: Yup.string(),
   start_date: Yup.string(),
@@ -84,7 +84,7 @@ const validationSchema = Yup.object().shape({
       })
     )
     .min(1, 'At least one item is required'),
-  task_detail: Yup.array().of(Yup.string().required('Task is required')).min(1, 'At least one task is required')
+  procedures: Yup.array().of(Yup.string().required('Task is required')).min(1, 'At least one task is required')
 });
 
 const setupsDefaultValue = { asset_or_location_id: '', asset_downtime: '0.0' };
@@ -98,18 +98,17 @@ const itemsDefaultValue = {
 };
 
 const defaultValues = {
-  title: '',
+  pm_title: '',
   pm_no: '',
-  setups: [setupsDefaultValue],
+  location_asset_detail: [setupsDefaultValue],
   start_date: moment(),
   end_date: moment().add(1, 'day'),
   safety_precaution: '',
   assignee: [assigneeDefaultValue],
   items: [itemsDefaultValue],
   status: 'active',
-  task_detail: [],
-  calender: moment().format('dddd, MMMM DD'),
-  recurrring: ''
+  procedures: [],
+  recurring_type: 'no_repeat'
 };
 
 const Form = ({ onSubmit, isPending, editObject }) => {
@@ -142,22 +141,30 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     // Trigger validation for only the current step's fields
     const isValid = await trigger(currentStepFields);
     if (isValid) {
-      // Move to the next step if valid
+      setActiveStep((prevActiveStep) => prevActiveStep + 1);
       clearErrors();
     }
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
 
   const getCurrentStepFields = (step) => {
+    console.log(step);
     switch (step) {
       case 0:
-        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'asset_downtime'];
+        return [
+          'pm_title',
+          'pm_no',
+          'safety_precaution',
+          'location_asset_detail[0].asset_or_location_id',
+          'location_asset_detail[0].asset_downtime'
+        ];
       case 1:
         return ['assignee'];
       case 2:
         return ['items'];
       case 3:
-        return ['task_detail'];
+        return ['procedures'];
+      case 4:
+        return ['recurring_type', 'priority', 'start_date', 'end_date'];
       default:
         return [];
     }
@@ -177,7 +184,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   });
   const assigneeListValue = watch('assignee');
   const itemsListValue = watch('items');
-  const recurrringValue = watch('recurrring');
+  const recurrringValue = watch('recurring_type');
   const {
     fields: items,
     append: appentItems,
@@ -188,23 +195,18 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   });
 
   const {
-    fields: setups,
+    fields: location_asset_detail,
     append: appentSetups,
     remove: removeSetups
   } = useFieldArray({
     control,
-    name: 'setups'
+    name: 'location_asset_detail'
   });
-
-  // const {
-  //   fields: locations_assets,
-  //   append: appentLocationAssets,
-  //   remove: removeLocationAssets
-  // } = useFieldArray({
-  //   control,
-  //   name: 'locations_assets'
-  // });
-
+  useEffect(() => {
+    if (Object.keys(errors).length > 0) {
+      console.log('Errors=>', errors);
+    }
+  }, [errors]);
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Stack direction={'row'} justifyContent={'center'} p={4}>
@@ -242,7 +244,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
         {activeStep === 0 && (
           <>
             <Grid size={4}>
-              <FormControl fullWidth error={Boolean(errors.pm_no)}>
+              <FormControl fullWidth>
                 <Controller
                   name="pm_no"
                   control={control}
@@ -270,22 +272,22 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               </FormControl>
             </Grid>
             <Grid size={4}>
-              <FormControl fullWidth error={Boolean(errors.title)}>
+              <FormControl fullWidth>
                 <Controller
-                  name="title"
+                  name="pm_title"
                   control={control}
                   render={({ field }) => (
                     <TextField
                       size="small"
-                      error={Boolean(errors.title)}
-                      id="standard-title-type"
+                      error={Boolean(errors.pm_title)}
+                      id="standard-pm_title-type"
                       required
                       type="text"
                       {...field}
                       label="Title"
                       variant="outlined"
                       color="secondary"
-                      helperText={errors.title ? errors.title.message : ''}
+                      helperText={errors.pm_title ? errors.pm_title.message : ''}
                     />
                   )}
                 />
@@ -321,7 +323,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                         </Select>
                       )}
                     />
-                    <FormHelperText>{errors.safety_precaution ? errors.safety_precaution.message : ''}</FormHelperText>
+                    <FormHelperText color="error">{errors.safety_precaution ? errors.safety_precaution.message : ''}</FormHelperText>
                   </FormControl>
                 </Show.Else>
               </Show>
@@ -329,9 +331,9 @@ const Form = ({ onSubmit, isPending, editObject }) => {
             <Grid size={12}>
               <Divider />
             </Grid>
-            <Grid item size={12}>
+            <Grid size={12}>
               <Grid container spacing={2}>
-                {setups.map((setup, index) => (
+                {location_asset_detail.map((setup, index) => (
                   <Grid key={setup.id} size={12}>
                     <Box>
                       <Grid container spacing={2} alignItems={'center'}>
@@ -341,10 +343,15 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                               <FormFieldSkeleton />
                             </Show.When>
                             <Show.Else>
-                              <FormControl fullWidth error={Boolean(errors.asset_or_location_id)} required size="small">
+                              <FormControl
+                                fullWidth
+                                error={Boolean(errors.location_asset_detail?.[index]?.asset_or_location_id)}
+                                required
+                                size="small"
+                              >
                                 <InputLabel id="asset_or_location_id-select-label">Location / Assets</InputLabel>
                                 <Controller
-                                  name="asset_or_location_id"
+                                  name={`.location_asset_detail.${index}.asset_or_location_id`}
                                   control={control}
                                   render={({ field }) => (
                                     <Select
@@ -387,20 +394,24 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                     </Select>
                                   )}
                                 />
-                                <FormHelperText>{errors.asset_or_location_id ? errors.asset_or_location_id.message : ''}</FormHelperText>
+                                <FormHelperText color="error">
+                                  {errors.location_asset_detail?.[index]?.asset_or_location_id
+                                    ? errors.location_asset_detail?.[index]?.asset_or_location_id.message
+                                    : ''}
+                                </FormHelperText>
                               </FormControl>
                             </Show.Else>
                           </Show>
                         </Grid>
                         <Grid size={5.5}>
-                          <FormControl fullWidth error={Boolean(errors.asset_downtime)}>
+                          <FormControl fullWidth>
                             <Controller
-                              name="asset_downtime"
+                              name={`.location_asset_detail.${index}.asset_downtime`}
                               control={control}
                               render={({ field }) => (
                                 <TextField
                                   size="small"
-                                  error={Boolean(errors.asset_downtime)}
+                                  error={Boolean(errors.location_asset_detail?.[index]?.asset_downtime)}
                                   required
                                   {...field}
                                   label="Downtime(In hours)"
@@ -408,10 +419,14 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                   slotProps={{ htmlInput: { step: '0.01' } }}
                                   variant="outlined"
                                   color="secondary"
+                                  helperText={
+                                    errors.location_asset_detail?.[index]?.asset_downtime
+                                      ? errors.location_asset_detail?.[index]?.asset_downtime.message
+                                      : ''
+                                  }
                                 />
                               )}
                             />
-                            {errors.asset_downtime && <FormHelperText>{errors.asset_downtime.message}</FormHelperText>}
                           </FormControl>
                         </Grid>
                         <Grid size={1} display={'flex'} alignItems={'center'}>
@@ -419,7 +434,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             variant="outlined"
                             fullWidth
                             color="error"
-                            disabled={setups.length <= 1}
+                            disabled={location_asset_detail.length <= 1}
                             onClick={() => removeSetups(index)}
                           >
                             <IconTrash />
@@ -630,9 +645,9 @@ const Form = ({ onSubmit, isPending, editObject }) => {
           <Box width={'100%'}>
             <Grid container>
               <Grid size={12}>
-                <FormControl fullWidth error={Boolean(errors.task_detail)}>
-                  <ChipInputField size="small" id="standard-task_detail-type" name="task_detail" control={control} label="Tasks" />
-                  <FormHelperText>{errors.task_detail ? errors.task_detail.message : ''}</FormHelperText>
+                <FormControl fullWidth error={Boolean(errors.procedures)}>
+                  <ChipInputField size="small" id="standard-procedures-type" name="procedures" control={control} label="Tasks" />
+                  <FormHelperText>{errors.procedures ? errors.procedures.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
             </Grid>
@@ -642,22 +657,22 @@ const Form = ({ onSubmit, isPending, editObject }) => {
           <Box width={'100%'}>
             <Grid container spacing={2}>
               <Grid size={4}>
-                <FormControl fullWidth error={Boolean(errors.recurrring)} required size="small">
+                <FormControl fullWidth error={Boolean(errors.recurring_type)} required size="small">
                   <InputLabel id="status-select-label">Recurring</InputLabel>
                   <Controller
-                    name="recurrring"
+                    name="recurring_type"
                     control={control}
                     render={({ field }) => (
                       <Select
                         required
-                        labelId="recurrring-select-label"
-                        id="recurrring-select"
+                        labelId="recurring_type-select-label"
+                        id="recurring_type-select"
                         {...field}
                         variant="outlined"
                         color="secondary"
                         label="Recurring"
                       >
-                        <MenuItem value="Does not repeat">Does not repeat</MenuItem>
+                        <MenuItem value="no_repeat">Does not repeat</MenuItem>
                         <MenuItem value="daily">Daily</MenuItem>
                         <MenuItem value="weekly">Weekly</MenuItem>
                         <MenuItem value="monthly">Monthly</MenuItem>
@@ -665,7 +680,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       </Select>
                     )}
                   />
-                  <FormHelperText>{errors.recurrring ? errors.recurrring.message : ''}</FormHelperText>
+                  <FormHelperText color="error">{errors.recurring_type ? errors.recurring_type.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
               <Grid size={4}>
@@ -676,7 +691,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     render={({ field }) => (
                       <DatePicker
                         disablePast
-                        required
                         id="standard-start_date"
                         {...field}
                         label="Start Date"
@@ -687,7 +701,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                           textField: {
                             size: 'small',
                             helperText: errors.start_date ? errors.start_date.message : '',
-                            error: Boolean(errors.start_date)
+                            error: Boolean(errors.start_date),
+                            inputRef: field.ref
                           }
                         }}
                       />
@@ -703,10 +718,9 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     render={({ field }) => (
                       <DatePicker
                         disablePast
-                        required
                         id="standard-end_date"
                         {...field}
-                        label="Start Date"
+                        label="End Date"
                         variant="outlined"
                         color="secondary"
                         helperText={errors.end_date ? errors.end_date.message : ''}
@@ -843,19 +857,19 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                         <ToggleButton value="none" aria-label="none" disableRipple color="primary">
                           None
                         </ToggleButton>
-                        <ToggleButton value="low" aria-label="low" disableRipple color="success">
+                        <ToggleButton value="L" aria-label="low" disableRipple color="success">
                           Low
                         </ToggleButton>
-                        <ToggleButton value="medium" aria-label="medium" disableRipple color="warning">
+                        <ToggleButton value="M" aria-label="medium" disableRipple color="warning">
                           Medium
                         </ToggleButton>
-                        <ToggleButton value="high" aria-label="high" disableRipple color="error">
+                        <ToggleButton value="H" aria-label="high" disableRipple color="error">
                           High
                         </ToggleButton>
                       </ToggleButtonGroup>
                     )}
                   />
-                  {errors.priority && <FormHelperText color="error">{errors.priority.message}</FormHelperText>}
+                  <FormHelperText color="error">{errors.priority ? errors.priority.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
             </Grid>

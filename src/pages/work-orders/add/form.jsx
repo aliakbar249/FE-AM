@@ -32,7 +32,7 @@ import useActiveUsers from 'hooks/data-hooks/useUsers';
 import { IconTrash, IconPlus } from '@tabler/icons-react';
 import useItems from 'hooks/data-hooks/useItems';
 import ChipInputField from 'components/form-fields/chip-inputfield';
-import DatePicker from 'components/mui/date-pciker';
+import DatePicker from 'components/mui/date-picker';
 import moment from 'moment';
 
 // ============================|| Add Type ||============================ //

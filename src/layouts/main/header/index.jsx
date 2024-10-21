@@ -9,7 +9,7 @@ import { useScrollTrigger } from '@mui/material';
 // @project
 import { StyledHeader } from '../styles';
 // import GlobalSearch from './global-search';
-import LanguageSelector from './language-selector';
+// import LanguageSelector from './language-selector';
 import ProfileMenu from './profile-menu';
 import { useLayout } from '../context';
 import ThemeSwitcher from './theme-switcher';
@@ -43,7 +43,7 @@ const Header = () => {
           </Stack>
           <Stack direction={'row'} alignItems={'center'}>
             <NotificationDropdown settings={{ direction: 'ltr' }} />
-            <LanguageSelector />
+            {/* <LanguageSelector /> */}
             <ThemeSwitcher />
             <ProfileMenu />
           </Stack>
