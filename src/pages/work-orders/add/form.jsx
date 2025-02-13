@@ -50,8 +50,8 @@ const validationSchema = Yup.object().shape({
   asset_downtime: Yup.number()
     .typeError('Must be a number')
     .positive('Must be a positive number')
-    .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true))
-    .required('Asset Downtime is required'),
+    .min(0, 'Downtime must be at least 0.0')
+    .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true)),
   assignee: Yup.array()
     .of(
       Yup.object().shape({
@@ -140,7 +140,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const getCurrentStepFields = (step) => {
     switch (step) {
       case 0:
-        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'asset_downtime', 'priority'];
+        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'priority'];
       case 1:
         return ['assignee'];
       case 2:
@@ -337,6 +337,11 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       {...field}
                       label="Downtime(In hours)"
                       type="number"
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        field.onChange(value === '' ? null : parseFloat(value));
+                      }}
+                      value={field.value ?? ''}
                       slotProps={{ htmlInput: { step: '0.01' } }}
                       variant="outlined"
                       color="secondary"
