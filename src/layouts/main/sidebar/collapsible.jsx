@@ -30,26 +30,47 @@ const Collapsible = ({ item }) => {
     setOpen(isActive);
   }, [item.children, location.pathname]);
 
+  // const list = item.children.map((child) => {
+  //   const Icon = child.icon;
+  //   return (
+  //     <>
+  //       <ListItem key={`${item.id}-${child.id}`} sx={{ position: 'relative', mt: 0, p: 0, py: 0.5 }}>
+  //         <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
+  //           {({ isActive }) => (
+  //             <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path + child.path)}>
+  //               <ListItemIcon>
+  //                 <Icon size={'20px'} />
+  //               </ListItemIcon>
+  //               <ListItemText>{child.label}</ListItemText>
+  //               <Show.When isTrue={child.isInActive}>
+  //                 <Chip skin="light" size="small" label="Beta" color="info" />
+  //               </Show.When>
+  //             </StyledListItemButton>
+  //           )}
+  //         </NavLink>
+  //       </ListItem>
+  //     </>
+  //   );
+  // });
+
   const list = item.children.map((child) => {
     const Icon = child.icon;
     return (
-      <>
-        <ListItem key={`${item.id}-${child.id}`} sx={{ position: 'relative', mt: 0, p: 0, py: 0.5 }}>
-          <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
-            {({ isActive }) => (
-              <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path + child.path)}>
-                <ListItemIcon>
-                  <Icon size={'20px'} />
-                </ListItemIcon>
-                <ListItemText>{child.label}</ListItemText>
-                <Show.When isTrue={child.isInActive}>
-                  <Chip skin="light" size="small" label="Beta" color="info" />
-                </Show.When>
-              </StyledListItemButton>
-            )}
-          </NavLink>
-        </ListItem>
-      </>
+      <ListItem key={`${item.id}-${child.id}`} sx={{ position: 'relative', mt: 0, p: 0, py: 0.5 }}>
+        <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
+          {({ isActive }) => (
+            <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path + child.path)}>
+              <ListItemIcon>
+                <Icon size={'20px'} />
+              </ListItemIcon>
+              <ListItemText>{child.label}</ListItemText>
+              <Show.When isTrue={child.isInActive}>
+                <Chip skin="light" size="small" label="Beta" color="info" />
+              </Show.When>
+            </StyledListItemButton>
+          )}
+        </NavLink>
+      </ListItem>
     );
   });
 
