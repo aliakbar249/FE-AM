@@ -18,9 +18,10 @@ import Chip from 'components/mui/chip';
 import SimpleDataTable from 'components/simple-table';
 import Modal from 'components/mui/modal';
 import { useWorkOrder } from './context';
+import WorkOrderDetailsModal from './view/WorkOrderDetailsModel';
 
 // @icons
-import { IconCornerDownRightDouble, IconCalendarMonth } from '@tabler/icons-react';
+import { IconCornerDownRightDouble, IconCalendarMonth, IconEye } from '@tabler/icons-react';
 
 const tasksModalDefaultProps = { visible: false, row: null };
 const itemsModalDefaultProps = { visible: false, row: null };
@@ -30,7 +31,10 @@ const Table = () => {
   const [tasksModalProps, setTasksModalProps] = useState(tasksModalDefaultProps);
   const [itemsModalProps, setItemsModalProps] = useState(itemsModalDefaultProps);
 
-  console.log('hello', useWorkOrder());
+  const [detailsModalProps, setDetailsModalProps] = useState({ visible: false, row: null });
+
+  const openDetailsModal = (row) => setDetailsModalProps({ visible: true, row });
+  const closeDetailsModal = () => setDetailsModalProps({ visible: false, row: null });
 
   const openTasksModal = (row) => {
     setTasksModalProps({ visible: true, row });
@@ -83,9 +87,6 @@ const Table = () => {
         },
         header: 'Location / Assets',
         size: 190
-        // accessorKey: 'asset_or_location_name',
-        // header: 'Location / Assets',
-        // size: 190
       },
       {
         accessorFn: (row) => row.asset_downtime + ' hour(s)',
@@ -132,6 +133,17 @@ const Table = () => {
         accessorFn: (row) => statusEnum[row.status],
         header: 'Status',
         size: 100
+      },
+      {
+        accessorFn: (row) => (
+          <Tooltip title="View Work Order Details">
+            <IconButton onClick={() => openDetailsModal(row)}>
+              <IconEye />
+            </IconButton>
+          </Tooltip>
+        ),
+        header: 'Action',
+        size: 80
       }
     ];
   }, []);
@@ -178,6 +190,7 @@ const Table = () => {
           ]}
         />
       </Modal>
+      <WorkOrderDetailsModal visible={detailsModalProps.visible} row={detailsModalProps.row} onClose={closeDetailsModal} />
     </>
   );
 };
