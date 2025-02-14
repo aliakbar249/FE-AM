@@ -42,7 +42,7 @@ const validationSchema = Yup.object().shape({
   title: Yup.string().required('Title is required'),
   due_date: Yup.date().required('Due date is required'),
   workorder_no: Yup.string().required('Work Order is required'),
-  safety_precaution: Yup.string().required('Safety is required'),
+  safety_precaution: Yup.string().nullable(),
   asset_or_location_id: Yup.string().required('Asset or Location is required'),
   priority: Yup.string()
     .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
@@ -81,7 +81,7 @@ const defaultValues = {
   title: '',
   due_date: moment(),
   workorder_no: '',
-  safety_precaution: '',
+  safety_precaution: null,
   asset_or_location_id: '',
   asset_downtime: '0.0',
   priority: 'none',
@@ -140,7 +140,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const getCurrentStepFields = (step) => {
     switch (step) {
       case 0:
-        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'priority'];
+        return ['title', 'workorder_no', 'asset_or_location_id', 'priority'];
       case 1:
         return ['assignee'];
       case 2:
@@ -333,7 +333,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     <TextField
                       error={Boolean(errors.asset_downtime)}
                       size="small"
-                      required
                       {...field}
                       label="Downtime(In hours)"
                       type="number"
@@ -357,15 +356,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} required size="small">
+                  <FormControl fullWidth error={!!errors.safety_precaution?.message} size="small">
                     <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
                     <Controller
                       name="safety_precaution"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
                         <Select
-                          required
                           labelId="safety_precaution-select-label"
                           id="safety_precaution-select"
                           {...field}
