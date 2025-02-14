@@ -30,6 +30,8 @@ const Table = () => {
   const [tasksModalProps, setTasksModalProps] = useState(tasksModalDefaultProps);
   const [itemsModalProps, setItemsModalProps] = useState(itemsModalDefaultProps);
 
+  console.log('hello', useWorkOrder());
+
   const openTasksModal = (row) => {
     setTasksModalProps({ visible: true, row });
   };
@@ -69,9 +71,21 @@ const Table = () => {
         size: 220
       },
       {
-        accessorKey: 'asset_or_location_name',
+        accessorFn: (row) => {
+          const assetDisplay = row.asset_code
+            ? `${row.asset_or_location_name} (Asset Code: ${row.asset_code})`
+            : row.asset_or_location_name;
+
+          const locationDisplay = row.loc_code ? `(Location Code: ${row.loc_code})` : '';
+
+          // If both asset and location are available, concatenate them
+          return `${assetDisplay}${locationDisplay ? ` - ${locationDisplay}` : ''}`;
+        },
         header: 'Location / Assets',
         size: 190
+        // accessorKey: 'asset_or_location_name',
+        // header: 'Location / Assets',
+        // size: 190
       },
       {
         accessorFn: (row) => row.asset_downtime + ' hour(s)',

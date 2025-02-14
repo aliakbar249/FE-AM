@@ -84,7 +84,7 @@ const defaultValues = {
   title: '',
   due_date: moment(),
   workorder_no: '',
-  safety_precaution: null,
+  safety_precaution: '',
   asset_or_location_id: '',
   asset_downtime: '0.0',
   priority: 'none',
