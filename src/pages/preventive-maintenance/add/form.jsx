@@ -129,6 +129,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     formState: { errors },
     clearErrors,
     watch,
+    setError,
     trigger
   } = useForm({
     defaultValues: defaultValues,
@@ -143,6 +144,16 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const handleNext = async () => {
     // Define the current step fields
     const currentStepFields = getCurrentStepFields(activeStep);
+
+    const itemsValue = watch('items');
+    const hasIncompleteItems = itemsValue.some((item, index) => {
+      if (!item.item_id && !item.request_qty) {
+        setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
+        return true;
+      }
+      return false;
+    });
+
     // Trigger validation for only the current step's fields
     const isValid = await trigger(currentStepFields);
     if (isValid) {
@@ -501,7 +512,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             render={({ field }) => (
                               <TextField
                                 size="small"
-                                required
                                 slotProps={{
                                   htmlInput: { step: 0.1 }
                                 }}
@@ -594,19 +604,23 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                           <Controller
                             name={`items.${index}.request_qty`}
                             control={control}
-                            render={({ field }) => (
-                              <TextField
-                                size="small"
-                                id={`quantity-${index}`}
-                                type="number"
-                                {...field}
-                                required
-                                label="Required Quantity"
-                                variant="outlined"
-                                color="secondary"
-                                helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
-                              />
-                            )}
+                            render={({ field }) => {
+                              const selectedItem = watch(`items.${index}.item_id`);
+                              return (
+                                <TextField
+                                  size="small"
+                                  id={`quantity-${index}`}
+                                  type="number"
+                                  {...field}
+                                  required
+                                  label="Required Quantity"
+                                  variant="outlined"
+                                  color="secondary"
+                                  disabled={!selectedItem} 
+                                  helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
+                                />
+                              );
+                            }}
                           />
                         </FormControl>
                       </Grid>
