@@ -359,49 +359,44 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                               >
                                 <InputLabel id="asset_or_location_id-select-label">Location / Assets</InputLabel>
                                 <Controller
-                                  name={`.location_asset_detail.${index}.asset_or_location_id`}
+                                  name={`location_asset_detail.${index}.asset_or_location_id`}
                                   control={control}
-                                  render={({ field }) => (
-                                    <Select
-                                      labelId="asset_or_location_id-select-label"
-                                      id="asset_or_location_id-select"
-                                      {...field}
-                                      variant="outlined"
-                                      color="secondary"
-                                      label="Location / Assets"
-                                    >
-                                      <ListSubheader
-                                        sx={{
-                                          fontWeight: 900,
-                                          color: (theme) =>
-                                            theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black
-                                        }}
-                                      >
-                                        Assets
-                                      </ListSubheader>
-                                      {assets.map((item) => (
-                                        <MenuItem key={item._id} value={item._id}>
-                                          {item.assetName}
-                                        </MenuItem>
-                                      ))}
+                                  render={({ field }) => {
+                                    const selectedValues = watch('location_asset_detail').map((item) => item.asset_or_location_id);
 
-                                      <ListSubheader
-                                        sx={{
-                                          fontWeight: 900,
-                                          color: (theme) =>
-                                            theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black
-                                        }}
+                                    return (
+                                      <Select
+                                        labelId="asset_or_location_id-select-label"
+                                        id="asset_or_location_id-select"
+                                        {...field}
+                                        variant="outlined"
+                                        color="secondary"
+                                        label="Location / Assets"
                                       >
-                                        Locations
-                                      </ListSubheader>
-                                      {locations.map((item) => (
-                                        <MenuItem key={item._id} value={item._id}>
-                                          {item.name}
-                                        </MenuItem>
-                                      ))}
-                                    </Select>
-                                  )}
+                                        {/* Assets Section */}
+                                        <ListSubheader sx={{ fontWeight: 900 }}>Assets</ListSubheader>
+                                        {assets
+                                          .filter((item) => !selectedValues.includes(item._id) || item._id === field.value)
+                                          .map((item) => (
+                                            <MenuItem key={item._id} value={item._id}>
+                                              {item.assetName}
+                                            </MenuItem>
+                                          ))}
+
+                                        {/* Locations Section */}
+                                        <ListSubheader sx={{ fontWeight: 900 }}>Locations</ListSubheader>
+                                        {locations
+                                          .filter((item) => !selectedValues.includes(item._id) || item._id === field.value)
+                                          .map((item) => (
+                                            <MenuItem key={item._id} value={item._id}>
+                                              {item.name}
+                                            </MenuItem>
+                                          ))}
+                                      </Select>
+                                    );
+                                  }}
                                 />
+
                                 <FormHelperText color="error">
                                   {errors.location_asset_detail?.[index]?.asset_or_location_id
                                     ? errors.location_asset_detail?.[index]?.asset_or_location_id.message
@@ -616,7 +611,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                   label="Required Quantity"
                                   variant="outlined"
                                   color="secondary"
-                                  disabled={!selectedItem} 
+                                  disabled={!selectedItem}
                                   helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
                                 />
                               );
