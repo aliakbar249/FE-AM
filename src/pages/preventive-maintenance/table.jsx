@@ -94,6 +94,7 @@ const Table = () => {
   const [modalVisible, setModalVisible] = useState(false);
 
   const handleViewClick = (row) => {
+    console.log("Selected Row Data:", row);
     setSelectedRow(row);
     setModalVisible(true);
   };

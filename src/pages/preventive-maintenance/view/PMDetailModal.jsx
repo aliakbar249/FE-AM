@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Modal from 'components/mui/modal';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -9,14 +9,17 @@ import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import CalendarComponent from '../../../components/calender/CalendarComponent';
 
 const PMDetailModal = ({ visible, onClose, row }) => {
+  const [showCalendar, setShowCalendar] = useState(false);
   if (!row) return null;
 
   return (
     <Modal
       open={visible}
-      heading={`Work Order Details - #${row.workorder_no}`}
+      heading={`PM Details - #${row.pm_no}`}
       onClose={onClose}
       sx={{
         display: 'flex',
@@ -33,125 +36,49 @@ const PMDetailModal = ({ visible, onClose, row }) => {
           p: 2,
           borderRadius: '16px',
           boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-          //   backgroundColor: '#DEE9F4'
           backgroundColor: 'white'
         }}
       >
-        {/* Work Order Details Section */}
+        {/* PM Order Details */}
         <Accordion defaultExpanded>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            sx={{
-              backgroundColor: '#DEE9F4',
-              borderRadius: '2px',
-              p: 1
-            }}
-          >
+          <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ backgroundColor: '#DEE9F4', p: 1 }}>
             <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
-              Work Order Information
+              Preventive Maintenance Information
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <List>
               <ListItem>
-                <ListItemText primary="Work Order #" secondary={row.workorder_no} />
-                <ListItemText primary="Title" secondary={row.title} />
-                <ListItemText primary="Status" secondary={row.status} />
+                <ListItemText primary="PM Order #" secondary={row.pm_no} />
+                <ListItemText primary="Title" secondary={row.pm_title} />
                 <ListItemText primary="Priority" secondary={row.priority} />
-                <ListItemText primary="Down Time" secondary={`${row.asset_downtime} hour(s)`} />
               </ListItem>
             </List>
           </AccordionDetails>
         </Accordion>
 
-        {/* Location & Asset Section */}
+        {/* Scheduling & Recurring */}
         <Accordion>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            sx={{
-              backgroundColor: '#DEE9F4',
-              borderRadius: '2px',
-              p: 1
-            }}
-          >
+          <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ backgroundColor: '#DEE9F4', p: 1 }}>
             <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
-              Location & Asset Information
+              Scheduling & Recurring
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <List>
               <ListItem>
-                <ListItemText primary="Asset Or Location Name" secondary={row.asset_or_location_name} />
-                <ListItemText primary="Location Code" secondary={row.loc_code || 'N/A'} />
-                <ListItemText primary="Asset Code" secondary={row.asset_code || 'N/A'} />
+                <ListItemText primary="Recurring Type" secondary={row.recurring_type || 'No Repeat'} />
+                <ListItemText primary="Start Date" secondary={row.start_date ? new Date(row.start_date).toLocaleDateString() : 'N/A'} />
+                <ListItemText primary="End Date" secondary={row.end_date ? new Date(row.end_date).toLocaleDateString() : 'N/A'} />
+                <ListItemText primary="End Date" secondary={row.end_date ? new Date(row.end_date).toLocaleDateString() : 'N/A'} />
+                <CalendarTodayIcon sx={{ cursor: 'pointer', color: 'primary.main' }} onClick={() => setShowCalendar(!showCalendar)} />
               </ListItem>
-              <ListItem></ListItem>
+              {showCalendar && (
+                <Box sx={{ mt: 2, width: '100%' }}>
+                  <CalendarComponent data={[row]} />
+                </Box>
+              )}
             </List>
-          </AccordionDetails>
-        </Accordion>
-
-        {/* Task Details Section */}
-        <Accordion>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            sx={{
-              backgroundColor: '#DEE9F4',
-              borderRadius: '2px',
-              p: 1
-            }}
-          >
-            <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
-              Associated Tasks
-            </Typography>
-          </AccordionSummary>
-          <AccordionDetails>
-            {row.task_detail && row.task_detail.length > 0 ? (
-              <List>
-                {row.task_detail.map((task, index) => (
-                  <ListItem key={task._id}>
-                    <ListItemText primary={`${index + 1}. ${task.task}`} />
-                  </ListItem>
-                ))}
-              </List>
-            ) : (
-              <Typography variant="body2" sx={{ color: 'gray' }}>
-                No tasks associated with this work order.
-              </Typography>
-            )}
-          </AccordionDetails>
-        </Accordion>
-
-        {/* Item Details Section */}
-        <Accordion>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            sx={{
-              backgroundColor: '#DEE9F4',
-              borderRadius: '2px',
-              p: 1
-            }}
-          >
-            <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
-              Associated Items
-            </Typography>
-          </AccordionSummary>
-          <AccordionDetails>
-            {row.items && row.items.length > 0 ? (
-              <List>
-                {row.items.map((item, index) => (
-                  <ListItem key={item.item_name}>
-                    <ListItemText
-                      primary={`${index + 1}. Item: ${item.item_name}`}
-                      secondary={`Requested Quantity: ${item.request_qty} | Issued Quantity: ${item.issueQty}`}
-                    />
-                  </ListItem>
-                ))}
-              </List>
-            ) : (
-              <Typography variant="body2" sx={{ color: 'gray' }}>
-                No items associated with this work order.
-              </Typography>
-            )}
           </AccordionDetails>
         </Accordion>
       </Box>
