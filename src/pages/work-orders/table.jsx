@@ -11,6 +11,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 // @project
 import useTable from 'hooks/useTable';
@@ -137,8 +138,8 @@ const Table = () => {
       {
         accessorFn: (row) => (
           <Tooltip title="View Work Order Details">
-            <IconButton onClick={() => openDetailsModal(row)}>
-              <IconEye />
+            <IconButton onClick={() => openDetailsModal(row)} color="primary" size="small">
+              <VisibilityIcon />
             </IconButton>
           </Tooltip>
         ),
