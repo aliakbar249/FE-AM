@@ -60,7 +60,7 @@ const validationSchema = Yup.object().shape({
     .min(1, 'At least one entry is required'),
   recurring_type: Yup.string().oneOf(['no_repeat', 'weekly', 'daily', 'monthly', 'yearly']).required('recurring_type is required'),
   priority: Yup.string().oneOf(['none', 'L', 'M', 'H']).required('Priority is required'),
-  safety_precaution: Yup.string().required('Safety is required'),
+  safety_precaution: Yup.string(),
   end_date: Yup.string(),
   start_date: Yup.string(),
   assignee: Yup.array()
@@ -152,7 +152,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     console.log(step);
     switch (step) {
       case 0:
-        return ['pm_title', 'pm_no', 'safety_precaution', 'location_asset_detail[0].asset_or_location_id'];
+        return ['pm_title', 'pm_no', 'location_asset_detail[0].asset_or_location_id'];
       case 1:
         return ['assignee'];
       case 2:
@@ -295,15 +295,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} required size="small">
+                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} size="small">
                     <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
                     <Controller
                       name="safety_precaution"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
                         <Select
-                          required
                           labelId="safety_precaution-select-label"
                           id="safety_precaution-select"
                           {...field}
