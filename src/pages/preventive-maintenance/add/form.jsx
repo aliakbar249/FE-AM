@@ -50,10 +50,11 @@ const validationSchema = Yup.object().shape({
       Yup.object().shape({
         asset_or_location_id: Yup.string().required('Asset or Location is required'),
         asset_downtime: Yup.number()
-          .typeError('Must be a number')
-          .positive('Must be a positive number')
+          // .typeError('Must be a number')
+          // .positive('Must be a positive number')
+          .nullable()
+          .notRequired()
           .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true))
-          .required('Asset Downtime is required')
       })
     )
     .min(1, 'At least one entry is required'),
@@ -151,13 +152,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     console.log(step);
     switch (step) {
       case 0:
-        return [
-          'pm_title',
-          'pm_no',
-          'safety_precaution',
-          'location_asset_detail[0].asset_or_location_id',
-          'location_asset_detail[0].asset_downtime'
-        ];
+        return ['pm_title', 'pm_no', 'safety_precaution', 'location_asset_detail[0].asset_or_location_id'];
       case 1:
         return ['assignee'];
       case 2:
@@ -407,13 +402,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                         <Grid size={5.5}>
                           <FormControl fullWidth>
                             <Controller
-                              name={`.location_asset_detail.${index}.asset_downtime`}
+                              name={`location_asset_detail.${index}.asset_downtime`}
                               control={control}
                               render={({ field }) => (
                                 <TextField
                                   size="small"
                                   error={Boolean(errors.location_asset_detail?.[index]?.asset_downtime)}
-                                  required
                                   {...field}
                                   label="Downtime(In hours)"
                                   type="number"
