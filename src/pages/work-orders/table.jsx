@@ -70,21 +70,19 @@ const Table = () => {
         header: 'WO #',
         size: 60
       },
-      {
-        accessorKey: 'title',
-        header: 'Work Order Title',
-        size: 220
-      },
+      // {
+      //   accessorKey: 'title',
+      //   header: 'Work Order Title',
+      //   size: 220
+      // },
       {
         accessorFn: (row) => {
-          const assetDisplay = row.asset_code
-            ? `${row.asset_or_location_name} (Asset Code: ${row.asset_code})`
-            : row.asset_or_location_name;
+          const assetDisplay = row.asset_code ? `${row.asset_or_location_name} (#AC: ${row.asset_code})` : row.asset_or_location_name;
 
-          const locationDisplay = row.loc_code ? `(Location Code: ${row.loc_code})` : '';
+          const locationDisplay = row.loc_code ? `(#LC: ${row.loc_code})` : '';
 
           // If both asset and location are available, concatenate them
-          return `${assetDisplay}${locationDisplay ? ` - ${locationDisplay}` : ''}`;
+          return `${assetDisplay}${locationDisplay ? `  ${locationDisplay}` : ''}`;
         },
         header: 'Location / Assets',
         size: 190
@@ -99,37 +97,37 @@ const Table = () => {
         header: 'Priority',
         size: 100
       },
-      {
-        accessorFn: (row) => (
-          <AvatarGroup max={3}>
-            {row.assignee.map((item) => (
-              <Tooltip key={item._id} title={item.user_name}>
-                <Avatar sizes={'small'} alt={item.user_name} src="/static/images/avatar/1.jpg" />
-              </Tooltip>
-            ))}
-          </AvatarGroup>
-        ),
-        header: 'Assignee(s)',
-        size: 200
-      },
-      {
-        accessorFn: (row) => (
-          <Button variant="outlined" size="small" onClick={() => openItemsModal(row)}>
-            Item(s)
-          </Button>
-        ),
-        header: 'Associated Item(s)',
-        size: 100
-      },
-      {
-        accessorFn: (row) => (
-          <Button variant="outlined" size="small" onClick={() => openTasksModal(row)}>
-            Task(s)
-          </Button>
-        ),
-        header: 'Associated Task(s)',
-        size: 100
-      },
+      // {
+      //   accessorFn: (row) => (
+      //     <AvatarGroup max={3}>
+      //       {row.assignee.map((item) => (
+      //         <Tooltip key={item._id} title={item.user_name}>
+      //           <Avatar sizes={'small'} alt={item.user_name} src="/static/images/avatar/1.jpg" />
+      //         </Tooltip>
+      //       ))}
+      //     </AvatarGroup>
+      //   ),
+      //   header: 'Assignee(s)',
+      //   size: 200
+      // },
+      // {
+      //   accessorFn: (row) => (
+      //     <Button variant="outlined" size="small" onClick={() => openItemsModal(row)}>
+      //       Item(s)
+      //     </Button>
+      //   ),
+      //   header: 'Associated Item(s)',
+      //   size: 100
+      // },
+      // {
+      //   accessorFn: (row) => (
+      //     <Button variant="outlined" size="small" onClick={() => openTasksModal(row)}>
+      //       Task(s)
+      //     </Button>
+      //   ),
+      //   header: 'Associated Task(s)',
+      //   size: 100
+      // },
       {
         accessorFn: (row) => statusEnum[row.status],
         header: 'Status',
