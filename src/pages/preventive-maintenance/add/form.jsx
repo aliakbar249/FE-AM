@@ -77,14 +77,17 @@ const validationSchema = Yup.object().shape({
   items: Yup.array()
     .of(
       Yup.object().shape({
-        item_id: Yup.string().required('Item is required'),
+        item_id: Yup.string().notRequired(),
         request_qty: Yup.number()
           .typeError('Request quantity must be a number')
-          .min(1, 'Request quantity must be at least 1')
-          .required('Request quantity is required')
+          .when('item_id', {
+            is: (val) => val && val !== '',
+            then: (schema) => schema.required('Request quantity is required').min(1, 'Request quantity must be at least 1'),
+            otherwise: (schema) => schema.notRequired()
+          })
       })
     )
-    .min(1, 'At least one item is required'),
+    .default([]),
   procedures: Yup.array().of(Yup.string().required('Task is required')).min(1, 'At least one task is required')
 });
 
