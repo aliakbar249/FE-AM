@@ -52,6 +52,10 @@ const PMDetailModal = ({ visible, onClose, row }) => {
                 <ListItemText primary="PM Order #" secondary={row.pm_no} />
                 <ListItemText primary="Title" secondary={row.pm_title} />
                 <ListItemText primary="Priority" secondary={row.priority} />
+                <ListItemText
+                  primary="Assignee"
+                  secondary={row.assignee.map((assignee, index) => assignee.user_name).join(', ')} // Join names with a comma
+                />
               </ListItem>
             </List>
           </AccordionDetails>
@@ -97,7 +101,7 @@ const PMDetailModal = ({ visible, onClose, row }) => {
                     .map((location, index) => (
                       <ListItem key={location.asset_or_location_id}>
                         <ListItemText
-                          primary={`${index + 1}. ${location.name} #${location.code}`} 
+                          primary={`${index + 1}. ${location.name} #${location.code}`}
                           secondary={location.asset_downtime > 0 ? `Downtime: ${location.asset_downtime} hrs` : null}
                         />
                       </ListItem>
