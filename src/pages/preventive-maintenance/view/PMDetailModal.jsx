@@ -70,7 +70,6 @@ const PMDetailModal = ({ visible, onClose, row }) => {
                 <ListItemText primary="Recurring Type" secondary={row.recurring_type || 'No Repeat'} />
                 <ListItemText primary="Start Date" secondary={row.start_date ? new Date(row.start_date).toLocaleDateString() : 'N/A'} />
                 <ListItemText primary="End Date" secondary={row.end_date ? new Date(row.end_date).toLocaleDateString() : 'N/A'} />
-                <ListItemText primary="End Date" secondary={row.end_date ? new Date(row.end_date).toLocaleDateString() : 'N/A'} />
                 <CalendarTodayIcon sx={{ cursor: 'pointer', color: 'primary.main' }} onClick={() => setShowCalendar(!showCalendar)} />
               </ListItem>
               {showCalendar && (
