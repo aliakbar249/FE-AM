@@ -97,7 +97,7 @@ const PMDetailModal = ({ visible, onClose, row }) => {
                     .map((location, index) => (
                       <ListItem key={location.asset_or_location_id}>
                         <ListItemText
-                          primary={`${index + 1}. ${location.name}`}
+                          primary={`${index + 1}. ${location.name} #${location.code}`} 
                           secondary={location.asset_downtime > 0 ? `Downtime: ${location.asset_downtime} hrs` : null}
                         />
                       </ListItem>
@@ -123,7 +123,7 @@ const PMDetailModal = ({ visible, onClose, row }) => {
                     .map((asset, index) => (
                       <ListItem key={asset.asset_or_location_id}>
                         <ListItemText
-                          primary={`${index + 1}. ${asset.name}`}
+                          primary={`${index + 1}. ${asset.name} #${asset.code}`}
                           secondary={asset.asset_downtime > 0 ? `Downtime: ${asset.asset_downtime} hrs` : null}
                         />
                       </ListItem>
