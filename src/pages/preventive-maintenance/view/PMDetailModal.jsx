@@ -80,6 +80,58 @@ const PMDetailModal = ({ visible, onClose, row }) => {
             </List>
           </AccordionDetails>
         </Accordion>
+
+        {/* Location Information */}
+        {row.location_assets && row.location_assets.filter((asset) => asset.workorder_against_asset_or_location === '1').length > 0 && (
+          <Accordion>
+            <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ backgroundColor: '#DEE9F4', p: 1 }}>
+              <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
+                Location Information
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails>
+              <List>
+                {row.location_assets &&
+                  row.location_assets
+                    .filter((asset) => asset.workorder_against_asset_or_location === '1')
+                    .map((location, index) => (
+                      <ListItem key={location.asset_or_location_id}>
+                        <ListItemText
+                          primary={`${index + 1}. ${location.name}`}
+                          secondary={location.asset_downtime > 0 ? `Downtime: ${location.asset_downtime} hrs` : null}
+                        />
+                      </ListItem>
+                    ))}
+              </List>
+            </AccordionDetails>
+          </Accordion>
+        )}
+
+        {/* Asset Information */}
+        {row.location_assets && row.location_assets.filter((asset) => asset.workorder_against_asset_or_location === '0').length > 0 && (
+          <Accordion>
+            <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ backgroundColor: '#DEE9F4', p: 1 }}>
+              <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
+                Asset Information
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails>
+              <List>
+                {row.location_assets &&
+                  row.location_assets
+                    .filter((asset) => asset.workorder_against_asset_or_location === '0')
+                    .map((asset, index) => (
+                      <ListItem key={asset.asset_or_location_id}>
+                        <ListItemText
+                          primary={`${index + 1}. ${asset.name}`}
+                          secondary={asset.asset_downtime > 0 ? `Downtime: ${asset.asset_downtime} hrs` : null}
+                        />
+                      </ListItem>
+                    ))}
+              </List>
+            </AccordionDetails>
+          </Accordion>
+        )}
       </Box>
     </Modal>
   );
