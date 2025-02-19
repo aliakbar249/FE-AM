@@ -26,18 +26,52 @@ const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
   const { checkChildActivation } = useParentActive();
 
+  // const list = navigation.map((item, index) => {
+  //   if (item.children) {
+  //     return (
+  //       <ListItem key={item.id} sx={{ position: 'relative', my: 0, py: 0.5 }}>
+  //         <Collapsible item={item} />
+  //       </ListItem>
+  //     );
+  //   }
+  //   const Icon = item.icon;
+  //   return (
+  //     <>
+  //       <ListItem key={item.id} sx={{ position: 'relative', mt: 0, py: 0.5 }}>
+  //         <NavLink to={item.path} style={{ textDecoration: 'none', width: '100%' }} end>
+  //           {({ isActive }) => (
+  //             <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path)}>
+  //               <ListItemIcon>
+  //                 <Icon size={'20px'} />
+  //               </ListItemIcon>
+  //               <ListItemText>{item.label}</ListItemText>
+  //               <Show.When isTrue={item.isInActive}>
+  //                 <Chip skin="light" size="small" label="Beta" color="info" />
+  //               </Show.When>
+  //             </StyledListItemButton>
+  //           )}
+  //         </NavLink>
+  //       </ListItem>
+  //       <Show.When isTrue={index === 2}>
+  //         <Divider />
+  //       </Show.When>
+  //     </>
+  //   );
+  // });
+
   const list = navigation.map((item, index) => {
     if (item.children) {
       return (
-        <ListItem key={item.id} sx={{ position: 'relative', my: 0, py: 0.5 }}>
+        <ListItem key={`collapsible-${item.id}`} sx={{ position: 'relative', my: 0, py: 0.5 }}>
           <Collapsible item={item} />
         </ListItem>
       );
     }
+
     const Icon = item.icon;
     return (
-      <>
-        <ListItem key={item.id} sx={{ position: 'relative', mt: 0, py: 0.5 }}>
+      <React.Fragment key={item.id}>
+        <ListItem sx={{ position: 'relative', mt: 0, py: 0.5 }}>
           <NavLink to={item.path} style={{ textDecoration: 'none', width: '100%' }} end>
             {({ isActive }) => (
               <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path)}>
@@ -55,7 +89,7 @@ const Sidebar = () => {
         <Show.When isTrue={index === 2}>
           <Divider />
         </Show.When>
-      </>
+      </React.Fragment>
     );
   });
 

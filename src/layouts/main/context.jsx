@@ -1,9 +1,10 @@
+import React from 'react';
 import { createContext, useContext, useState } from 'react';
 
 const defaultValues = {
   navVisibility: false,
   setNavVisibility: () => null,
-  toggleNav: () => null,
+  toggleNav: () => null
 };
 
 const LayoutContext = createContext(defaultValues);
@@ -19,11 +20,7 @@ function LayoutProvider({ children }) {
 
   const values = { navVisibility, toggleNav, setNavVisibility };
 
-  return (
-    <LayoutContext.Provider value={values}>
-      {children}
-    </LayoutContext.Provider>
-  );
+  return <LayoutContext.Provider value={values}>{children}</LayoutContext.Provider>;
 }
 
 export { LayoutProvider, useLayout };

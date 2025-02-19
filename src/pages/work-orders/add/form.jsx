@@ -42,7 +42,7 @@ const validationSchema = Yup.object().shape({
   title: Yup.string().required('Title is required'),
   due_date: Yup.date().required('Due date is required'),
   workorder_no: Yup.string().required('Work Order is required'),
-  safety_precaution: Yup.string().required('Safety is required'),
+  safety_precaution: Yup.string().nullable(),
   asset_or_location_id: Yup.string().required('Asset or Location is required'),
   priority: Yup.string()
     .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
@@ -50,8 +50,8 @@ const validationSchema = Yup.object().shape({
   asset_downtime: Yup.number()
     .typeError('Must be a number')
     .positive('Must be a positive number')
-    .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true))
-    .required('Asset Downtime is required'),
+    .min(0, 'Downtime must be at least 0.0')
+    .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true)),
   assignee: Yup.array()
     .of(
       Yup.object().shape({
@@ -66,14 +66,17 @@ const validationSchema = Yup.object().shape({
   items: Yup.array()
     .of(
       Yup.object().shape({
-        item_id: Yup.string().required('Item is required'),
+        item_id: Yup.string().notRequired(),
         request_qty: Yup.number()
           .typeError('Request quantity must be a number')
-          .min(1, 'Request quantity must be at least 1')
-          .required('Request quantity is required')
+          .when('item_id', {
+            is: (val) => val && val !== '',
+            then: (schema) => schema.required('Request quantity is required').min(1, 'Request quantity must be at least 1'),
+            otherwise: (schema) => schema.notRequired()
+          })
       })
     )
-    .min(1, 'At least one item is required'),
+    .default([]),
   task_detail: Yup.array().of(Yup.string().required('Task is required')).min(1, 'At least one task is required')
 });
 
@@ -91,12 +94,7 @@ const defaultValues = {
       alloted_assignee_hours: 0.0
     }
   ],
-  items: [
-    {
-      item_id: '',
-      request_qty: 0.0
-    }
-  ],
+  items: [],
   status: 'active',
   task_detail: []
 };
@@ -114,7 +112,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     formState: { errors },
     clearErrors,
     watch,
-    trigger
+    trigger,
+    setError
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
@@ -130,6 +129,19 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     const currentStepFields = getCurrentStepFields(activeStep);
     // Trigger validation for only the current step's fields
     const isValid = await trigger(currentStepFields);
+
+    const itemsValue = watch('items');
+    const hasIncompleteItems = itemsValue.some((item, index) => {
+      if (!item.item_id && !item.request_qty) {
+        setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
+        return true;
+      }
+      return false;
+    });
+    if (activeStep === 2 && hasIncompleteItems) {
+      return;
+    }
+
     if (isValid) {
       // Move to the next step if valid
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
@@ -140,7 +152,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const getCurrentStepFields = (step) => {
     switch (step) {
       case 0:
-        return ['title', 'workorder_no', 'safety_precaution', 'asset_or_location_id', 'asset_downtime', 'priority'];
+        return ['title', 'workorder_no', 'asset_or_location_id', 'priority'];
       case 1:
         return ['assignee'];
       case 2:
@@ -333,10 +345,14 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     <TextField
                       error={Boolean(errors.asset_downtime)}
                       size="small"
-                      required
                       {...field}
                       label="Downtime(In hours)"
                       type="number"
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        field.onChange(value === '' ? null : parseFloat(value));
+                      }}
+                      value={field.value ?? ''}
                       slotProps={{ htmlInput: { step: '0.01' } }}
                       variant="outlined"
                       color="secondary"
@@ -352,15 +368,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} required size="small">
+                  <FormControl fullWidth error={!!errors.safety_precaution?.message} size="small">
                     <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
                     <Controller
                       name="safety_precaution"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
                         <Select
-                          required
                           labelId="safety_precaution-select-label"
                           id="safety_precaution-select"
                           {...field}
@@ -527,14 +541,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             <FormFieldSkeleton />
                           </Show.When>
                           <Show.Else>
-                            <FormControl fullWidth error={Boolean(errors.items?.[index]?.item_id)} required size="small">
+                            <FormControl fullWidth size="small" error={!!errors.items?.[index]?.item_id}>
                               <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                               <Controller
                                 name={`items.${index}.item_id`}
                                 control={control}
                                 render={({ field }) => (
                                   <Select
-                                    required
                                     labelId={`item-select-label-${index}`}
                                     id={`item-select-${index}`}
                                     {...field}
@@ -550,13 +563,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                   </Select>
                                 )}
                               />
-                              <FormHelperText>{errors.items?.[index]?.item_id ? errors.items[index].item_id.message : ''}</FormHelperText>
+                              <FormHelperText>{errors.items?.[index]?.item_id?.message}</FormHelperText>
                             </FormControl>
                           </Show.Else>
                         </Show>
                       </Grid>
                       <Grid size={5.5}>
-                        <FormControl fullWidth error={Boolean(errors.items?.[index]?.request_qty)}>
+                        <FormControl fullWidth>
                           <Controller
                             name={`items.${index}.request_qty`}
                             control={control}
@@ -566,19 +579,28 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 id={`quantity-${index}`}
                                 type="number"
                                 {...field}
-                                required
                                 label="Required Quantity"
                                 variant="outlined"
                                 color="secondary"
+                                error={!!errors.items?.[index]?.request_qty}
                                 helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
+                                disabled={!watch(`items.${index}.item_id`)}
                               />
                             )}
                           />
                         </FormControl>
                       </Grid>
                       <Grid size={1} display={'flex'} alignItems={'center'}>
-                        <Button variant="outlined" color="error" disabled={itemsListValue.length <= 1} onClick={() => removeItems(index)}>
-                          <IconTrash />
+                        <Button
+                          variant="outlined"
+                          color="error"
+                          disabled={itemsListValue.length <= 0}
+                          onClick={() => {
+                            console.log('Removing index:', index);
+                            removeItems(index);
+                          }}
+                        >
+                          <IconTrash size={20} />
                         </Button>
                       </Grid>
                     </Grid>
@@ -597,7 +619,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     })
                   }
                 >
-                  Add More
+                  Add Items
                 </Button>
               </Grid>
             </Grid>
