@@ -39,7 +39,6 @@ const WorkOrderProvider = ({ children }) => {
 
   const filterdData = useMemo(() => {
     if (statusFilter === '' && countryFilter === '') return response.data;
-
     return response.data.filter((item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
       const matchesEntity = countryFilter ? item.entity === countryFilter : true;
