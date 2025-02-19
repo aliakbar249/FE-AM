@@ -50,16 +50,17 @@ const validationSchema = Yup.object().shape({
       Yup.object().shape({
         asset_or_location_id: Yup.string().required('Asset or Location is required'),
         asset_downtime: Yup.number()
-          .typeError('Must be a number')
-          .positive('Must be a positive number')
+          // .typeError('Must be a number')
+          // .positive('Must be a positive number')
+          .nullable()
+          .notRequired()
           .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true))
-          .required('Asset Downtime is required')
       })
     )
     .min(1, 'At least one entry is required'),
   recurring_type: Yup.string().oneOf(['no_repeat', 'weekly', 'daily', 'monthly', 'yearly']).required('recurring_type is required'),
   priority: Yup.string().oneOf(['none', 'L', 'M', 'H']).required('Priority is required'),
-  safety_precaution: Yup.string().required('Safety is required'),
+  safety_precaution: Yup.string(),
   end_date: Yup.string(),
   start_date: Yup.string(),
   assignee: Yup.array()
@@ -76,14 +77,17 @@ const validationSchema = Yup.object().shape({
   items: Yup.array()
     .of(
       Yup.object().shape({
-        item_id: Yup.string().required('Item is required'),
+        item_id: Yup.string().notRequired(),
         request_qty: Yup.number()
           .typeError('Request quantity must be a number')
-          .min(1, 'Request quantity must be at least 1')
-          .required('Request quantity is required')
+          .when('item_id', {
+            is: (val) => val && val !== '',
+            then: (schema) => schema.required('Request quantity is required').min(1, 'Request quantity must be at least 1'),
+            otherwise: (schema) => schema.notRequired()
+          })
       })
     )
-    .min(1, 'At least one item is required'),
+    .default([]),
   procedures: Yup.array().of(Yup.string().required('Task is required')).min(1, 'At least one task is required')
 });
 
@@ -125,6 +129,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     formState: { errors },
     clearErrors,
     watch,
+    setError,
     trigger
   } = useForm({
     defaultValues: defaultValues,
@@ -139,6 +144,16 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const handleNext = async () => {
     // Define the current step fields
     const currentStepFields = getCurrentStepFields(activeStep);
+
+    const itemsValue = watch('items');
+    const hasIncompleteItems = itemsValue.some((item, index) => {
+      if (!item.item_id && !item.request_qty) {
+        setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
+        return true;
+      }
+      return false;
+    });
+
     // Trigger validation for only the current step's fields
     const isValid = await trigger(currentStepFields);
     if (isValid) {
@@ -151,13 +166,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     console.log(step);
     switch (step) {
       case 0:
-        return [
-          'pm_title',
-          'pm_no',
-          'safety_precaution',
-          'location_asset_detail[0].asset_or_location_id',
-          'location_asset_detail[0].asset_downtime'
-        ];
+        return ['pm_title', 'pm_no', 'location_asset_detail[0].asset_or_location_id'];
       case 1:
         return ['assignee'];
       case 2:
@@ -300,15 +309,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} required size="small">
+                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} size="small">
                     <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
                     <Controller
                       name="safety_precaution"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
                         <Select
-                          required
                           labelId="safety_precaution-select-label"
                           id="safety_precaution-select"
                           {...field}
@@ -352,49 +359,44 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                               >
                                 <InputLabel id="asset_or_location_id-select-label">Location / Assets</InputLabel>
                                 <Controller
-                                  name={`.location_asset_detail.${index}.asset_or_location_id`}
+                                  name={`location_asset_detail.${index}.asset_or_location_id`}
                                   control={control}
-                                  render={({ field }) => (
-                                    <Select
-                                      labelId="asset_or_location_id-select-label"
-                                      id="asset_or_location_id-select"
-                                      {...field}
-                                      variant="outlined"
-                                      color="secondary"
-                                      label="Location / Assets"
-                                    >
-                                      <ListSubheader
-                                        sx={{
-                                          fontWeight: 900,
-                                          color: (theme) =>
-                                            theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black
-                                        }}
-                                      >
-                                        Assets
-                                      </ListSubheader>
-                                      {assets.map((item) => (
-                                        <MenuItem key={item._id} value={item._id}>
-                                          {item.assetName}
-                                        </MenuItem>
-                                      ))}
+                                  render={({ field }) => {
+                                    const selectedValues = watch('location_asset_detail').map((item) => item.asset_or_location_id);
 
-                                      <ListSubheader
-                                        sx={{
-                                          fontWeight: 900,
-                                          color: (theme) =>
-                                            theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black
-                                        }}
+                                    return (
+                                      <Select
+                                        labelId="asset_or_location_id-select-label"
+                                        id="asset_or_location_id-select"
+                                        {...field}
+                                        variant="outlined"
+                                        color="secondary"
+                                        label="Location / Assets"
                                       >
-                                        Locations
-                                      </ListSubheader>
-                                      {locations.map((item) => (
-                                        <MenuItem key={item._id} value={item._id}>
-                                          {item.name}
-                                        </MenuItem>
-                                      ))}
-                                    </Select>
-                                  )}
+                                        {/* Assets Section */}
+                                        <ListSubheader sx={{ fontWeight: 900 }}>Assets</ListSubheader>
+                                        {assets
+                                          .filter((item) => !selectedValues.includes(item._id) || item._id === field.value)
+                                          .map((item) => (
+                                            <MenuItem key={item._id} value={item._id}>
+                                              {item.assetName}
+                                            </MenuItem>
+                                          ))}
+
+                                        {/* Locations Section */}
+                                        <ListSubheader sx={{ fontWeight: 900 }}>Locations</ListSubheader>
+                                        {locations
+                                          .filter((item) => !selectedValues.includes(item._id) || item._id === field.value)
+                                          .map((item) => (
+                                            <MenuItem key={item._id} value={item._id}>
+                                              {item.name}
+                                            </MenuItem>
+                                          ))}
+                                      </Select>
+                                    );
+                                  }}
                                 />
+
                                 <FormHelperText color="error">
                                   {errors.location_asset_detail?.[index]?.asset_or_location_id
                                     ? errors.location_asset_detail?.[index]?.asset_or_location_id.message
@@ -407,13 +409,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                         <Grid size={5.5}>
                           <FormControl fullWidth>
                             <Controller
-                              name={`.location_asset_detail.${index}.asset_downtime`}
+                              name={`location_asset_detail.${index}.asset_downtime`}
                               control={control}
                               render={({ field }) => (
                                 <TextField
                                   size="small"
                                   error={Boolean(errors.location_asset_detail?.[index]?.asset_downtime)}
-                                  required
                                   {...field}
                                   label="Downtime(In hours)"
                                   type="number"
@@ -506,7 +507,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             render={({ field }) => (
                               <TextField
                                 size="small"
-                                required
                                 slotProps={{
                                   htmlInput: { step: 0.1 }
                                 }}
@@ -599,19 +599,23 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                           <Controller
                             name={`items.${index}.request_qty`}
                             control={control}
-                            render={({ field }) => (
-                              <TextField
-                                size="small"
-                                id={`quantity-${index}`}
-                                type="number"
-                                {...field}
-                                required
-                                label="Required Quantity"
-                                variant="outlined"
-                                color="secondary"
-                                helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
-                              />
-                            )}
+                            render={({ field }) => {
+                              const selectedItem = watch(`items.${index}.item_id`);
+                              return (
+                                <TextField
+                                  size="small"
+                                  id={`quantity-${index}`}
+                                  type="number"
+                                  {...field}
+                                  required
+                                  label="Required Quantity"
+                                  variant="outlined"
+                                  color="secondary"
+                                  disabled={!selectedItem}
+                                  helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
+                                />
+                              );
+                            }}
                           />
                         </FormControl>
                       </Grid>
