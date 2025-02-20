@@ -27,6 +27,8 @@ import { item_add } from './item';
 import { receipt_add } from './receipt';
 import { integrations } from './integrations';
 import { preventiveMaintenance, preventiveMaintenance_add } from './preventive-maintenance';
+import { workOrdersChart } from './workOrderChartsDetails';
+import { Reporting } from './reporting';
 
 export const router = createBrowserRouter([
   {
@@ -66,7 +68,9 @@ export const router = createBrowserRouter([
               assets_add,
               workOrder_add,
               preventiveMaintenance,
-              preventiveMaintenance_add
+              preventiveMaintenance_add,
+              Reporting,
+              workOrdersChart
             ]
           }
         ]

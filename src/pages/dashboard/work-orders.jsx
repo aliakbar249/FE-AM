@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // @mui
 import Card from '@mui/material/Card';
@@ -7,14 +8,16 @@ import Avatar from 'components/mui/avatar';
 import Typography from '@mui/material/Typography';
 
 // @icons
-import { IconShovelPitchforks } from '@tabler/icons-react';
+import { IconBriefcase2 } from '@tabler/icons-react';
 
 const WorkOrder = () => {
+  const navigate = useNavigate();
+
   return (
-    <Card>
+    <Card onClick={() => navigate('/reportingcharts')} style={{ cursor: 'pointer' }}>
       <CardContent>
         <Avatar color="warning">
-          <IconShovelPitchforks />
+          <IconBriefcase2 />
         </Avatar>
         <Typography color="textSecondary" my={2} fontWeight={600}>
           Work Orders due Today
