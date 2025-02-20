@@ -142,7 +142,7 @@ const WorkOrderDetailsModal = ({ visible, onClose, row }) => {
                   <ListItem key={item.item_name}>
                     <ListItemText
                       primary={`${index + 1}. Item: ${item.item_name}`}
-                      secondary={`Requested Quantity: ${item.request_qty} | Issued Quantity: ${item.issueQty}`}
+                      secondary={`Requested Quantity: ${item.request_qty} | Issued Quantity: ${item.issueQty ?? 'Not available'}`}
                     />
                   </ListItem>
                 ))}
