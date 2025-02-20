@@ -513,6 +513,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 id={`quantity-${index}`}
                                 type="number"
                                 {...field}
+                                required
                                 label="Hours"
                                 variant="outlined"
                                 color="secondary"
@@ -566,14 +567,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             <FormFieldSkeleton />
                           </Show.When>
                           <Show.Else>
-                            <FormControl fullWidth error={Boolean(errors.items?.[index]?.item_id)} required size="small">
+                            <FormControl fullWidth error={Boolean(errors.items?.[index]?.item_id)} size="small">
                               <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                               <Controller
                                 name={`items.${index}.item_id`}
                                 control={control}
                                 render={({ field }) => (
                                   <Select
-                                    required
                                     labelId={`item-select-label-${index}`}
                                     id={`item-select-${index}`}
                                     {...field}
@@ -607,7 +607,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                   id={`quantity-${index}`}
                                   type="number"
                                   {...field}
-                                  required
                                   label="Required Quantity"
                                   variant="outlined"
                                   color="secondary"
