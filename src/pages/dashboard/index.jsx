@@ -10,9 +10,11 @@ import TechnicianAssigned from './technician-assigned';
 
 // API
 import { getWorkOrders } from 'services/work-order';
+import { getPreventiveMaintenance } from 'services/pm';
 
 const Dashboard = () => {
   const [workOrders, setWorkOrders] = useState([]);
+  const [pmOrders, setPmOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

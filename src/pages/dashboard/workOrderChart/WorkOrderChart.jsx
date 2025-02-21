@@ -83,6 +83,11 @@ const WorkOrdersChart = () => {
           <ToggleButton
             value="date"
             sx={{
+              flex: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: 40,
               '&.Mui-selected': {
                 backgroundColor: '#1968B2',
                 color: 'white',
@@ -99,6 +104,12 @@ const WorkOrdersChart = () => {
           <ToggleButton
             value="month"
             sx={{
+              flex: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 150,
+              height: 40,
               '&.Mui-selected': {
                 backgroundColor: '#1968B2',
                 color: 'white',
@@ -115,7 +126,7 @@ const WorkOrdersChart = () => {
 
         <DatePicker
           views={viewMode === 'date' ? ['year', 'month', 'day'] : ['year', 'month']}
-          label={viewMode === 'date' ? 'Select Date' : 'Select Month'}
+          label={selectedDate ? '' : viewMode === 'date' ? 'Select Date' : 'Select Month'}
           value={selectedDate ? new Date(selectedDate) : null}
           onChange={(newValue) => {
             if (newValue) {
@@ -128,9 +139,10 @@ const WorkOrdersChart = () => {
           slotProps={{
             textField: {
               variant: 'outlined',
-              InputLabelProps: { shrink: selectedDate ? true : undefined },
+              InputLabelProps: { shrink: false },
               sx: {
                 width: 160,
+                height: 40,
                 mb: 3,
                 ml: 1,
                 background: 'white',
@@ -138,15 +150,23 @@ const WorkOrdersChart = () => {
                 cursor: 'pointer',
                 '& .MuiOutlinedInput-root': {
                   fontSize: '0.65rem',
-                  color: '#1968B2',
                   cursor: 'pointer',
-                  '& input': { cursor: 'pointer' },
+                  '& input': { cursor: 'pointer', height: 8, textAlign: 'center' },
                   '& fieldset': { borderColor: '#1968B2' },
                   '&:hover fieldset': { borderColor: '#1968B2' },
                   '&.Mui-focused fieldset': { borderColor: '#1968B2' }
                 },
+                '& .MuiInputBase-input': {
+                  textAlign: 'center'
+                },
                 '& .MuiInputLabel-root': {
-                  color: '#1968B2'
+                  display: selectedDate ? 'none' : 'block',
+                  color: '#1968B2',
+                  top: '18%',
+                  left: '40%',
+                  transform: 'translateX(-50%)',
+                  textAlign: 'center',
+                  fontWeight: '500 !important'
                 },
                 '& .MuiSvgIcon-root': {
                   color: '#1968B2'
