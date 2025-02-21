@@ -10,7 +10,7 @@ import TechnicianAssigned from './technician-assigned';
 
 // API
 import { getWorkOrders } from 'services/work-order';
-import { getPreventiveMaintenance } from 'services/pm';
+import { getPreventiveMaintenances } from 'services/pm';
 
 const Dashboard = () => {
   const [workOrders, setWorkOrders] = useState([]);
@@ -20,10 +20,11 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await getWorkOrders();
-        setWorkOrders(data);
+        const [workOrdersData, pmOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
+        setWorkOrders(workOrdersData);
+        setPmOrders(pmOrdersData);
       } catch (error) {
-        console.error('Error fetching work orders:', error);
+        console.error('Error fetching data:', error);
       } finally {
         setLoading(false);
       }
@@ -38,7 +39,7 @@ const Dashboard = () => {
       <SubHeading mt={4}>Overview</SubHeading>
       <Grid container width={'100%'} mt={2} spacing={2} alignItems={'stretch'}>
         <Grid size={4}>
-          <WorkOrder workOrders={workOrders} loading={loading} />
+          <WorkOrder workOrders={workOrders} pmOrders={pmOrders} loading={loading} />
         </Grid>
         <Grid size={4}>
           <OverviewWorkOrder />

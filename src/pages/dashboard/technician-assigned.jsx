@@ -4,7 +4,6 @@ import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import Chip from 'components/mui/chip';
 import { MaterialReactTable } from 'material-react-table';
-
 import useTable from '../../hooks/useTable';
 
 const TechnicianAssigned = ({ workOrders }) => {

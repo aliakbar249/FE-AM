@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { IconBriefcase2 } from '@tabler/icons-react';
 
-const WorkOrder = ({ workOrders, loading }) => {
+const WorkOrder = ({ workOrders, pmOrders, loading }) => {
   const navigate = useNavigate();
 
   const totalCreated = workOrders.length;
@@ -15,7 +15,7 @@ const WorkOrder = ({ workOrders, loading }) => {
   const totalPending = workOrders.filter((order) => order.status === 'pending').length;
 
   const handleNavigate = () => {
-    navigate('/reportingcharts', { state: { workOrders } });
+    navigate('/reportingcharts', { state: { workOrders, pmOrders } });
   };
 
   return (
@@ -28,7 +28,6 @@ const WorkOrder = ({ workOrders, loading }) => {
           Work Orders Summary
         </Typography>
 
-        {/* Titles (Single Line) */}
         <Box display="flex" gap={8}>
           <Typography variant="h6" component="p" color="textSecondary">
             Total
@@ -41,7 +40,6 @@ const WorkOrder = ({ workOrders, loading }) => {
           </Typography>
         </Box>
 
-        {/* Values (Single Line Below) */}
         <Box display="flex" gap={14}>
           <Typography variant="h4" component="p">
             {loading ? '...' : totalCreated}
