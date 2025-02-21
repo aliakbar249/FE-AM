@@ -38,7 +38,7 @@ export const dashboard = {
 export const workOrdersChartNav = {
   id: 'workOrdersChart',
   path: 'reportingcharts',
-  label: 'Work Orders Chart',
+  label: 'Work Orders',
   icon: IconBriefcase
 };
 

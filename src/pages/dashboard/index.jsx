@@ -1,9 +1,5 @@
-import React from 'react';
-
-// @mui
+import React, { useEffect, useState } from 'react';
 import Grid from '@mui/material/Grid2';
-
-// @project
 import { Heading, SubHeading } from 'components/heading';
 import WorkOrder from './work-orders';
 import OverviewWorkOrder from './overview-work-order';
@@ -12,14 +8,35 @@ import DowntimeLA from './downtime-la';
 import InventoryIssuanceReq from './inventory-issuance-req';
 import TechnicianAssigned from './technician-assigned';
 
+// API
+import { getWorkOrders } from 'services/work-order';
+
 const Dashboard = () => {
+  const [workOrders, setWorkOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const data = await getWorkOrders();
+        setWorkOrders(data);
+      } catch (error) {
+        console.error('Error fetching work orders:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <div>
       <Heading>Welcome Back!</Heading>
       <SubHeading mt={4}>Overview</SubHeading>
       <Grid container width={'100%'} mt={2} spacing={2} alignItems={'stretch'}>
         <Grid size={4}>
-          <WorkOrder />
+          <WorkOrder workOrders={workOrders} loading={loading} />
         </Grid>
         <Grid size={4}>
           <OverviewWorkOrder />
@@ -34,7 +51,7 @@ const Dashboard = () => {
           <InventoryIssuanceReq />
         </Grid>
         <Grid size={12}>
-          <TechnicianAssigned />
+          <TechnicianAssigned workOrders={workOrders} />
         </Grid>
       </Grid>
     </div>
