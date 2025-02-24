@@ -33,7 +33,6 @@ const WorkOrderDetailsModal = ({ visible, onClose, row }) => {
           p: 2,
           borderRadius: '16px',
           boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-          //   backgroundColor: '#DEE9F4'
           backgroundColor: 'white'
         }}
       >
@@ -64,31 +63,43 @@ const WorkOrderDetailsModal = ({ visible, onClose, row }) => {
           </AccordionDetails>
         </Accordion>
 
-        {/* Location & Asset Section */}
-        <Accordion>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            sx={{
-              backgroundColor: '#DEE9F4',
-              borderRadius: '2px',
-              p: 1
-            }}
-          >
-            <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
-              Location & Asset Information
-            </Typography>
-          </AccordionSummary>
-          <AccordionDetails>
-            <List>
-              <ListItem>
-                <ListItemText primary="Asset Or Location Name" secondary={row.asset_or_location_name} />
-                <ListItemText primary="Location Code" secondary={row.loc_code || 'N/A'} />
-                <ListItemText primary="Asset Code" secondary={row.asset_code || 'N/A'} />
-              </ListItem>
-              <ListItem></ListItem>
-            </List>
-          </AccordionDetails>
-        </Accordion>
+        <>
+          {/* Location Information */}
+          {row.loc_code && (
+            <Accordion>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ backgroundColor: '#DEE9F4', p: 1 }}>
+                <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
+                  Location Information
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <List>
+                  <ListItem>
+                    <ListItemText primary={`Name: ${row.asset_or_location_name}`} secondary={`Code: ${row.loc_code}`} />
+                  </ListItem>
+                </List>
+              </AccordionDetails>
+            </Accordion>
+          )}
+
+          {/* Asset Information */}
+          {row.asset_code && (
+            <Accordion>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ backgroundColor: '#DEE9F4', p: 1 }}>
+                <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
+                  Asset Information
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <List>
+                  <ListItem>
+                    <ListItemText primary={`Name: ${row.asset_or_location_name}`} secondary={`Code: ${row.asset_code}`} />
+                  </ListItem>
+                </List>
+              </AccordionDetails>
+            </Accordion>
+          )}
+        </>
 
         {/* Task Details Section */}
         <Accordion>
