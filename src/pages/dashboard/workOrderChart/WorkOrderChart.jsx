@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import ChartOne from './ChartOne';
 import ChartTwo from './ChartTwo';
@@ -7,10 +7,35 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { ToggleButton, ToggleButtonGroup, Box, Card } from '@mui/material';
 
+// API
+import { getWorkOrders } from 'services/work-order';
+import { getPreventiveMaintenances } from 'services/pm';
+
 const WorkOrderChart = () => {
   const location = useLocation();
-  const workOrders = useMemo(() => location.state?.workOrders || [], [location.state?.workOrders]);
-  const pmOrders = useMemo(() => location.state?.pmOrders || [], [location.state?.pmOrders]);
+
+  const [workOrders, setWorkOrders] = useState([]);
+  const [pmOrders, setPmOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [workOrdersData, pmOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
+        setWorkOrders(workOrdersData);
+        setPmOrders(pmOrdersData);
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // const workOrders = useMemo(() => location.state?.workOrders || [], [location.state?.workOrders]);
+  // const pmOrders = useMemo(() => location.state?.pmOrders || [], [location.state?.pmOrders]);
 
   const [viewMode, setViewMode] = useState('month');
   const [selectedDate, setSelectedDate] = useState(null);
