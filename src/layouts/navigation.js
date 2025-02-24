@@ -20,7 +20,8 @@ import {
   IconInvoice,
   IconTransformPoint,
   IconReceipt,
-  IconBriefcase
+  IconBriefcase,
+  IconChartLine
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -32,6 +33,21 @@ export const dashboard = {
   path: '/',
   label: 'dashboard',
   icon: IconLayoutDashboard
+};
+
+export const workOrdersChartNav = {
+  id: 'workOrdersChart',
+  path: 'reportingcharts',
+  label: 'Work Orders',
+  icon: IconBriefcase
+};
+
+export const Reporting = {
+  id: 'Reporting',
+  path: '/',
+  label: 'Reporting',
+  icon: IconChartLine,
+  children: [workOrdersChartNav]
 };
 
 export const assets = {
@@ -288,6 +304,7 @@ export const navigation = [
   meter,
   safety,
   supplier,
+  Reporting,
   inventory,
   jobplan,
   configuration,
