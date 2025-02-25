@@ -59,7 +59,7 @@ const AssetDetailsModal = ({ visible, onClose, row }) => {
               <ListItem>
                 <ListItemText primary="Asset Code" secondary={row.assetCode} />
                 <ListItemText primary="Asset Name" secondary={row.assetName} />
-                <ListItemText primary="Location" secondary={row.locationConfig?.name} />
+                <ListItemText primary="Location" secondary={row.locationConfig?.name ?? 'N/A'} />
                 <ListItemText primary="Status" secondary={row.statusConfig?.name} />
                 <ListItemText primary="Type" secondary={row.typeConfig?.name || 'N/A'} />
               </ListItem>
