@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useForm, Controller, useFieldArray } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -60,8 +60,8 @@ const validationSchema = Yup.object().shape({
   items: Yup.array()
     .of(
       Yup.object().shape({
-        itemId: Yup.string(),
-        quantity: Yup.number()
+        itemId: Yup.string().nullable(),
+        quantity: Yup.number().nullable()
       })
     )
     .nullable()
@@ -108,10 +108,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
   const handleOpenSpareParts = () => setSparepartModal({ visible: true });
   const handleCloseSpareParts = () => setSparepartModal({ visible: false });
 
-  const getAssetEntityObjects = (list) => {
-    if (!list) return list;
-    return list.filter((item) => item.entity === 'asset');
-  };
+  const getAssetEntityObjects = (list) => list?.filter((item) => item.entity === 'asset') ?? [];
   const assetStatuses = getAssetEntityObjects(statuses);
 
   const {
@@ -136,8 +133,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
     setValue('parentId', id);
   };
 
-  const renderAssets = (items) => {
-    return items.map((item) => (
+  const renderAssets = (items) =>
+    items.map((item) => (
       <div key={item._id}>
         <MenuItem>
           <Show.When isTrue={item.children && item.children.length > 0}>
@@ -158,7 +155,6 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
         {openChildren[item._id] && item.children.length > 0 && <div style={{ paddingLeft: '20px' }}>{renderAssets(item.children)}</div>}
       </div>
     ));
-  };
 
   const meterIds = watch('meterIds');
   const items = watch('items');
@@ -166,11 +162,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
   const checkingDuplicates = () => {
     const itemIds = items.map((item) => item.itemId);
     const hasDuplicates = itemIds.some((id, index) => itemIds.indexOf(id) !== index);
-    itemIds.forEach((id, index) => {
-      if (id) {
-        clearErrors(`items.${index}.itemId`);
-      }
-    });
+    itemIds.forEach((id, index) => id && clearErrors(`items.${index}.itemId`));
 
     if (hasDuplicates) {
       toast.error('Each item must be unique');
@@ -179,39 +171,39 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
     handleCloseSpareParts();
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (editObject) {
-      setValue('name', editObject.name);
-      setValue('code', editObject.code);
+      setValue('assetName', editObject.name);
+      setValue('assetCode', editObject.code);
       setValue('status', editObject.status);
-      setValue('entity', editObject.entity);
+      setValue('parentId', editObject.parentId);
     }
   }, [editObject, setValue]);
 
   const handleDeleteAttachments = (index) => {
     setAssetAttachments((prevFiles) => prevFiles.filter((_, i) => i !== index));
   };
-  const handleDeleteSingleAttachment = () => {
-    setAssetImage(null);
-  };
-  // Function to get the name of the selected asset
+  const handleDeleteSingleAttachment = () => setAssetImage(null);
+
   const getSelectedAssetName = (items, selectedId) => {
     for (const item of items) {
-      if (item._id === selectedId) {
-        return item.assetName; // Return the name if ID matches
-      }
+      if (item._id === selectedId) return item.assetName;
       if (item.children) {
-        const found = getSelectedAssetName(item.children, selectedId); // Search in children
-        if (found) {
-          return found; // Return if found in children
-        }
+        const found = getSelectedAssetName(item.children, selectedId);
+        if (found) return found;
       }
     }
-    return ''; // Return empty string if not found
+    return '';
+  };
+
+  const onSubmitHandler = (data) => {
+    const filteredItems = data.items?.filter((item) => item.itemId.trim() !== '') ?? [];
+    const payload = { ...data, items: filteredItems.length > 0 ? filteredItems : undefined };
+    onSubmit(payload);
   };
 
   return (
-    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
+    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmitHandler)}>
       <Grid container spacing={2}>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.assetCode)}>
