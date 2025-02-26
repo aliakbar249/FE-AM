@@ -286,8 +286,7 @@ export const jobplan = {
   id: 'job-plan',
   path: '/job-plan',
   label: 'Job Plan',
-  icon: IconBriefcase,
-  isInActive: true
+  icon: IconBriefcase
 };
 
 export const login = {
