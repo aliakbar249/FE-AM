@@ -21,27 +21,41 @@ import {
 import { IconTrash, IconPlus } from '@tabler/icons-react';
 import Grid from '@mui/material/Grid2';
 import ChipInputField from 'components/form-fields/chip-inputfield';
+import useActiveUsers from 'hooks/data-hooks/useUsers';
+import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
+import Show from 'components/utils/show';
+import useItems from 'hooks/data-hooks/useItems';
 
 const defaultValues = {
   jp_no: '',
   jp_title: '',
   items: [{ item_id: '', request_qty: 0 }],
-  assignees: [{}],
+  assignees: [{ user_id: '', alloted_assignee_hours: 0.0 }],
   procedures: [{}]
 };
 
 const validationSchema = yup.object({
   jp_no: yup.string().required('Job number is required'),
   jp_title: yup.string().required('Job title is required'),
-  items: yup.array().of(
-    yup.object({
-      item_id: yup.string().required('Item ID is required'),
-      request_qty: yup.number().required('Request quantity is required')
-    })
-  ),
+  items: yup
+    .array()
+    .of(
+      yup.object().shape({
+        item_id: yup.string().notRequired(),
+        request_qty: yup
+          .number()
+          .typeError('Request quantity must be a number')
+          .when('item_id', {
+            is: (val) => val && val !== '',
+            then: (schema) => schema.required('Request quantity is required').min(1, 'Request quantity must be at least 1'),
+            otherwise: (schema) => schema.notRequired()
+          })
+      })
+    )
+    .default([]),
   assignees: yup.array().of(
     yup.object({
-      assignee_id: yup.string().required('Assignee ID is required')
+      user_id: yup.string().required('User is required')
     })
   ),
   procedures: yup.array().of(
@@ -54,17 +68,27 @@ const validationSchema = yup.object({
 const steps = ['Setup', 'Assignee(s)', 'Task(s)'];
 
 const JobPlanPage = () => {
+  const { data: users, isPending: isUsersLoading } = useActiveUsers();
+  const { data: itemsList, isPending: isItemsLoading } = useItems();
+
   const {
     control,
     handleSubmit,
     formState: { errors },
     clearErrors,
+    watch,
     trigger
   } = useForm({
     defaultValues,
     resolver: yupResolver(validationSchema),
     mode: 'onChange'
   });
+  const { fields: usersFields, append: appendUsers } = useFieldArray({
+    control,
+    name: 'assignees'
+  });
+  const assigneeListValue = watch('assignees');
+  const itemsListValue = watch('items');
 
   const {
     fields: items,
@@ -95,7 +119,7 @@ const JobPlanPage = () => {
   const getCurrentStepFields = (step) => {
     switch (step) {
       case 0:
-        return ['jp_no', 'jp_title'];
+        return ['jp_title'];
       case 1:
         return ['assignees'];
       case 2:
@@ -127,126 +151,205 @@ const JobPlanPage = () => {
 
           {activeStep === 0 && (
             <Stack spacing={2} p={2}>
-              <Stack direction="row" spacing={2}>
-                <Controller
-                  name="jp_no"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField {...field} label="Job Number" error={!!errors.jp_no} helperText={errors.jp_no?.message} fullWidth />
-                  )}
-                />
-                <Controller
-                  name="jp_title"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField {...field} label="Job Title" error={!!errors.jp_title} helperText={errors.jp_title?.message} fullWidth />
-                  )}
-                />
-              </Stack>
+              <Controller
+                name="jp_title"
+                control={control}
+                render={({ field }) => (
+                  <TextField {...field} label="Job Title" error={!!errors.jp_title} helperText={errors.jp_title?.message} fullWidth />
+                )}
+              />
 
-              <Box width="100%">
-                <Stack spacing={2}>
+              <Box width={'100%'}>
+                <Grid container spacing={2}>
                   {items.map((item, index) => (
-                    <Stack direction="row" spacing={2} key={item.id} alignItems="center">
-                      <Controller
-                        name={`items.${index}.item_id`}
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            label="Item"
-                            error={!!errors.items?.[index]?.item_id}
-                            helperText={errors.items?.[index]?.item_id?.message}
-                            fullWidth
-                          />
-                        )}
-                      />
-                      <Controller
-                        name={`items.${index}.request_qty`}
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            label="Required Quantity"
-                            type="number"
-                            error={!!errors.items?.[index]?.request_qty}
-                            helperText={errors.items?.[index]?.request_qty?.message}
-                            fullWidth
-                          />
-                        )}
-                      />
-                      <Button variant="outlined" color="error" onClick={() => remove(index)}>
-                        <IconTrash />
-                      </Button>
-                    </Stack>
+                    <Grid size={12} key={item.id}>
+                      <Box width={'100%'}>
+                        <Grid container spacing={2}>
+                          <Grid size={5.5}>
+                            <Show>
+                              <Show.When isTrue={isItemsLoading}>
+                                <FormFieldSkeleton />
+                              </Show.When>
+                              <Show.Else>
+                                <FormControl fullWidth error={Boolean(errors.items?.[index]?.item_id)} size="small">
+                                  <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
+                                  <Controller
+                                    name={`items.${index}.item_id`}
+                                    control={control}
+                                    render={({ field }) => (
+                                      <Select
+                                        labelId={`item-select-label-${index}`}
+                                        id={`item-select-${index}`}
+                                        {...field}
+                                        variant="outlined"
+                                        color="secondary"
+                                        label="Item"
+                                      >
+                                        {itemsList.map((item) => (
+                                          <MenuItem key={item._id} value={item._id}>
+                                            {item.name}
+                                          </MenuItem>
+                                        ))}
+                                      </Select>
+                                    )}
+                                  />
+                                  <FormHelperText>
+                                    {errors.items?.[index]?.item_id ? errors.items[index].item_id.message : ''}
+                                  </FormHelperText>
+                                </FormControl>
+                              </Show.Else>
+                            </Show>
+                          </Grid>
+                          <Grid size={5.5}>
+                            <FormControl fullWidth error={Boolean(errors.items?.[index]?.request_qty)}>
+                              <Controller
+                                name={`items.${index}.request_qty`}
+                                control={control}
+                                render={({ field }) => {
+                                  const selectedItem = watch(`items.${index}.item_id`);
+                                  return (
+                                    <TextField
+                                      size="small"
+                                      id={`quantity-${index}`}
+                                      type="number"
+                                      {...field}
+                                      label="Required Quantity"
+                                      variant="outlined"
+                                      color="secondary"
+                                      disabled={!selectedItem}
+                                      helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
+                                    />
+                                  );
+                                }}
+                              />
+                            </FormControl>
+                          </Grid>
+                          <Grid size={1} display={'flex'} alignItems={'center'}>
+                            <Button variant="outlined" color="error" disabled={itemsListValue.length <= 1} onClick={() => remove(index)}>
+                              <IconTrash />
+                            </Button>
+                          </Grid>
+                        </Grid>
+                      </Box>
+                    </Grid>
                   ))}
-                  <Button variant="outlined" fullWidth startIcon={<IconPlus />} onClick={() => append({ item_id: '', request_qty: 0 })}>
-                    Add More
-                  </Button>
-                </Stack>
+                  <Grid size={12}>
+                    <Button
+                      variant="outlined"
+                      fullWidth
+                      startIcon={<IconPlus />}
+                      onClick={() =>
+                        append({
+                          item_id: '',
+                          request_qty: 0
+                        })
+                      }
+                    >
+                      Add More
+                    </Button>
+                  </Grid>
+                </Grid>
               </Box>
             </Stack>
           )}
+
           {activeStep === 1 && (
-            <Stack spacing={2} p={2}>
-              <Box width="100%">
-                <Stack spacing={2}>
-                  {items.map((item, index) => (
-                    <Stack direction="row" spacing={2} key={item.id} alignItems="center">
-                      <FormControl fullWidth size="small" error={Boolean(errors.assignees?.[index]?.user_id)}>
-                        <InputLabel id={`user_id-select-label-${index}`}>User</InputLabel>
-                        <Controller
-                          name={`assignees.${index}.user_id`}
-                          control={control}
-                          render={({ field }) => (
-                            <Select {...field} labelId={`user_id-select-label-${index}`} variant="outlined" label="User">
-                              <MenuItem value="user1">User 1</MenuItem>
-                              <MenuItem value="user2">User 2</MenuItem>
-                            </Select>
-                          )}
-                        />
-                        <FormHelperText>{errors.assignees?.[index]?.user_id?.message}</FormHelperText>
-                      </FormControl>
-                      <Controller
-                        name={`assignees.${index}.alloted_assignee_hours`}
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            size="small"
-                            type="number"
-                            label="Hours"
-                            variant="outlined"
-                            sx={{ height: '45px' }}
-                            error={Boolean(errors.assignees?.[index]?.alloted_assignee_hours)}
-                            helperText={errors.assignees?.[index]?.alloted_assignee_hours?.message}
-                            fullWidth
-                          />
-                        )}
-                      />
-                      <Button
-                        variant="outlined"
-                        color="error"
-                        size="small"
-                        sx={{ minWidth: '40px', height: '40px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-                        onClick={() => remove(index)}
-                      >
-                        <IconTrash fontSize="small" />
-                      </Button>
-                    </Stack>
-                  ))}
+            <Box width={'100%'}>
+              <Grid container spacing={2}>
+                {usersFields.map((item, index) => (
+                  <Grid size={12} key={item.id}>
+                    <Box width={'100%'}>
+                      <Grid container spacing={2}>
+                        <Grid size={5.5}>
+                          <Show>
+                            <Show.When isTrue={isUsersLoading}>
+                              <FormFieldSkeleton />
+                            </Show.When>
+                            <Show.Else>
+                              <FormControl fullWidth error={Boolean(errors.assignees?.[index]?.user_id)} required size="small">
+                                <InputLabel id={`item-select-label-${index}`}>User</InputLabel>
+                                <Controller
+                                  name={`assignees.${index}.user_id`}
+                                  control={control}
+                                  render={({ field }) => (
+                                    <Select
+                                      required
+                                      labelId={`user_id-select-label-${index}`}
+                                      id={`user_id-select-${index}`}
+                                      {...field}
+                                      variant="outlined"
+                                      color="secondary"
+                                      label="User"
+                                    >
+                                      {users.map((item) => (
+                                        <MenuItem key={item._id} value={item._id}>
+                                          {item.userName}
+                                        </MenuItem>
+                                      ))}
+                                    </Select>
+                                  )}
+                                />
+                                <FormHelperText>{errors.assignees?.[index]?.user_id?.message || ''}</FormHelperText>
+                              </FormControl>
+                            </Show.Else>
+                          </Show>
+                        </Grid>
+                        <Grid size={5.5}>
+                          <FormControl fullWidth error={Boolean(errors.assignee?.[index]?.alloted_assignee_hours)}>
+                            <Controller
+                              name={`assignees.${index}.alloted_assignee_hours`}
+                              control={control}
+                              render={({ field }) => (
+                                <TextField
+                                  size="small"
+                                  slotProps={{
+                                    htmlInput: { step: 0.1 }
+                                  }}
+                                  id={`quantity-${index}`}
+                                  type="number"
+                                  {...field}
+                                  required
+                                  label="Hours"
+                                  variant="outlined"
+                                  color="secondary"
+                                  helperText={
+                                    errors.assignees?.[index]?.alloted_assignee_hours
+                                      ? errors.assignees[index].alloted_assignee_hours.message
+                                      : ''
+                                  }
+                                />
+                              )}
+                            />
+                          </FormControl>
+                        </Grid>
+                        <Grid size={1} display={'flex'} alignItems={'center'}>
+                          <Button variant="outlined" color="error" disabled={assigneeListValue.length <= 1} onClick={() => remove(index)}>
+                            <IconTrash />
+                          </Button>
+                        </Grid>
+                      </Grid>
+                    </Box>
+                  </Grid>
+                ))}
+                <Grid size={12}>
                   <Button
                     variant="outlined"
                     fullWidth
                     startIcon={<IconPlus />}
-                    onClick={() => append({ user_id: '', alloted_assignee_hours: 0 })}
+                    onClick={() =>
+                      appendUsers({
+                        user_id: '',
+                        alloted_assignee_hours: 0
+                      })
+                    }
                   >
                     Add More
                   </Button>
-                </Stack>
-              </Box>
-            </Stack>
+                </Grid>
+              </Grid>
+            </Box>
           )}
+
           {activeStep === 2 && (
             <Box width={'100%'}>
               <Grid container>

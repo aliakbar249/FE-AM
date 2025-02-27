@@ -11,7 +11,6 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 const JPDetailModal = ({ visible, onClose, row }) => {
-  const [showCalendar, setShowCalendar] = useState(false);
   if (!row) return null;
 
   return (
@@ -47,14 +46,76 @@ const JPDetailModal = ({ visible, onClose, row }) => {
           <AccordionDetails>
             <List>
               <ListItem>
-                <ListItemText primary="JP Order #" secondary={row.pm_no} />
-                <ListItemText primary="Title" secondary={row.pm_title} />
-                {/* <ListItemText
-                  primary="Assignee"
-                  secondary={row.assignee.map((assignee, index) => assignee.user_name).join(', ')} // Join names with a comma
-                /> */}
+                <ListItemText primary="JP No#" secondary={row.jp_no} />
+                <ListItemText primary="Title" secondary={row.jp_title} />
+                <ListItemText primary="Assignee" secondary={row.assignees.map((assignee, index) => assignee.user_name).join(', ')} />
               </ListItem>
             </List>
+          </AccordionDetails>
+        </Accordion>
+
+        {/* Task Details Section */}
+        <Accordion>
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            sx={{
+              backgroundColor: '#DEE9F4',
+              borderRadius: '2px',
+              p: 1
+            }}
+          >
+            <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
+              Associated Tasks
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            {row.procedures && row.procedures.length > 0 ? (
+              <List>
+                {row.procedures.map((task, index) => (
+                  <ListItem key={task.task}>
+                    <ListItemText primary={`${index + 1}. ${task.task}`} />
+                  </ListItem>
+                ))}
+              </List>
+            ) : (
+              <Typography variant="body2" sx={{ color: 'gray' }}>
+                No tasks associated with this work order.
+              </Typography>
+            )}
+          </AccordionDetails>
+        </Accordion>
+
+        {/* Item Details Section */}
+        <Accordion>
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            sx={{
+              backgroundColor: '#DEE9F4',
+              borderRadius: '2px',
+              p: 1
+            }}
+          >
+            <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
+              Associated Items
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            {row.items && row.items.length > 0 ? (
+              <List>
+                {row.items.map((item, index) => (
+                  <ListItem key={item.item_name}>
+                    <ListItemText
+                      primary={`${index + 1}. Item: ${item.item_name}`}
+                      secondary={`Requested Quantity: ${item.request_qty} | Issued Quantity: ${item.issueQty ?? 'N/A'}`}
+                    />
+                  </ListItem>
+                ))}
+              </List>
+            ) : (
+              <Typography variant="body2" sx={{ color: 'gray' }}>
+                No items associated with this work order.
+              </Typography>
+            )}
           </AccordionDetails>
         </Accordion>
       </Box>

@@ -28,12 +28,12 @@ const Table = () => {
     return [
       {
         accessorKey: 'jp_no',
-        header: 'JP #',
+        header: 'ID #',
         size: 60
       },
       {
         accessorKey: 'jp_title',
-        header: 'JP Title',
+        header: 'Title',
         size: 150
       },
       {
