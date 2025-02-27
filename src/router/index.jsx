@@ -29,7 +29,7 @@ import { integrations } from './integrations';
 import { preventiveMaintenance, preventiveMaintenance_add } from './preventive-maintenance';
 import { workOrdersChart } from './workOrderChartsDetails';
 import { Reporting } from './reporting';
-import { jobPlan } from './jobPlan';
+import { jobplan, jobplan_add } from './jobPlan';
 
 export const router = createBrowserRouter([
   {
@@ -72,7 +72,8 @@ export const router = createBrowserRouter([
               preventiveMaintenance_add,
               Reporting,
               workOrdersChart,
-              jobPlan
+              jobplan,
+              jobplan_add
             ]
           }
         ]

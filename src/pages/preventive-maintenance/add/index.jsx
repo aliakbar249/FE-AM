@@ -56,7 +56,6 @@ const AddStore = () => {
       body.procedures = body.procedures.map((item) => ({ task: item }));
       body.start_date = getPayloadDate(body.start_date);
       body.end_date = getPayloadDate(body.end_date);
-      console.log('submit body=>', body);
       return await addPreventiveMaintenance(body);
     },
     onSuccess: () => {

@@ -289,6 +289,13 @@ export const jobplan = {
   icon: IconBriefcase
 };
 
+export const jobplan_add = {
+  parent: jobplan,
+  id: 'jobplan_add',
+  path: '/add',
+  label: 'jobplan Add'
+};
+
 export const login = {
   id: 'login',
   path: '/auth/login'
