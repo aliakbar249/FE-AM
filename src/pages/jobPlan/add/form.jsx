@@ -39,7 +39,7 @@ const validationSchema = yup.object({
   items: yup.array().of(
     yup.object().shape({
       item_id: yup.string().notRequired(),
-      request_qty: yup.number().typeError('Request quantity must be a number').min(1, 'Request quantity must be at least 1').notRequired() // ✅ No required validation
+      request_qty: yup.number().typeError('Request quantity must be a number').notRequired()
     })
   ),
   assignees: yup.array().of(
@@ -48,7 +48,7 @@ const validationSchema = yup.object({
       alloted_assignee_hours: yup.number().typeError('Hours must be a number').min(0.1, 'Hours must be at least 0.1')
     })
   ),
-  procedures: yup.array().of(yup.string().required('Procedure is required'))
+  procedures: yup.array().of(yup.string().required('Task is required')).min(1, 'At least one task is required')
 });
 
 const steps = ['Setup', 'Assignee(s)', 'Task(s)'];

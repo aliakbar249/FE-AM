@@ -53,7 +53,7 @@ const AddStore = () => {
         }
         return { ...detail, workorder_against_asset_or_location: flag };
       });
-      body.procedures = body.procedures.map((item) => ({ task: item }));
+      // body.procedures = body.procedures.map((item) => ({ task: item }));
       body.start_date = getPayloadDate(body.start_date);
       body.end_date = getPayloadDate(body.end_date);
       return await addPreventiveMaintenance(body);
