@@ -48,7 +48,7 @@ const AddStore = () => {
       if (locationExists) {
         body.workorder_against_asset_or_location = '1';
       }
-      body.task_detail = body.task_detail.map((item) => ({ task: item }));
+      // body.task_detail = body.task_detail.map((item) => ({ task: item }));
       body.status = 'pending';
       body.due_date = getPayloadDate(body.due_date);
       return await addWorkOrder(body);
