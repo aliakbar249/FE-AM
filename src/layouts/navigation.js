@@ -286,8 +286,14 @@ export const jobplan = {
   id: 'job-plan',
   path: '/job-plan',
   label: 'Job Plan',
-  icon: IconBriefcase,
-  isInActive: true
+  icon: IconBriefcase
+};
+
+export const jobplan_add = {
+  parent: jobplan,
+  id: 'jobplan_add',
+  path: '/add',
+  label: 'jobplan Add'
 };
 
 export const login = {

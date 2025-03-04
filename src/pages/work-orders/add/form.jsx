@@ -28,83 +28,89 @@ import Show from 'components/utils/show';
 import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
-import useActiveUsers from 'hooks/data-hooks/useUsers';
+// import useActiveUsers from 'hooks/data-hooks/useUsers';
+import useJobPlans from 'hooks/data-hooks/useJobPlan';
+
 
 // @icons
-import { IconTrash, IconPlus } from '@tabler/icons-react';
-import useItems from 'hooks/data-hooks/useItems';
-import ChipInputField from 'components/form-fields/chip-inputfield';
+// import { IconTrash, IconPlus } from '@tabler/icons-react';
+// import useItems from 'hooks/data-hooks/useItems';
+// import ChipInputField from 'components/form-fields/chip-inputfield';
 import DatePicker from 'components/mui/date-picker';
 import moment from 'moment';
+import { Divider, Typography } from '@mui/material';
 
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
   title: Yup.string().required('Title is required'),
+  jp_id: Yup.string().required('Job Plan is required'),
   due_date: Yup.date().required('Due date is required'),
   workorder_no: Yup.string().required('Work Order is required'),
   safety_precaution: Yup.string().nullable(),
   asset_or_location_id: Yup.string().required('Asset or Location is required'),
   priority: Yup.string()
     .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
-    .required('Priority is required'),
-  asset_downtime: Yup.number()
-    .typeError('Must be a number')
-    .positive('Must be a positive number')
-    .min(0, 'Downtime must be at least 0.0')
-    .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true)),
-  assignee: Yup.array()
-    .of(
-      Yup.object().shape({
-        user_id: Yup.string().required('User is required'),
-        alloted_assignee_hours: Yup.number()
-          .typeError('Hours must be a number')
-          .min(0.1, 'Hours must be at least 0.1')
-          .required('Hours are required')
-      })
-    )
-    .min(1, 'At least one assignee is required'),
-  items: Yup.array()
-    .of(
-      Yup.object().shape({
-        item_id: Yup.string().notRequired(),
-        request_qty: Yup.number()
-          .typeError('Request quantity must be a number')
-          .when('item_id', {
-            is: (val) => val && val !== '',
-            then: (schema) => schema.required('Request quantity is required').min(1, 'Request quantity must be at least 1'),
-            otherwise: (schema) => schema.notRequired()
-          })
-      })
-    )
-    .default([]),
-  task_detail: Yup.array().of(Yup.string().required('Task is required')).min(1, 'At least one task is required')
+    .required('Priority is required')
+  // asset_downtime: Yup.number()
+  //   .typeError('Must be a number')
+  //   .positive('Must be a positive number')
+  //   .min(0, 'Downtime must be at least 0.0')
+  //   .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true)),
+  // assignee: Yup.array()
+  //   .of(
+  //     Yup.object().shape({
+  //       user_id: Yup.string().required('User is required'),
+  //       alloted_assignee_hours: Yup.number()
+  //         .typeError('Hours must be a number')
+  //         .min(0.1, 'Hours must be at least 0.1')
+  //         .required('Hours are required')
+  //     })
+  //   )
+  //   .min(1, 'At least one assignee is required'),
+  // items: Yup.array()
+  //   .of(
+  //     Yup.object().shape({
+  //       item_id: Yup.string().notRequired(),
+  //       request_qty: Yup.number()
+  //         .typeError('Request quantity must be a number')
+  //         .when('item_id', {
+  //           is: (val) => val && val !== '',
+  //           then: (schema) => schema.required('Request quantity is required').min(1, 'Request quantity must be at least 1'),
+  //           otherwise: (schema) => schema.notRequired()
+  //         })
+  //     })
+  //   )
+  //   .default([]),
+  // task_detail: Yup.array().of(Yup.string().required('Task is required')).min(1, 'At least one task is required')
 });
 
 const defaultValues = {
   title: '',
+  jp_id: '',
   due_date: moment(),
   workorder_no: '',
   safety_precaution: '',
   asset_or_location_id: '',
   asset_downtime: '0.0',
   priority: 'none',
-  assignee: [
-    {
-      user_id: '',
-      alloted_assignee_hours: 0.0
-    }
-  ],
-  items: [],
-  status: 'active',
-  task_detail: []
+  // assignee: [
+  //   {
+  //     user_id: '',
+  //     alloted_assignee_hours: 0.0
+  //   }
+  // ],
+  // items: [],
+  status: 'active'
+  // task_detail: []
 };
 
 const Form = ({ onSubmit, isPending, editObject }) => {
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: locations, isPending: isLocationsLoading } = useActiveLocations();
   const { data: assets, isPending: isAssetsPending } = useActiveAssets();
-  const { data: users, isPending: isUsersLoading } = useActiveUsers();
-  const { data: itemsList, isPending: isItemsLoading } = useItems();
+  const { data: jobplans, isPending: isJobplansPending } = useJobPlans();
+  // const { data: users, isPending: isUsersLoading } = useActiveUsers();
+  // const { data: itemsList, isPending: isItemsLoading } = useItems();
 
   const {
     control,
@@ -120,7 +126,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   });
 
   const [activeStep, setActiveStep] = React.useState(0);
-  const steps = ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)'];
+  // const steps = ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)'];
+  const steps = ['Setup', 'Job Plan'];
 
   const isLastStep = activeStep === steps.length - 1;
 
@@ -130,17 +137,17 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     // Trigger validation for only the current step's fields
     const isValid = await trigger(currentStepFields);
 
-    const itemsValue = watch('items');
-    const hasIncompleteItems = itemsValue.some((item, index) => {
-      if (!item.item_id && !item.request_qty) {
-        setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
-        return true;
-      }
-      return false;
-    });
-    if (activeStep === 2 && hasIncompleteItems) {
-      return;
-    }
+    // const itemsValue = watch('items');
+    // const hasIncompleteItems = itemsValue.some((item, index) => {
+    //   if (!item.item_id && !item.request_qty) {
+    //     setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
+    //     return true;
+    //   }
+    //   return false;
+    // });
+    // if (activeStep === 2 && hasIncompleteItems) {
+    //   return;
+    // }
 
     if (isValid) {
       // Move to the next step if valid
@@ -154,11 +161,11 @@ const Form = ({ onSubmit, isPending, editObject }) => {
       case 0:
         return ['title', 'workorder_no', 'asset_or_location_id', 'priority'];
       case 1:
-        return ['assignee'];
-      case 2:
-        return ['items'];
-      case 3:
-        return ['task_detail'];
+        return ['jp_id'];
+      // case 2:
+      //   return ['items'];
+      // case 3:
+      //   return ['task_detail'];
       default:
         return [];
     }
@@ -168,26 +175,26 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
-  const {
-    fields: usersFields,
-    append: appentUsers,
-    remove
-  } = useFieldArray({
-    control,
-    name: 'assignee'
-  });
-  const assigneeListValue = watch('assignee');
-  const itemsListValue = watch('items');
+  // const {
+  //   fields: usersFields,
+  //   append: appentUsers,
+  //   remove
+  // } = useFieldArray({
+  //   control,
+  //   name: 'assignee'
+  // });
+  // const assigneeListValue = watch('assignee');
+  // const itemsListValue = watch('items');
 
-  const {
-    fields: items,
-    append: appentItems,
-    remove: removeItems
-  } = useFieldArray({
-    control,
-    name: 'items'
-  });
-  console.log(errors);
+  // const {
+  //   fields: items,
+  //   append: appentItems,
+  //   remove: removeItems
+  // } = useFieldArray({
+  //   control,
+  //   name: 'items'
+  // });
+  // console.log(errors);
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Stack direction={'row'} justifyContent={'center'} p={4}>
@@ -430,7 +437,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
             </Grid>
           </>
         )}
-        {activeStep === 1 && (
+        {/* {activeStep === 1 && (
           <Box width={'100%'}>
             <Grid container spacing={2}>
               {usersFields.map((item, index) => (
@@ -624,16 +631,52 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               </Grid>
             </Grid>
           </Box>
-        )}
-        {activeStep === 3 && (
+        )} */}
+        {activeStep === 1 && (
           <Box width={'100%'}>
             <Grid container>
               <Grid size={12}>
-                <FormControl fullWidth error={Boolean(errors.task_detail)}>
-                  <ChipInputField size="small" id="standard-task_detail-type" name="task_detail" control={control} label="Tasks" />
-                  <FormHelperText>{errors.task_detail ? errors.task_detail.message : ''}</FormHelperText>
-                </FormControl>
+                <Show>
+                  <Show.When isTrue={isJobplansPending}>
+                    <FormFieldSkeleton />
+                  </Show.When>
+                  <Show.Else>
+                    {Array.isArray(jobplans) && jobplans.length > 0 ? (
+                      <FormControl fullWidth error={Boolean(errors.jp_id)} size="small">
+                        <InputLabel id="entity-select-label">Job Plans</InputLabel>
+                        <Controller
+                          name="jp_id"
+                          control={control}
+                          render={({ field }) => (
+                            <Select
+                              labelId="job_plans-select-label"
+                              id="job_plans-select"
+                              {...field}
+                              variant="outlined"
+                              color="secondary"
+                              label="Job Plans"
+                            >
+                              {jobplans.map((item) => (
+                                <MenuItem key={item._id} value={item._id}>
+                                  {item.jp_title}
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          )}
+                        />
+                        <FormHelperText color="error">{errors.jp_id ? errors.jp_id.message : ''}</FormHelperText>
+                      </FormControl>
+                    ) : (
+                      <Typography color="error" variant="body2">
+                        No job plans available. Please create a job plan to proceed.
+                      </Typography>
+                    )}
+                  </Show.Else>
+                </Show>
               </Grid>
+              {/* <Grid size={12}>
+                <Divider />
+              </Grid> */}
             </Grid>
           </Box>
         )}
