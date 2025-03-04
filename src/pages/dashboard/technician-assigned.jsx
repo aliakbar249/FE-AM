@@ -17,7 +17,7 @@ const TechnicianAssigned = ({ workOrders }) => {
     () => [
       {
         accessorKey: 'asset',
-        header: 'Asset',
+        header: 'Asset ID',
         Cell: ({ row }) => row.original.asset_code || row.original.asset_or_location_name || 'N/A'
       },
       {
