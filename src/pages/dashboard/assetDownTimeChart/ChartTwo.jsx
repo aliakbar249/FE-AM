@@ -2,49 +2,39 @@ import React from 'react';
 import { BarChart } from '@mui/x-charts/BarChart';
 
 const ChartTwo = ({ workOrders, selectedDate, viewMode }) => {
-  console.log('checking wokr order', workOrders);
+  console.log('Checking work orders:', workOrders);
+
   const processWorkOrders = () => {
     const result = {};
-    const allDates = new Set();
 
-    workOrders.forEach(({ createdAt, workorder_type }) => {
+    workOrders.forEach(({ createdAt, asset_or_location_name, asset_downtime }) => {
       const date = new Date(createdAt);
       const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`; // YYYY-MM
-      const day = `${month}-${String(date.getDate()).padStart(2, '0')}`; // YYYY-MM-DD
+      const day = `${month}-${String(date.getDate()).padStart(2, '0')}`;
 
       if (selectedDate && viewMode === 'month' && month !== selectedDate) return;
       if (selectedDate && viewMode === 'date' && day !== selectedDate) return;
 
-      const key = viewMode === 'month' ? day : month;
-      allDates.add(key);
+      const assetName = asset_or_location_name || 'Unknown';
 
-      if (!result[key]) {
-        result[key] = { date: key, corrective: 0, preventive: 0 };
+      if (!result[assetName]) {
+        result[assetName] = { asset: assetName, downtime: 0 };
       }
 
-      if (workorder_type === 'corrective') {
-        result[key].corrective += 1;
-      } else if (workorder_type === 'preventive') {
-        result[key].preventive += 1;
-      }
+      result[assetName].downtime += parseFloat(asset_downtime) || 0;
     });
 
-    const sortedDates = Array.from(allDates).sort((a, b) => new Date(a) - new Date(b));
-    const finalData = sortedDates.map((date) => result[date] || { date, corrective: 0, preventive: 0 });
-
-    return finalData;
+    return Object.values(result).sort((a, b) => b.downtime - a.downtime);
   };
 
-  const balanceSheet = processWorkOrders();
+  const downtimeData = processWorkOrders();
 
   return (
     <BarChart
-      dataset={balanceSheet}
-      series={[
-        { dataKey: 'corrective', stack: 'workorders', color: '#2ca02c', label: 'Planned' },
-        { dataKey: 'preventive', stack: 'workorders', color: '#d62728', label: 'Unplanned' }
-      ]}
-      xAxis={[{ scaleType: 'band', dataKey: 'date' }]}
+      dataset={downtimeData}
+      series={[{ dataKey: 'downtime', color: '#d62728', label: 'Group By Asset' }]}
+      xAxis={[{ scaleType: 'band', dataKey: 'asset', label: 'Asset Name' }]}
+      //   yAxis={[{ label: 'Downtime (hours)' }]}
       slotProps={{ legend: { hidden: false } }}
       width={600}
       height={350}

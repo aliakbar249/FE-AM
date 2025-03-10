@@ -12,7 +12,6 @@ import { getPreventiveMaintenances } from 'services/pm';
 import TechnicianAssigned from '../technician-assigned';
 
 const WorkOrderChart = () => {
-
   const [workOrders, setWorkOrders] = useState([]);
   const [pmOrders, setPmOrders] = useState([]);
   const [loading, setLoading] = useState(true);

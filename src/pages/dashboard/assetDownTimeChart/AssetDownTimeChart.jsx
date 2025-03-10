@@ -19,7 +19,7 @@ const AssetDownTimeChart = () => {
     <div>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <ToggleButtonGroup value={viewMode} exclusive onChange={(e, newValue) => newValue && setViewMode(newValue)} sx={{ mb: 2 }}>
-          <ToggleButton
+          {/* <ToggleButton
             value="date"
             sx={{
               flex: 1,
@@ -38,7 +38,7 @@ const AssetDownTimeChart = () => {
             }}
           >
             Date View
-          </ToggleButton>
+          </ToggleButton> */}
 
           <ToggleButton
             value="month"
