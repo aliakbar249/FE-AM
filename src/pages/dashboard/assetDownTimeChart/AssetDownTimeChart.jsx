@@ -9,38 +9,12 @@ import ChartTwo from './ChartTwo';
 
 const AssetDownTimeChart = () => {
   const { workOrdersData, isLoading } = useWorkOrder();
-
-  console.log('parent check console', workOrdersData);
-
   const [viewMode, setViewMode] = useState('month');
   const [selectedDate, setSelectedDate] = useState(null);
 
   return (
     <div>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
-        <ToggleButtonGroup value={viewMode} exclusive onChange={(e, newValue) => newValue && setViewMode(newValue)} sx={{ mb: 2 }}>
-          <ToggleButton
-            value="month"
-            sx={{
-              flex: 1,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 150,
-              height: 40,
-              '&.Mui-selected': {
-                backgroundColor: '#1968B2',
-                color: 'white',
-                '&:hover': { backgroundColor: '#1968B2' }
-              },
-              backgroundColor: 'white',
-              color: '#1968B2',
-              border: '1px solid #1968B2'
-            }}
-          >
-            Month View
-          </ToggleButton>
-        </ToggleButtonGroup>
         <DatePicker
           views={viewMode === 'date' ? ['year', 'month', 'day'] : ['year', 'month']}
           label={viewMode === 'date' ? 'Select Date' : 'Select Month'}

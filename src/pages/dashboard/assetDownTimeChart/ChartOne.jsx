@@ -2,8 +2,6 @@ import React from 'react';
 import { BarChart } from '@mui/x-charts/BarChart';
 
 const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
-  console.log('Checking work orders:', workOrders);
-
   const processWorkOrders = () => {
     const result = {};
     const allDates = new Set();
@@ -53,7 +51,7 @@ const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
       yAxis={[{ label: 'Planned vs Unplanned DownTime' }]}
       slotProps={{ legend: { hidden: false } }}
       width={600}
-      height={350}
+      height={400}
     />
   );
 };
