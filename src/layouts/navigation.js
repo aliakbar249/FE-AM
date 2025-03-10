@@ -44,7 +44,7 @@ export const workOrdersChartNav = {
 export const assetDownTimeChartNav = {
   id: 'assetDownTime',
   path: 'asset',
-  label: 'Asset Down Time',
+  label: 'Asset DownTime',
   icon: IconBriefcase
 };
 

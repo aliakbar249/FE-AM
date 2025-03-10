@@ -50,7 +50,7 @@ const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
         { dataKey: 'preventive', stack: 'workorders', color: '#d62728', label: 'Unplanned' }
       ]}
       xAxis={[{ scaleType: 'band', dataKey: 'date' }]}
-      yAxis={[{ label: 'Orders (counts)' }]}
+      yAxis={[{ label: 'Planned vs Unplanned DownTime' }]}
       slotProps={{ legend: { hidden: false } }}
       width={600}
       height={350}
