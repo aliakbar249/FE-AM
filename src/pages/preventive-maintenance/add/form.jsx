@@ -153,6 +153,22 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     const isJBSelected = !!jpId;
     const currentStepFields = getCurrentStepFields(activeStep, isJBSelected);
 
+    if (!isJBSelected && activeStep === 1) {
+      const assigneeList = watch('assignee') || [];
+      if (assigneeList.length === 0 || assigneeList.some((a) => !a.user_id)) {
+        setError('assignee', { type: 'manual', message: 'At least one user must be selected.' });
+        return;
+      }
+    }
+
+    if (!isJBSelected && activeStep === 3) {
+      const tasks = watch('procedures') || [];
+      if (tasks.length === 0) {
+        setError('procedures', { type: 'manual', message: 'At least one task must be added.' });
+        return;
+      }
+    }
+
     const itemsValue = watch('items');
     const hasIncompleteItems = itemsValue.some((item, index) => {
       if (!item.item_id && !item.request_qty) {
@@ -556,7 +572,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 )}
                               />
                               <FormHelperText>
-                                {errors.assignee?.[index]?.user_id ? errors.assignee[index].user_id.message : ''}
+                                {errors.assignee ? errors.assignee.message : ''}
+                                {/* {errors.assignee?.[index]?.user_id ? errors.assignee[index].user_id.message : ''} */}
                               </FormHelperText>
                             </FormControl>
                           </Show.Else>
@@ -571,7 +588,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                               <TextField
                                 size="small"
                                 slotProps={{
-                                  htmlInput: { step: 0.1 }
+                                  htmlInput: { step: 0.1, min: 0.0 }
                                 }}
                                 id={`quantity-${index}`}
                                 type="number"
@@ -580,6 +597,19 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 label="Hours"
                                 variant="outlined"
                                 color="secondary"
+                                onKeyDown={(e) => {
+                                  if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
+                                    e.preventDefault(); // Prevent negative input
+                                  }
+                                }}
+                                onChange={(e) => {
+                                  const value = parseFloat(e.target.value);
+                                  if (value < 0) {
+                                    field.onChange(0); // Reset to 0 if negative value is entered
+                                  } else {
+                                    field.onChange(value);
+                                  }
+                                }}
                                 helperText={
                                   errors.assignee?.[index]?.alloted_assignee_hours
                                     ? errors.assignee[index].alloted_assignee_hours.message
