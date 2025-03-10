@@ -19,27 +19,6 @@ const AssetDownTimeChart = () => {
     <div>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <ToggleButtonGroup value={viewMode} exclusive onChange={(e, newValue) => newValue && setViewMode(newValue)} sx={{ mb: 2 }}>
-          {/* <ToggleButton
-            value="date"
-            sx={{
-              flex: 1,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: 40,
-              '&.Mui-selected': {
-                backgroundColor: '#1968B2',
-                color: 'white',
-                '&:hover': { backgroundColor: '#1968B2' }
-              },
-              backgroundColor: 'white',
-              color: '#1968B2',
-              border: '1px solid #1968B2'
-            }}
-          >
-            Date View
-          </ToggleButton> */}
-
           <ToggleButton
             value="month"
             sx={{

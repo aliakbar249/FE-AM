@@ -2,15 +2,16 @@ import React from 'react';
 import { BarChart } from '@mui/x-charts/BarChart';
 
 const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
-  console.log('checking wokr order', workOrders);
+  console.log('Checking work orders:', workOrders);
+
   const processWorkOrders = () => {
     const result = {};
     const allDates = new Set();
 
     workOrders.forEach(({ createdAt, workorder_type }) => {
       const date = new Date(createdAt);
-      const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`; // YYYY-MM
-      const day = `${month}-${String(date.getDate()).padStart(2, '0')}`; // YYYY-MM-DD
+      const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      const day = `${month}-${String(date.getDate()).padStart(2, '0')}`;
 
       if (selectedDate && viewMode === 'month' && month !== selectedDate) return;
       if (selectedDate && viewMode === 'date' && day !== selectedDate) return;
@@ -35,7 +36,11 @@ const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
     return finalData;
   };
 
-  const balanceSheet = processWorkOrders();
+  let balanceSheet = processWorkOrders();
+
+  if (balanceSheet.length === 0) {
+    balanceSheet = [{ date: 'No Data', corrective: 0, preventive: 0 }];
+  }
 
   return (
     <BarChart
@@ -45,6 +50,7 @@ const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
         { dataKey: 'preventive', stack: 'workorders', color: '#d62728', label: 'Unplanned' }
       ]}
       xAxis={[{ scaleType: 'band', dataKey: 'date' }]}
+      yAxis={[{ label: 'Orders (counts)' }]}
       slotProps={{ legend: { hidden: false } }}
       width={600}
       height={350}

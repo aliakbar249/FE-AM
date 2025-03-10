@@ -27,14 +27,18 @@ const ChartTwo = ({ workOrders, selectedDate, viewMode }) => {
     return Object.values(result).sort((a, b) => b.downtime - a.downtime);
   };
 
-  const downtimeData = processWorkOrders();
+  let downtimeData = processWorkOrders();
+
+  if (downtimeData.length === 0) {
+    downtimeData = [{ asset: 'No Data', downtime: 0 }];
+  }
 
   return (
     <BarChart
       dataset={downtimeData}
       series={[{ dataKey: 'downtime', color: '#d62728', label: 'Group By Asset' }]}
-      xAxis={[{ scaleType: 'band', dataKey: 'asset', label: 'Asset Name' }]}
-      //   yAxis={[{ label: 'Downtime (hours)' }]}
+      xAxis={[{ scaleType: 'band', dataKey: 'asset' }]}
+      yAxis={[{ label: 'Downtime (hours)' }]}
       slotProps={{ legend: { hidden: false } }}
       width={600}
       height={350}
