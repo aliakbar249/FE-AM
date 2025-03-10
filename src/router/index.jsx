@@ -30,6 +30,7 @@ import { preventiveMaintenance, preventiveMaintenance_add } from './preventive-m
 import { workOrdersChart } from './workOrderChartsDetails';
 import { Reporting } from './reporting';
 import { jobplan, jobplan_add } from './jobPlan';
+import { assetDownTimeChart } from './assetDownTimeChart';
 
 export const router = createBrowserRouter([
   {
@@ -72,6 +73,7 @@ export const router = createBrowserRouter([
               preventiveMaintenance_add,
               Reporting,
               workOrdersChart,
+              assetDownTimeChart,
               jobplan,
               jobplan_add
             ]

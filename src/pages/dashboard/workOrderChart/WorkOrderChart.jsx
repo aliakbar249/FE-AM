@@ -1,5 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
 import ChartOne from './ChartOne';
 import ChartTwo from './ChartTwo';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -13,7 +12,6 @@ import { getPreventiveMaintenances } from 'services/pm';
 import TechnicianAssigned from '../technician-assigned';
 
 const WorkOrderChart = () => {
-  const location = useLocation();
 
   const [workOrders, setWorkOrders] = useState([]);
   const [pmOrders, setPmOrders] = useState([]);
@@ -35,9 +33,6 @@ const WorkOrderChart = () => {
 
     fetchData();
   }, []);
-
-  // const workOrders = useMemo(() => location.state?.workOrders || [], [location.state?.workOrders]);
-  // const pmOrders = useMemo(() => location.state?.pmOrders || [], [location.state?.pmOrders]);
 
   const [viewMode, setViewMode] = useState('month');
   const [selectedDate, setSelectedDate] = useState(null);

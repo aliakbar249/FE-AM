@@ -41,13 +41,19 @@ export const workOrdersChartNav = {
   label: 'Work Orders',
   icon: IconBriefcase
 };
+export const assetDownTimeChartNav = {
+  id: 'assetDownTime',
+  path: 'asset',
+  label: 'Asset Down Time',
+  icon: IconBriefcase
+};
 
 export const Reporting = {
   id: 'Reporting',
   path: '/',
   label: 'Reporting',
   icon: IconChartLine,
-  children: [workOrdersChartNav]
+  children: [workOrdersChartNav, assetDownTimeChartNav]
 };
 
 export const assets = {
