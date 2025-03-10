@@ -2,9 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { MaterialReactTable, MRT_ShowHideColumnsButton, MRT_ToggleFullScreenButton, MRT_ToggleFiltersButton } from 'material-react-table';
 
 // @mui
-import Avatar from '@mui/material/Avatar';
-import AvatarGroup from '@mui/material/AvatarGroup';
-import Button from '@mui/material/Button';
+// import Avatar from '@mui/material/Avatar';
+// import AvatarGroup from '@mui/material/AvatarGroup';
+// import Button from '@mui/material/Button';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -37,16 +37,16 @@ const Table = () => {
   const openDetailsModal = (row) => setDetailsModalProps({ visible: true, row });
   const closeDetailsModal = () => setDetailsModalProps({ visible: false, row: null });
 
-  const openTasksModal = (row) => {
-    setTasksModalProps({ visible: true, row });
-  };
+  // const openTasksModal = (row) => {
+  //   setTasksModalProps({ visible: true, row });
+  // };
   const closeTasksModal = () => {
     setTasksModalProps(tasksModalDefaultProps);
   };
 
-  const openItemsModal = (row) => {
-    setItemsModalProps({ visible: true, row });
-  };
+  // const openItemsModal = (row) => {
+  //   setItemsModalProps({ visible: true, row });
+  // };
   const closeItemsModal = () => {
     setItemsModalProps(tasksModalDefaultProps);
   };
