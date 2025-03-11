@@ -40,6 +40,8 @@ const AddStore = () => {
 
   const { mutate: submit, isPending } = useMutation({
     mutationFn: async (body) => {
+      console.log('Final body before submission:', JSON.stringify(body, null, 2));
+
       const assetExists = assets.some((asset) => asset._id === body.asset_or_location_id);
       const locationExists = locations.some((location) => location._id === body.asset_or_location_id);
       if (assetExists) {
@@ -48,7 +50,9 @@ const AddStore = () => {
       if (locationExists) {
         body.workorder_against_asset_or_location = '1';
       }
-      // body.task_detail = body.task_detail.map((item) => ({ task: item }));
+      if (!body.jp_id) {
+        body.task_detail = body.task_detail.map((item) => ({ task: item }));
+      }
       body.status = 'pending';
       body.due_date = getPayloadDate(body.due_date);
       return await addWorkOrder(body);

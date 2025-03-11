@@ -28,14 +28,13 @@ import Show from 'components/utils/show';
 import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
-// import useActiveUsers from 'hooks/data-hooks/useUsers';
+import useActiveUsers from 'hooks/data-hooks/useUsers';
 import useJobPlans from 'hooks/data-hooks/useJobPlan';
 
-
 // @icons
-// import { IconTrash, IconPlus } from '@tabler/icons-react';
-// import useItems from 'hooks/data-hooks/useItems';
-// import ChipInputField from 'components/form-fields/chip-inputfield';
+import { IconTrash, IconPlus } from '@tabler/icons-react';
+import useItems from 'hooks/data-hooks/useItems';
+import ChipInputField from 'components/form-fields/chip-inputfield';
 import DatePicker from 'components/mui/date-picker';
 import moment from 'moment';
 import { Divider, Typography } from '@mui/material';
@@ -43,7 +42,7 @@ import { Divider, Typography } from '@mui/material';
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
   title: Yup.string().required('Title is required'),
-  jp_id: Yup.string().required('Job Plan is required'),
+  jp_id: Yup.string(),
   due_date: Yup.date().required('Due date is required'),
   workorder_no: Yup.string().required('Work Order is required'),
   safety_precaution: Yup.string().nullable(),
@@ -109,8 +108,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const { data: locations, isPending: isLocationsLoading } = useActiveLocations();
   const { data: assets, isPending: isAssetsPending } = useActiveAssets();
   const { data: jobplans, isPending: isJobplansPending } = useJobPlans();
-  // const { data: users, isPending: isUsersLoading } = useActiveUsers();
-  // const { data: itemsList, isPending: isItemsLoading } = useItems();
+  const { data: users, isPending: isUsersLoading } = useActiveUsers();
+  const { data: itemsList, isPending: isItemsLoading } = useItems();
 
   const {
     control,
@@ -127,14 +126,31 @@ const Form = ({ onSubmit, isPending, editObject }) => {
 
   const [activeStep, setActiveStep] = React.useState(0);
   // const steps = ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)'];
-  const steps = ['Setup', 'Job Plan'];
+  const [useJobPlan, setUseJobPlan] = React.useState(false);
+
+  const steps = useJobPlan ? ['Setup', 'Job Plan'] : ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)'];
+
+  // const steps = ['Setup', 'Job Plan'];
 
   const isLastStep = activeStep === steps.length - 1;
 
   const handleNext = async () => {
-    // Define the current step fields
     const currentStepFields = getCurrentStepFields(activeStep);
-    // Trigger validation for only the current step's fields
+
+    if (!useJobPlan && activeStep === 1) {
+      const assigneeList = watch('assignee') || [];
+      if (assigneeList.length === 0 || assigneeList.some((a) => !a.user_id)) {
+        setError('assignee', { type: 'manual', message: 'At least one user must be selected.' });
+        return;
+      }
+    }
+    if (!useJobPlan && activeStep === 3) {
+      const tasks = watch('procedures') || [];
+      if (tasks.length === 0) {
+        setError('procedures', { type: 'manual', message: 'At least one task must be added.' });
+        return;
+      }
+    }
     const isValid = await trigger(currentStepFields);
 
     // const itemsValue = watch('items');
@@ -157,17 +173,32 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   };
 
   const getCurrentStepFields = (step) => {
-    switch (step) {
-      case 0:
-        return ['title', 'workorder_no', 'asset_or_location_id', 'priority'];
-      case 1:
-        return ['jp_id'];
-      // case 2:
-      //   return ['items'];
-      // case 3:
-      //   return ['task_detail'];
-      default:
-        return [];
+    if (useJobPlan) {
+      switch (step) {
+        case 0:
+          return ['title', 'workorder_no', 'asset_or_location_id', 'priority'];
+        case 1:
+          return ['jp_id'];
+        // case 2:
+        //   return ['items'];
+        // case 3:
+        //   return ['task_detail'];
+        default:
+          return [];
+      }
+    } else {
+      switch (step) {
+        case 0:
+          return ['title', 'workorder_no', 'asset_or_location_id', 'priority'];
+        case 1:
+          return ['assignee'];
+        case 2:
+          return ['items'];
+        case 3:
+          return ['task_detail'];
+        default:
+          return [];
+      }
     }
   };
 
@@ -175,26 +206,26 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
-  // const {
-  //   fields: usersFields,
-  //   append: appentUsers,
-  //   remove
-  // } = useFieldArray({
-  //   control,
-  //   name: 'assignee'
-  // });
-  // const assigneeListValue = watch('assignee');
-  // const itemsListValue = watch('items');
+  const {
+    fields: usersFields,
+    append: appentUsers,
+    remove
+  } = useFieldArray({
+    control,
+    name: 'assignee'
+  });
+  const assigneeListValue = watch('assignee');
+  const itemsListValue = watch('items');
 
-  // const {
-  //   fields: items,
-  //   append: appentItems,
-  //   remove: removeItems
-  // } = useFieldArray({
-  //   control,
-  //   name: 'items'
-  // });
-  // console.log(errors);
+  const {
+    fields: items,
+    append: appentItems,
+    remove: removeItems
+  } = useFieldArray({
+    control,
+    name: 'items'
+  });
+  console.log(errors);
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Stack direction={'row'} justifyContent={'center'} p={4}>
@@ -229,7 +260,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       color="secondary"
                       helperText={errors.workorder_no ? errors.workorder_no.message : ''}
                       onChange={(e) => {
-                        // Remove spaces and convert to uppercase
                         const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
                         field.onChange(upperCasedValue);
                       }}
@@ -355,14 +385,23 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       {...field}
                       label="Downtime(In hours)"
                       type="number"
-                      onChange={(e) => {
-                        const value = e.target.value;
-                        field.onChange(value === '' ? null : parseFloat(value));
-                      }}
                       value={field.value ?? ''}
-                      slotProps={{ htmlInput: { step: '0.01' } }}
+                      slotProps={{ htmlInput: { step: 0.1, min: 0.0 } }}
                       variant="outlined"
                       color="secondary"
+                      onKeyDown={(e) => {
+                        if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
+                          e.preventDefault();
+                        }
+                      }}
+                      onChange={(e) => {
+                        const value = parseFloat(e.target.value);
+                        if (value < 0) {
+                          field.onChange(0);
+                        } else {
+                          field.onChange(value);
+                        }
+                      }}
                       helperText={errors.asset_downtime ? errors.asset_downtime.message : ''}
                     />
                   )}
@@ -402,13 +441,34 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 </Show.Else>
               </Show>
             </Grid>
+            <Grid size={3}>
+              <InputLabel>Use Job Plan</InputLabel>
+              <FormControl fullWidth>
+                <ToggleButtonGroup
+                  exclusive
+                  value={useJobPlan ? 'on' : 'off'}
+                  onChange={(_, newValue) => {
+                    if (newValue !== null) setUseJobPlan(newValue === 'on');
+                    setActiveStep(0);
+                  }}
+                  fullWidth
+                >
+                  <ToggleButton value="off" aria-label="off" disableRipple color="primary">
+                    Off
+                  </ToggleButton>
+                  <ToggleButton value="on" aria-label="on" disableRipple color="success">
+                    On
+                  </ToggleButton>
+                </ToggleButtonGroup>
+              </FormControl>
+            </Grid>
             <Grid size={12}>
               <InputLabel>Priority</InputLabel>
               <FormControl fullWidth>
                 <Controller
                   name="priority"
                   control={control}
-                  defaultValue="none" // Set the default value as needed
+                  defaultValue="none"
                   render={({ field: { onChange, value } }) => (
                     <ToggleButtonGroup
                       exclusive
@@ -437,7 +497,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
             </Grid>
           </>
         )}
-        {/* {activeStep === 1 && (
+        {/* {activeStep === 1 && ( */}
+        {activeStep === 1 && !useJobPlan && (
           <Box width={'100%'}>
             <Grid container spacing={2}>
               {usersFields.map((item, index) => (
@@ -490,7 +551,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 size="small"
                                 required
                                 slotProps={{
-                                  htmlInput: { step: 0.1 }
+                                  htmlInput: { step: 0.1, min: 0.0 }
                                 }}
                                 id={`quantity-${index}`}
                                 type="number"
@@ -498,6 +559,19 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 label="Hours"
                                 variant="outlined"
                                 color="secondary"
+                                onKeyDown={(e) => {
+                                  if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
+                                    e.preventDefault();
+                                  }
+                                }}
+                                onChange={(e) => {
+                                  const value = parseFloat(e.target.value);
+                                  if (value < 0) {
+                                    field.onChange(0);
+                                  } else {
+                                    field.onChange(value);
+                                  }
+                                }}
                                 helperText={
                                   errors.assignee?.[index]?.alloted_assignee_hours
                                     ? errors.assignee[index].alloted_assignee_hours.message
@@ -529,7 +603,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     })
                   }
                 >
-                  Add More
+                  Add Users
                 </Button>
               </Grid>
             </Grid>
@@ -631,8 +705,22 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               </Grid>
             </Grid>
           </Box>
-        )} */}
-        {activeStep === 1 && (
+        )}
+        {activeStep === 3 && (
+          <Box width={'100%'}>
+            <Grid container>
+              <Grid size={12}>
+                <FormControl fullWidth error={Boolean(errors.task_detail)}>
+                  <ChipInputField size="small" id="task-detail-input" name="task_detail" control={control} label="Tasks" />
+                  <FormHelperText>{errors.task_detail ? errors.task_detail.message : ''}</FormHelperText>
+                </FormControl>
+              </Grid>
+            </Grid>
+          </Box>
+        )}
+
+        {/* {activeStep === 1 && ( */}
+        {activeStep === 1 && useJobPlan && (
           <Box width={'100%'}>
             <Grid container>
               <Grid size={12}>
