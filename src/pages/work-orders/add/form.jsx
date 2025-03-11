@@ -438,7 +438,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 </Show.Else>
               </Show>
             </Grid>
-            <Grid size={3}>
+            <Grid size={4}>
               <InputLabel>Use Job Plan</InputLabel>
               <FormControl fullWidth>
                 <ToggleButtonGroup
@@ -451,15 +451,15 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   fullWidth
                 >
                   <ToggleButton value="off" aria-label="off" disableRipple color="primary">
-                    Off
+                    No
                   </ToggleButton>
                   <ToggleButton value="on" aria-label="on" disableRipple color="success">
-                    On
+                    Yes
                   </ToggleButton>
                 </ToggleButtonGroup>
               </FormControl>
             </Grid>
-            <Grid size={12}>
+            <Grid size={8}>
               <InputLabel>Priority</InputLabel>
               <FormControl fullWidth>
                 <Controller
