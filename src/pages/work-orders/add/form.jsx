@@ -129,8 +129,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
 
   const steps = useJobPlan ? ['Setup', 'Job Plan'] : ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)'];
 
-  // const steps = ['Setup', 'Job Plan'];
-
   const isLastStep = activeStep === steps.length - 1;
 
   const handleNext = async () => {
@@ -152,17 +150,17 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     }
     const isValid = await trigger(currentStepFields);
 
-    // const itemsValue = watch('items');
-    // const hasIncompleteItems = itemsValue.some((item, index) => {
-    //   if (!item.item_id && !item.request_qty) {
-    //     setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
-    //     return true;
-    //   }
-    //   return false;
-    // });
-    // if (activeStep === 2 && hasIncompleteItems) {
-    //   return;
-    // }
+    const itemsValue = watch('items');
+    const hasIncompleteItems = itemsValue.some((item, index) => {
+      if (!item.item_id && !item.request_qty) {
+        setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
+        return true;
+      }
+      return false;
+    });
+    if (activeStep === 2 && hasIncompleteItems) {
+      return;
+    }
 
     if (isValid) {
       // Move to the next step if valid
