@@ -599,13 +599,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 color="secondary"
                                 onKeyDown={(e) => {
                                   if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
-                                    e.preventDefault(); // Prevent negative input
+                                    e.preventDefault();
                                   }
                                 }}
                                 onChange={(e) => {
                                   const value = parseFloat(e.target.value);
                                   if (value < 0) {
-                                    field.onChange(0); // Reset to 0 if negative value is entered
+                                    field.onChange(0);
                                   } else {
                                     field.onChange(value);
                                   }
