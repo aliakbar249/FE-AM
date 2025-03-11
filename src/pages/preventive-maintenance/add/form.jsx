@@ -64,17 +64,17 @@ const validationSchema = Yup.object().shape({
   priority: Yup.string().oneOf(['none', 'L', 'M', 'H']).required('Priority is required'),
   safety_precaution: Yup.string(),
   end_date: Yup.string(),
-  start_date: Yup.string(),
-  assignee: Yup.array()
-    .of(
-      Yup.object().shape({
-        user_id: Yup.string(),
-        alloted_assignee_hours: Yup.number().typeError('Hours must be a number')
-        // .min(0.1, 'Hours must be at least 0.1')
-        // .required('Hours are required')
-      })
-    )
-    .min(1, 'At least one assignee is required')
+  start_date: Yup.string()
+  // assignee: Yup.array()
+  //   .of(
+  //     Yup.object().shape({
+  //       user_id: Yup.string(),
+  //       alloted_assignee_hours: Yup.number().typeError('Hours must be a number')
+  // .min(0.1, 'Hours must be at least 0.1')
+  // .required('Hours are required')
+  //   })
+  // )
+  // .min(1, 'At least one assignee is required')
   // items: Yup.array()
   //   .of(
   //     Yup.object().shape({
@@ -93,10 +93,10 @@ const validationSchema = Yup.object().shape({
 });
 
 const setupsDefaultValue = { asset_or_location_id: '', asset_downtime: '0.0' };
-const assigneeDefaultValue = {
-  user_id: '',
-  alloted_assignee_hours: 0.0
-};
+// const assigneeDefaultValue = {
+//   user_id: '',
+//   alloted_assignee_hours: 0.0
+// };
 // const itemsDefaultValue = {
 //   item_id: '',
 //   request_qty: 0.0
@@ -111,7 +111,7 @@ const defaultValues = {
   start_date: moment(),
   end_date: moment().add(1, 'day'),
   safety_precaution: '',
-  assignee: [assigneeDefaultValue],
+  // assignee: [assigneeDefaultValue],
   // items: [itemsDefaultValue],
   status: 'active',
   // procedures: [],
