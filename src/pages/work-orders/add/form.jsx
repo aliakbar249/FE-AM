@@ -49,23 +49,22 @@ const validationSchema = Yup.object().shape({
   asset_or_location_id: Yup.string().required('Asset or Location is required'),
   priority: Yup.string()
     .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
-    .required('Priority is required')
+    .required('Priority is required'),
   // asset_downtime: Yup.number()
   //   .typeError('Must be a number')
   //   .positive('Must be a positive number')
   //   .min(0, 'Downtime must be at least 0.0')
   //   .test('is-decimal', 'Must be a valid decimal value', (value) => (value ? /^\d+(\.\d{1,2})?$/.test(value) : true)),
-  // assignee: Yup.array()
-  //   .of(
-  //     Yup.object().shape({
-  //       user_id: Yup.string().required('User is required'),
-  //       alloted_assignee_hours: Yup.number()
-  //         .typeError('Hours must be a number')
-  //         .min(0.1, 'Hours must be at least 0.1')
-  //         .required('Hours are required')
-  //     })
-  //   )
-  //   .min(1, 'At least one assignee is required'),
+  assignee: Yup.array().of(
+    Yup.object().shape({
+      user_id: Yup.string(),
+      alloted_assignee_hours: Yup.number()
+      // .typeError('Hours must be a number')
+      // .min(0.1, 'Hours must be at least 0.1')
+      // .required('Hours are required')
+    })
+  )
+  // .min(1, 'At least one assignee is required'),
   // items: Yup.array()
   //   .of(
   //     Yup.object().shape({
@@ -92,12 +91,12 @@ const defaultValues = {
   asset_or_location_id: '',
   asset_downtime: '0.0',
   priority: 'none',
-  // assignee: [
-  //   {
-  //     user_id: '',
-  //     alloted_assignee_hours: 0.0
-  //   }
-  // ],
+  assignee: [
+    {
+      user_id: '',
+      alloted_assignee_hours: 0.0
+    }
+  ],
   // items: [],
   status: 'active'
   // task_detail: []
