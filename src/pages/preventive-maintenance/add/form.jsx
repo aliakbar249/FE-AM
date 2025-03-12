@@ -30,11 +30,11 @@ import Show from 'components/utils/show';
 import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
-// import useActiveUsers from 'hooks/data-hooks/useUsers';
-// import ChipInputField from 'components/form-fields/chip-inputfield';
+import useActiveUsers from 'hooks/data-hooks/useUsers';
+import ChipInputField from 'components/form-fields/chip-inputfield';
 import { generateArrayOfLength } from 'utils/helper-functions';
 import WeekDaysSelector from 'components/form-fields/week-days-selector';
-// import useItems from 'hooks/data-hooks/useItems';
+import useItems from 'hooks/data-hooks/useItems';
 import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import DatePicker from 'components/mui/date-picker';
 
@@ -46,7 +46,7 @@ import useJobPlans from 'hooks/data-hooks/useJobPlan';
 const validationSchema = Yup.object().shape({
   pm_no: Yup.string().required('Work Order is required'),
   pm_title: Yup.string().required('Title is required'),
-  jp_id: Yup.string().required('Job Plan is required'),
+  jp_id: Yup.string(),
   location_asset_detail: Yup.array()
     .of(
       Yup.object().shape({
@@ -68,14 +68,13 @@ const validationSchema = Yup.object().shape({
   // assignee: Yup.array()
   //   .of(
   //     Yup.object().shape({
-  //       user_id: Yup.string().required('User is required'),
-  //       alloted_assignee_hours: Yup.number()
-  //         .typeError('Hours must be a number')
-  //         .min(0.1, 'Hours must be at least 0.1')
-  //         .required('Hours are required')
-  //     })
-  //   )
-  //   .min(1, 'At least one assignee is required'),
+  //       user_id: Yup.string(),
+  //       alloted_assignee_hours: Yup.number().typeError('Hours must be a number')
+  // .min(0.1, 'Hours must be at least 0.1')
+  // .required('Hours are required')
+  //   })
+  // )
+  // .min(1, 'At least one assignee is required')
   // items: Yup.array()
   //   .of(
   //     Yup.object().shape({
@@ -124,8 +123,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: assets, isPending: isAssetsPending } = useActiveAssets();
   const { data: jobplans, isPending: isJobplansPending } = useJobPlans();
-  // const { data: users, isPending: isUsersLoading } = useActiveUsers();
-  // const { data: itemsList, isPending: isItemsLoading } = useItems();
+  const { data: users, isPending: isUsersLoading } = useActiveUsers();
+  const { data: itemsList, isPending: isItemsLoading } = useItems();
 
   const {
     control,
@@ -141,22 +140,42 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   });
 
   const [activeStep, setActiveStep] = React.useState(0);
-  // const steps = ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)', 'Scheduling'];
-  const steps = ['Setup', 'Scheduling'];
+  const jpId = watch('jp_id');
+  const isJBSelected = !!jpId;
+
+  const steps = isJBSelected ? ['Setup', 'Scheduling'] : ['Setup', 'Assignee(s)', 'Item(s)', 'Task(s)', 'Scheduling'];
 
   const isLastStep = activeStep === steps.length - 1;
 
   const handleNext = async () => {
-    const currentStepFields = getCurrentStepFields(activeStep);
+    const jpId = watch('jp_id');
+    const isJBSelected = !!jpId;
+    const currentStepFields = getCurrentStepFields(activeStep, isJBSelected);
 
-    // const itemsValue = watch('items');
-    // const hasIncompleteItems = itemsValue.some((item, index) => {
-    //   if (!item.item_id && !item.request_qty) {
-    //     setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
-    //     return true;
-    //   }
-    //   return false;
-    // });
+    if (!isJBSelected && activeStep === 1) {
+      const assigneeList = watch('assignee') || [];
+      if (assigneeList.length === 0 || assigneeList.some((a) => !a.user_id)) {
+        setError('assignee', { type: 'manual', message: 'At least one user must be selected.' });
+        return;
+      }
+    }
+
+    if (!isJBSelected && activeStep === 3) {
+      const tasks = watch('procedures') || [];
+      if (tasks.length === 0) {
+        setError('procedures', { type: 'manual', message: 'At least one task must be added.' });
+        return;
+      }
+    }
+
+    const itemsValue = watch('items');
+    const hasIncompleteItems = itemsValue.some((item, index) => {
+      if (!item.item_id && !item.request_qty) {
+        setError(`items.${index}.item_id`, { type: 'manual', message: 'Please select one item or remove the item field to move next.' });
+        return true;
+      }
+      return false;
+    });
 
     const isValid = await trigger(currentStepFields);
     if (isValid) {
@@ -165,15 +184,33 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     }
   };
 
-  const getCurrentStepFields = (step) => {
-    console.log(step);
-    switch (step) {
-      case 0:
-        return ['pm_title', 'pm_no', 'location_asset_detail[0].asset_or_location_id', 'jp_id'];
-      case 1:
-        return ['recurring_type', 'priority', 'start_date', 'end_date'];
-      default:
-        return [];
+  const getCurrentStepFields = (step, isJBSelected) => {
+    console.log(step, isJBSelected);
+
+    if (!isJBSelected) {
+      switch (step) {
+        case 0:
+          return ['pm_title', 'pm_no', 'location_asset_detail[0].asset_or_location_id', 'jp_id'];
+        case 1:
+          return ['assignee'];
+        case 2:
+          return ['items'];
+        case 3:
+          return ['task_detail'];
+        case 4:
+          return ['recurring_type', 'priority', 'start_date', 'end_date'];
+        default:
+          return [];
+      }
+    } else {
+      switch (step) {
+        case 0:
+          return ['pm_title', 'pm_no', 'location_asset_detail[0].asset_or_location_id', 'jp_id'];
+        case 1:
+          return ['recurring_type', 'priority', 'start_date', 'end_date'];
+        default:
+          return [];
+      }
     }
   };
 
@@ -181,25 +218,25 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
-  // const {
-  //   fields: usersFields,
-  //   append: appentUsers,
-  //   remove
-  // } = useFieldArray({
-  //   control,
-  //   name: 'assignee'
-  // });
-  // const assigneeListValue = watch('assignee');
-  // const itemsListValue = watch('items');
+  const {
+    fields: usersFields,
+    append: appentUsers,
+    remove
+  } = useFieldArray({
+    control,
+    name: 'assignee'
+  });
+  const assigneeListValue = watch('assignee');
+  const itemsListValue = watch('items');
   const recurrringValue = watch('recurring_type');
-  // const {
-  //   fields: items,
-  //   append: appentItems,
-  //   remove: removeItems
-  // } = useFieldArray({
-  //   control,
-  //   name: 'items'
-  // });
+  const {
+    fields: items,
+    append: appentItems,
+    remove: removeItems
+  } = useFieldArray({
+    control,
+    name: 'items'
+  });
 
   const {
     fields: location_asset_detail,
@@ -497,7 +534,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
           </>
         )}
         {/* endregion */}
-        {/* {activeStep === 1 && (
+        {!isJBSelected && activeStep === 1 && (
           <Box width={'100%'}>
             <Grid container spacing={2}>
               {usersFields.map((item, index) => (
@@ -534,7 +571,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 )}
                               />
                               <FormHelperText>
-                                {errors.assignee?.[index]?.user_id ? errors.assignee[index].user_id.message : ''}
+                                {errors.assignee ? errors.assignee.message : ''}
+                                {/* {errors.assignee?.[index]?.user_id ? errors.assignee[index].user_id.message : ''} */}
                               </FormHelperText>
                             </FormControl>
                           </Show.Else>
@@ -549,7 +587,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                               <TextField
                                 size="small"
                                 slotProps={{
-                                  htmlInput: { step: 0.1 }
+                                  htmlInput: { step: 0.1, min: 0.0 }
                                 }}
                                 id={`quantity-${index}`}
                                 type="number"
@@ -558,6 +596,19 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 label="Hours"
                                 variant="outlined"
                                 color="secondary"
+                                onKeyDown={(e) => {
+                                  if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
+                                    e.preventDefault();
+                                  }
+                                }}
+                                onChange={(e) => {
+                                  const value = parseFloat(e.target.value);
+                                  if (value < 0) {
+                                    field.onChange(0);
+                                  } else {
+                                    field.onChange(value);
+                                  }
+                                }}
                                 helperText={
                                   errors.assignee?.[index]?.alloted_assignee_hours
                                     ? errors.assignee[index].alloted_assignee_hours.message
@@ -589,13 +640,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     })
                   }
                 >
-                  Add More
+                  Add User
                 </Button>
               </Grid>
             </Grid>
           </Box>
-        )} */}
-        {/* {activeStep === 2 && (
+        )}
+        {activeStep === 2 && (
           <Box width={'100%'}>
             <Grid container spacing={2}>
               {items.map((item, index) => (
@@ -680,7 +731,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     })
                   }
                 >
-                  Add More
+                  Add Item
                 </Button>
               </Grid>
             </Grid>
@@ -697,8 +748,9 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               </Grid>
             </Grid>
           </Box>
-        )} */}
-        {activeStep === 1 && (
+        )}
+        {/* {activeStep === 4 && ( */}
+        {activeStep === (isJBSelected ? 1 : 4) && (
           <Box width={'100%'}>
             <Grid container spacing={2}>
               <Grid size={4}>
@@ -892,7 +944,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <Controller
                     name="priority"
                     control={control}
-                    defaultValue="none" // Set the default value as needed
+                    defaultValue="none"
                     render={({ field: { onChange, value } }) => (
                       <ToggleButtonGroup
                         exclusive

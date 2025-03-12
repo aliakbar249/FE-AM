@@ -268,7 +268,7 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                               render={({ field }) => (
                                 <TextField
                                   size="small"
-                                  slotProps={{ htmlInput: { step: 0.1 } }}
+                                  slotProps={{ htmlInput: { step: 0.1, min: 0.0 } }}
                                   id={`quantity-${index}`}
                                   type="number"
                                   {...field}
@@ -276,6 +276,19 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                   label="Hours"
                                   variant="outlined"
                                   color="secondary"
+                                  onKeyDown={(e) => {
+                                    if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
+                                      e.preventDefault();
+                                    }
+                                  }}
+                                  onChange={(e) => {
+                                    const value = parseFloat(e.target.value);
+                                    if (value < 0) {
+                                      field.onChange(0);
+                                    } else {
+                                      field.onChange(value);
+                                    }
+                                  }}
                                   helperText={
                                     errors.assignees?.[index]?.alloted_assignee_hours
                                       ? errors.assignees[index].alloted_assignee_hours.message
