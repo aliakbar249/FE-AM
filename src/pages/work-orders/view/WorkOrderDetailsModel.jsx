@@ -58,6 +58,10 @@ const WorkOrderDetailsModal = ({ visible, onClose, row }) => {
                 <ListItemText primary="Status" secondary={row.status} />
                 <ListItemText primary="Priority" secondary={row.priority} />
                 <ListItemText primary="Down Time" secondary={`${row.asset_downtime} hour(s)`} />
+                <ListItemText
+                  primary="Assignee"
+                  secondary={row.assignee.map((assignee, index) => assignee.user_name).join(', ')} // Join names with a comma
+                />
               </ListItem>
             </List>
           </AccordionDetails>
