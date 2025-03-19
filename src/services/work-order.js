@@ -4,6 +4,10 @@ export const addWorkOrder = async (body) => {
   return (await axiosInstance.post('/work-orders', body)).data;
 };
 
+export const GenerateWorkOrder = async (pm_id) => {
+  return await axiosInstance.post(`/work-orders/convert-pm-to-wo/${pm_id}`);
+};
+
 export const getWorkOrders = async () => {
   return (await axiosInstance.get('/work-orders')).data;
 };

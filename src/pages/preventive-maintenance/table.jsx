@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { MaterialReactTable } from 'material-react-table';
+import { toast } from 'sonner';
 
 // @mui
 import Button from '@mui/material/Button';
@@ -12,16 +13,34 @@ import Chip from 'components/mui/chip';
 import { useWorkOrder } from './context';
 import { getUserDate } from 'utils/date-formatter';
 import PMDetailModal from './view/PMDetailModal';
+import { GenerateWorkOrder } from 'services/work-order';
 
 const Table = () => {
   const { filterdData, isPending } = useWorkOrder();
   const [selectedRow, setSelectedRow] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [loadingId, setLoadingId] = useState(false);
 
   const handleViewClick = (row) => {
-    console.log("Selected Row Data:", row);
+    console.log('Selected Row Data:', row);
     setSelectedRow(row);
     setModalVisible(true);
+  };
+
+  const handleGenerateWorkOrder = async (pm_id) => {
+    if (!pm_id) {
+      toast.error('Error: PM ID is missing!');
+      return;
+    }
+    try {
+      setLoadingId(pm_id);
+      await GenerateWorkOrder(pm_id);
+      toast.success('Work Order Generated Successfully!');
+    } catch (error) {
+      toast.error('Failed to generate work order.');
+    } finally {
+      setLoadingId(null);
+    }
   };
 
   const columns = useMemo(() => {
@@ -55,11 +74,12 @@ const Table = () => {
       },
       {
         accessorFn: (row) => {
+          console.log('Row Data:', row);
           return row.generated_status ? (
             'Generated'
           ) : (
-            <Button variant="outlined" size="small">
-              Generate work order(s)
+            <Button variant="outlined" size="small" onClick={() => handleGenerateWorkOrder(row._id)} disabled={loadingId === row.pm_id}>
+              {loadingId === row.pm_id ? 'Generating...' : 'Generate work order(s)'}
             </Button>
           );
         },
