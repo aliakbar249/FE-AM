@@ -106,7 +106,8 @@ const Sidebar = () => {
       </StyledSidebar>
       <Drawer open={navVisibility} onClose={toggleNav} sx={{ width: `${SIDEBAR_WIDTH}px` }}>
         <Box p={2}>
-          <Button sx={{ height: '53.888px' }}>Logo Container</Button>
+          {/* <Button sx={{ height: '53.888px' }}>Logo Container</Button> */}
+          <Button sx={{ height: '53.888px' }}></Button>
         </Box>
         <List>{list}</List>
       </Drawer>
