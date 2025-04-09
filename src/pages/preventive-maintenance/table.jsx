@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { MaterialReactTable } from 'material-react-table';
+import { toast } from 'sonner';
 
 // @mui
 import Button from '@mui/material/Button';
@@ -12,16 +13,41 @@ import Chip from 'components/mui/chip';
 import { useWorkOrder } from './context';
 import { getUserDate } from 'utils/date-formatter';
 import PMDetailModal from './view/PMDetailModal';
+import { GenerateWorkOrder } from 'services/work-order';
 
 const Table = () => {
   const { filterdData, isPending } = useWorkOrder();
+  const [tableData, setTableData] = useState([]);
   const [selectedRow, setSelectedRow] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [loadingId, setLoadingId] = useState(false);
+
+  useEffect(() => {
+    setTableData(filterdData);
+  }, [filterdData]);
 
   const handleViewClick = (row) => {
-    console.log("Selected Row Data:", row);
     setSelectedRow(row);
     setModalVisible(true);
+  };
+
+  const handleGenerateWorkOrder = async (pm_id) => {
+    if (!pm_id) {
+      toast.error('Error: PM ID is missing!');
+      return;
+    }
+    try {
+      setLoadingId(pm_id);
+      await GenerateWorkOrder(pm_id);
+
+      setTableData((prevData) => prevData.map((item) => (item._id === pm_id ? { ...item, generated_status: '1' } : item)));
+
+      toast.success('Work Order Generated Successfully!');
+    } catch (error) {
+      toast.error('Failed to generate work order.');
+    } finally {
+      setLoadingId(null);
+    }
   };
 
   const columns = useMemo(() => {
@@ -55,11 +81,11 @@ const Table = () => {
       },
       {
         accessorFn: (row) => {
-          return row.generated_status ? (
+          return row.generated_status === '1' || row.generated_status === true ? (
             'Generated'
           ) : (
-            <Button variant="outlined" size="small">
-              Generate work order(s)
+            <Button variant="outlined" size="small" onClick={() => handleGenerateWorkOrder(row._id)} disabled={loadingId === row._id}>
+              {loadingId === row._id ? 'Generating...' : 'Generate work order(s)'}
             </Button>
           );
         },
@@ -77,10 +103,10 @@ const Table = () => {
         )
       }
     ];
-  }, []);
+  }, [loadingId]);
 
   const table = useTable({
-    data: filterdData,
+    data: tableData,
     columns,
     state: { showSkeletons: isPending }
   });
