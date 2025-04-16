@@ -19,7 +19,7 @@ const JobPlan = () => {
 icon={<IconBriefcase size={32} color={"#999"} stroke={2} />}
 title="Total Job Plans"
 count="09"
-description="Job Plans text Text"
+description="Job Plans text"
 iconColor="#3f51b5"
 bgColor="#f5f5fb"
 />

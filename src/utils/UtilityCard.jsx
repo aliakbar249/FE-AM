@@ -1,23 +1,22 @@
 import React from 'react';
 import { Card, CardContent, Typography, Box } from '@mui/material';
 
-const UtilityCard = ({
-  icon,
-  title,
-  description,
-  count,
-  sx = {}
-}) => {
+const UtilityCard = ({ icon, title, description, count, sx = {} }) => {
+
+  // const lightColor = '32, 34, 36';
+  // const darkColor = '231, 227, 252';
+  // const mainColor = mode === 'light' ? lightColor : darkColor;
+
   return (
     <Card
       variant="outlined"
       sx={{
-        borderRadius: "8px",
+        borderRadius: '8px',
         paddingInline: 1,
         marginBlock: 'auto',
         height: '100px',
         paddingInline: '16px',
-        
+
         ...sx
       }}
     >
@@ -27,7 +26,7 @@ const UtilityCard = ({
           alignItems: 'center',
           marginTop: '12px',
           justifyContent: 'space-between',
-          gap: '12px',
+          gap: '12px'
         }}
       >
         <Box
@@ -36,7 +35,7 @@ const UtilityCard = ({
             alignItems: 'center',
             gap: '16px',
             flex: 1,
-            minWidth: 0, // Must have for ellipsis to work inside
+            minWidth: 0 // Must have for ellipsis to work inside
           }}
         >
           <Box>{icon}</Box>
@@ -47,7 +46,7 @@ const UtilityCard = ({
               flexDirection: 'column',
               justifyContent: 'center',
               minWidth: 0,
-              flex: 1, // Allow it to take available space
+              flex: 1 // Allow it to take available space
             }}
           >
             <Typography
@@ -56,7 +55,7 @@ const UtilityCard = ({
               sx={{
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
+                whiteSpace: 'nowrap'
               }}
             >
               {title}
@@ -67,9 +66,11 @@ const UtilityCard = ({
               color="text.secondary"
               noWrap
               sx={{
+                pl: "1px",
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
+                fontSize: '0.8rem'
               }}
             >
               {description}
@@ -80,10 +81,11 @@ const UtilityCard = ({
         <Typography
           variant="h4"
           fontWeight={500}
-          color='primary'
+          color="primary"
           gutterBottom
           sx={{
             flexShrink: 0,
+            fontSize: "2rem",
           }}
         >
           {count}
