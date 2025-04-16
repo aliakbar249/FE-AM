@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import PerfectScrollBar from 'react-perfect-scrollbar';
 
@@ -11,6 +11,8 @@ import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import Chip from 'components/mui/chip';
+import { Divider } from '@mui/material';
+import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 
 // @project
 import { DesktopNavLinksContainer, StyledListItemButton, StyledSidebar } from '../styles';
@@ -20,50 +22,25 @@ import { navigation } from 'layouts/navigation';
 import { useLayout } from '../context';
 import Show from 'components/utils/show';
 import Collapsible from './collapsible';
-import { Divider } from '@mui/material';
+
+// Logo assets
+import Logo from '/src/assets/logo.svg';
+import Favicon from '/favicon/favicon.svg';
 
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
   const { checkChildActivation } = useParentActive();
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
-  // const list = navigation.map((item, index) => {
-  //   if (item.children) {
-  //     return (
-  //       <ListItem key={item.id} sx={{ position: 'relative', my: 0, py: 0.5 }}>
-  //         <Collapsible item={item} />
-  //       </ListItem>
-  //     );
-  //   }
-  //   const Icon = item.icon;
-  //   return (
-  //     <>
-  //       <ListItem key={item.id} sx={{ position: 'relative', mt: 0, py: 0.5 }}>
-  //         <NavLink to={item.path} style={{ textDecoration: 'none', width: '100%' }} end>
-  //           {({ isActive }) => (
-  //             <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path)}>
-  //               <ListItemIcon>
-  //                 <Icon size={'20px'} />
-  //               </ListItemIcon>
-  //               <ListItemText>{item.label}</ListItemText>
-  //               <Show.When isTrue={item.isInActive}>
-  //                 <Chip skin="light" size="small" label="Beta" color="info" />
-  //               </Show.When>
-  //             </StyledListItemButton>
-  //           )}
-  //         </NavLink>
-  //       </ListItem>
-  //       <Show.When isTrue={index === 2}>
-  //         <Divider />
-  //       </Show.When>
-  //     </>
-  //   );
-  // });
+  const handleCollapseToggle = () => {
+    setIsCollapsed((prev) => !prev);
+  };
 
   const list = navigation.map((item, index) => {
     if (item.children) {
       return (
         <ListItem key={`collapsible-${item.id}`} sx={{ position: 'relative', my: 0, py: 0.5 }}>
-          <Collapsible item={item} />
+          <Collapsible item={item} isCollapsed={isCollapsed} />
         </ListItem>
       );
     }
@@ -78,7 +55,7 @@ const Sidebar = () => {
                 <ListItemIcon>
                   <Icon size={'20px'} />
                 </ListItemIcon>
-                <ListItemText>{item.label}</ListItemText>
+                {!isCollapsed && <ListItemText>{item.label}</ListItemText>}
                 <Show.When isTrue={item.isInActive}>
                   <Chip skin="light" size="small" label="Beta" color="info" />
                 </Show.When>
@@ -95,19 +72,102 @@ const Sidebar = () => {
 
   return (
     <>
-      <StyledSidebar sx={{ display: { xs: 'none', md: 'block' } }}>
-        <Box sx={{ position: 'sticky', top: HEADER_HEIGHT }}>
+      {/* Sidebar Component */}
+      <StyledSidebar
+        sx={{
+          display: { xs: 'none', md: 'block' },
+          width: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
+          transition: 'width 0.3s ease',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          bottom: 0,
+          zIndex: 1100,
+        }}
+      >
+        {/* Logo Section */}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+            height: `${HEADER_HEIGHT}px`,
+            transition: 'all 0.3s ease',
+          }}
+        >
+          {!isCollapsed ? (
+            <Box
+              component="img"
+              src={Logo}
+              alt="Logo"
+              sx={{
+                height: '68px',
+                maxWidth: '180px',
+                width: '100%',
+                transition: 'opacity 0.3s ease',
+              }}
+            />
+          ) : (
+            <Box
+              component="img"
+              src={Favicon}
+              alt="Favicon"
+              sx={{
+                height: '36px',
+                width: '36px',
+                transition: 'opacity 0.3s ease',
+              }}
+            />
+          )}
+        </Box>
+
+        {/* Collapse Button */}
+        <Button
+          onClick={handleCollapseToggle}
+          sx={{
+            position: 'absolute',
+            top: '20px',
+            right: isCollapsed ? '-15px' : '-18px',
+            zIndex: 10,
+            minWidth: '30px',
+            padding: 0,
+            height: '30px',
+            borderRadius: '50%',
+            border: 'none',
+            backgroundColor: '#fff',
+            boxShadow: '0px 2px 5px rgba(0,0,0,0.2)',
+          }}
+        >
+          {isCollapsed ? <ChevronRight /> : <ChevronLeft />}
+        </Button>
+
+        {/* Sidebar Links */}
+        <Box sx={{ pt: 2, height: `calc(100% - ${HEADER_HEIGHT}px)` }}>
           <DesktopNavLinksContainer>
-            <PerfectScrollBar>
-              <List>{list}</List>
-            </PerfectScrollBar>
+          <PerfectScrollBar>
+  <List sx={{ pb: 10 }}>{list}</List>
+</PerfectScrollBar>
+
           </DesktopNavLinksContainer>
         </Box>
       </StyledSidebar>
+
+      {/* Main Content */}
+      <Box
+        sx={{
+          marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
+          transition: 'margin-left 0.3s ease',
+          paddingTop: HEADER_HEIGHT,
+        }}
+      >
+        {/* Main Content goes here */}
+      </Box>
+
+      {/* Mobile Drawer */}
       <Drawer open={navVisibility} onClose={toggleNav} sx={{ width: `${SIDEBAR_WIDTH}px` }}>
         <Box p={2}>
-          {/* <Button sx={{ height: '53.888px' }}>Logo Container</Button> */}
-          <Button sx={{ height: '53.888px' }}></Button>
+          <Box component="img" src={Logo} alt="Logo" sx={{ height: '32px', mb: 2 }} />
         </Box>
         <List>{list}</List>
       </Drawer>
