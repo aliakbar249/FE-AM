@@ -28,11 +28,13 @@ const Header = () => {
     threshold: 10
   });
 
+
+
   return (
     <StyledHeader sx={{ boxShadow: trigger ? 'rgba(100, 100, 111, 0.2) 16px 20px 29px' : 0 }}>
       <Stack direction={'row'} alignItems={'center'}>
         <Box minWidth={SIDEBAR_WIDTH} display={{ xs: 'none', md: 'block' }}>
-          {/* <LogoContainer sx={{ width: 150, ml: 2, display: 'flex', alignItems: 'center' }} /> */}
+          <LogoContainer sx={{ width: 150, ml: 2, display: 'flex', alignItems: 'center' }} />
         </Box>
         <Stack flex={1} direction={'row'} justifyContent={'space-between'} alignItems={'center'} pl={{ xs: 2, md: 0 }} pr={2}>
           <Stack direction={'row'} alignItems={'center'}>
