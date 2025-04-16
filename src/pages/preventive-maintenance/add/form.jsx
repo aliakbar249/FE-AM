@@ -41,6 +41,7 @@ import DatePicker from 'components/mui/date-picker';
 // @icons
 import { IconTrash, IconPlus } from '@tabler/icons-react';
 import useJobPlans from 'hooks/data-hooks/useJobPlan';
+// import moment from 'moment'; // make sure this is imported
 
 // ============================|| Add Type ||============================ //
 const validationSchema = Yup.object().shape({
@@ -64,7 +65,14 @@ const validationSchema = Yup.object().shape({
   priority: Yup.string().oneOf(['none', 'L', 'M', 'H']).required('Priority is required'),
   safety_precaution: Yup.string(),
   end_date: Yup.string(),
-  start_date: Yup.string()
+  start_date: Yup.string(),
+  recurring_day: Yup.array()
+    .of(Yup.string())
+    .when('recurring_type', {
+      is: (val) => val === 'weekly' || val === 'daily',
+      then: (schema) => schema.min(1, 'Please select at least one day for recurring'),
+      otherwise: (schema) => schema.notRequired()
+    })
   // assignee: Yup.array()
   //   .of(
   //     Yup.object().shape({
@@ -133,7 +141,8 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     clearErrors,
     watch,
     setError,
-    trigger
+    trigger,
+    setValue
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
@@ -251,6 +260,37 @@ const Form = ({ onSubmit, isPending, editObject }) => {
       console.log('Errors=>', errors);
     }
   }, [errors]);
+
+  const recurringValue = watch('recurring_type', 'no_repeat');
+  const startDate = watch('start_date');
+
+  const today = moment();
+  const twoDaysLater = moment().add(2, 'days');
+  useEffect(() => {
+    if (!startDate) return;
+
+    const startMoment = moment(startDate);
+    let endDate;
+
+    if (recurringValue === 'weekly') {
+      endDate = startMoment.add(7, 'days');
+    } else if (recurringValue === 'monthly') {
+      endDate = startMoment.add(1, 'month');
+    } else if (recurringValue === 'yearly') {
+      endDate = startMoment.add(1, 'year');
+    } else {
+      endDate = startMoment.add(1, 'day');
+    }
+
+    setValue('end_date', endDate);
+  }, [startDate, recurringValue, setValue]);
+
+  useEffect(() => {
+    if (!startDate) {
+      setValue('start_date', twoDaysLater);
+    }
+  }, [startDate, setValue, twoDaysLater]);
+
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Stack direction={'row'} justifyContent={'center'} p={4}>
@@ -787,18 +827,15 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     control={control}
                     render={({ field }) => (
                       <DatePicker
+                        minDate={twoDaysLater}
                         disablePast
-                        disabled={recurrringValue === 'no_repeat'}
-                        id="standard-start_date"
                         {...field}
+                        disabled={recurrringValue === 'no_repeat'}
                         label="Start Date"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.start_date ? errors.start_date.message : ''}
                         slotProps={{
                           textField: {
                             size: 'small',
-                            helperText: errors.start_date ? errors.start_date.message : '',
+                            helperText: errors.start_date?.message,
                             error: Boolean(errors.start_date),
                             inputRef: field.ref
                           }
@@ -815,18 +852,15 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     control={control}
                     render={({ field }) => (
                       <DatePicker
+                        minDate={twoDaysLater}
                         disablePast
-                        disabled={recurrringValue === 'no_repeat'}
-                        id="standard-end_date"
                         {...field}
+                        disabled
                         label="End Date"
-                        variant="outlined"
-                        color="secondary"
-                        helperText={errors.end_date ? errors.end_date.message : ''}
                         slotProps={{
                           textField: {
                             size: 'small',
-                            helperText: errors.end_date ? errors.end_date.message : '',
+                            helperText: errors.end_date?.message,
                             error: Boolean(errors.end_date)
                           }
                         }}
@@ -840,20 +874,39 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <Show.When isTrue={recurrringValue === 'weekly'}>
                     <Grid size={12}>
                       <FormControl>
-                        <WeekDaysSelector />
-                        <FormHelperText>Repeats every week on Monday after completion of this Work Order.</FormHelperText>
+                        <Controller
+                          name="recurring_day"
+                          control={control}
+                          rules={{
+                            validate: (value) => (value?.length > 0 ? true : 'Please select at least one day for recurring')
+                          }}
+                          render={({ field }) => <WeekDaysSelector {...field} />}
+                        />
+                        <FormHelperText>
+                          {errors.recurring_day?.message || 'Repeats every week on selected days after completion.'}
+                        </FormHelperText>
                       </FormControl>
                     </Grid>
                   </Show.When>
                   <Show.When isTrue={recurrringValue === 'daily'}>
                     <Grid size={12}>
                       <FormControl>
-                        <WeekDaysSelector defaultSelected={['mon', 'tue', 'fri', 'wed', 'thu', 'sat', 'sun']} />
-                        <FormHelperText>Repeats every day after completion of this Work Order.</FormHelperText>
+                        <Controller
+                          name="recurring_day"
+                          control={control}
+                          defaultValue={['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']}
+                          rules={{
+                            validate: (value) => (value?.length > 0 ? true : 'Please select at least one day for recurring')
+                          }}
+                          render={({ field }) => <WeekDaysSelector {...field} />}
+                        />
+                        <FormHelperText>
+                          {errors.recurring_day?.message || 'Repeats every day after completion of this Work Order.'}
+                        </FormHelperText>
                       </FormControl>
                     </Grid>
                   </Show.When>
-                  <Show.When isTrue={recurrringValue === 'monthly'}>
+                  {/* <Show.When isTrue={recurrringValue === 'monthly'}>
                     <Stack direction={'row'} spacing={1}>
                       <Typography>Every</Typography>
                       <FormControl size="small" variant="standard">
@@ -908,8 +961,54 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       </FormControl>
                     </Stack>
                     <FormHelperText>Repeats every month on the 7th day of the month after completion of this Work Order.</FormHelperText>
+                  </Show.When> */}
+                  <Show.When isTrue={recurrringValue === 'monthly'}>
+                    <Stack direction={'row'} spacing={1}>
+                      <Typography>Month on the</Typography>
+                      <FormControl size="small" variant="standard">
+                        <Controller
+                          name="recurring_day"
+                          control={control}
+                          defaultValue={['7']}
+                          render={({ field }) => (
+                            <FormControl size="small" variant="standard">
+                              <Select value={field.value?.[0] || '7'} onChange={(e) => field.onChange([e.target.value])}>
+                                {generateArrayOfLength(31, true).map((d) => {
+                                  const value = String(d);
+                                  const label = d > 28 ? `${d}th (or last)` : `${d}th`;
+                                  return (
+                                    <MenuItem key={value} value={value}>
+                                      {label}
+                                    </MenuItem>
+                                  );
+                                })}
+                              </Select>
+                            </FormControl>
+                          )}
+                        />
+                      </FormControl>
+                      {/* Optional: another field for "recurring count" */}
+                      <FormControl size="small" variant="standard">
+                        <Controller
+                          name="recurring_month_count"
+                          control={control}
+                          defaultValue={1}
+                          render={({ field }) => (
+                            <Select {...field}>
+                              {[1, 2, 3, 6, 12].map((count) => (
+                                <MenuItem key={count} value={count}>
+                                  Every {count} month{count > 1 ? 's' : ''}
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          )}
+                        />
+                      </FormControl>
+                    </Stack>
+                    <FormHelperText>Repeats every month on the selected day after completion of this Work Order.</FormHelperText>
                   </Show.When>
-                  <Show.When isTrue={recurrringValue === 'yearly'}>
+
+                  {/* <Show.When isTrue={recurrringValue === 'yearly'}>
                     <Stack direction={'row'} spacing={1}>
                       <Typography>Every</Typography>
                       <FormControl size="small" variant="standard">
@@ -931,6 +1030,31 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             </MenuItem>
                           ))}
                         </Select>
+                      </FormControl>
+                      <Typography>year</Typography>
+                    </Stack>
+                    <FormHelperText>Repeats every year on 08/10 after completion of this Work Order.</FormHelperText>
+                  </Show.When> */}
+                  <Show.When isTrue={recurrringValue === 'yearly'}>
+                    <Stack direction={'row'} spacing={1}>
+                      <Typography>Every</Typography>
+                      <FormControl size="small" variant="standard">
+                        <Controller
+                          name="recurring_day"
+                          control={control}
+                          defaultValue={['1']}
+                          render={({ field }) => (
+                            <FormControl size="small" variant="standard">
+                              <Select value={field.value?.[0] || '1'} onChange={(e) => field.onChange([e.target.value])}>
+                                {generateArrayOfLength(50, true).map((d) => (
+                                  <MenuItem key={d} value={String(d)}>
+                                    {d}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          )}
+                        />
                       </FormControl>
                       <Typography>year</Typography>
                     </Stack>

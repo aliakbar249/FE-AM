@@ -40,7 +40,6 @@ const AddStore = () => {
 
   const { mutate: submit, isPending } = useMutation({
     mutationFn: async (body) => {
-      console.log('in the submit handle');
       body.location_asset_detail = body.location_asset_detail.map((detail) => {
         const assetExists = assets.some((asset) => asset._id === detail.asset_or_location_id);
         const locationExists = locations.some((location) => location._id === detail.asset_or_location_id);
@@ -53,6 +52,9 @@ const AddStore = () => {
         }
         return { ...detail, workorder_against_asset_or_location: flag };
       });
+      if (!body.jp_id) {
+        body.procedures = body.procedures.map((item) => ({ task: item }));
+      }
       // body.procedures = body.procedures.map((item) => ({ task: item }));
       body.start_date = getPayloadDate(body.start_date);
       body.end_date = getPayloadDate(body.end_date);
