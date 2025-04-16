@@ -60,7 +60,7 @@ const Dashboard = () => {
 
       {/* <Heading>Welcome Back!</Heading>
       <SubHeading mt={4}>Overview</SubHeading> */}
-      <Grid container width={'100%'} mt={2} spacing={2} alignItems={'stretch'} >
+      <Grid container width={'100%'} mt={2} mb={2} spacing={2} alignItems={'stretch'} >
 
 
 
@@ -96,12 +96,12 @@ const Dashboard = () => {
 
         </Grid>
         
-        <Grid size={8} >
+        <Grid size={7.3} >
           <AssetDownTimeChartWrapper /> 
   
         </Grid>
 
-        <Grid size={4} >
+        <Grid size={4.7} >
           <PieChartTwo /> 
 
         </Grid>
@@ -114,12 +114,12 @@ const Dashboard = () => {
 
 
 
-        <Grid size={4} >
+        <Grid size={4.7} >
           <RadarChartK /> 
 
         </Grid>
 
-        <Grid size={8} >
+        <Grid size={7.3} >
           <WorkOrderChart /> 
   
         </Grid>
