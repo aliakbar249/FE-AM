@@ -64,7 +64,7 @@ const AssetDownTimeChart = () => {
           <Card sx={cardStyles}>
             <ChartOne workOrders={workOrdersData} selectedDate={selectedDate} viewMode={viewMode} />
           </Card>
-          <Card sx={cardStyles}>
+          <Card sx={{width: "500px"}}>
             <ChartTwo workOrders={workOrdersData} selectedDate={selectedDate} viewMode={viewMode} />
           </Card>
         </Box>

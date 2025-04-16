@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { LineChart } from '@mui/x-charts/LineChart';
-import { Box, Typography } from '@mui/material';
+import { Box, Card, Typography } from '@mui/material';
+import { ResponsiveContainer } from 'recharts';
 
 const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
   const getMonthLabel = (date) => new Date(date).toLocaleString('default', { month: 'short' });
@@ -64,27 +65,46 @@ const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
   }, [selectedDate, viewMode, workOrders]);
 
   return (
-    <Box
+    <Card
+      // variant="outlined"
+      //   sx={{
+      //     background: 'white',
+      //     borderRadius: '10px',
+      //     padding: '20px',
+      //     boxShadow: '0px 4px 10px rgba(0,0,0,0.1)',
+      //     textAlign: 'center'
+      //   }}
+      variant="outlined"
       sx={{
-        background: 'white',
-        borderRadius: '10px',
-        padding: '20px',
-        boxShadow: '0px 4px 10px rgba(0,0,0,0.1)',
-        textAlign: 'center'
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        borderRadius: "8px",
+        p: 2,
+        boxShadow: 1,
+        width: '100%',
+        height: '100%'
       }}
     >
+
+      <ResponsiveContainer width="100%" height={319}>
+
       <LineChart
-        width={500}
-        height={300}
         series={[
           { data: aggregatedData.data.map((d) => d.Created), label: 'Created', color: 'blue' },
           { data: aggregatedData.data.map((d) => d.Completed), label: 'Completed', color: 'green' },
           { data: aggregatedData.data.map((d) => d.Pending), label: 'Pending', color: 'orange' }
         ]}
         xAxis={[{ scaleType: 'point', data: aggregatedData.data.map((d) => d.label) }]}
+        width={900}
+        height={"100%"}
       />
+
+
+      </ResponsiveContainer>
+     
       {!aggregatedData.hasData && <Typography sx={{ mt: 2, color: 'gray' }}>No work orders available for the selected date.</Typography>}
-    </Box>
+    </Card>
   );
 };
 

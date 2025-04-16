@@ -1,5 +1,7 @@
 import React from 'react';
 import { BarChart } from '@mui/x-charts/BarChart';
+import { Card } from '@mui/material';
+import { ResponsiveContainer } from 'recharts';
 
 const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
   const processWorkOrders = () => {
@@ -41,18 +43,35 @@ const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
   }
 
   return (
-    <BarChart
-      dataset={balanceSheet}
-      series={[
-        { dataKey: 'corrective', stack: 'workorders', color: '#2ca02c', label: 'Planned' },
-        { dataKey: 'preventive', stack: 'workorders', color: '#d62728', label: 'Unplanned' }
-      ]}
-      xAxis={[{ scaleType: 'band', dataKey: 'date' }]}
-      yAxis={[{ label: 'Planned vs Unplanned DownTime' }]}
-      slotProps={{ legend: { hidden: false } }}
-      width={600}
-      height={400}
-    />
+    <Card
+    variant="outlined"
+    sx={{
+      borderRadius: "8px",
+      p: 2,
+      boxShadow: 1,
+    }}
+    >
+      <ResponsiveContainer width="100%" height={319}>
+
+      <BarChart
+        dataset={balanceSheet}
+        
+        series={[
+          { dataKey: 'corrective', stack: 'workorders', color: '#2ca02c', label: 'Planned' },
+          { dataKey: 'preventive', stack: 'workorders', color: '#d62728', label: 'Unplanned' }
+        ]}
+        xAxis={[{ scaleType: 'band', dataKey: 'date' }]}
+        yAxis={[{ label: 'Planned vs Unplanned DownTime' }]}
+        slotProps={{ legend: { hidden: false } }}
+        width={900}
+        height={319}
+      />
+
+
+
+      </ResponsiveContainer>
+
+    </Card>
   );
 };
 

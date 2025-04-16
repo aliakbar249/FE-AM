@@ -1,6 +1,7 @@
 const Typography = (theme) => {
   return {
     fontFamily: "'Fira Sans', sans-serif",
+    // fontFamily: "'Lato', sans-serif",
     h1: {
       fontWeight: 500,
       letterSpacing: '-1px',
