@@ -12,16 +12,14 @@ import UtilityCard from 'utils/UtilityCard';
 
 const PMScheduleTodayU = () => {
   return (
-
-
-<UtilityCard
-icon={<IconCalendarDue size={32} color={"#999"} stroke={2} />}
-title="PM Schedule Today"
-count="237"
-description="PM SCHEDULE TODAY TEXT"
-iconColor="white"
-bgColor="red"
-/>
+    <UtilityCard
+      icon={<IconCalendarDue size={32} color={'#999'} stroke={2} />}
+      title="PM Schedule Today"
+      count="237"
+      description="PM schedule today text"
+      iconColor="white"
+      bgColor="red"
+    />
   );
 };
 

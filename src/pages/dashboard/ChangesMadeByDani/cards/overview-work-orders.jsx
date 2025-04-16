@@ -16,7 +16,7 @@ const OverviewWorkOrders = () => {
           icon={<IconLiveView size={32} color={"#999"} stroke={2} />}
           title="Overview Work Orders"
           count="182"
-          description="WOrk ORDERS OVERVIEW TEXT"
+          description="Work Orders Text"
           iconColor="#3f51b5"
           bgColor="#f5f5fb"
         />

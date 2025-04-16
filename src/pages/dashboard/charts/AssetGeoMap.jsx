@@ -52,17 +52,20 @@ const Markers = () => {
 
 const AssetGeoMap = () => {
   return (
-    <div style={{ height: '100%', width: '100%', borderRadius: '8px', overflow: 'hidden' }}>
+    <div style={{ height: '100%', width: '100%', borderRadius: '8px', overflow: 'hidden', position: 'relative', zIndex: 0 }}>
       <Card
         variant="outlined"
         sx={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          borderRadius: "8px",
+          borderRadius: '8px',
           boxShadow: 2,
           width: '100%',
-          height: '100%'
+          height: '100%',
+          overflow: 'hidden',
+          position: 'relative',
+          zIndex: 0
         }}
       >
         <MapContainer center={[10, 0]} zoom={2} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }}>
