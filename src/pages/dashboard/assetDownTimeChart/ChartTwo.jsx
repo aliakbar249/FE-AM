@@ -40,7 +40,7 @@ const ChartTwo = ({ workOrders, selectedDate, viewMode }) => {
       xAxis={[{ scaleType: 'band', dataKey: 'asset', label: 'Top 15 Assets' }]}
       yAxis={[{ label: 'Downtime (hours)' }]}
       slotProps={{ legend: { hidden: false } }}
-      width={600}
+      width={500}
       height={400}
     />
   );
