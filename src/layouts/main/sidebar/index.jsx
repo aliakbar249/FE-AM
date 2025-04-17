@@ -30,10 +30,12 @@ import Favicon from '/favicon/favicon.svg';
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
   const { checkChildActivation } = useParentActive();
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  
+  // Set collapsed by default to true
+  const [isCollapsed, setIsCollapsed] = useState(true); // Collapsed by default
 
   const handleCollapseToggle = () => {
-    setIsCollapsed((prev) => !prev);
+    setIsCollapsed((prev) => !prev); // Toggle collapsed state
   };
 
   const list = navigation.map((item, index) => {
@@ -99,8 +101,8 @@ const Sidebar = () => {
       <StyledSidebar
         sx={{
           display: { xs: 'none', md: 'block' },
-          width: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
-          transition: 'width 0.3s ease',
+          width: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust width based on collapse state
+          transition: 'width 0.3s ease', // Smooth transition
           position: 'fixed',
           top: 0,
           left: 0,
@@ -202,8 +204,8 @@ const Sidebar = () => {
       {/* Main Content */}
       <Box
         sx={{
-          marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
-          transition: 'margin-left 0.3s ease',
+          marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust main content position
+          transition: 'margin-left 0.3s ease', // Smooth transition
           paddingTop: HEADER_HEIGHT,
         }}
       >
