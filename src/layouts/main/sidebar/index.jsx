@@ -51,11 +51,34 @@ const Sidebar = () => {
         <ListItem sx={{ position: 'relative', mt: 0, py: 0.5 }}>
           <NavLink to={item.path} style={{ textDecoration: 'none', width: '100%' }} end>
             {({ isActive }) => (
-              <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path)}>
-                <ListItemIcon>
+              <StyledListItemButton
+                disableRipple
+                isActive={isActive || checkChildActivation(item.path)}
+                sx={{
+                  color: '#fff',
+                  justifyContent: isCollapsed ? 'center' : 'flex-start',
+                  '&:hover': {
+                    backgroundColor: 'rgba(255,255,255,0.15)',
+                  },
+                }}
+              >
+                <ListItemIcon
+                  sx={{
+                    color: '#fff',
+                    minWidth: isCollapsed ? 'auto' : undefined,
+                    justifyContent: 'center',
+                  }}
+                >
                   <Icon size={'20px'} />
                 </ListItemIcon>
-                {!isCollapsed && <ListItemText>{item.label}</ListItemText>}
+
+                {!isCollapsed && (
+                  <ListItemText
+                    primary={item.label}
+                    primaryTypographyProps={{ style: { color: '#fff' } }}
+                  />
+                )}
+
                 <Show.When isTrue={item.isInActive}>
                   <Chip skin="light" size="small" label="Beta" color="info" />
                 </Show.When>
@@ -83,6 +106,8 @@ const Sidebar = () => {
           left: 0,
           bottom: 0,
           zIndex: 1100,
+          backgroundColor: '#fff', // Logo area stays white
+          color: '#fff',
         }}
       >
         {/* Logo Section */}
@@ -93,7 +118,8 @@ const Sidebar = () => {
             justifyContent: 'center',
             padding: '16px',
             height: `${HEADER_HEIGHT}px`,
-            transition: 'all 0.3s ease',
+            backgroundColor: '#fff', // ensure white background
+            borderBottom: '1px solid #e0e0e0',
           }}
         >
           {!isCollapsed ? (
@@ -142,13 +168,33 @@ const Sidebar = () => {
           {isCollapsed ? <ChevronRight /> : <ChevronLeft />}
         </Button>
 
-        {/* Sidebar Links */}
-        <Box sx={{ pt: 2, height: `calc(100% - ${HEADER_HEIGHT}px)` }}>
+        {/* Sidebar Links Start AFTER Logo */}
+        <Box
+          sx={{
+            pt: 2,
+            height: `calc(100% - ${HEADER_HEIGHT}px)`,
+            background: `
+              linear-gradient(
+                to bottom,
+                #1B4F91 0%,
+                #235B9A 35%,
+                #2C6AA8 70%,
+                #365E84 100%
+              )`,
+            color: '#fff',
+            backdropFilter: 'blur(4px)',
+            borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+            boxShadow: '2px 0 10px rgba(27, 79, 145, 0.4)',
+            transition: 'all 0.3s ease-in-out',
+            '&:hover': {
+              boxShadow: '4px 0 15px rgba(27, 79, 145, 0.6)',
+            },
+          }}
+        >
           <DesktopNavLinksContainer>
-          <PerfectScrollBar>
-  <List sx={{ pb: 10 }}>{list}</List>
-</PerfectScrollBar>
-
+            <PerfectScrollBar>
+              <List sx={{ pb: 10 }}>{list}</List>
+            </PerfectScrollBar>
           </DesktopNavLinksContainer>
         </Box>
       </StyledSidebar>

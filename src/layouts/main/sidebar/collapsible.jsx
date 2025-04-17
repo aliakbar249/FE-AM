@@ -36,11 +36,20 @@ const Collapsible = ({ item, isCollapsed }) => {
       <ListItem key={`${item.id}-${child.id}`} sx={{ position: 'relative', mt: 0, p: 0, py: 0.5 }}>
         <NavLink to={item.path + child.path} style={{ textDecoration: 'none', width: '100%' }} end>
           {({ isActive }) => (
-            <StyledListItemButton disableRipple isActive={isActive || checkChildActivation(item.path + child.path)}>
-              <ListItemIcon>
+            <StyledListItemButton
+              disableRipple
+              isActive={isActive || checkChildActivation(item.path + child.path)}
+              sx={{ color: '#fff' }} // ← Set text color
+            >
+              <ListItemIcon sx={{ color: '#fff' }}> {/* ← Icon color */}
                 <Icon size={'20px'} />
               </ListItemIcon>
-              {!isCollapsed && <ListItemText>{child.label}</ListItemText>}
+              {!isCollapsed && (
+                <ListItemText
+                  primary={child.label}
+                  primaryTypographyProps={{ style: { color: '#fff' } }} // ← Text color
+                />
+              )}
               <Show.When isTrue={child.isInActive}>
                 <Chip skin="light" size="small" label="Beta" color="info" />
               </Show.When>
@@ -50,30 +59,44 @@ const Collapsible = ({ item, isCollapsed }) => {
       </ListItem>
     );
   });
+  
 
   const Icon = item.icon;
   return (
     <div style={{ width: '100%' }}>
-      <StyledListItemButton onClick={toggleCollapse} disableRipple>
-        <ListItemIcon>
-          <Icon size={'20px'} />
-        </ListItemIcon>
-        {!isCollapsed && <ListItemText primary={item.label} />}
-        {!isCollapsed && (
-          <Box
-            sx={{
-              transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-              transition: 'transform 300ms ease',
-              transformOrigin: 'center',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <IconChevronDown />
-          </Box>
-        )}
-      </StyledListItemButton>
+     <StyledListItemButton
+  onClick={toggleCollapse}
+  disableRipple
+  sx={{ color: '#fff' }} 
+>
+  <ListItemIcon sx={{ color: '#fff' }}>
+    <Icon size={'20px'} />
+  </ListItemIcon>
+
+  {!isCollapsed && (
+    <ListItemText
+      primary={item.label}
+      primaryTypographyProps={{ style: { color: '#fff' } }}
+    />
+  )}
+
+  {!isCollapsed && (
+    <Box
+      sx={{
+        transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+        transition: 'transform 300ms ease',
+        transformOrigin: 'center',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: '#fff', 
+      }}
+    >
+      <IconChevronDown />
+    </Box>
+  )}
+</StyledListItemButton>
+
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List>{list}</List>
       </Collapse>
