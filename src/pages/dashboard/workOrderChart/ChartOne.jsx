@@ -98,9 +98,9 @@ const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
       <ResponsiveContainer width="100%" height="100%">  
         <LineChart
           series={[
-            { data: aggregatedData.data.map((d) => d.Created), label: 'Created', color: '#7aa9f7' },
-            { data: aggregatedData.data.map((d) => d.Completed), label: 'Completed', color: '#7bdcb5' },
-            { data: aggregatedData.data.map((d) => d.Pending), label: 'Pending', color: '#f7c97f' }
+            { data: aggregatedData.data.map((d) => d.Created), label: 'Created', color: '#7aa9f7', area: true },
+            { data: aggregatedData.data.map((d) => d.Completed), label: 'Completed', color: '#7bdcb5', area: true },
+            { data: aggregatedData.data.map((d) => d.Pending), label: 'Pending', color: '#ACA2E3', area: true }
           ]}
           xAxis={[{ scaleType: 'point', data: aggregatedData.data.map((d) => d.label), tickLabelStyle: { fontSize: 12, fill: '#999' } }]}
           yAxis={[
@@ -115,6 +115,7 @@ const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
               hidden: true
             }
           }}
+
           // width={"100%"}
           // height={'100%'}
         />
@@ -152,7 +153,7 @@ const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
 const customLegendItems = [
   { label: 'Created', color: '#7aa9f7' },
   { label: 'Completed', color: '#7bdcb5' },
-  { label: 'Pending', color: '#f7c97f' }
+  { label: 'Pending', color: '#ACA2E3' }
 ];
 
 export default ChartOne;

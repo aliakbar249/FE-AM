@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Grid from '@mui/material/Grid2';
 import { Heading, SubHeading } from 'components/heading';
 import WorkOrder from './work-orders';
@@ -8,7 +8,8 @@ import DowntimeLA from './downtime-la';
 import InventoryIssuanceReq from './inventory-issuance-req';
 import TechnicianAssigned from './technician-assigned';
 import { Box } from '@mui/material';
-
+// import { useWorkOrder } from './context';
+import WorkOrderProvider from './context';
 
 // API
 import { getWorkOrders } from 'services/work-order';
@@ -32,115 +33,101 @@ import ScatterChartK from './charts/ScatterChartK';
 import VerticalComposedChartK from './charts/VerticalComposedChartK';
 
 const Dashboard = () => {
-  const [workOrders, setWorkOrders] = useState([]);
-  const [pmOrders, setPmOrders] = useState([]);
-  const [assets, setAssets] = useState([]);
-  const [suppliers, setSuppliers] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // const [workOrders, setWorkOrders] = useState([]);
+  // const [pmOrders, setPmOrders] = useState([]);
+  // const [assets, setAssets] = useState([]);
+  // const [suppliers, setSuppliers] = useState([]);
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [workOrdersData, pmOrdersData, AssetsData, suppliersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances(), getAssets(), getSuppliers()]);
-        setWorkOrders(workOrdersData);
-        setPmOrders(pmOrdersData);
-        setAssets(AssetsData);
-        setSuppliers(suppliersData);
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  // const {
+  //   workOrdersData,
+  //   pmData,
+  //   isLoading,
+  //   error,
+  // } = useWorkOrder();
 
-    fetchData();
-  }, []);
+  // console.log("work orrderssss",workOrdersData)
+
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       const [workOrdersData, pmOrdersData, AssetsData, suppliersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances(), getAssets(), getSuppliers()]);
+  //       setWorkOrders(workOrdersData);
+  //       setPmOrders(pmOrdersData);
+  //       setAssets(AssetsData);
+  //       setSuppliers(suppliersData);
+  //     } catch (error) {
+  //       console.error('Error fetching data:', error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchData();
+  // }, []);
+
+  //   // ✅ useMemo to cache processed data (optional but useful)
+  //   const processedData = useMemo(() => {
+  //     return {
+  //       totalWorkOrders: workOrders,
+  //       totalPMs: pmOrders,
+  //       assetCount: assets,
+  //       supplierCount: suppliers.length
+  //     };
+  //   }, [workOrders, pmOrders, assets, suppliers]);
 
   return (
-
     <Box
-  sx={{
-    // transition: 'margin-left 3s ease-in-out',
-    
-  }}
->
-
-
-
-
-
-
-
+      sx={
+        {
+          // transition: 'margin-left 3s ease-in-out',
+        }
+      }
+    >
       {/* <Heading>Welcome Back!</Heading>
       <SubHeading mt={4}>Overview</SubHeading> */}
-      <Grid container width={'100%'} mt={2} mb={2} spacing={2} alignItems={'stretch'} >
+      <Grid container width={'100%'} mt={2} mb={2} spacing={2} alignItems={'stretch'}>
+        <Box sx={{ width: '100%' }}>
+          <WorkOrderProvider>
+            <DashboardCards />
+          </WorkOrderProvider>
+        </Box>
 
-
-
-
-
-
-
-
-
-      <Box sx={{ width: '100%' }}>
-        <DashboardCards workOrders={workOrders} pmOrders={pmOrders} assets={assets} suppliers={suppliers} loading={loading} />
-      </Box>
-
-
-      <Grid size={4.7} >
-          <PieChartOne /> 
+        <Grid size={4.7}>
+          <PieChartOne />
         </Grid>
 
-        <Grid size={7.3} >
-          <AssetGeoMap /> 
+        <Grid size={7.3}>
+          <AssetGeoMap />
         </Grid>
 
-      <Grid size={4} >
-          <LineBar /> 
-
+        <Grid size={4}>
+          <LineBar />
         </Grid>
-      <Grid size={4} >
-          <ScatterChartK /> 
-
+        <Grid size={4}>
+          <ScatterChartK />
         </Grid>
-      <Grid size={4} >
-          <VerticalComposedChartK /> 
-
-        </Grid>
-        
-        <Grid size={7.3} >
-          <AssetDownTimeChartWrapper /> 
-  
+        <Grid size={4}>
+          <VerticalComposedChartK />
         </Grid>
 
-        <Grid size={4.7} >
-          <PieChartTwo /> 
-
+        <Grid size={7.3}>
+          <AssetDownTimeChartWrapper />
         </Grid>
 
-
-
-
-
-
-
-
-
-        <Grid size={4.7} >
-          <RadarChartK /> 
-
+        <Grid size={4.7}>
+          <PieChartTwo />
         </Grid>
 
-        <Grid size={7.3} >
-          <WorkOrderChart /> 
-  
+        <Grid size={4.7}>
+          <RadarChartK />
         </Grid>
 
+        <Grid size={7.3}>
+          <WorkOrderChart />
+        </Grid>
 
-
-
-      {/* <Grid item xs={12} sm={6} md={3}>
+        {/* <Grid item xs={12} sm={6} md={3}>
         <OverviewWorkOrders />
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
@@ -153,10 +140,6 @@ const Dashboard = () => {
         <JobPlan />
         </Grid> */}
 
-
-
-
-
         {/* <Grid size={4}>
           <WorkOrder workOrders={workOrders} pmOrders={pmOrders} loading={loading}/>
         </Grid>
@@ -167,7 +150,6 @@ const Dashboard = () => {
           <PMScheduleToday />
         </Grid> */}
 
-
         {/* <Grid size={5}>
           <DowntimeLA />
         </Grid>
@@ -177,10 +159,8 @@ const Dashboard = () => {
         <Grid size={12}>
           <TechnicianAssigned workOrders={workOrders} />
         </Grid> */}
-
-
       </Grid>
-      </Box>
+    </Box>
   );
 };
 
