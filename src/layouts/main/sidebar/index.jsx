@@ -158,7 +158,7 @@ const Sidebar = () => {
           onClick={handleCollapseToggle}
           sx={{
             position: 'absolute',
-            top: '20px',
+            top: '66.5px',
             right: isCollapsed ? '-15px' : '-18px',
             zIndex: 10,
             minWidth: '30px',
@@ -209,7 +209,7 @@ rgb(132, 142, 219) 100%
         sx={{
           marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust main content position
           transition: 'margin-left 0.3s ease', // Smooth transition
-          paddingTop: HEADER_HEIGHT,
+          // paddingTop: HEADER_HEIGHT,
         }}
       >
         {/* Main Content goes here */}
@@ -222,8 +222,7 @@ rgb(132, 142, 219) 100%
   variant="temporary"
   ModalProps={{ keepMounted: true }}
   sx={{
-    // Ensure the drawer is displayed on mobile
-    display: { xs: 'block', sm: 'none' },  // Show only for mobile view
+    display: { xs: 'block', sm: 'none' },
     '& .MuiDrawer-paper': {
       width: `${SIDEBAR_WIDTH}px`,
       background: `
@@ -236,66 +235,79 @@ rgb(132, 142, 219) 100%
         )`,
       color: '#fff',
       borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+      paddingTop: 0, // Remove any padding at the top
     },
   }}
 >
-  {/* Logo */}
+  {/* Logo Section - Adjusted to fit the new padding-free space */}
   <Box
-    p={2}
     sx={{
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
+      height: '56px', // Height to match typical app bar size
       backgroundColor: '#fff',
       borderBottom: '1px solid #e0e0e0',
+      padding: 0, // No padding here
     }}
   >
-    <Box component="img" src={Logo} alt="Logo" sx={{ height: '32px' }} />
+    <Box component="img" src={Logo} alt="Logo" sx={{ height: '28px' }} />
   </Box>
 
   {/* Sidebar List */}
   <PerfectScrollBar>
-    <List>
-      {navigation.map((item) => (
-        <NavLink
-          key={item.id}
-          to={item.path}
-          style={{ textDecoration: 'none' }}
-          onClick={toggleNav} // Closes drawer on click
-        >
-          {({ isActive }) => (
-            <ListItem
-              sx={{
-                px: 2,
-                py: 1,
-                alignItems: 'center',
-                backgroundColor: isActive ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
-              }}
-            >
-              <ListItemIcon
+    <List sx={{ py: 0 }}>
+      {navigation.map((item) => {
+        const Icon = item.icon;
+        if (item.children) {
+          return (
+            <ListItem key={item.id} disablePadding sx={{ px: 2 }}>
+              <Collapsible item={item} isCollapsed={false} onClick={toggleNav} />
+            </ListItem>
+          );
+        }
+
+        return (
+          <NavLink
+            key={item.id}
+            to={item.path}
+            style={{ textDecoration: 'none' }}
+            onClick={toggleNav}
+          >
+            {({ isActive }) => (
+              <ListItem
                 sx={{
-                  minWidth: 32,
-                  mr: 1,
-                  color: '#fff',
-                  display: 'flex',
-                  justifyContent: 'flex-start',
+                  px: 2,
+                  py: 1.2,
+                  backgroundColor: isActive ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
+                  borderRadius: 1,
+                  my: 0.5,
                 }}
               >
-                <item.icon size="20px" />
-              </ListItemIcon>
-              <ListItemText
-                primary={item.label}
-                primaryTypographyProps={{
-                  sx: { color: '#fff', fontSize: '14px' },
-                }}
-              />
-            </ListItem>
-          )}
-        </NavLink>
-      ))}
+                <ListItemIcon
+                  sx={{
+                    minWidth: 32,
+                    mr: 1,
+                    color: '#fff',
+                  }}
+                >
+                  <Icon size="20px" />
+                </ListItemIcon>
+                <ListItemText
+                  primary={item.label}
+                  primaryTypographyProps={{
+                    sx: { color: '#fff', fontSize: '14px' },
+                  }}
+                />
+              </ListItem>
+            )}
+          </NavLink>
+        );
+      })}
     </List>
   </PerfectScrollBar>
 </Drawer>
+
 
 
     </>
