@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  LabelList,
-  CartesianGrid,
-} from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList, CartesianGrid } from 'recharts';
 import { Card, Typography, Box } from '@mui/material';
 
 const data = [
@@ -17,23 +8,23 @@ const data = [
   { name: 'HSBC', active: 15, expired: 15 },
   { name: 'Lenovo', active: 1, expired: 36 },
   { name: 'LG Electronics', active: 0, expired: 26 },
-  { name: 'Logitech', active: 1, expired: 44 },
+  { name: 'Logitech', active: 1, expired: 44 }
 ];
 
 const COLORS = {
-  active: '#a8e6a1',  // softer green
-  expired: '#ff9a9a', // soft coral red
+  active: '#a8e6a1', // softer green
+  expired: '#ff9a9a' // soft coral red
 };
 
 const LineBar = () => {
   return (
     <Card
+    className="dashboard-card"
       variant="outlined"
       sx={{
-        borderRadius: "8px",
+        borderRadius: '8px',
         p: 2,
-        boxShadow: 1,
-        backgroundColor: '#fff',
+        boxShadow: 3,
         maxWidth: 600,
       }}
     >
@@ -42,14 +33,11 @@ const LineBar = () => {
           Assets Warranty by Manufacturer
         </Typography>
       </Box>
+      <div className="dashboard-chart" >
 
-      <ResponsiveContainer width="100%" height={290}>
-        <BarChart
-          data={data}
-          layout="vertical"
-          margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
-          barCategoryGap={10}
-        >
+
+      <ResponsiveContainer width="100%" height="100%"  >
+        <BarChart data={data} layout="vertical" margin={{ top: 5, right: 20, left: 0, bottom: 5 }} barCategoryGap={10}>
           <CartesianGrid stroke="#e0e0e0" horizontal={false} />
           <XAxis type="number" tick={{ fontSize: 12 }} />
           <YAxis type="category" dataKey="name" tick={{ fontSize: 13 }} width={100} />
@@ -62,6 +50,7 @@ const LineBar = () => {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
+      </div>
     </Card>
   );
 };

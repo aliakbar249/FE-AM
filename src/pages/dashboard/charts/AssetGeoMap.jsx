@@ -6,6 +6,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import 'leaflet.markercluster';
 import { Card } from '@mui/material';
+import { useThemeConfig } from '../../../context/theme-provider';
 
 const markersData = [
   { lat: 37.7749, lng: -122.4194 }, // San Francisco
@@ -51,16 +52,23 @@ const Markers = () => {
 };
 
 const AssetGeoMap = () => {
+  const { state } = useThemeConfig(); // Access current theme mode
+  const isDarkMode = state.mode === 'dark';
+
+  const tileUrl = isDarkMode
+    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
   return (
     <div style={{ height: '100%', width: '100%', borderRadius: '8px', overflow: 'hidden', position: 'relative', zIndex: 0 }}>
       <Card
+        className="dashboard-card"
         variant="outlined"
         sx={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           borderRadius: '8px',
-          boxShadow: 2,
+          boxShadow: 3,
           width: '100%',
           height: '100%',
           overflow: 'hidden',
@@ -69,10 +77,7 @@ const AssetGeoMap = () => {
         }}
       >
         <MapContainer center={[10, 0]} zoom={2} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }}>
-          <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-          />
+          <TileLayer url={tileUrl} attribution='&copy; <a href="https://carto.com/">CARTO</a>' />
           <Markers />
         </MapContainer>
       </Card>

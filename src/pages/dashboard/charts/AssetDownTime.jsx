@@ -9,25 +9,21 @@ const AssetDownTimeChart = () => {
 
   return (
     <div>
-      
       {isLoading ? (
         <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '300px' }}>
           <CircularProgress sx={{ color: '#1968B2' }} />
         </Box>
       ) : (
         <>
-        <ChartOne workOrders={workOrdersData} selectedDate={null} viewMode={null} />
-        {/* <Card sx={cardStyles}>
+          <ChartOne workOrders={workOrdersData} selectedDate={null} viewMode={null} />
+          {/* <Card sx={cardStyles}>
           <ChartTwo workOrders={workOrdersData} selectedDate={null} viewMode={null} />
         </Card> */}
-      </>
-
+        </>
       )}
     </div>
   );
 };
-
-
 
 const cardStyles = {
   flex: 1,

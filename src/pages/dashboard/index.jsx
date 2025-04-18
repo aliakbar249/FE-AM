@@ -13,6 +13,8 @@ import { Box } from '@mui/material';
 // API
 import { getWorkOrders } from 'services/work-order';
 import { getPreventiveMaintenances } from 'services/pm';
+import { getAssets } from 'services/assets';
+import { getSuppliers } from 'services/supplier';
 import PMScheduleTodayU from './ChangesMadeByDani/cards/pm-schedule';
 import OverviewWorkOrders from './ChangesMadeByDani/cards/overview-work-orders';
 import AssetInfo from './ChangesMadeByDani/cards/asset-info';
@@ -32,14 +34,18 @@ import VerticalComposedChartK from './charts/VerticalComposedChartK';
 const Dashboard = () => {
   const [workOrders, setWorkOrders] = useState([]);
   const [pmOrders, setPmOrders] = useState([]);
+  const [assets, setAssets] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [workOrdersData, pmOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
+        const [workOrdersData, pmOrdersData, AssetsData, suppliersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances(), getAssets(), getSuppliers()]);
         setWorkOrders(workOrdersData);
         setPmOrders(pmOrdersData);
+        setAssets(AssetsData);
+        setSuppliers(suppliersData);
       } catch (error) {
         console.error('Error fetching data:', error);
       } finally {
@@ -51,7 +57,14 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div>
+
+    <Box
+  sx={{
+    // transition: 'margin-left 3s ease-in-out',
+    
+  }}
+>
+
 
 
 
@@ -71,7 +84,7 @@ const Dashboard = () => {
 
 
       <Box sx={{ width: '100%' }}>
-        <DashboardCards />
+        <DashboardCards workOrders={workOrders} pmOrders={pmOrders} assets={assets} suppliers={suppliers} loading={loading} />
       </Box>
 
 
@@ -145,7 +158,7 @@ const Dashboard = () => {
 
 
         {/* <Grid size={4}>
-          <WorkOrder workOrders={workOrders} pmOrders={pmOrders} loading={loading} />
+          <WorkOrder workOrders={workOrders} pmOrders={pmOrders} loading={loading}/>
         </Grid>
         <Grid size={4}>
           <OverviewWorkOrder />
@@ -167,7 +180,7 @@ const Dashboard = () => {
 
 
       </Grid>
-    </div>
+      </Box>
   );
 };
 

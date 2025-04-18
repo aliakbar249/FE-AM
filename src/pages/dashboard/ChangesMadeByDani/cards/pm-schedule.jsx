@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // @mui
 import Card from '@mui/material/Card';
@@ -10,12 +11,21 @@ import Typography from '@mui/material/Typography';
 import { IconCalendarDue } from '@tabler/icons-react';
 import UtilityCard from 'utils/UtilityCard';
 
-const PMScheduleTodayU = () => {
+const PMScheduleTodayU = ({pmOrders, loading}) => {
+
+  const totalpmOrders = pmOrders.length;
+  const navigate = useNavigate();
+
+const handleNavigate = () => {
+  navigate('/preventive-maintenance');
+};
+
   return (
     <UtilityCard
+    onClick={handleNavigate}
       icon={<IconCalendarDue size={32} color={'#999'} stroke={2} />}
-      title="PM Schedule Today"
-      count="237"
+      title="Total PM Orders"
+      count={loading ? '...' : totalpmOrders}
       description="PM schedule today text"
       iconColor="white"
       bgColor="red"
@@ -24,3 +34,6 @@ const PMScheduleTodayU = () => {
 };
 
 export default PMScheduleTodayU;
+
+
+

@@ -22,13 +22,13 @@ const data = [
 const RadarChartK = () => {
   return (
     <Card
+    className="dashboard-card"
       variant="outlined"
       sx={{
         borderRadius: "8px",
         p: 2,
-        boxShadow: 1,
-        backgroundColor: '#fff',
-        maxWidth: 600,
+        boxShadow: 3,
+        // maxWidth: 600,
       }}
     >
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
@@ -36,8 +36,9 @@ const RadarChartK = () => {
           Supplier Scores
         </Typography>
       </Box>
+      <div className="dashboard-chart" >
 
-      <ResponsiveContainer width="100%" height={290}>
+      <ResponsiveContainer width="100%" height="100%">
         <RadarChart cx="50%" cy="50%" outerRadius="80%" data={data}>
           <PolarGrid stroke="#e0e0e0" />
           <PolarAngleAxis dataKey="subject" tick={{ fontSize: 12 }} />
@@ -47,6 +48,8 @@ const RadarChartK = () => {
           <Legend />
         </RadarChart>
       </ResponsiveContainer>
+      </div>
+
     </Card>
   );
 };

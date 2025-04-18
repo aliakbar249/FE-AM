@@ -209,7 +209,7 @@ rgb(132, 142, 219) 100%
         sx={{
           marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust main content position
           transition: 'margin-left 0.3s ease', // Smooth transition
-          // paddingTop: HEADER_HEIGHT,
+          paddingTop: HEADER_HEIGHT,
         }}
       >
         {/* Main Content goes here */}
