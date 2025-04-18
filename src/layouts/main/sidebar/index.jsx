@@ -104,7 +104,7 @@ const Sidebar = () => {
           width: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust width based on collapse state
           transition: 'width 0.3s ease', // Smooth transition
           position: 'fixed',
-          top: 0,
+          top: -9.5,
           left: 0,
           bottom: 0,
           zIndex: 1100,
@@ -112,43 +112,46 @@ const Sidebar = () => {
           color: '#fff',
         }}
       >
-        {/* Logo Section */}
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '16px',
-            height: `${HEADER_HEIGHT}px`,
-            backgroundColor: '#fff', // ensure white background
-            borderBottom: '1px solid #e0e0e0',
-          }}
-        >
-          {!isCollapsed ? (
-            <Box
-              component="img"
-              src={Logo}
-              alt="Logo"
-              sx={{
-                height: '68px',
-                maxWidth: '180px',
-                width: '100%',
-                transition: 'opacity 0.3s ease',
-              }}
-            />
-          ) : (
-            <Box
-              component="img"
-              src={Favicon}
-              alt="Favicon"
-              sx={{
-                height: '36px',
-                width: '36px',
-                transition: 'opacity 0.3s ease',
-              }}
-            />
-          )}
-        </Box>
+       {/* Logo Section */}
+<Box
+  sx={{
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '16px',
+    height: `${HEADER_HEIGHT}px`,
+    backgroundColor: '#fff',
+    borderBottom: '1px solid #e0e0e0',
+  }}
+>
+  {!isCollapsed ? (
+    <Box
+      component="img"
+      src={Logo}
+      alt="Logo"
+      sx={{
+        height: { xs: '32px', sm: '36px', md: '48px' }, // smaller & responsive
+        maxWidth: { xs: '100px', sm: '120px', md: '160px' },
+        width: '100%',
+        transition: 'opacity 0.3s ease',
+        marginTop: '8px',
+      }}
+      
+    />
+  ) : (
+    <Box
+      component="img"
+      src={Favicon}
+      alt="Favicon"
+      sx={{
+        height: '40px',
+        width: '40px',
+        transition: 'opacity 0.3s ease',
+      }}
+    />
+  )}
+</Box>
+
 
         {/* Collapse Button */}
         <Button
@@ -181,7 +184,7 @@ const Sidebar = () => {
                 #1B4F91 0%,
                 #235B9A 35%,
                 #2C6AA8 70%,
-                #365E84 100%
+rgb(132, 142, 219) 100%
               )`,
             color: '#fff',
             backdropFilter: 'blur(4px)',
@@ -206,19 +209,95 @@ const Sidebar = () => {
         sx={{
           marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust main content position
           transition: 'margin-left 0.3s ease', // Smooth transition
-          paddingTop: HEADER_HEIGHT,
+          // paddingTop: HEADER_HEIGHT,
         }}
       >
         {/* Main Content goes here */}
       </Box>
 
       {/* Mobile Drawer */}
-      <Drawer open={navVisibility} onClose={toggleNav} sx={{ width: `${SIDEBAR_WIDTH}px` }}>
-        <Box p={2}>
-          <Box component="img" src={Logo} alt="Logo" sx={{ height: '32px', mb: 2 }} />
-        </Box>
-        <List>{list}</List>
-      </Drawer>
+      <Drawer
+  open={navVisibility}
+  onClose={toggleNav}
+  variant="temporary"
+  ModalProps={{ keepMounted: true }}
+  sx={{
+    // Ensure the drawer is displayed on mobile
+    display: { xs: 'block', sm: 'none' },  // Show only for mobile view
+    '& .MuiDrawer-paper': {
+      width: `${SIDEBAR_WIDTH}px`,
+      background: `
+        linear-gradient(
+          to bottom,
+          #1B4F91 0%,
+          #235B9A 35%,
+          #2C6AA8 70%,
+          #365E84 100%
+        )`,
+      color: '#fff',
+      borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+    },
+  }}
+>
+  {/* Logo */}
+  <Box
+    p={2}
+    sx={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: '#fff',
+      borderBottom: '1px solid #e0e0e0',
+    }}
+  >
+    <Box component="img" src={Logo} alt="Logo" sx={{ height: '32px' }} />
+  </Box>
+
+  {/* Sidebar List */}
+  <PerfectScrollBar>
+    <List>
+      {navigation.map((item) => (
+        <NavLink
+          key={item.id}
+          to={item.path}
+          style={{ textDecoration: 'none' }}
+          onClick={toggleNav} // Closes drawer on click
+        >
+          {({ isActive }) => (
+            <ListItem
+              sx={{
+                px: 2,
+                py: 1,
+                alignItems: 'center',
+                backgroundColor: isActive ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
+              }}
+            >
+              <ListItemIcon
+                sx={{
+                  minWidth: 32,
+                  mr: 1,
+                  color: '#fff',
+                  display: 'flex',
+                  justifyContent: 'flex-start',
+                }}
+              >
+                <item.icon size="20px" />
+              </ListItemIcon>
+              <ListItemText
+                primary={item.label}
+                primaryTypographyProps={{
+                  sx: { color: '#fff', fontSize: '14px' },
+                }}
+              />
+            </ListItem>
+          )}
+        </NavLink>
+      ))}
+    </List>
+  </PerfectScrollBar>
+</Drawer>
+
+
     </>
   );
 };
