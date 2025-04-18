@@ -4,9 +4,22 @@ import OverviewWorkOrders from './overview-work-orders';
 import PMScheduleTodayU from './pm-schedule';
 import AssetInfo from './asset-info';
 import JobPlan from './job-plan';
+import { useWorkOrder } from '../../context';
 
 
-const DashboardCards = ({ workOrders, pmOrders, assets, suppliers, loading }) => {
+
+
+
+const DashboardCards = () => {
+
+    const {
+      workOrdersData,
+      pmData,
+      isLoading,
+      error,
+      assets, 
+      suppliers
+    } = useWorkOrder();
 
     // const navigate = useNavigate();
   
@@ -26,10 +39,10 @@ const DashboardCards = ({ workOrders, pmOrders, assets, suppliers, loading }) =>
         mt: 2,
       }}
     >
-      <OverviewWorkOrders workOrders={workOrders} loading={loading}   />
-      <PMScheduleTodayU pmOrders={pmOrders} loading={loading} />
-      <AssetInfo assets={assets} loading={loading} />
-      <JobPlan suppliers={suppliers} loading={loading} />
+      <OverviewWorkOrders workOrders={workOrdersData} loading={isLoading}   />
+      <PMScheduleTodayU pmOrders={pmData} loading={isLoading} />
+      <AssetInfo assets={assets} loading={isLoading} />
+      <JobPlan suppliers={suppliers} loading={isLoading} />
     </Box>
   );
 };
