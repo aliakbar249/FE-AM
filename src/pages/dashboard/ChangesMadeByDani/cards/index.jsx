@@ -6,7 +6,15 @@ import AssetInfo from './asset-info';
 import JobPlan from './job-plan';
 
 
-const DashboardCards = () => {
+const DashboardCards = ({ workOrders, pmOrders, assets, suppliers, loading }) => {
+
+    // const navigate = useNavigate();
+  
+
+  // const totalCreated = workOrders.length;
+  // const totalCompleted = workOrders.filter((order) => order.status === 'completed').length;
+  // const totalPending = workOrders.filter((order) => order.status === 'pending').length;
+  // const totalpmOrders = pmOrders.length;
   return (
     <Box
       sx={{
@@ -18,10 +26,10 @@ const DashboardCards = () => {
         mt: 2,
       }}
     >
-      <OverviewWorkOrders />
-      <PMScheduleTodayU />
-      <AssetInfo />
-      <JobPlan />
+      <OverviewWorkOrders workOrders={workOrders} loading={loading}   />
+      <PMScheduleTodayU pmOrders={pmOrders} loading={loading} />
+      <AssetInfo assets={assets} loading={loading} />
+      <JobPlan suppliers={suppliers} loading={loading} />
     </Box>
   );
 };

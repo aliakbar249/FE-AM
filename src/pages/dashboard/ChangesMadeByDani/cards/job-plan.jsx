@@ -1,25 +1,30 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
-// @mui
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Avatar from 'components/mui/avatar';
-import Typography from '@mui/material/Typography';
 
 // @icons
 import { IconBriefcase } from '@tabler/icons-react';
 
 import UtilityCard from 'utils/UtilityCard';
 
-const JobPlan = () => {
+
+const JobPlan = ({suppliers, loading}) => {
+const totalSuppliers = suppliers.length;
+
+const navigate = useNavigate();
+
+const handleNavigate = () => {
+  navigate('/supplier');
+};
   return (
 
 
 <UtilityCard
+onClick={handleNavigate}
 icon={<IconBriefcase size={32} color={"#999"} stroke={2} />}
-title="Total Job Plans"
-count="09"
-description="Job Plans text"
+title="Total Suppliers"
+count={loading ? '...' : totalSuppliers}
+description="Total Suppliers Text"
 iconColor="#3f51b5"
 bgColor="#f5f5fb"
 />

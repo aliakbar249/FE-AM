@@ -98,6 +98,7 @@ const DefaultPalette = (mode) => {
     },
     text: {
       primary: `rgba(${mainColor}, 1)`,
+      // primary: `rgba(${mainColor}, 0.8)`,
       secondary: `rgba(${mainColor}, 0.5)`,
       disabled: `rgba(${mainColor}, 0.38)`
     },

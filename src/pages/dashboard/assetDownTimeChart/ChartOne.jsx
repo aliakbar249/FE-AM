@@ -1,9 +1,12 @@
 import React from 'react';
 import { BarChart } from '@mui/x-charts/BarChart';
-import { Card } from '@mui/material';
+import { Box, Card, Stack, Typography } from '@mui/material';
 import { ResponsiveContainer } from 'recharts';
 
+
 const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
+
+
   const processWorkOrders = () => {
     const result = {};
     const allDates = new Set();
@@ -44,35 +47,89 @@ const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
 
   return (
     <Card
-    variant="outlined"
-    sx={{
-      borderRadius: "8px",
-      p: 2,
-      boxShadow: 1,
-    }}
+    className="dashboard-card"
+
+      variant="outlined"
+      sx={{
+        borderRadius: '8px',
+        p: 2,
+        boxShadow: 3
+      }}
     >
-      <ResponsiveContainer width="100%" height={319}>
+      {/* Add title similar to RadarChart */}
+      <Box display="flex" alignItems="center" textAlign="center" mb={1}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
+          Work Order Comparison
+        </Typography>
+      </Box>
 
-      <BarChart
-        dataset={balanceSheet}
-        
-        series={[
-          { dataKey: 'corrective', stack: 'workorders', color: '#2ca02c', label: 'Planned' },
-          { dataKey: 'preventive', stack: 'workorders', color: '#d62728', label: 'Unplanned' }
-        ]}
-        xAxis={[{ scaleType: 'band', dataKey: 'date' }]}
-        yAxis={[{ label: 'Planned vs Unplanned DownTime' }]}
-        slotProps={{ legend: { hidden: false } }}
-        width={900}
-        height={319}
-      />
+      <div className="dashboard-chart dashboard-mui-chart" >
 
 
-
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart
+          dataset={balanceSheet}
+          series={[
+            // { dataKey: 'corrective', stack: 'workorders', color: '#2ca02c', label: 'Planned' },
+            // { dataKey: 'preventive', stack: 'workorders', color: '#d62728', label: 'Unplanned' }
+            {
+              dataKey: 'corrective',
+              stack: 'workorders',
+              color: '#4db6ac', // Harmonized color palette
+              label: 'Planned'
+            },
+            {
+              dataKey: 'preventive',
+              stack: 'workorders',
+              color: '#9575cd', // Harmonized color palette
+              label: 'Unplanned'
+            }
+          ]}
+          xAxis={[{ scaleType: 'band', dataKey: 'date',  tickLabelStyle: { fontSize: 12, fill: '#999' } }]}
+          yAxis={[
+            {
+              // label: 'Planned vs Unplanned DownTime',
+              tickLabelStyle: { fontSize: 12, fill: '#999' }
+            }
+          ]}
+          grid={{ vertical: false, horizontal: true }} // ✅ Enables grid lines
+          // slotProps={{ legend: { hidden: false }, labelStyle: { fontSize: 12 } }}
+          slotProps={{
+            legend: {
+              hidden: true
+            }
+          }}
+          // width={900}
+          // height="100%"
+        />
       </ResponsiveContainer>
 
+      {/* ✅ Custom legend below the chart */}
+      <Box >
+        <Stack direction="row" spacing={3} justifyContent="center">
+          {customLegendItems.map((item, idx) => (
+            <Stack key={idx} direction="row" alignItems="center" spacing={1}>
+              <Box
+                sx={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: '50%',
+                  backgroundColor: item.color
+                }}
+                />
+              <Typography sx={{ fontSize: 14 }} color="text.secondary" >{item.label}</Typography>
+            </Stack>
+          ))}
+        </Stack>
+      </Box>
+          </div>
     </Card>
   );
 };
+
+const customLegendItems = [
+  { label: 'Planned', color: '#4db6ac' },
+  { label: 'Unplanned', color: '#9575cd' }
+];
 
 export default ChartOne;

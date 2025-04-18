@@ -205,8 +205,10 @@ const Sidebar = () => {
       <Box
         sx={{
           marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust main content position
-          transition: 'margin-left 0.3s ease', // Smooth transition
-          paddingTop: HEADER_HEIGHT,
+          transition: 'margin-left 0.1s ease', // Smooth transition
+          // transition: 'linear 2s ease',
+
+          // paddingTop: HEADER_HEIGHT,
         }}
       >
         {/* Main Content goes here */}

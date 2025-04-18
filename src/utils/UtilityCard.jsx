@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, Typography, Box } from '@mui/material';
 
-const UtilityCard = ({ icon, title, description, count, sx = {} }) => {
+const UtilityCard = ({ onClick, icon, title, description, count, sx = {} }) => {
 
   // const lightColor = '32, 34, 36';
   // const darkColor = '231, 227, 252';
@@ -9,6 +9,7 @@ const UtilityCard = ({ icon, title, description, count, sx = {} }) => {
 
   return (
     <Card
+      onClick={onClick}
       variant="outlined"
       sx={{
         borderRadius: '8px',
@@ -16,6 +17,8 @@ const UtilityCard = ({ icon, title, description, count, sx = {} }) => {
         marginBlock: 'auto',
         height: '100px',
         paddingInline: '16px',
+        cursor: 'pointer',
+
 
         ...sx
       }}
@@ -55,7 +58,8 @@ const UtilityCard = ({ icon, title, description, count, sx = {} }) => {
               sx={{
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap'
+                whiteSpace: 'nowrap',
+                // color: "#999"
               }}
             >
               {title}

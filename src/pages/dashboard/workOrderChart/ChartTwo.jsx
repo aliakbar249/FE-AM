@@ -90,20 +90,22 @@ const ChartTwo = ({ pmOrders, workOrders, selectedDate, viewMode }) => {
     <Box
       sx={{
         background: 'white',
-        borderRadius: '10px',
+        borderRadius: '8px',
         padding: '20px',
-        boxShadow: '0px 4px 10px rgba(0,0,0,0.1)',
+        // boxShadow: '0px 4px 10px rgba(0,0,0,0.1)',
+        boxShadow: 1,
+
         textAlign: 'center'
       }}
     >
       <LineChart
         width={500}
-        height={300}
+        height={318}
         series={[
-          { data: aggregatedData.map((d) => d.pmOrders), label: 'PM Orders', id: 'pmId' },
-          { data: aggregatedData.map((d) => d.workOrders), label: 'Work Orders', id: 'woId' }
+          { data: aggregatedData.map((d) => d.pmOrders), label: 'PM Orders', id: 'pmId', labelStyle: { fill: '#999' } },
+          { data: aggregatedData.map((d) => d.workOrders), label: 'Work Orders', id: 'woId', labelStyle: { fill: '#999' } }
         ]}
-        xAxis={[{ scaleType: 'point', data: aggregatedData.map((d) => d.label) }]}
+        xAxis={[{ scaleType: 'point', data: aggregatedData.map((d) => d.label), labelStyle: { fill: '#999' } }]}
         sx={{
           [`.${lineElementClasses.root}, .${markElementClasses.root}`]: {
             strokeWidth: 1

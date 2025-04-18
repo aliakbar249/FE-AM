@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PieChart, Pie, Cell } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { Box, Card, Typography } from '@mui/material';
 
 // Color sets per ring: [activeColor, inactiveColor]
@@ -20,36 +20,32 @@ const PieChartOne = () => {
 
   return (
     <Card
+    className="dashboard-card"
       variant="outlined"
       sx={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
+        // justifyContent: "start",
         borderRadius: '8px',
         p: 2,
-        boxShadow: 1,
-        backgroundColor: '#fff',
-        maxWidth: 600,
+        boxShadow: 3,
+        // maxWidth: 600,
         position: 'relative'
       }}
     >
-      <Typography
-        // variant="subtitle2"
-        variant="body1"
-        sx={{
-          fontWeight: 500,
-          fontSize: 14,
-          mb: 1
-        }}
-      >
-        Orders Status
-      </Typography>
+      <Box display="flex" alignItems="center" textAlign="center" mb={1}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
+        Assets by Status
+        </Typography>
+      </Box>
 
-      <Box
-        onMouseLeave={() => setActiveIndex(null)} // 👈 Reset on exit
-        sx={{ position: 'relative' }}
-      >
-        <PieChart width={600} height={290}>
+      <div className="dashboard-chart" onMouseLeave={() => setActiveIndex(null)} >
+
+              <ResponsiveContainer  width={300} height={400}>
+
+
+        <PieChart >
           {data.map((layer, index) => {
             const isActive = activeIndex === index;
 
@@ -58,7 +54,7 @@ const PieChartOne = () => {
                 key={index}
                 data={[{ value: layer.value }, { value: 100 - layer.value }]}
                 cx="50%"
-                cy="50%"
+                cy="38%"
                 innerRadius={50 + index * 28}
                 outerRadius={78 + index * 28}
                 startAngle={90}
@@ -66,6 +62,7 @@ const PieChartOne = () => {
                 dataKey="value"
                 onMouseEnter={() => setActiveIndex(index)}
                 cursor="pointer"
+                cornerRadius={4}
               >
                 <Cell fill={COLORS[index][0]} opacity={isActive || activeIndex === null ? 1 : 0.2} />
                 <Cell fill={COLORS[index][1]} opacity={isActive || activeIndex === null ? 1 : 0.1} />
@@ -73,18 +70,20 @@ const PieChartOne = () => {
             );
           })}
         </PieChart>
-      </Box>
+
+
+      {/* </Box> */}
 
       {activeIndex !== null && (
         <Box
           sx={{
             position: 'absolute',
-            top: '56%',
-            left: '50%',
+            top: '48%',
+            left: '26%',
             display: 'flex',
             flexDirection: 'column',
             gap: 0,
-            transform: 'translate(-50%, -50%)',
+            // transform: 'translate(-50%, -50%)',
             textAlign: 'center',
             pointerEvents: 'none',
             p: 1
@@ -111,8 +110,18 @@ const PieChartOne = () => {
           </Typography>
         </Box>
       )}
+            </ResponsiveContainer>
+            </div>
     </Card>
   );
 };
 
 export default PieChartOne;
+
+
+
+
+      {/* <Box
+        onMouseLeave={() => setActiveIndex(null)} // 👈 Reset on exit
+        sx={{ position: 'relative' }}
+      > */}

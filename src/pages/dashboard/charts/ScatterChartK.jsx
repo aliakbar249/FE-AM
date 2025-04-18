@@ -32,35 +32,41 @@ const data02 = [
 const ScatterChartK = () => {
   return (
     <Card
+    className="dashboard-card"
       variant="outlined"
       sx={{
         borderRadius: "8px",
         p: 2,
-        boxShadow: 1,
-        backgroundColor: '#fff',
+        boxShadow: 3,
         maxWidth: 600,
       }}
     >
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
         <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
-          School Stats Comparison
+          Cost Profit Comparison
         </Typography>
       </Box>
 
-      <ResponsiveContainer width="100%" height={290}>
+      <div className="dashboard-chart" >
+
+
+      <ResponsiveContainer width="100%" height="100%">
+        
         <ScatterChart
           margin={{ top: 20, right: 20, bottom: 20, left: 20 }}
         >
           <CartesianGrid stroke="#e0e0e0" />
-          <XAxis type="number" dataKey="x" name="Height" unit="cm" tick={{ fontSize: 12 }} />
-          <YAxis type="number" dataKey="y" name="Weight" unit="kg" tick={{ fontSize: 12 }} />
+          <XAxis type="number" dataKey="x" name="Date" tick={{ fontSize: 12 }} />
+          <YAxis type="number" dataKey="y" name="Profit" unit="k" tick={{ fontSize: 12 }} />
           <ZAxis type="number" range={[100]} />
           <Tooltip cursor={{ strokeDasharray: '3 3' }} />
           <Legend />
-          <Scatter name="A School" data={data01} fill="#8884d8" line shape="cross" />
-          <Scatter name="B School" data={data02} fill="#82ca9d" line shape="diamond" />
+          <Scatter name="Cost" data={data01} fill="#8884d8" line shape="cross" />
+          <Scatter name="Profit" data={data02} fill="#82ca9d" line shape="diamond" />
         </ScatterChart>
       </ResponsiveContainer>
+      </div>
+
     </Card>
   );
 };
