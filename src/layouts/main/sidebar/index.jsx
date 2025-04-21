@@ -201,7 +201,7 @@ const Sidebar = () => {
       <Box
         sx={{
           marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
-          transition: 'margin-left 300ms ease-in-out',
+          transition: 'margin-left 50ms ease-in-out',
         }}
       >
         {/* Dashboard grid or main content here */}
