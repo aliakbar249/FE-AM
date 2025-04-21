@@ -28,8 +28,6 @@ const Header = () => {
     threshold: 10
   });
 
-
-
   return (
     <StyledHeader sx={{ boxShadow: trigger ? 'rgba(100, 100, 111, 0.2) 16px 20px 29px' : 0 }}>
       <Stack direction={'row'} alignItems={'center'}>
