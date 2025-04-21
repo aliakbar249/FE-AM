@@ -4,6 +4,6 @@
     "module": "commonjs",
     "baseUrl": "src"
   },
-  "include": ["src/**/*", "src/pages/dashboard/charts/work-order-graph.jsx"],
+  "include": ["src/**/*"],
   "exclude": ["node_modules"]
 }
