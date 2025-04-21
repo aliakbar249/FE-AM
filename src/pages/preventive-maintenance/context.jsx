@@ -32,8 +32,6 @@ const WorkOrderProvider = ({ children }) => {
     }
   });
 
-  console.log("Respose PM Data", response.data)
-
   const filterdData = useMemo(() => {
     if (statusFilter === '' && countryFilter === '') return response.data;
 
