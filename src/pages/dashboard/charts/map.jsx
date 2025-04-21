@@ -9,12 +9,12 @@ import { Card } from '@mui/material';
 import { useThemeConfig } from '../../../context/theme-provider';
 
 const markersData = [
-  { lat: 37.7749, lng: -122.4194 }, // San Francisco
-  { lat: 40.7128, lng: -74.006 }, // NYC
-  { lat: -33.8688, lng: 151.2093 }, // Sydney
-  { lat: 48.8566, lng: 2.3522 }, // Paris
-  { lat: -12.0464, lng: -77.0428 }, // Lima
-  { lat: -34.6037, lng: -58.3816 }, // Buenos Aires
+  { lat: 37.7749, lng: -122.4194 },
+  { lat: 40.7128, lng: -74.006 },
+  { lat: -33.8688, lng: 151.2093 },
+  { lat: 48.8566, lng: 2.3522 },
+  { lat: -12.0464, lng: -77.0428 },
+  { lat: -34.6037, lng: -58.3816 },
   // Duplicate markers for clustering
   ...Array(20).fill({ lat: -34.6037, lng: -58.3816 }),
   ...Array(10).fill({ lat: -12.0464, lng: -77.0428 }),
@@ -52,7 +52,7 @@ const Markers = () => {
 };
 
 const AssetGeoMap = () => {
-  const { state } = useThemeConfig(); // Access current theme mode
+  const { state } = useThemeConfig();
   const isDarkMode = state.mode === 'dark';
 
   const tileUrl = isDarkMode

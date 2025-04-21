@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 // @icons
 import { IconTir } from '@tabler/icons-react';
 
-import UtilityCard from 'utils/UtilityCard';
+import UtilityCard from 'components/utils/card';
 
 
 const Suppliers_Card = ({suppliers, loading}) => {

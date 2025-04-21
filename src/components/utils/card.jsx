@@ -2,15 +2,10 @@ import React from 'react';
 import { Card, CardContent, Typography, Box } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 
-const UtilityCard = ({ onClick, icon, title, description, count}) => {
-
+const UtilityCard = ({ onClick, icon, title, description, count }) => {
   const theme = useTheme();
 
-  const coloredIcon = React.isValidElement(icon)
-  ? React.cloneElement(icon, { color: theme.palette.text.primary })
-  : null;
-
-
+  const coloredIcon = React.isValidElement(icon) ? React.cloneElement(icon, { color: theme.palette.text.primary }) : null;
 
   return (
     <Card
@@ -22,7 +17,7 @@ const UtilityCard = ({ onClick, icon, title, description, count}) => {
         marginBlock: 'auto',
         height: '100px',
         paddingInline: '16px',
-        cursor: 'pointer',
+        cursor: 'pointer'
       }}
     >
       <CardContent
@@ -40,7 +35,7 @@ const UtilityCard = ({ onClick, icon, title, description, count}) => {
             alignItems: 'center',
             gap: '16px',
             flex: 1,
-            minWidth: 0 // Must have for ellipsis to work inside
+            minWidth: 0
           }}
         >
           <Box>{coloredIcon}</Box>
@@ -51,7 +46,7 @@ const UtilityCard = ({ onClick, icon, title, description, count}) => {
               flexDirection: 'column',
               justifyContent: 'center',
               minWidth: 0,
-              flex: 1 // Allow it to take available space
+              flex: 1
             }}
           >
             <Typography
@@ -61,7 +56,7 @@ const UtilityCard = ({ onClick, icon, title, description, count}) => {
               sx={{
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
+                whiteSpace: 'nowrap'
               }}
             >
               {title}
@@ -72,7 +67,7 @@ const UtilityCard = ({ onClick, icon, title, description, count}) => {
               color="text.secondary"
               noWrap
               sx={{
-                pl: "1px",
+                pl: '1px',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -91,7 +86,7 @@ const UtilityCard = ({ onClick, icon, title, description, count}) => {
           gutterBottom
           sx={{
             flexShrink: 0,
-            fontSize: "2rem",
+            fontSize: '2rem'
           }}
         >
           {count}

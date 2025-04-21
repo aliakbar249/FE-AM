@@ -1,10 +1,10 @@
 import React from 'react';
 import { Box } from '@mui/material';
-import OverviewWorkOrders from './overview-work-orders';
-import PMScheduleTodayU from './pm-schedule';
-import AssetInfo from './asset-info';
+import OverviewWorkOrders from './work-order';
+import PMScheduleTodayU from './pm';
+import AssetInfo from './asset';
 import Suppliers_Card from './suppliers';
-import { useWorkOrder } from '../../context';
+import { useWorkOrder } from '../context';
 
 
 

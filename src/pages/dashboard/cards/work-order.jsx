@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @icons
 import { IconBriefcase2 } from '@tabler/icons-react';
-import UtilityCard from 'utils/utilityCard';
+import UtilityCard from 'components/utils/card';
 
 
 const OverviewWorkOrders = ({workOrders, loading}) => {

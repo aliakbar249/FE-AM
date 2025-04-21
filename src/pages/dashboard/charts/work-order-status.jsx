@@ -4,21 +4,16 @@ import { Box, Card, Typography } from '@mui/material';
 
 import { useWorkOrder } from '../context';
 
-// Color sets per ring: [activeColor, inactiveColor]
 const COLORS = [
-  ['#9575cd', '#dfd9f1'], // Antivirus
-  ['#42a5f5', '#d4e6fc'], // Updates
-  ['#4db6ac', '#ccefeb'] // Firewall
+  ['#9575cd', '#dfd9f1'],
+  ['#42a5f5', '#d4e6fc'],
+  ['#4db6ac', '#ccefeb']
 ];
-
-
 
 const PieChartOne = () => {
   const [activeIndex, setActiveIndex] = useState(null);
 
   const { workOrdersData, isLoading, error } = useWorkOrder();
-
-  const totalCreated = workOrdersData.length;
 
   const totalPending = workOrdersData.filter((order) => order.status === 'pending').length;
   const totalInProgress = workOrdersData.filter((order) => order.status === 'inProgress').length;
@@ -31,8 +26,6 @@ const PieChartOne = () => {
     { name: 'Completed', value: totalCompleted }
   ];
 
-
-
   return (
     <Card
       className="dashboard-card"
@@ -41,11 +34,9 @@ const PieChartOne = () => {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        // justifyContent: "start",
         borderRadius: '8px',
         p: 2,
         boxShadow: 3,
-        // maxWidth: 600,
         position: 'relative'
       }}
     >
@@ -89,12 +80,11 @@ const PieChartOne = () => {
             <Box
               sx={{
                 position: 'absolute',
-                top: '48%',
+                top: '47%',
                 left: '26%',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 0,
-                // transform: 'translate(-50%, -50%)',
                 textAlign: 'center',
                 pointerEvents: 'none',
                 p: 1
@@ -128,4 +118,3 @@ const PieChartOne = () => {
 };
 
 export default PieChartOne;
-

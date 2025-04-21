@@ -1,16 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import ChartOne from '../workOrderChart/ChartOne';
-import ChartTwo from '../workOrderChart/ChartTwo';
-import { Box, Card, CircularProgress } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 
 // API
 import { getWorkOrders } from 'services/work-order';
 import { getPreventiveMaintenances } from 'services/pm';
-import TechnicianAssigned from '../technician-assigned';
 
 const WorkOrderChart = () => {
   const [workOrders, setWorkOrders] = useState([]);
-  const [pmOrders, setPmOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -30,7 +27,6 @@ const WorkOrderChart = () => {
     fetchData();
   }, []);
 
-
   return (
     <>
       <div>
@@ -40,24 +36,12 @@ const WorkOrderChart = () => {
           </Box>
         ) : (
           <>
-          <ChartOne workOrders={workOrders} selectedDate={null} viewMode={null} />
-        {/* <Card sx={cardStyles}>
-          <ChartTwo workOrders={workOrders} pmOrders={pmOrders} selectedDate={null} viewMode={null} />
-        </Card> */}
-
+            <ChartOne workOrders={workOrders} selectedDate={null} viewMode={null} />
           </>
         )}
       </div>
-
     </>
   );
-};
-
-const cardStyles = {
-  flex: 1,
-  // minWidth: 500,
-  boxShadow: 3,
-  borderRadius: '10px'
 };
 
 export default WorkOrderChart;

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @icons
 import { IconBuildings } from '@tabler/icons-react';
-import UtilityCard from 'utils/UtilityCard';
+import UtilityCard from 'components/utils/card';
 
 const PMScheduleTodayU = ({ pmOrders, loading }) => {
   const totalpmOrders = pmOrders.length;
