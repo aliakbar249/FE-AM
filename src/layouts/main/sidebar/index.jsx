@@ -23,19 +23,16 @@ import { useLayout } from '../context';
 import Show from 'components/utils/show';
 import Collapsible from './collapsible';
 
-// Logo assets
-import Logo from '/src/assets/logo.svg';
-import Favicon from '/favicon/favicon.svg';
-
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
   const { checkChildActivation } = useParentActive();
-  
-  // Set collapsed by default to true
-  const [isCollapsed, setIsCollapsed] = useState(true); // Collapsed by default
+
+  const [isCollapsed, setIsCollapsed] = useState(true);
+  const [hoveredItem, setHoveredItem] = useState(null);
+  const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
 
   const handleCollapseToggle = () => {
-    setIsCollapsed((prev) => !prev); // Toggle collapsed state
+    setIsCollapsed((prev) => !prev);
   };
 
   const list = navigation.map((item, index) => {
@@ -50,7 +47,18 @@ const Sidebar = () => {
     const Icon = item.icon;
     return (
       <React.Fragment key={item.id}>
-        <ListItem sx={{ position: 'relative', mt: 0, py: 0.5 }}>
+        <ListItem
+          sx={{ position: 'relative', mt: 0, py: 0.5 }}
+          onMouseEnter={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            setHoveredItem(item.id);
+            setTooltipPosition({
+              top: rect.top + rect.height / 2,
+              left: rect.right,
+            });
+          }}
+          onMouseLeave={() => setHoveredItem(null)}
+        >
           <NavLink to={item.path} style={{ textDecoration: 'none', width: '100%' }} end>
             {({ isActive }) => (
               <StyledListItemButton
@@ -62,6 +70,7 @@ const Sidebar = () => {
                   '&:hover': {
                     backgroundColor: 'rgba(255,255,255,0.15)',
                   },
+                  position: 'relative',
                 }}
               >
                 <ListItemIcon
@@ -71,7 +80,7 @@ const Sidebar = () => {
                     justifyContent: 'center',
                   }}
                 >
-                  <Icon size={'20px'} />
+                  <Icon size={'22px'} />
                 </ListItemIcon>
 
                 {!isCollapsed && (
@@ -79,6 +88,27 @@ const Sidebar = () => {
                     primary={item.label}
                     primaryTypographyProps={{ style: { color: '#fff' } }}
                   />
+                )}
+
+                {isCollapsed && hoveredItem === item.id && (
+                  <Box
+                    sx={{
+                      position: 'fixed',
+                      top: tooltipPosition.top,
+                      left: tooltipPosition.left,
+                      transform: 'translateY(-270%)',
+                      backgroundColor: '#1B4F91',
+                      color: '#fff',
+                      px: 1.5,
+                      py: 0.5,
+                      borderRadius: 1,
+                      whiteSpace: 'nowrap',
+                      boxShadow: '0px 2px 6px rgba(0,0,0,0.2)',
+                      zIndex: 2000,
+                    }}
+                  >
+                    {item.label}
+                  </Box>
                 )}
 
                 <Show.When isTrue={item.isInActive}>
@@ -97,63 +127,35 @@ const Sidebar = () => {
 
   return (
     <>
-      {/* Sidebar Component */}
       <StyledSidebar
         sx={{
+          overflow: 'visible',
           display: { xs: 'none', md: 'block' },
-          width: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust width based on collapse state
-          transition: 'width 0.3s ease', // Smooth transition
+          width: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
+          transition: 'width 0.3s ease',
           position: 'fixed',
           top: -9.5,
           left: 0,
           bottom: 0,
           zIndex: 1100,
-          backgroundColor: '#fff', // Logo area stays white
+          backgroundColor: '#fff',
           color: '#fff',
         }}
       >
-       {/* Logo Section */}
-<Box
-  sx={{
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '16px',
-    height: `${HEADER_HEIGHT}px`,
-    backgroundColor: '#fff',
-    borderBottom: '1px solid #e0e0e0',
-  }}
->
-  {!isCollapsed ? (
-    <Box
-      component="img"
-      src={Logo}
-      alt="Logo"
-      sx={{
-        height: { xs: '32px', sm: '36px', md: '48px' }, // smaller & responsive
-        maxWidth: { xs: '100px', sm: '120px', md: '160px' },
-        width: '100%',
-        transition: 'opacity 0.3s ease',
-        marginTop: '8px',
-      }}
-      
-    />
-  ) : (
-    <Box
-      component="img"
-      src={Favicon}
-      alt="Favicon"
-      sx={{
-        height: '40px',
-        width: '40px',
-        transition: 'opacity 0.3s ease',
-      }}
-    />
-  )}
-</Box>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+            height: `${HEADER_HEIGHT}px`,
+            backgroundColor: '#fff',
+            borderBottom: '1px solid #e0e0e0',
+          }}
+        >
+          {/* Placeholder for logo area */}
+        </Box>
 
-
-        {/* Collapse Button */}
         <Button
           onClick={handleCollapseToggle}
           sx={{
@@ -173,19 +175,11 @@ const Sidebar = () => {
           {isCollapsed ? <ChevronRight /> : <ChevronLeft />}
         </Button>
 
-        {/* Sidebar Links Start AFTER Logo */}
         <Box
           sx={{
             pt: 2,
             height: `calc(100% - ${HEADER_HEIGHT}px)`,
-            background: `
-              linear-gradient(
-                to bottom,
-                #1B4F91 0%,
-                #235B9A 35%,
-                #2C6AA8 70%,
-rgb(132, 142, 219) 100%
-              )`,
+            background: `linear-gradient(to bottom, #1B4F91 0%, #235B9A 35%, #2C6AA8 70%, rgb(132, 142, 219) 100%)`,
             color: '#fff',
             backdropFilter: 'blur(4px)',
             borderRight: '1px solid rgba(255, 255, 255, 0.08)',
@@ -204,113 +198,84 @@ rgb(132, 142, 219) 100%
         </Box>
       </StyledSidebar>
 
-      {/* Main Content */}
       <Box
         sx={{
-          marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust main content position
-          // transition: 'linear 0.3s ease', // Smooth transition
-          // transition: 'margin-left 300ms ease-in-out',
-          transition: 'linear 0.5s ease',
+          marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
+          transition: 'margin-left 50ms ease-in-out',
         }}
       >
-        {/* Main Content goes here */}
+        {/* Dashboard grid or main content here */}
       </Box>
 
-      {/* Mobile Drawer */}
       <Drawer
-  open={navVisibility}
-  onClose={toggleNav}
-  variant="temporary"
-  ModalProps={{ keepMounted: true }}
-  sx={{
-    display: { xs: 'block', sm: 'none' },
-    '& .MuiDrawer-paper': {
-      width: `${SIDEBAR_WIDTH}px`,
-      background: `
-        linear-gradient(
-          to bottom,
-          #1B4F91 0%,
-          #235B9A 35%,
-          #2C6AA8 70%,
-          #365E84 100%
-        )`,
-      color: '#fff',
-      borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-      paddingTop: 0, // Remove any padding at the top
-    },
-  }}
->
-  {/* Logo Section - Adjusted to fit the new padding-free space */}
-  <Box
-    sx={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      height: '56px', // Height to match typical app bar size
-      backgroundColor: '#fff',
-      borderBottom: '1px solid #e0e0e0',
-      padding: 0, // No padding here
-    }}
-  >
-    <Box component="img" src={Logo} alt="Logo" sx={{ height: '28px' }} />
-  </Box>
+        open={navVisibility}
+        onClose={toggleNav}
+        variant="temporary"
+        ModalProps={{ keepMounted: true }}
+        sx={{
+          display: { xs: 'block', sm: 'none' },
+          '& .MuiDrawer-paper': {
+            width: `${SIDEBAR_WIDTH}px`,
+            background: `linear-gradient(to bottom, #1B4F91 0%, #235B9A 35%, #2C6AA8 70%, #365E84 100%)`,
+            color: '#fff',
+            borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+            paddingTop: 0,
+          },
+        }}
+      >
+        {/* No logo here either */}
+        <PerfectScrollBar>
+          <List sx={{ py: 0 }}>
+            {navigation.map((item) => {
+              const Icon = item.icon;
+              if (item.children) {
+                return (
+                  <ListItem key={item.id} disablePadding sx={{ px: 2 }}>
+                    <Collapsible item={item} isCollapsed={false} onClick={toggleNav} />
+                  </ListItem>
+                );
+              }
 
-  {/* Sidebar List */}
-  <PerfectScrollBar>
-    <List sx={{ py: 0 }}>
-      {navigation.map((item) => {
-        const Icon = item.icon;
-        if (item.children) {
-          return (
-            <ListItem key={item.id} disablePadding sx={{ px: 2 }}>
-              <Collapsible item={item} isCollapsed={false} onClick={toggleNav} />
-            </ListItem>
-          );
-        }
-
-        return (
-          <NavLink
-            key={item.id}
-            to={item.path}
-            style={{ textDecoration: 'none' }}
-            onClick={toggleNav}
-          >
-            {({ isActive }) => (
-              <ListItem
-                sx={{
-                  px: 2,
-                  py: 1.2,
-                  backgroundColor: isActive ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
-                  borderRadius: 1,
-                  my: 0.5,
-                }}
-              >
-                <ListItemIcon
-                  sx={{
-                    minWidth: 32,
-                    mr: 1,
-                    color: '#fff',
-                  }}
+              return (
+                <NavLink
+                  key={item.id}
+                  to={item.path}
+                  style={{ textDecoration: 'none' }}
+                  onClick={toggleNav}
                 >
-                  <Icon size="20px" />
-                </ListItemIcon>
-                <ListItemText
-                  primary={item.label}
-                  primaryTypographyProps={{
-                    sx: { color: '#fff', fontSize: '14px' },
-                  }}
-                />
-              </ListItem>
-            )}
-          </NavLink>
-        );
-      })}
-    </List>
-  </PerfectScrollBar>
-</Drawer>
-
-
-
+                  {({ isActive }) => (
+                    <ListItem
+                      sx={{
+                        px: 2,
+                        py: 1.2,
+                        backgroundColor: isActive ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
+                        borderRadius: 1,
+                        my: 0.5,
+                      }}
+                    >
+                      <ListItemIcon
+                        sx={{
+                          minWidth: 32,
+                          mr: 1,
+                          color: '#fff',
+                        }}
+                      >
+                        <Icon size="20px" />
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={item.label}
+                        primaryTypographyProps={{
+                          sx: { color: '#fff', fontSize: '14px' },
+                        }}
+                      />
+                    </ListItem>
+                  )}
+                </NavLink>
+              );
+            })}
+          </List>
+        </PerfectScrollBar>
+      </Drawer>
     </>
   );
 };
