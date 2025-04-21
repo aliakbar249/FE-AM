@@ -1,14 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-// @mui
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Avatar from 'components/mui/avatar';
-import Typography from '@mui/material/Typography';
+
 
 // @icons
-import { IconCube  } from '@tabler/icons-react';
+
+import { IconAffiliate  } from "@tabler/icons-react";
+
 
 import UtilityCard from 'utils/UtilityCard';
 
@@ -24,12 +22,11 @@ const handleNavigate = () => {
 
 <UtilityCard
 onClick={handleNavigate}
-icon={<IconCube  size={32} color={"#999"} stroke={2} />}
+icon={<IconAffiliate   size={32} stroke={1} />}
 title="Total Assets"
 count={loading ? '...' : totalAssets}
-description="Assets Text"
-iconColor="#3f51b5"
-bgColor="#f5f5fb"
+description="Current asset inventory total"
+iconColor="text.primary"
 />
   );
 };

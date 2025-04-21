@@ -10,6 +10,7 @@ import TechnicianAssigned from './technician-assigned';
 import { Box } from '@mui/material';
 // import { useWorkOrder } from './context';
 import WorkOrderProvider from './context';
+import PMProvider from "../preventive-maintenance/context"
 
 // API
 import { getWorkOrders } from 'services/work-order';
@@ -19,7 +20,7 @@ import { getSuppliers } from 'services/supplier';
 import PMScheduleTodayU from './ChangesMadeByDani/cards/pm-schedule';
 import OverviewWorkOrders from './ChangesMadeByDani/cards/overview-work-orders';
 import AssetInfo from './ChangesMadeByDani/cards/asset-info';
-import JobPlan from './ChangesMadeByDani/cards/job-plan';
+// import JobPlan from './ChangesMadeByDani/cards/job-plan';
 import DonutChart from './ChangesMadeByDani/donut';
 import DashboardCards from './ChangesMadeByDani/cards';
 import WorkOrderChart from './charts/WorkOrder';
@@ -86,6 +87,7 @@ const Dashboard = () => {
     >
       {/* <Heading>Welcome Back!</Heading>
       <SubHeading mt={4}>Overview</SubHeading> */}
+
       <Grid container width={'100%'} mt={2} mb={2} spacing={2} alignItems={'stretch'}>
         <Box sx={{ width: '100%' }}>
           <WorkOrderProvider>
@@ -94,7 +96,9 @@ const Dashboard = () => {
         </Box>
 
         <Grid size={4.7}>
-          <PieChartOne />
+          <WorkOrderProvider>
+            <PieChartOne />
+          </WorkOrderProvider>
         </Grid>
 
         <Grid size={7.3}>
@@ -102,18 +106,24 @@ const Dashboard = () => {
         </Grid>
 
         <Grid size={4}>
-          <LineBar />
+          <AssetDownTimeChartWrapper />
         </Grid>
+
         <Grid size={4}>
+          <WorkOrderChart />
+        </Grid>
+
+        <Grid size={4}>
+          <PMProvider>
+
           <ScatterChartK />
-        </Grid>
-        <Grid size={4}>
-          <VerticalComposedChartK />
+          </PMProvider>
         </Grid>
 
         <Grid size={7.3}>
-          <AssetDownTimeChartWrapper />
+            <VerticalComposedChartK />
         </Grid>
+
 
         <Grid size={4.7}>
           <PieChartTwo />
@@ -124,7 +134,7 @@ const Dashboard = () => {
         </Grid>
 
         <Grid size={7.3}>
-          <WorkOrderChart />
+          <LineBar />
         </Grid>
 
         {/* <Grid item xs={12} sm={6} md={3}>

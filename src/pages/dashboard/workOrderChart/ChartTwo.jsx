@@ -93,14 +93,14 @@ const ChartTwo = ({ pmOrders, workOrders, selectedDate, viewMode }) => {
         borderRadius: '8px',
         padding: '20px',
         // boxShadow: '0px 4px 10px rgba(0,0,0,0.1)',
-        boxShadow: 1,
+        boxShadow: 3,
 
         textAlign: 'center'
       }}
     >
       <LineChart
-        width={500}
-        height={318}
+        width={670}
+        height={314}
         series={[
           { data: aggregatedData.map((d) => d.pmOrders), label: 'PM Orders', id: 'pmId', labelStyle: { fill: '#999' } },
           { data: aggregatedData.map((d) => d.workOrders), label: 'Work Orders', id: 'woId', labelStyle: { fill: '#999' } }

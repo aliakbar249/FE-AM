@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom';
 
 
 // @icons
-import { IconBriefcase } from '@tabler/icons-react';
+import { IconTir } from '@tabler/icons-react';
 
 import UtilityCard from 'utils/UtilityCard';
 
 
-const JobPlan = ({suppliers, loading}) => {
+const Suppliers_Card = ({suppliers, loading}) => {
 const totalSuppliers = suppliers.length;
 
 const navigate = useNavigate();
@@ -21,14 +21,12 @@ const handleNavigate = () => {
 
 <UtilityCard
 onClick={handleNavigate}
-icon={<IconBriefcase size={32} color={"#999"} stroke={2} />}
+icon={<IconTir size={32} stroke={1} />}
 title="Total Suppliers"
 count={loading ? '...' : totalSuppliers}
-description="Total Suppliers Text"
-iconColor="#3f51b5"
-bgColor="#f5f5fb"
+description="Suppliers currently registered"
 />
   );
 };
 
-export default JobPlan;
+export default Suppliers_Card;

@@ -208,8 +208,9 @@ rgb(132, 142, 219) 100%
       <Box
         sx={{
           marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`, // Adjust main content position
-          transition: 'margin-left 0.3s ease', // Smooth transition
-          // paddingTop: HEADER_HEIGHT,
+          // transition: 'linear 0.3s ease', // Smooth transition
+          // transition: 'margin-left 300ms ease-in-out',
+          transition: 'linear 0.5s ease',
         }}
       >
         {/* Main Content goes here */}

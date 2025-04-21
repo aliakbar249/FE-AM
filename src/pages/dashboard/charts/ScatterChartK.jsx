@@ -43,7 +43,7 @@ const ScatterChartK = () => {
     >
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
         <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
-          Cost Profit Comparison
+          PM by Status
         </Typography>
       </Box>
 
@@ -61,8 +61,8 @@ const ScatterChartK = () => {
           <ZAxis type="number" range={[100]} />
           <Tooltip cursor={{ strokeDasharray: '3 3' }} />
           <Legend />
-          <Scatter name="Cost" data={data01} fill="#8884d8" line shape="cross" />
-          <Scatter name="Profit" data={data02} fill="#82ca9d" line shape="diamond" />
+          <Scatter name="Pending" data={data01} fill="#8884d8" line shape="cross" />
+          <Scatter name="Generated" data={data02} fill="#82ca9d" line shape="diamond" />
         </ScatterChart>
       </ResponsiveContainer>
       </div>

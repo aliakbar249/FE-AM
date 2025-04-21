@@ -1,11 +1,16 @@
 import React from 'react';
 import { Card, CardContent, Typography, Box } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 
-const UtilityCard = ({ onClick, icon, title, description, count, sx = {} }) => {
+const UtilityCard = ({ onClick, icon, title, description, count}) => {
 
-  // const lightColor = '32, 34, 36';
-  // const darkColor = '231, 227, 252';
-  // const mainColor = mode === 'light' ? lightColor : darkColor;
+  const theme = useTheme();
+
+  const coloredIcon = React.isValidElement(icon)
+  ? React.cloneElement(icon, { color: theme.palette.text.primary })
+  : null;
+
+
 
   return (
     <Card
@@ -18,9 +23,6 @@ const UtilityCard = ({ onClick, icon, title, description, count, sx = {} }) => {
         height: '100px',
         paddingInline: '16px',
         cursor: 'pointer',
-
-
-        ...sx
       }}
     >
       <CardContent
@@ -41,7 +43,7 @@ const UtilityCard = ({ onClick, icon, title, description, count, sx = {} }) => {
             minWidth: 0 // Must have for ellipsis to work inside
           }}
         >
-          <Box>{icon}</Box>
+          <Box>{coloredIcon}</Box>
 
           <Box
             sx={{
@@ -54,12 +56,12 @@ const UtilityCard = ({ onClick, icon, title, description, count, sx = {} }) => {
           >
             <Typography
               variant="body1"
+              color="text.primary"
               noWrap
               sx={{
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
-                // color: "#999"
               }}
             >
               {title}

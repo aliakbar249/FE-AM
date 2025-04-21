@@ -4,7 +4,7 @@ import { Box, Card, Typography } from '@mui/material';
 
 const outerData = [
   { name: 'Active', value: 68, color: '#81C784' },
-  { name: 'Maintenance', value: 20, color: '#4DB6AC' },
+  { name: 'Maintain', value: 20, color: '#4DB6AC' },
   { name: 'Scrapped', value: 6, color: '#BA68C8' },
   { name: 'Decom', value: 6, color: '#4FC3F7' }
 ];
@@ -49,6 +49,7 @@ const PieChartTwo = () => {
         p: 2,
         boxShadow: 3,
         position: 'relative',
+        // maxWidth: 600,
         // py: 3
         // width: "100%"
       }}
@@ -59,7 +60,7 @@ const PieChartTwo = () => {
         </Typography>
       </Box>
 
-      <div className="dashboard-chart">
+      <div className="dashboard-chart"  onMouseLeave={() => setActiveIndex(null)} >
 
 
       <ResponsiveContainer width="100%" height="100%">

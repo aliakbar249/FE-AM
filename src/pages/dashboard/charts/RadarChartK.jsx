@@ -45,7 +45,7 @@ const RadarChartK = () => {
           <PolarRadiusAxis angle={30} domain={[0, 150]} tick={{ fontSize: 12 }} />
           <Radar name="A4 Tech" dataKey="A" stroke="#8884d8" fill="#8884d8" fillOpacity={0.6} />
           <Radar name="Techologix" dataKey="B" stroke="#82ca9d" fill="#82ca9d" fillOpacity={0.6} />
-          <Legend />
+          {/* <Legend /> */}
         </RadarChart>
       </ResponsiveContainer>
       </div>

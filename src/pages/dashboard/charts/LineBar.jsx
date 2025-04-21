@@ -25,12 +25,12 @@ const LineBar = () => {
         borderRadius: '8px',
         p: 2,
         boxShadow: 3,
-        maxWidth: 600,
+        // maxWidth: 600,
       }}
     >
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
         <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
-          Assets Warranty by Manufacturer
+          Assets by Manufacturer
         </Typography>
       </Box>
       <div className="dashboard-chart" >
@@ -41,7 +41,7 @@ const LineBar = () => {
           <CartesianGrid stroke="#e0e0e0" horizontal={false} />
           <XAxis type="number" tick={{ fontSize: 12 }} />
           <YAxis type="category" dataKey="name" tick={{ fontSize: 13 }} width={100} />
-          <Tooltip />
+          {/* <Tooltip /> */}
           <Bar dataKey="active" stackId="a" fill={COLORS.active} barSize={16}>
             <LabelList dataKey="active" position="insideLeft" fill="#333" fontSize={12} />
           </Bar>

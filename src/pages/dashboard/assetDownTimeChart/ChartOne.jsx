@@ -59,7 +59,7 @@ const ChartOne = ({ workOrders, selectedDate, viewMode }) => {
       {/* Add title similar to RadarChart */}
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
         <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
-          Work Order Comparison
+          Planned vs Unplanned
         </Typography>
       </Box>
 

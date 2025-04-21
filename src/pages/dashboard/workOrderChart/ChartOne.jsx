@@ -81,6 +81,7 @@ const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
         // alignItems: 'center',
         borderRadius: '8px',
         p: 2,
+        
         boxShadow: 3,
         // width: '100%',
         // height: '100%'

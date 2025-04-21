@@ -9,6 +9,7 @@ export const StyledMainLayout = styled(Box)(({ theme }) => ({
   display: 'grid',
   gridTemplateColumns: '1fr',
   width: '100%',
+
   [theme.breakpoints.up('md')]: {
     gridTemplateColumns: '0.1fr 1.8fr' // Sidebar 20%, Main 80%
   },

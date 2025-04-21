@@ -95,7 +95,6 @@ const WorkOrderProvider = ({ children }) => {
     });
   }, [statusFilter, countryFilter, workOrdersData]);
 
-  console.log("work orrderssss COOOONT",workOrdersData)
 
   const value = {
     pmData,
