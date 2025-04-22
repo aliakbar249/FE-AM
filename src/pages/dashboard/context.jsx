@@ -3,10 +3,14 @@ import { useQueries } from '@tanstack/react-query';
 import { createContext } from 'react';
 import { getPreventiveMaintenances } from 'services/pm';
 import { getWorkOrders } from 'services/work-order';
+import { getAssets } from 'services/assets';
+import { getSuppliers } from 'services/supplier';
 
 const defaultValues = {
   pmData: [],
   workOrdersData: [],
+  assets: [],
+  suppliers: [],
   filteredPmData: [],
   filteredWorkOrdersData: [],
   statusFilter: '',
@@ -38,7 +42,7 @@ const WorkOrderProvider = ({ children }) => {
   const [statusFilter, setStatusFilter] = useState('');
   const [countryFilter, setCountryFilter] = useState('');
 
-  const [pmQuery, workOrdersQuery] = useQueries({
+  const [pmQuery, workOrdersQuery, assetsQuery, suppliersQuery] = useQueries({
     queries: [
       {
         queryKey: ['pm-list'],
@@ -47,15 +51,25 @@ const WorkOrderProvider = ({ children }) => {
       {
         queryKey: ['work-orders-list'],
         queryFn: async () => await getWorkOrders()
+      },
+      {
+        queryKey: ['assets-list'],
+        queryFn: async () => await getAssets()
+      },
+      {
+        queryKey: ['suppliers-list'],
+        queryFn: async () => await getSuppliers()
       }
     ]
   });
 
   const pmData = useMemo(() => pmQuery.data ?? [], [pmQuery.data]);
   const workOrdersData = useMemo(() => workOrdersQuery.data ?? [], [workOrdersQuery.data]);
+  const assets = useMemo(() => assetsQuery.data ?? [], [assetsQuery.data]);
+  const suppliers = useMemo(() => suppliersQuery.data ?? [], [suppliersQuery.data]);
 
-  const isLoading = pmQuery.isLoading || workOrdersQuery.isLoading;
-  const error = pmQuery.error || workOrdersQuery.error;
+  const isLoading = pmQuery.isLoading || workOrdersQuery.isLoading || assetsQuery.isLoading || suppliersQuery.isLoading;
+  const error = pmQuery.error || workOrdersQuery.error || assetsQuery.error || suppliersQuery.error;
 
   const filteredPmData = useMemo(() => {
     if (!statusFilter && !countryFilter) return pmData;
@@ -87,7 +101,9 @@ const WorkOrderProvider = ({ children }) => {
     countryFilter,
     setCountryFilter,
     isLoading,
-    error
+    error,
+    assets,
+    suppliers
   };
 
   return <WorkOrderContext.Provider value={value}>{children}</WorkOrderContext.Provider>;

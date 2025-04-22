@@ -1,63 +1,72 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Grid from '@mui/material/Grid2';
-import { Heading, SubHeading } from 'components/heading';
-import WorkOrder from './work-orders';
-import OverviewWorkOrder from './overview-work-order';
-import PMScheduleToday from './pm-schedule';
-import DowntimeLA from './downtime-la';
-import InventoryIssuanceReq from './inventory-issuance-req';
-import TechnicianAssigned from './technician-assigned';
+import { Box } from '@mui/material';
 
 // API
-import { getWorkOrders } from 'services/work-order';
-import { getPreventiveMaintenances } from 'services/pm';
+import WorkOrderProvider from './context';
+import PMProvider from '../preventive-maintenance/context';
+import DashboardCards from './cards';
+import WorkOrderChart from './charts/work-order-graph';
+import AssetDownTimeChartWrapper from './charts/asset-down-time';
+import PieChartOne from './charts/work-order-status';
+import PieChartTwo from './charts/assets-status';
+import AssetGeoMap from './charts/map';
+import RadarChartK from './charts/supplier-scores';
+import LineBar from './charts/line-bar';
+import ScatterChartK from './charts/pm-status';
+import VerticalComposedChartK from './charts/location-type';
 
 const Dashboard = () => {
-  const [workOrders, setWorkOrders] = useState([]);
-  const [pmOrders, setPmOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [workOrdersData, pmOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
-        setWorkOrders(workOrdersData);
-        setPmOrders(pmOrdersData);
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
   return (
-    <div>
-      <Heading>Welcome Back!</Heading>
-      <SubHeading mt={4}>Overview</SubHeading>
-      <Grid container width={'100%'} mt={2} spacing={2} alignItems={'stretch'}>
+    <Box>
+      <Grid container width={'100%'} mt={2} mb={2} spacing={2} alignItems={'stretch'}>
+        <Box sx={{ width: '100%' }}>
+          <WorkOrderProvider>
+            <DashboardCards />
+          </WorkOrderProvider>
+        </Box>
+
+        <Grid size={4.7}>
+          <WorkOrderProvider>
+            <PieChartOne />
+          </WorkOrderProvider>
+        </Grid>
+
+        <Grid size={7.3}>
+          <AssetGeoMap />
+        </Grid>
+
         <Grid size={4}>
-          <WorkOrder workOrders={workOrders} pmOrders={pmOrders} loading={loading} />
+          <AssetDownTimeChartWrapper />
         </Grid>
+
         <Grid size={4}>
-          <OverviewWorkOrder />
+          <WorkOrderChart />
         </Grid>
+
         <Grid size={4}>
-          <PMScheduleToday />
+          <PMProvider>
+            <ScatterChartK />
+          </PMProvider>
         </Grid>
-        <Grid size={5}>
-          <DowntimeLA />
+
+        <Grid size={7.3}>
+          <VerticalComposedChartK />
         </Grid>
-        <Grid size={7}>
-          <InventoryIssuanceReq />
+
+        <Grid size={4.7}>
+          <PieChartTwo />
         </Grid>
-        <Grid size={12}>
-          <TechnicianAssigned workOrders={workOrders} />
+
+        <Grid size={4.7}>
+          <RadarChartK />
+        </Grid>
+
+        <Grid size={7.3}>
+          <LineBar />
         </Grid>
       </Grid>
-    </div>
+    </Box>
   );
 };
 

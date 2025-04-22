@@ -97,8 +97,9 @@ const DefaultPalette = (mode) => {
       A700: '#303030'
     },
     text: {
-      primary: `rgba(${mainColor}, 1)`,
-      secondary: `rgba(${mainColor}, 0.68)`,
+      // primary: `rgba(${mainColor}, 1)`,
+      primary: `rgba(${mainColor}, 0.8)`,
+      secondary: `rgba(${mainColor}, 0.5)`,
       disabled: `rgba(${mainColor}, 0.38)`
     },
     divider: `rgba(${mainColor}, 0.12)`,

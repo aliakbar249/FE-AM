@@ -3,16 +3,16 @@ import { styled, alpha } from '@mui/material';
 import ListItemButton from '@mui/material/ListItemButton';
 
 // @project
-import { HEADER_HEIGHT, SIDEBAR_WIDTH } from 'config';
+import { HEADER_HEIGHT } from 'config';
 
 export const StyledMainLayout = styled(Box)(({ theme }) => ({
   display: 'grid',
   gridTemplateColumns: '1fr',
   width: '100%',
-  [theme.breakpoints.up('md')]: {
-    gridTemplateColumns: `${SIDEBAR_WIDTH}px 1fr`
-  },
 
+  [theme.breakpoints.up('md')]: {
+    gridTemplateColumns: '0.1fr 1.8fr' // Sidebar 20%, Main 80%
+  },
   direction: 'ltr',
 
   // Adjust for RTL layout
@@ -20,7 +20,7 @@ export const StyledMainLayout = styled(Box)(({ theme }) => ({
     gridTemplateColumns: '1fr',
     direction: 'rtl',
     [theme.breakpoints.up('md')]: {
-      gridTemplateColumns: `1fr ${SIDEBAR_WIDTH}px`
+      gridTemplateColumns: '1.8fr 0.2fr'
     }
   })
 }));
@@ -37,10 +37,11 @@ export const StyledSidebar = styled(Box)(({ theme }) => ({
 
 export const DashboardContainer = styled('main')(({ theme }) => ({
   direction: 'ltr',
-  width: '100%', // Take full width
+  width: '100%',
   padding: theme.spacing(2),
-  maxWidth: '100vw', // Ensure no horizontal overflow
-  overflowX: 'hidden', // Prevent horizontal scrolling
+  maxWidth: '100vw',
+  overflowX: 'hidden',
+
   // Adjust for RTL layout
   ...(theme.direction === 'rtl' && {
     order: 1,
@@ -70,7 +71,11 @@ export const StyledListItemButton = styled(ListItemButton, {
   gap: '5px',
   background: isActive ? alpha(theme.palette.primary.main, 0.17) : 'transparent',
   color: isActive ? theme.palette.primary.main : theme.palette.text.primary,
-  '& .MuiListItemText-primary': { fontSize: '14px', fontWeight: 500, transform: 'translateY(1.1px)' },
+  '& .MuiListItemText-primary': {
+    fontSize: '14px',
+    fontWeight: 500,
+    transform: 'translateY(1.1px)'
+  },
   '& *': {
     color: 'inherit !important'
   },
@@ -79,7 +84,9 @@ export const StyledListItemButton = styled(ListItemButton, {
     color: isActive ? theme.palette.common.white : 'inherit'
   },
   '&:hover': {
-    backgroundColor: isActive ? alpha(theme.palette.primary.main, 0.3) : theme.palette.action.hover
+    backgroundColor: isActive
+      ? alpha(theme.palette.primary.main, 0.3)
+      : theme.palette.action.hover
   },
   '&::before': {
     display: isActive ? 'block' : 'none',

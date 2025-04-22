@@ -26,3 +26,72 @@
 }
 
 /* scrollbar end */
+
+.dashboard-chart {
+  height: 290px;
+}
+
+.dashboard-mui-chart {
+  padding-bottom: 24px;
+}
+
+.work-order-card{
+  height: 353.8px;
+}
+
+@media screen and (max-width: 1440px) {
+  .dashboard-card {
+    height: 320px;
+  }
+
+  .dashboard-chart {
+    height: 250px;
+  }
+  
+}
+
+/* For smaller laptops like 14" (width approx 1024px - 1280px) */
+@media screen and (max-width: 1280px) {
+  .dashboard-card {
+    height: 280px;
+  }
+
+  .dashboard-chart {
+    height: 225px;
+  }
+}
+
+/* Optional: for tablets or very small screens */
+@media screen and (max-width: 1024px) {
+  .dashboard-card {
+    height: 240px;
+
+  }
+
+  .dashboard-chart {
+    height: 180px;
+  }
+}
+
+ /* Asset Geo Map Dashboard Chart Custom Styling */
+.marker-cluster-custom {
+  background-color: #4e79a7;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  text-align: center;
+  line-height: 40px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.custom-marker-label {
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  box-shadow: 0px 1px 4px rgba(0,0,0,0.2);
+}
+
+

@@ -35,13 +35,15 @@ const ChartTwo = ({ workOrders, selectedDate, viewMode }) => {
 
   return (
     <BarChart
+    sx={{boxShadow: 1}}
+    
       dataset={downtimeData}
-      series={[{ dataKey: 'downtime', color: '#d62728', label: 'Group By Asset' }]}
-      xAxis={[{ scaleType: 'band', dataKey: 'asset', label: 'Top 15 Assets' }]}
-      yAxis={[{ label: 'Downtime (hours)' }]}
-      slotProps={{ legend: { hidden: false } }}
-      width={600}
-      height={400}
+      series={[{ dataKey: 'downtime', color: '#d62728', label: 'Group By Asset',  tickLabelStyle: { fontSize: 12, fill: '#999' } }]}
+      xAxis={[{ scaleType: 'band', dataKey: 'asset', label: 'Top 15 Assets', labelStyle: { fill: '#999' },  tickLabelStyle: { fontSize: 12, fill: '#999' } }]}
+      yAxis={[{ label: 'Downtime (hours)', labelStyle: { fill: '#999' }, tickLabelStyle: { fontSize: 12, fill: '#999' } }]}
+      slotProps={{ legend: { hidden: false }, labelStyle: { fill: '#999' } }}
+      width={500}
+      height={320}
     />
   );
 };
