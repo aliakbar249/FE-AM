@@ -107,7 +107,7 @@ const PieChartOne = () => {
                   color: COLORS[activeIndex][0]
                 }}
               >
-                {data[activeIndex].value}%
+                {data[activeIndex].value}
               </Typography>
             </Box>
           )}

@@ -44,7 +44,7 @@ const ScatterChartK = () => {
             <XAxis type="number" dataKey="x" name="Date" tick={{ fontSize: 12 }} />
             <YAxis type="number" dataKey="y" name="Profit" unit="k" tick={{ fontSize: 12 }} />
             <ZAxis type="number" range={[100]} />
-            <Tooltip cursor={{ strokeDasharray: '3 3' }} />
+            {/* <Tooltip cursor={{ strokeDasharray: '3 3' }} /> */}
             <Legend />
             <Scatter name="Pending" data={data01} fill="#8884d8" line shape="cross" />
             <Scatter name="Generated" data={data02} fill="#82ca9d" line shape="diamond" />
