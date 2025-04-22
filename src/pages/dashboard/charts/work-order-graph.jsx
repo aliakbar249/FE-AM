@@ -13,9 +13,8 @@ const WorkOrderChart = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [workOrdersData, pmOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
+        const [workOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
         setWorkOrders(workOrdersData);
-        setPmOrders(pmOrdersData);
       } catch (error) {
         console.error('Error fetching data:', error);
       } finally {
