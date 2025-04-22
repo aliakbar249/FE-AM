@@ -118,7 +118,7 @@ const ScatterChartK = () => {
     >
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
         <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
-          PM by Status (Last 5 Months)
+          PM by Status
         </Typography>
       </Box>
 
