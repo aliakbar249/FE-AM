@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
-import { Box, Card, Typography } from '@mui/material';
+import { Box, Card, CircularProgress, Typography } from '@mui/material';
 
 import { useWorkOrder } from '../context';
 
@@ -73,45 +73,45 @@ const PieChartOne = () => {
               );
             })}
           </PieChart>
+        </ResponsiveContainer>
 
-          {/* </Box> */}
+        {/* </Box> */}
 
-          {activeIndex !== null && (
-            <Box
+        {activeIndex !== null && (
+          <Box
+            sx={{
+              position: 'absolute',
+              top: '48%',
+              left: '45%',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0,
+              textAlign: 'center',
+              pointerEvents: 'none',
+              p: 1
+            }}
+          >
+            <Typography
+              variant="subtitle2"
               sx={{
-                position: 'absolute',
-                top: '47%',
-                left: '26%',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 0,
-                textAlign: 'center',
-                pointerEvents: 'none',
-                p: 1
+                fontSize: '0.8rem',
+                fontWeight: 400
               }}
             >
-              <Typography
-                variant="subtitle2"
-                sx={{
-                  fontSize: '0.8rem',
-                  fontWeight: 400
-                }}
-              >
-                {data[activeIndex].name}
-              </Typography>
-              <Typography
-                variant="h6"
-                sx={{
-                  fontStyle: 'italic',
-                  fontWeight: 600,
-                  color: COLORS[activeIndex][0]
-                }}
-              >
-                {data[activeIndex].value}
-              </Typography>
-            </Box>
-          )}
-        </ResponsiveContainer>
+              {data[activeIndex].name}
+            </Typography>
+            <Typography
+              variant="h6"
+              sx={{
+                fontStyle: 'italic',
+                fontWeight: 600,
+                color: COLORS[activeIndex][0]
+              }}
+            >
+              {data[activeIndex].value}
+            </Typography>
+          </Box>
+        )}
       </div>
     </Card>
   );

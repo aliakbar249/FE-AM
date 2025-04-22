@@ -28,7 +28,7 @@ const WorkOrderChart = () => {
 
   return (
     <>
-      <ChartOne workOrders={workOrders} selectedDate={null} viewMode={null} />
+      <ChartOne workOrders={workOrders} loading={loading} selectedDate={null} viewMode={null} />
     </>
   );
 };

@@ -7,7 +7,7 @@ const AssetDownTimeChart = () => {
 
   return (
     <div>
-      <ChartOne workOrders={workOrdersData} selectedDate={null} viewMode={null} />
+      <ChartOne workOrders={workOrdersData} loading={isLoading} selectedDate={null} viewMode={null} />
     </div>
   );
 };
