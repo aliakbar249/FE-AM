@@ -19,8 +19,10 @@ const PMScheduleTodayU = ({ pmOrders, loading }) => {
       onClick={handleNavigate}
       icon={<IconBuildings size={32} stroke={1} />}
       title="Total PM Orders"
-      count={loading ? '...' : totalpmOrders}
+      count={totalpmOrders}
       description="Total PM tasks recorded"
+      isLoading={loading}
+
     />
   );
 };

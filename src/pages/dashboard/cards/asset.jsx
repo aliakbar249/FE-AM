@@ -15,9 +15,10 @@ const handleNavigate = () => {
 onClick={handleNavigate}
 icon={<IconAffiliate   size={32} stroke={1} />}
 title="Total Assets"
-count={loading ? '...' : totalAssets}
+count={totalAssets}
 description="Current asset inventory total"
 iconColor="text.primary"
+isLoading={loading}
 />
   );
 };

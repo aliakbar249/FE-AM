@@ -25,8 +25,10 @@ const handleNavigate = () => {
     onClick={handleNavigate}
           icon={<IconBriefcase2 size={32} stroke={1} />}
           title="Total Work Orders"
-          count={loading ? '...' : totalCreated}
+          count={totalCreated}
           description="All generated work orders"
+          isLoading={loading}
+
         />
   );
 };

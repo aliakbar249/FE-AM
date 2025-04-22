@@ -23,8 +23,10 @@ const handleNavigate = () => {
 onClick={handleNavigate}
 icon={<IconTir size={32} stroke={1} />}
 title="Total Suppliers"
-count={loading ? '...' : totalSuppliers}
+count={totalSuppliers}
 description="Suppliers currently registered"
+isLoading={loading}
+
 />
   );
 };
