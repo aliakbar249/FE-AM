@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-
 // @icons
 import { IconBuildings } from '@tabler/icons-react';
 import UtilityCard from 'components/utils/card';
@@ -22,7 +21,6 @@ const PMScheduleTodayU = ({ pmOrders, loading }) => {
       count={totalpmOrders}
       description="Total PM tasks recorded"
       isLoading={loading}
-
     />
   );
 };

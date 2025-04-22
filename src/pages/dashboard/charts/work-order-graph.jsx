@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import ChartOne from '../workOrderChart/ChartOne';
-import { Box, CircularProgress } from '@mui/material';
 
 // API
 import { getWorkOrders } from 'services/work-order';
@@ -29,17 +28,7 @@ const WorkOrderChart = () => {
 
   return (
     <>
-      <div>
-        {loading ? (
-          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '300px' }}>
-            <CircularProgress sx={{ color: '#1968B2' }} />
-          </Box>
-        ) : (
-          <>
-            <ChartOne workOrders={workOrders} selectedDate={null} viewMode={null} />
-          </>
-        )}
-      </div>
+      <ChartOne workOrders={workOrders} selectedDate={null} viewMode={null} />
     </>
   );
 };

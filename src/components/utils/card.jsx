@@ -39,10 +39,7 @@ const UtilityCard = ({ onClick, icon, title, description, count, isLoading = tru
               height: '100%'
             }}
           >
-            <CircularProgress
-              size={34}
-              color="primary"
-            />
+            <CircularProgress size={34} color="primary" />
           </Box>
         ) : (
           <>
