@@ -6,10 +6,6 @@ import { getWorkOrders } from 'services/work-order';
 import { getAssets } from 'services/assets';
 import { getSuppliers } from 'services/supplier';
 
-
-
-
-
 const defaultValues = {
   pmData: [],
   workOrdersData: [],
@@ -22,7 +18,7 @@ const defaultValues = {
   countryFilter: '',
   setCountryFilter: () => null,
   isLoading: false,
-  error: null,
+  error: null
 };
 
 const WorkOrderContext = createContext(defaultValues);
@@ -58,11 +54,11 @@ const WorkOrderProvider = ({ children }) => {
       },
       {
         queryKey: ['assets-list'],
-        queryFn: async () => await getAssets(),
+        queryFn: async () => await getAssets()
       },
       {
         queryKey: ['suppliers-list'],
-        queryFn: async () => await getSuppliers(),
+        queryFn: async () => await getSuppliers()
       }
     ]
   });
@@ -73,7 +69,7 @@ const WorkOrderProvider = ({ children }) => {
   const suppliers = useMemo(() => suppliersQuery.data ?? [], [suppliersQuery.data]);
 
   const isLoading = pmQuery.isLoading || workOrdersQuery.isLoading || assetsQuery.isLoading || suppliersQuery.isLoading;
-  const error = pmQuery.error || workOrdersQuery.error || assetsQuery.error || suppliersQuery.error;;
+  const error = pmQuery.error || workOrdersQuery.error || assetsQuery.error || suppliersQuery.error;
 
   const filteredPmData = useMemo(() => {
     if (!statusFilter && !countryFilter) return pmData;
@@ -95,8 +91,6 @@ const WorkOrderProvider = ({ children }) => {
     });
   }, [statusFilter, countryFilter, workOrdersData]);
 
-  console.log("work orrderssss COOOONT",workOrdersData)
-
   const value = {
     pmData,
     workOrdersData,
@@ -109,7 +103,7 @@ const WorkOrderProvider = ({ children }) => {
     isLoading,
     error,
     assets,
-    suppliers,
+    suppliers
   };
 
   return <WorkOrderContext.Provider value={value}>{children}</WorkOrderContext.Provider>;

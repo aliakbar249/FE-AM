@@ -1,7 +1,6 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 
-
 // @mui
 import IconButton from '@mui/material/IconButton';
 

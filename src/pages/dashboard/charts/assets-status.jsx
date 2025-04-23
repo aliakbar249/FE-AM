@@ -4,7 +4,7 @@ import { Box, Card, Typography } from '@mui/material';
 
 const outerData = [
   { name: 'Active', value: 68, color: '#81C784' },
-  { name: 'Maintenance', value: 20, color: '#4DB6AC' },
+  { name: 'Maintain', value: 20, color: '#4DB6AC' },
   { name: 'Scrapped', value: 6, color: '#BA68C8' },
   { name: 'Decom', value: 6, color: '#4FC3F7' }
 ];
@@ -42,62 +42,56 @@ const PieChartTwo = () => {
 
   return (
     <Card
-    className="dashboard-card"
+      className="dashboard-card"
       variant="outlined"
       sx={{
         borderRadius: '8px',
         p: 2,
         boxShadow: 3,
-        position: 'relative',
-        // py: 3
-        // width: "100%"
+        position: 'relative'
       }}
     >
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
         <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
-        Assets by Status
+          Assets by Status
         </Typography>
       </Box>
 
-      <div className="dashboard-chart">
+      <div className="dashboard-chart" onMouseLeave={() => setActiveIndex(null)}>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={outerData}
+              cx="50%"
+              cy="50%"
+              innerRadius={80}
+              outerRadius={120}
+              dataKey="value"
+              onMouseEnter={(_, index) => setActiveIndex(index)}
+              onMouseLeave={() => setActiveIndex(null)}
+              activeIndex={activeIndex}
+              activeShape={renderActiveShape}
+            >
+              {outerData.map((entry, index) => (
+                <Cell
+                  key={`outer-${index}`}
+                  fill={entry.color}
+                  opacity={activeIndex === null || activeIndex === index ? 1 : 0.2}
+                  style={{ cursor: 'pointer' }}
+                />
+              ))}
+            </Pie>
 
+            <Pie data={innerData} cx="50%" cy="50%" innerRadius={40} outerRadius={70} dataKey="value" stroke="white" strokeWidth={1}>
+              {innerData.map((entry, index) => (
+                <Cell key={`inner-${index}`} fill={entry.color} style={{ cursor: 'pointer' }} />
+              ))}
+            </Pie>
 
-      <ResponsiveContainer width="100%" height="100%">
-        
-        <PieChart >
-          <Pie
-            data={outerData}
-            cx="50%"
-            cy="50%"
-            innerRadius={80}
-            outerRadius={120}
-            dataKey="value"
-            onMouseEnter={(_, index) => setActiveIndex(index)}
-            onMouseLeave={() => setActiveIndex(null)}
-            activeIndex={activeIndex}
-            activeShape={renderActiveShape}
-          >
-            {outerData.map((entry, index) => (
-              <Cell
-                key={`outer-${index}`}
-                fill={entry.color}
-                opacity={activeIndex === null || activeIndex === index ? 1 : 0.2}
-                style={{ cursor: 'pointer' }}
-              />
-            ))}
-          </Pie>
-
-          <Pie data={innerData} cx="50%" cy="50%" innerRadius={40} outerRadius={70} dataKey="value" stroke="white" strokeWidth={1}>
-            {innerData.map((entry, index) => (
-              <Cell key={`inner-${index}`} fill={entry.color} style={{ cursor: 'pointer' }} />
-            ))}
-          </Pie>
-
-          <Tooltip contentStyle={{ fontSize: 12, borderRadius: 8 }} formatter={(value, name) => [`Assets: ${value}%`, name]} />
-        </PieChart>
-      </ResponsiveContainer>
+            <Tooltip contentStyle={{ fontSize: 12, borderRadius: 8 }} formatter={(value, name) => [`Assets: ${value}%`, name]} />
+          </PieChart>
+        </ResponsiveContainer>
       </div>
-
     </Card>
   );
 };

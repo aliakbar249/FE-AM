@@ -44,6 +44,7 @@ const AssetsProvider = ({ children }) => {
     }
   });
 
+
   const filteredData = useMemo(() => {
     if (
       statusFilter === '' &&

@@ -1,13 +1,9 @@
 import React, { useMemo } from 'react';
 import { LineChart } from '@mui/x-charts/LineChart';
-import { Box, Card, Stack, Typography } from '@mui/material';
+import { Box, Card, CircularProgress, Stack, Typography } from '@mui/material';
 import { ResponsiveContainer } from 'recharts';
 
-const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
-
-
-
-
+const ChartOne = ({ workOrders, loading, viewMode, selectedDate }) => {
   const getMonthLabel = (date) => new Date(date).toLocaleString('default', { month: 'short' });
 
   const aggregatedData = useMemo(() => {
@@ -57,8 +53,6 @@ const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
       }
     }
 
- 
-
     return {
       data: Object.keys(workOrderCounts).map((key) => ({
         label: key,
@@ -72,78 +66,79 @@ const ChartOne = ({ workOrders, viewMode, selectedDate }) => {
 
   return (
     <Card
-    className="dashboard-card work-order-card"
-
+      className="dashboard-card work-order-card"
       variant="outlined"
       sx={{
-        // display: 'flex',
-        // flexDirection: 'column',
-        // alignItems: 'center',
         borderRadius: '8px',
         p: 2,
-        boxShadow: 3,
-        // width: '100%',
-        // height: '100%'
+        boxShadow: 3
       }}
     >
-      {/* Card Label */}
       <Box display="flex" alignItems="center" textAlign="center" mb={2} sx={{ width: '100%' }}>
-        <Typography variant="subtitle2" sx={{ fontWeight: 500, fontSize: 14, flexGrow: 1  }}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 500, fontSize: 14, flexGrow: 1 }}>
           Work Orders Overview
         </Typography>
       </Box>
 
-      <div className="dashboard-chart dashboard-mui-chart " >
-      
-      <ResponsiveContainer width="100%" height="100%">  
-        <LineChart
-          series={[
-            { data: aggregatedData.data.map((d) => d.Created), label: 'Created', color: '#7aa9f7', area: true },
-            { data: aggregatedData.data.map((d) => d.Completed), label: 'Completed', color: '#7bdcb5', area: true },
-            { data: aggregatedData.data.map((d) => d.Pending), label: 'Pending', color: '#ACA2E3', area: true }
-          ]}
-          xAxis={[{ scaleType: 'point', data: aggregatedData.data.map((d) => d.label), tickLabelStyle: { fontSize: 12, fill: '#999' } }]}
-          yAxis={[
-            {
-              // label: 'Planned vs Unplanned DownTime',
-              tickLabelStyle: { fontSize: 12, fill: '#999' }
-            }
-          ]}
-          grid={{ vertical: false, horizontal: true }} // ✅ Enables grid lines
-          slotProps={{
-            legend: {
-              hidden: true
-            }
-          }}
+      <div className="dashboard-chart dashboard-mui-chart ">
+        <ResponsiveContainer width="100%" height="100%">
+          {loading ? (
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                width: '100%',
+                height: '100%'
+              }}
+            >
+              <CircularProgress size={34} color="primary" />
+            </Box>
+          ) : (
+            <LineChart
+              series={[
+                { data: aggregatedData.data.map((d) => d.Created), label: 'Created', color: '#7aa9f7', area: true },
+                { data: aggregatedData.data.map((d) => d.Completed), label: 'Completed', color: '#7bdcb5', area: true },
+                { data: aggregatedData.data.map((d) => d.Pending), label: 'Pending', color: '#ACA2E3', area: true }
+              ]}
+              xAxis={[
+                { scaleType: 'point', data: aggregatedData.data.map((d) => d.label), tickLabelStyle: { fontSize: 12, fill: '#999' } }
+              ]}
+              yAxis={[
+                {
+                  tickLabelStyle: { fontSize: 12, fill: '#999' }
+                }
+              ]}
+              grid={{ vertical: false, horizontal: true }}
+              slotProps={{
+                legend: {
+                  hidden: true
+                }
+              }}
+            />
+          )}
+        </ResponsiveContainer>
 
-          // width={"100%"}
-          // height={'100%'}
-        />
-      </ResponsiveContainer>
-
-
-
-      {/* ✅ Custom legend below the chart */}
-      <Box>
-        <Stack direction="row" spacing={3} justifyContent="center">
-          {customLegendItems.map((item, idx) => (
-            <Stack key={idx} direction="row" alignItems="center" spacing={1}>
-              <Box
-                sx={{
-                  width: 12,
-                  height: 12,
-                  borderRadius: '50%',
-                  backgroundColor: item.color
-                }}
-              />
-              <Typography sx={{ fontSize: 14 }} color="text.secondary" >{item.label}</Typography>
-            </Stack>
-          ))}
-        </Stack>
-      </Box>
-
+        <Box>
+          <Stack direction="row" spacing={3} justifyContent="center">
+            {customLegendItems.map((item, idx) => (
+              <Stack key={idx} direction="row" alignItems="center" spacing={1}>
+                <Box
+                  sx={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: '50%',
+                    backgroundColor: item.color
+                  }}
+                />
+                <Typography sx={{ fontSize: 14 }} color="text.secondary">
+                  {item.label}
+                </Typography>
+              </Stack>
+            ))}
+          </Stack>
+        </Box>
       </div>
-
 
       {!aggregatedData.hasData && <Typography sx={{ mt: 2, color: 'gray' }}>No work orders available for the selected date.</Typography>}
     </Card>
