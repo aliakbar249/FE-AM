@@ -94,4 +94,9 @@
   box-shadow: 0px 1px 4px rgba(0,0,0,0.2);
 }
 
+.map-location-icon {
+  color: #0b83e5b6;       /* sets the SVG fill */
+  /* font-size: 42px;  */
+  filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+}
 

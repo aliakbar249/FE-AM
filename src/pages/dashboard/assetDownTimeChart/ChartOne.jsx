@@ -54,7 +54,7 @@ const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
     >
       <Box display="flex" alignItems="center" textAlign="center" mb={1}>
         <Typography variant="subtitle2" sx={{ fontWeight: 500, flexGrow: 1, fontSize: 14 }}>
-          Planned vs Unplanned
+          Unplanned vs Planned
         </Typography>
       </Box>
 

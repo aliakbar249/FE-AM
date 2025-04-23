@@ -19,7 +19,7 @@ const PMScheduleTodayU = ({ pmOrders, loading }) => {
       icon={<IconBuildings size={32} stroke={1} />}
       title="Total PM Orders"
       count={totalpmOrders}
-      description="Total PM tasks recorded"
+      description="All PM tasks recorded"
       isLoading={loading}
     />
   );
