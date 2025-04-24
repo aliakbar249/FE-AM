@@ -340,6 +340,11 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       id="standard-pm_no-type"
                       type="text"
                       {...field}
+                      sx={{
+                        '& .MuiInputBase-root': {
+                          backgroundColor: '#EDF3F9', // change this to your desired color
+                        }
+                      }}
                       label="PM No."
                       variant="outlined"
                       color="secondary"
@@ -368,6 +373,11 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       required
                       type="text"
                       {...field}
+                      sx={{
+                        '& .MuiInputBase-root': {
+                          backgroundColor: '#EDF3F9', // change this to your desired color
+                        }
+                      }}
                       label="Title"
                       variant="outlined"
                       color="secondary"
@@ -383,30 +393,43 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.safety_precaution)} size="small">
-                    <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
-                    <Controller
-                      name="safety_precaution"
-                      control={control}
-                      render={({ field }) => (
-                        <Select
-                          labelId="safety_precaution-select-label"
-                          id="safety_precaution-select"
-                          {...field}
-                          variant="outlined"
-                          color="secondary"
-                          label="Safety Precautions"
-                        >
-                          {safetyList.map((item) => (
-                            <MenuItem key={item._id} value={item._id}>
-                              {item.name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      )}
-                    />
-                    <FormHelperText color="error">{errors.safety_precaution ? errors.safety_precaution.message : ''}</FormHelperText>
-                  </FormControl>
+                <FormControl fullWidth error={Boolean(errors.safety_precaution)} size="small">
+  <InputLabel id="safety_precaution-select-label">Safety Precautions</InputLabel>
+  <Controller
+    name="safety_precaution"
+    control={control}
+    render={({ field }) => (
+      <Select
+        labelId="safety_precaution-select-label"
+        id="safety_precaution-select"
+        {...field}
+        variant="outlined"
+        color="secondary"
+        label="Safety Precautions"
+        sx={{
+          '& .MuiInputBase-root': {
+            backgroundColor: '#EDF3F9',
+          },
+          backgroundColor: '#EDF3F9', // also apply directly to the root
+          borderRadius: 1,
+          '& .MuiSelect-select': {
+            backgroundColor: 'transparent',
+          },
+        }}
+      >
+        {safetyList.map((item) => (
+          <MenuItem key={item._id} value={item._id}>
+            {item.name}
+          </MenuItem>
+        ))}
+      </Select>
+    )}
+  />
+  <FormHelperText color="error">
+    {errors.safety_precaution ? errors.safety_precaution.message : ''}
+  </FormHelperText>
+</FormControl>
+
                 </Show.Else>
               </Show>
             </Grid>
@@ -422,29 +445,46 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 <Show.Else>
                   {Array.isArray(jobplans) && jobplans.length > 0 ? (
                     <FormControl fullWidth error={Boolean(errors.jp_id)} size="small">
-                      <InputLabel id="entity-select-label">Job Plans</InputLabel>
-                      <Controller
-                        name="jp_id"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            labelId="job_plans-select-label"
-                            id="job_plans-select"
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Job Plans"
-                          >
-                            {jobplans.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                {item.jp_title}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                      />
-                      <FormHelperText color="error">{errors.jp_id ? errors.jp_id.message : ''}</FormHelperText>
-                    </FormControl>
+                    <InputLabel id="job_plans-select-label">Job Plans</InputLabel>
+                    <Controller
+                      name="jp_id"
+                      control={control}
+                      render={({ field }) => (
+                        <Select
+                          labelId="job_plans-select-label"
+                          id="job_plans-select"
+                          {...field}
+                          variant="outlined"
+                          color="secondary"
+                          label="Job Plans"
+                          sx={{
+                            backgroundColor: '#EDF3F9',
+                            borderRadius: 1,
+                            '& .MuiSelect-select': {
+                              backgroundColor: 'transparent',
+                            },
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                            },
+                            '& .MuiInputLabel-root': {
+                              backgroundColor: '#EDF3F9',
+                              padding: '0 4px',
+                            },
+                          }}
+                        >
+                          {jobplans.map((item) => (
+                            <MenuItem key={item._id} value={item._id}>
+                              {item.jp_title}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      )}
+                    />
+                    <FormHelperText color="error">
+                      {errors.jp_id ? errors.jp_id.message : ''}
+                    </FormHelperText>
+                  </FormControl>
+                  
                   ) : (
                     <Typography color="error" variant="body2">
                       No job plans available. Please create a job plan to proceed.
@@ -490,6 +530,20 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                         variant="outlined"
                                         color="secondary"
                                         label="Location / Assets"
+                                        sx={{
+                                          backgroundColor: '#EDF3F9',
+                                          borderRadius: 1,
+                                          '& .MuiSelect-select': {
+                                            backgroundColor: 'transparent',
+                                          },
+                                          '& .MuiInputBase-root': {
+                                            backgroundColor: '#EDF3F9',
+                                          },
+                                          '& .MuiInputLabel-root': {
+                                            backgroundColor: '#EDF3F9',
+                                            padding: '0 4px',
+                                          },
+                                        }}
                                       >
                                         {/* Assets Section */}
                                         <ListSubheader sx={{ fontWeight: 900 }}>Assets</ListSubheader>
@@ -544,6 +598,10 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                       ? errors.location_asset_detail?.[index]?.asset_downtime.message
                                       : ''
                                   }
+                                  sx={{
+                                    backgroundColor: '#EDF3F9', // Apply background color here
+                                    borderRadius: 1
+                                  }}
                                 />
                               )}
                             />
@@ -565,7 +623,21 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   </Grid>
                 ))}
                 <Grid size={12}>
-                  <Button variant="outlined" startIcon={<IconPlus />} fullWidth onClick={() => appentSetups(setupsDefaultValue)}>
+                  <Button  sx={{
+                            backgroundColor: '#EDF3F9',
+                            borderRadius: 1,
+                            '& .MuiSelect-select': {
+                              backgroundColor: 'transparent',
+                            },
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                            },
+                            '& .MuiInputLabel-root': {
+                              backgroundColor: '#EDF3F9',
+                              padding: '0 4px',
+                            },
+                          }}
+                           variant="outlined" startIcon={<IconPlus />} fullWidth onClick={() => appentSetups(setupsDefaultValue)}>
                     Add More
                   </Button>
                 </Grid>
@@ -601,6 +673,20 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                     variant="outlined"
                                     color="secondary"
                                     label="User"
+                                    sx={{
+                                      backgroundColor: '#EDF3F9',
+                                      borderRadius: 1,
+                                      '& .MuiSelect-select': {
+                                        backgroundColor: 'transparent',
+                                      },
+                                      '& .MuiInputBase-root': {
+                                        backgroundColor: '#EDF3F9',
+                                      },
+                                      '& .MuiInputLabel-root': {
+                                        backgroundColor: '#EDF3F9',
+                                        padding: '0 4px',
+                                      },
+                                    }}
                                   >
                                     {users.map((item) => (
                                       <MenuItem key={item._id} value={item._id}>
@@ -654,6 +740,10 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                     ? errors.assignee[index].alloted_assignee_hours.message
                                     : ''
                                 }
+                                sx={{
+                                  backgroundColor: '#EDF3F9', // Apply background color here
+                                  borderRadius: 1
+                                }}
                               />
                             )}
                           />
@@ -670,6 +760,20 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               ))}
               <Grid size={12}>
                 <Button
+                 sx={{
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                  '& .MuiSelect-select': {
+                    backgroundColor: 'transparent',
+                  },
+                  '& .MuiInputBase-root': {
+                    backgroundColor: '#EDF3F9',
+                  },
+                  '& .MuiInputLabel-root': {
+                    backgroundColor: '#EDF3F9',
+                    padding: '0 4px',
+                  },
+                }}
                   variant="outlined"
                   fullWidth
                   startIcon={<IconPlus />}
@@ -712,6 +816,10 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                     variant="outlined"
                                     color="secondary"
                                     label="Item"
+                                    sx={{
+                                      backgroundColor: '#EDF3F9', // Apply background color here
+                                      borderRadius: 1
+                                    }}
                                   >
                                     {itemsList.map((item) => (
                                       <MenuItem key={item._id} value={item._id}>
@@ -744,6 +852,10 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                   color="secondary"
                                   disabled={!selectedItem}
                                   helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
+                                  sx={{
+                                    backgroundColor: '#EDF3F9', // Apply background color here
+                                    borderRadius: 1
+                                  }}
                                 />
                               );
                             }}
@@ -770,6 +882,20 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                       request_qty: 0
                     })
                   }
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    '& .MuiSelect-select': {
+                      backgroundColor: 'transparent',
+                    },
+                    '& .MuiInputBase-root': {
+                      backgroundColor: '#EDF3F9',
+                    },
+                    '& .MuiInputLabel-root': {
+                      backgroundColor: '#EDF3F9',
+                      padding: '0 4px',
+                    },
+                  }}
                 >
                   Add Item
                 </Button>
@@ -782,7 +908,11 @@ const Form = ({ onSubmit, isPending, editObject }) => {
             <Grid container>
               <Grid size={12}>
                 <FormControl fullWidth error={Boolean(errors.procedures)}>
-                  <ChipInputField size="small" id="standard-procedures-type" name="procedures" control={control} label="Tasks" />
+                  <ChipInputField size="small" id="standard-procedures-type" name="procedures" control={control} label="Tasks"
+                   sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }} />
                   <FormHelperText>{errors.procedures ? errors.procedures.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>
@@ -808,6 +938,20 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                         variant="outlined"
                         color="secondary"
                         label="Recurring"
+                        sx={{
+                          backgroundColor: '#EDF3F9',
+                          borderRadius: 1,
+                          '& .MuiSelect-select': {
+                            backgroundColor: 'transparent',
+                          },
+                          '& .MuiInputBase-root': {
+                            backgroundColor: '#EDF3F9',
+                          },
+                          '& .MuiInputLabel-root': {
+                            backgroundColor: '#EDF3F9',
+                            padding: '0 4px',
+                          },
+                        }}
                       >
                         <MenuItem value="no_repeat">Does not repeat</MenuItem>
                         <MenuItem value="daily">Daily</MenuItem>
@@ -840,6 +984,20 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             inputRef: field.ref
                           }
                         }}
+                        sx={{
+                          backgroundColor: '#EDF3F9',
+                          borderRadius: 1,
+                          '& .MuiSelect-select': {
+                            backgroundColor: 'transparent',
+                          },
+                          '& .MuiInputBase-root': {
+                            backgroundColor: '#EDF3F9',
+                          },
+                          '& .MuiInputLabel-root': {
+                            backgroundColor: '#EDF3F9',
+                            padding: '0 4px',
+                          },
+                        }}
                       />
                     )}
                   />
@@ -863,6 +1021,20 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                             helperText: errors.end_date?.message,
                             error: Boolean(errors.end_date)
                           }
+                        }}
+                        sx={{
+                          backgroundColor: '#EDF3F9',
+                          borderRadius: 1,
+                          '& .MuiSelect-select': {
+                            backgroundColor: 'transparent',
+                          },
+                          '& .MuiInputBase-root': {
+                            backgroundColor: '#EDF3F9',
+                          },
+                          '& .MuiInputLabel-root': {
+                            backgroundColor: '#EDF3F9',
+                            padding: '0 4px',
+                          },
                         }}
                       />
                     )}
