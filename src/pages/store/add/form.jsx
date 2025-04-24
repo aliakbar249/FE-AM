@@ -74,6 +74,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                     field.onChange(upperCasedValue);
                   }}
                   value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                  }}
                 />
               )}
             />
@@ -95,6 +99,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.name ? errors.name.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                  }}
                 />
               )}
             />
@@ -114,6 +122,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.address ? errors.address.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                  }}
                 />
               )}
             />
@@ -133,6 +145,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.glAccount ? errors.glAccount.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                  }}
                 />
               )}
             />
@@ -145,7 +161,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               name="status"
               control={control}
               render={({ field }) => (
-                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status">
+                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status"
+                sx={{
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                }}>
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>
                 </Select>

@@ -77,6 +77,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Entity"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                  }}
                 >
                   {entities.map((item) => (
                     <MenuItem key={item} value={item}>
@@ -90,26 +94,36 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
           </FormControl>
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.name)}>
-            <Controller
-              name="name"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  required
-                  size="small"
-                  error={Boolean(errors.name)}
-                  id="standard-name-type"
-                  type="text"
-                  {...field}
-                  label="Name"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.name ? errors.name.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.name)}>
+  <Controller
+    name="name"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        required
+        size="small"
+        error={Boolean(errors.name)}
+        id="standard-name-type"
+        type="text"
+        {...field}
+        label="Name"
+        variant="outlined"
+        color="secondary"
+        helperText={''}  // Removing helperText from the TextField
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+        }}
+      />
+    )}
+  />
+  {errors.name && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.name.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         {/* <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.code)}>
@@ -137,7 +151,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               name="status"
               control={control}
               render={({ field }) => (
-                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status">
+                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status"
+                sx={{
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                }}
+                >
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>
                 </Select>

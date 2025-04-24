@@ -62,6 +62,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   id="standard-code-type"
                   type="text"
                   {...field}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                   label="Code"
                   variant="outlined"
                   color="secondary"
@@ -94,6 +98,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.name ? errors.name.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -106,7 +114,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               name="status"
               control={control}
               render={({ field }) => (
-                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status">
+                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status"
+                sx={{
+                  backgroundColor: '#EDF3F9', // Apply background color here
+                  borderRadius: 1
+                }}
+                >
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>
                 </Select>

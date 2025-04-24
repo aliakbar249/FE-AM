@@ -125,13 +125,31 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
 
           {activeStep === 0 && (
             <Stack spacing={2} p={2}>
-              <Controller
-                name="jp_title"
-                control={control}
-                render={({ field }) => (
-                  <TextField {...field} label="Job Title" error={!!errors.jp_title} helperText={errors.jp_title?.message} fullWidth />
-                )}
-              />
+              <FormControl fullWidth error={Boolean(errors.jp_title)} size="small">
+  <Controller
+    name="jp_title"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        {...field}
+        label="Job Title"
+        error={!!errors.jp_title}
+        helperText={''} // We will use FormHelperText for error
+        fullWidth
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+        }}
+      />
+    )}
+  />
+  {errors.jp_title && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.jp_title.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
               <Box width={'100%'}>
                 <Grid container spacing={2}>
                   {items.map((item, index) => (
@@ -157,6 +175,10 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                         variant="outlined"
                                         color="secondary"
                                         label="Item"
+                                        sx={{
+                                          backgroundColor: '#EDF3F9',
+                                          borderRadius: 1,
+                                        }}
                                       >
                                         {itemsList.map((item) => (
                                           <MenuItem key={item._id} value={item._id}>
@@ -191,6 +213,10 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                       color="secondary"
                                       disabled={!selectedItem}
                                       helperText={errors.items?.[index]?.request_qty ? errors.items[index].request_qty.message : ''}
+                                      sx={{
+                                        backgroundColor: '#EDF3F9',
+                                        borderRadius: 1,
+                                      }}
                                     />
                                   );
                                 }}
@@ -208,6 +234,10 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                   ))}
                   <Grid size={12}>
                     <Button
+                    sx={{
+                      backgroundColor: '#EDF3F9',
+                      borderRadius: 1,
+                    }}
                       variant="outlined"
                       fullWidth
                       startIcon={<IconPlus />}
@@ -248,6 +278,10 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                   variant="outlined"
                                   color="secondary"
                                   label="User"
+                                  sx={{
+                                    backgroundColor: '#EDF3F9',
+                                    borderRadius: 1,
+                                  }}
                                 >
                                   {users.map((user) => (
                                     <MenuItem key={user._id} value={user._id}>
@@ -261,43 +295,49 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                           </FormControl>
                         </Grid>
                         <Grid size={5.5}>
-                          <FormControl fullWidth error={Boolean(errors.assignees?.[index]?.alloted_assignee_hours)}>
-                            <Controller
-                              name={`assignees.${index}.alloted_assignee_hours`}
-                              control={control}
-                              render={({ field }) => (
-                                <TextField
-                                  size="small"
-                                  slotProps={{ htmlInput: { step: 0.1, min: 0.0 } }}
-                                  id={`quantity-${index}`}
-                                  type="number"
-                                  {...field}
-                                  required
-                                  label="Hours"
-                                  variant="outlined"
-                                  color="secondary"
-                                  onKeyDown={(e) => {
-                                    if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
-                                      e.preventDefault();
-                                    }
-                                  }}
-                                  onChange={(e) => {
-                                    const value = parseFloat(e.target.value);
-                                    if (value < 0) {
-                                      field.onChange(0);
-                                    } else {
-                                      field.onChange(value);
-                                    }
-                                  }}
-                                  helperText={
-                                    errors.assignees?.[index]?.alloted_assignee_hours
-                                      ? errors.assignees[index].alloted_assignee_hours.message
-                                      : ''
-                                  }
-                                />
-                              )}
-                            />
-                          </FormControl>
+                          <FormControl fullWidth error={Boolean(errors.assignees?.[index]?.alloted_assignee_hours)} size="small">
+  <Controller
+    name={`assignees.${index}.alloted_assignee_hours`}
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        slotProps={{ htmlInput: { step: 0.1, min: 0.0 } }}
+        id={`quantity-${index}`}
+        type="number"
+        {...field}
+        required
+        label="Hours"
+        variant="outlined"
+        color="secondary"
+        onKeyDown={(e) => {
+          if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
+            e.preventDefault();
+          }
+        }}
+        onChange={(e) => {
+          const value = parseFloat(e.target.value);
+          if (value < 0) {
+            field.onChange(0);
+          } else {
+            field.onChange(value);
+          }
+        }}
+        helperText={''} // We will handle the error separately
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+        }}
+      />
+    )}
+  />
+  {errors.assignees?.[index]?.alloted_assignee_hours && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.assignees[index].alloted_assignee_hours.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
                         </Grid>
                         <Grid size={1} display={'flex'} alignItems={'center'}>
                           <Button
@@ -315,6 +355,10 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                 ))}
                 <Grid size={12}>
                   <Button
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                  }}
                     variant="outlined"
                     fullWidth
                     startIcon={<IconPlus />}
@@ -337,7 +381,12 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
               <Grid container>
                 <Grid size={12}>
                   <FormControl fullWidth error={Boolean(errors.procedures)}>
-                    <ChipInputField size="small" id="standard-procedures-type" name="procedures" control={control} label="Tasks" />
+                    <ChipInputField size="small" id="standard-procedures-type" name="procedures" control={control} label="Tasks"
+                     sx={{
+                      backgroundColor: '#EDF3F9',
+                      borderRadius: 1,
+                    }}
+                     />
                     <FormHelperText>{errors.procedures ? errors.procedures.message : ''}</FormHelperText>
                   </FormControl>
                 </Grid>

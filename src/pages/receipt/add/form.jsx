@@ -117,6 +117,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       variant="outlined"
                       color="secondary"
                       label="Store"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                      }}
                     >
                       {storesList.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -146,6 +150,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Status"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                  }}
                 >
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>
@@ -178,6 +186,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                             variant="outlined"
                             color="secondary"
                             label="Item"
+                            sx={{
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                            }}
                           >
                             {itemsList.map((item) => (
                               <MenuItem key={item._id} value={item._id}>
@@ -206,6 +218,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                         variant="outlined"
                         color="secondary"
                         helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
+                        sx={{
+                          backgroundColor: '#EDF3F9',
+                          borderRadius: 1,
+                        }}
                       />
                     )}
                   />
@@ -221,7 +237,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         ))}
 
         <Grid size={12}>
-          <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
+          <Button sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+        }}
+        fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
             Add Item
           </Button>
         </Grid>
