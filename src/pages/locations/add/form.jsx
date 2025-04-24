@@ -174,6 +174,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                     field.onChange(upperCasedValue);
                   }}
                   value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -196,6 +200,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.name ? errors.name.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -217,6 +225,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.locGlAccount ? errors.locGlAccount.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -241,6 +253,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       variant="outlined"
                       color="secondary"
                       label="Meter"
+                      sx={{
+                        backgroundColor: '#EDF3F9', // Apply background color here
+                        borderRadius: 1
+                      }}
                     >
                       {meters.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -249,6 +265,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       ))}
                     </Select>
                   )}
+                  
                 />
                 <FormHelperText>{errors.locMeterId ? errors.locMeterId.message : ''}</FormHelperText>
               </FormControl>
@@ -274,6 +291,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       variant="outlined"
                       color="secondary"
                       label="Safety"
+                      sx={{
+                        backgroundColor: '#EDF3F9', // Apply background color here
+                        borderRadius: 1
+                      }}
                     >
                       {safetyList.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -309,6 +330,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       color="secondary"
                       label="Type"
                       required
+                      sx={{
+                        backgroundColor: '#EDF3F9', // Apply background color here
+                        borderRadius: 1
+                      }}
                     >
                       {locationTypes.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -339,6 +364,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   }
                   label={'isActive'}
                   labelPlacement="start"
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -366,6 +395,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       color="secondary"
                       label="Status"
                       required
+                      sx={{
+                        backgroundColor: '#EDF3F9', // Apply background color here
+                        borderRadius: 1
+                      }}
                     >
                       {locationStatuses.map((item) => (
                         <MenuItem key={item._id} value={item.name}>
@@ -406,6 +439,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                         handleCheckboxChange(newValue);
                       }}
                       renderValue={() => getSelectedLocationName(locations, getValues('parentId'))}
+                      sx={{
+                        backgroundColor: '#EDF3F9', // Apply background color here
+                        borderRadius: 1
+                      }}
                     >
                       <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
                         No Parent
@@ -436,6 +473,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.locAddress ? errors.locAddress.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />

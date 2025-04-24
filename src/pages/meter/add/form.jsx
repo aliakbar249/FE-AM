@@ -86,6 +86,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                     field.onChange(upperCasedValue);
                   }}
                   value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -108,6 +112,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.name ? errors.name.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -128,6 +136,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Unit of measurement"
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 >
                   {units?.map((unit) => (
                     <MenuItem key={unit._id} value={unit._id}>
@@ -155,6 +167,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Reading Type"
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 >
                   {readingTypeEnum.map((rt) => (
                     <MenuItem key={rt} value={rt}>
@@ -182,6 +198,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Meter Type"
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 >
                   {meterTypeEnum.map((mt) => (
                     <MenuItem key={mt} value={mt}>
@@ -209,6 +229,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Status"
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 >
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>
