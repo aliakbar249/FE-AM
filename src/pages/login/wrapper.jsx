@@ -13,7 +13,10 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       sx={{
-        background: `url(/login.svg)`,
+        // background: `url(/login.svg)`,
+        background: `linear-gradient(to bottom,rgb(225, 214, 214) 50%,rgb(10, 106, 171) 50%)`,
+        // background: 'linear-gradient(to bottom, rgb(225, 214, 214) 0%, rgb(225, 214, 214) 20%, rgb(10, 106, 171) 20%, rgb(10, 106, 171) 100%)',
+
         backgroundPosition: 'center center',
         backgroundSize: 'cover',
         minHeight: '100vh',
@@ -23,7 +26,7 @@ const Wrapper = ({ children }) => {
     >
       <Stack px={4} py={1} direction={'row'} justifyContent={'space-between'}>
         <LogoContainer sx={{ width: 200 }} />
-        <Stack direction={'row'} alignItems={'center'} spacing={1}>
+        {/* <Stack direction={'row'} alignItems={'center'} spacing={1}>
           <Typography sx={{ color: { xs: 'primary.dark', md: 'secondary.main' } }} variant="subtitle1" fontWeight={600}>
             Don’t have an account?
           </Typography>
@@ -41,11 +44,12 @@ const Wrapper = ({ children }) => {
           >
             Sign Up
           </Button>
-        </Stack>
+        </Stack> */}
       </Stack>
       <Box
         sx={{
           flexGrow: 1,
+          // bgcolor: "orange",
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center'

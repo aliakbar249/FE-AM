@@ -137,7 +137,7 @@ const AuthLogin = ({ ...others }) => {
         </Grid>
         <Grid size={12}>
           <Stack alignItems={'flex-end'}>
-            <StyledButton size="large" type="submit" variant="contained" disabled={isPending} sx={{ width: 'auto' }}>
+            <StyledButton size="large" type="submit" variant="contained" disabled={isPending} sx={{ width: '100%' }}>
               <Show.When isTrue={isPending}>
                 <CircularProgress size={25} color="grey" sx={{ mr: 1 }} />
               </Show.When>
