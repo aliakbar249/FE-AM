@@ -220,13 +220,21 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   label="Code"
                   variant="outlined"
                   color="secondary"
-                  helperText={errors.assetCode ? errors.assetCode.message : ''}
-                  onChange={(e) => {
+                  helperText={
+                    errors.assetCode ? (
+                      <span style={{ color: 'red' }}>{errors.assetCode.message}</span>
+                    ) : ''
+                  }
+                                    onChange={(e) => {
                     // Remove spaces and convert to uppercase
                     const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
                     field.onChange(upperCasedValue);
                   }}
                   value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -247,7 +255,15 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   label="Name"
                   variant="outlined"
                   color="secondary"
-                  helperText={errors.assetName ? errors.assetName.message : ''}
+                  helperText={
+                    errors.assetName ? (
+                      <span style={{ color: 'red' }}>{errors.assetName.message}</span>
+                    ) : ''
+                  }
+                                    sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -268,6 +284,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   variant="outlined"
                   color="secondary"
                   helperText={errors.assetGlAccount ? errors.assetGlAccount.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -292,6 +312,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Supplier"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        '& .MuiSelect-select': {
+                          backgroundColor: 'transparent',
+                        },
+                        '& .MuiInputBase-root': {
+                          backgroundColor: '#EDF3F9',
+                        },
+                        '& .MuiInputLabel-root': {
+                          backgroundColor: '#EDF3F9',
+                          padding: '0 4px',
+                        },
+                      }}
                     >
                       {supplier.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -335,6 +369,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Meters"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        '& .MuiSelect-select': {
+                          backgroundColor: 'transparent',
+                        },
+                        '& .MuiInputBase-root': {
+                          backgroundColor: '#EDF3F9',
+                        },
+                        '& .MuiInputLabel-root': {
+                          backgroundColor: '#EDF3F9',
+                          padding: '0 4px',
+                        },
+                      }}
                     >
                       {meters.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -369,6 +417,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Status"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        '& .MuiSelect-select': {
+                          backgroundColor: 'transparent',
+                        },
+                        '& .MuiInputBase-root': {
+                          backgroundColor: '#EDF3F9',
+                        },
+                        '& .MuiInputLabel-root': {
+                          backgroundColor: '#EDF3F9',
+                          padding: '0 4px',
+                        },
+                      }}
                     >
                       {assetStatuses.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -395,7 +457,21 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   name="locId"
                   control={control}
                   render={({ field }) => (
-                    <Select labelId="locId-select-label" id="locId-select" {...field} variant="outlined" color="secondary" label="Location">
+                    <Select labelId="locId-select-label" id="locId-select" {...field} variant="outlined" color="secondary" label="Location"
+                    sx={{
+                      backgroundColor: '#EDF3F9',
+                      borderRadius: 1,
+                      '& .MuiSelect-select': {
+                        backgroundColor: 'transparent',
+                      },
+                      '& .MuiInputBase-root': {
+                        backgroundColor: '#EDF3F9',
+                      },
+                      '& .MuiInputLabel-root': {
+                        backgroundColor: '#EDF3F9',
+                        padding: '0 4px',
+                      },
+                    }}>
                       {locations.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
                           {item.name}
@@ -428,6 +504,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Safety"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        '& .MuiSelect-select': {
+                          backgroundColor: 'transparent',
+                        },
+                        '& .MuiInputBase-root': {
+                          backgroundColor: '#EDF3F9',
+                        },
+                        '& .MuiInputLabel-root': {
+                          backgroundColor: '#EDF3F9',
+                          padding: '0 4px',
+                        },
+                      }}
                     >
                       {safetyList.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -461,6 +551,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Parent"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        '& .MuiSelect-select': {
+                          backgroundColor: 'transparent',
+                        },
+                        '& .MuiInputBase-root': {
+                          backgroundColor: '#EDF3F9',
+                        },
+                        '& .MuiInputLabel-root': {
+                          backgroundColor: '#EDF3F9',
+                          padding: '0 4px',
+                        },
+                      }}
                       renderValue={() => getSelectedAssetName(assets, getValues('parentId'))}
                     >
                       <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
@@ -491,6 +595,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   }
                   label={'isActive'}
                   labelPlacement="start"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    '& .MuiSelect-select': {
+                      backgroundColor: 'transparent',
+                    },
+                    '& .MuiInputBase-root': {
+                      backgroundColor: '#EDF3F9',
+                    },
+                    '& .MuiInputLabel-root': {
+                      backgroundColor: '#EDF3F9',
+                      padding: '0 4px',
+                    },
+                  }}
                 />
               )}
             />
@@ -512,6 +630,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   variant="outlined"
                   color="secondary"
                   helperText={errors.assetManufacturerName ? errors.assetManufacturerName.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9', // Apply background color here
+                    borderRadius: 1
+                  }}
                 />
               )}
             />
@@ -540,6 +662,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                     />
                   </Button>
                 )
+              }}
+              sx={{
+                backgroundColor: '#EDF3F9', // Apply background color here
+                borderRadius: 1
               }}
             />
             {/* Display image preview */}
@@ -592,6 +718,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   </Button>
                 )
               }}
+              sx={{
+                backgroundColor: '#EDF3F9', // Apply background color here
+                borderRadius: 1
+              }}
             />
 
             {/* Display selected files with the option to delete */}
@@ -631,7 +761,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
         </Grid>
         <Grid size={8}>
           <FormControl fullWidth error={Boolean(errors.specification)} size="small">
-            <ChipInputField size="small" id="standard-specification-type" name="specification" control={control} label="Specifications" />
+            <ChipInputField size="small" id="standard-specification-type" name="specification" control={control} label="Specifications"
+            sx={{
+              backgroundColor: '#EDF3F9', // Apply background color here
+              borderRadius: 1
+            }} />
             <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
@@ -677,6 +811,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                                 variant="outlined"
                                 color="secondary"
                                 label="Item"
+                                sx={{
+                                  backgroundColor: '#EDF3F9', // Apply background color here
+                                  borderRadius: 1
+                                }}
                               >
                                 {spareParts.map((item) => (
                                   <MenuItem key={item._id} value={item._id}>
@@ -705,6 +843,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                             variant="outlined"
                             color="secondary"
                             helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
+                            sx={{
+                              backgroundColor: '#EDF3F9', // Apply background color here
+                              borderRadius: 1
+                            }}
                           />
                         )}
                       />
@@ -720,7 +862,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Grid>
           ))}
           <Grid size={12}>
-            <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
+            <Button 
+            sx={{
+              backgroundColor: '#EDF3F9', // Apply background color here
+              borderRadius: 1
+            }}
+            fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
               Add Item
             </Button>
           </Grid>
