@@ -530,8 +530,10 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     }}
     fullWidth
     sx={{
-      backgroundColor: '#EDF3F9', // Apply background color here
-      borderRadius: 1
+      backgroundColor: '#EDF3F9',
+      borderRadius: 1,
+      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+      transition: 'box-shadow 0.3s ease'
     }}
   >
     <ToggleButton value="off" aria-label="off" disableRipple color="primary">
@@ -559,8 +561,10 @@ const Form = ({ onSubmit, isPending, editObject }) => {
         onChange={(_, newValue) => onChange(newValue)}
         fullWidth
         sx={{
-          backgroundColor: '#EDF3F9', // Apply background color here
-          borderRadius: 1
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       >
         <ToggleButton value="none" aria-label="none" disableRipple color="primary">
