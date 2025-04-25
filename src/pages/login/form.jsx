@@ -75,7 +75,39 @@ const AuthLogin = ({ ...others }) => {
                   helperText={errors.username ? errors.username.message : ''}
                   sx={{
                     '& .MuiOutlinedInput-root': {
-                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'background.default' : 'common.white')
+                      height: 42,
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? theme.palette.background.default : theme.palette.common.white),
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      '& input': {
+                        // padding: '8px 12px',
+                        color: '#333' // text color
+                      },
+                      '& input:-webkit-autofill': {
+                        WebkitBoxShadow: '0 0 0 1000px white inset',
+                        transition: 'background-color 5000s ease-in-out 0s'
+                      },
+                      '& fieldset': {
+                        // borderColor: 'transparent'
+                      },
+                      '&.Mui-focused fieldset': {
+                        borderColor: '#999'
+                      }
+                    },
+
+                    '& label': {
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      fontSize: '0.9rem',
+                      fontWeight: '500',
+                      paddingLeft: '16px',
+                      transition: 'all 0.2s ease-in-out'
+                    },
+                    '& label.MuiInputLabel-shrink': {
+                      top: '-8px',
+                      paddingLeft: '22px',
+
+                      transform: 'translateY(0%) scale(0.75)'
                     }
                   }}
                 />
@@ -98,7 +130,39 @@ const AuthLogin = ({ ...others }) => {
                   color="secondary"
                   sx={{
                     '& .MuiOutlinedInput-root': {
-                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'background.default' : 'common.white')
+                      height: 42,
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? theme.palette.background.default : theme.palette.common.white),
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      '& input': {
+                        // padding: '8px 12px',
+                        color: '#333' // text color
+                      },
+                      '& input:-webkit-autofill': {
+                        WebkitBoxShadow: '0 0 0 1000px white inset',
+                        transition: 'background-color 5000s ease-in-out 0s'
+                      },
+                      '& fieldset': {
+                        // borderColor: 'transparent'
+                      },
+                      '&.Mui-focused fieldset': {
+                        borderColor: '#999'
+                      }
+                    },
+
+                    '& label': {
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      fontSize: '0.9rem',
+                      fontWeight: '500',
+                      paddingLeft: '16px',
+                      transition: 'all 0.2s ease-in-out'
+                    },
+                    '& label.MuiInputLabel-shrink': {
+                      top: '-8px',
+                      paddingLeft: '22px',
+
+                      transform: 'translateY(0%) scale(0.75)'
                     }
                   }}
                   slotProps={{
@@ -111,6 +175,7 @@ const AuthLogin = ({ ...others }) => {
                             onMouseDown={handleMouseDownPassword}
                             edge="end"
                             size="large"
+                            color='#175EA1'
                           >
                             {showPassword ? <IconEye /> : <IconEyeOff />}
                           </IconButton>
@@ -126,7 +191,7 @@ const AuthLogin = ({ ...others }) => {
           <Stack direction="row" mt={1} alignItems={'center'}>
             <Link
               component={NavLink}
-              color={'text.primary'}
+              color={'#175EA1'}
               underline="hover"
               size="small"
               sx={{ ml: 'auto', fontWeight: 600, fontSize: pxToRem(15), fontStyle: 'italic' }}
@@ -136,8 +201,28 @@ const AuthLogin = ({ ...others }) => {
           </Stack>
         </Grid>
         <Grid size={12}>
-          <Stack alignItems={'flex-end'}>
-            <StyledButton size="large" type="submit" variant="contained" disabled={isPending} sx={{ width: '100%' }}>
+          <Stack>
+            <StyledButton
+              size="large"
+              type="submit"
+              variant="contained"
+              disabled={isPending}
+              sx={{
+                width: '100%',
+                height: 42,
+                transition: 'all 0.25s ease-in-out',
+                transform: isPending ? 'scale(0.98)' : 'scale(1)',
+                opacity: isPending ? 0.8 : 1,
+                pointerEvents: isPending ? 'none' : 'auto',
+                '&:hover': {
+                  transform: 'scale(1.03)',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
+                },
+                '&:active': {
+                  transform: 'scale(0.96)'
+                }
+              }}
+            >
               <Show.When isTrue={isPending}>
                 <CircularProgress size={25} color="grey" sx={{ mr: 1 }} />
               </Show.When>

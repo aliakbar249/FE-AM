@@ -7,19 +7,23 @@ import thirdImage from '../../../src/assets/third.png';
 
 const slides = [
   {
-    title: 'Track Performance Easily',
-    text: 'View real-time charts and analytics to make data-driven decisions quickly and effectively.',
-    image: firstImage
+    title: 'Track Assets with Confidence',
+    text: 'Stay on top of your equipment, tools, and facilities. Facilify keeps your assets organized and accessible across locations.',
+    image: secondImage,
+    color: '#DFE8F7'
   },
   {
-    title: 'Check Your Project Progress',
-    text: 'Lorem ipsum dolore sit amet tristique urna, lorem sed pellentesque doloremque .',
-    image: secondImage
+    title: 'Simplify Work Orders & Maintenance',
+    text: 'From reactive tasks to preventive maintenance, Facilify helps you manage and monitor all your work orders in one place.',
+    image: thirdImage,
+    color: '#F1F0E7'
   },
+
   {
-    title: 'Collaborate with Teams',
-    text: 'Work together with your team and monitor task completion all in one place.',
-    image: thirdImage
+    title: 'Your Operations at a Glance',
+    text: 'Get a bird’s-eye view of your operations with our smart dashboard. Visualize performance, spot issues, and make faster decisions.',
+    image: firstImage,
+    color: '#ECF4FF'
   }
 ];
 
@@ -51,7 +55,7 @@ export default function Feature() {
     }, 200);
   };
 
-  const { title, text, image } = slides[activeIndex];
+  const { title, text, image, color } = slides[activeIndex];
 
   return (
     <Box
@@ -61,11 +65,13 @@ export default function Feature() {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'space-between',
         bgcolor: 'white',
-        paddingInline: 4,
-        bgcolor: 'rgb(255, 255, 255)',
-        gap: '20px'
+        paddingY: 0,
+        // paddingInline: 4,
+        paddingBlockEnd: 4,
+        bgcolor: color
+        // gap: '-80px',
       }}
       onMouseEnter={stopAutoSlide}
       onMouseLeave={startAutoSlide}
@@ -77,10 +83,10 @@ export default function Feature() {
         alt={title}
         sx={{
           // width: 240,
-          height: 240,
+          height: 520,
           objectFit: 'cover',
           // borderRadius: '%',
-          mb: 4,
+          mb: 3,
           width: '100%',
           opacity: fade ? 1 : 0,
           transition: 'opacity 0.4s ease-in-out'
@@ -88,11 +94,14 @@ export default function Feature() {
       />
 
       {/* Text Content */}
-      <Stack spacing={2} alignItems="center" textAlign="center"
-      sx={{
-        opacity: fade ? 1 : 0,
-        transition: 'opacity 0.4s ease-in-out',
-      }}
+      <Stack
+        spacing={1}
+        alignItems="center"
+        textAlign="center"
+        sx={{
+          opacity: fade ? 1 : 0,
+          transition: 'opacity 0.4s ease-in-out'
+        }}
       >
         <Typography variant="h6" fontWeight="bold">
           {title}
@@ -114,7 +123,7 @@ export default function Feature() {
               sx={{
                 cursor: 'pointer',
                 transition: 'all 0.3s',
-                width: activeIndex === index ? 12 : 12,
+                width: 12,
                 height: 12,
                 bgcolor: activeIndex === index ? '#4b6fff' : '#ccc',
                 borderRadius: '50%'

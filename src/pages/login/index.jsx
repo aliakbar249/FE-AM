@@ -5,6 +5,7 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 // @project
 import Wrapper from './wrapper';
@@ -49,9 +50,10 @@ const Login = () => {
             bgcolor: 'white',
             borderRadius: '32px',
             width: '60%',
-            height: '70vh',
+            height: '80vh',
             boxShadow: 3,
-            overflow: "hidden",
+            overflow: 'hidden',
+            marginBlockEnd: '50px',
             // bgcolor: 'blue'
           }}
         >
@@ -61,11 +63,10 @@ const Login = () => {
             sx={{
               bgcolor: 'rgb(232, 232, 232)',
               // padding: 5,
-              width: "35%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-
+              width: '35%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
             }}
           >
             <Box
@@ -78,11 +79,38 @@ const Login = () => {
                 // bgcolor: 'orange'
               }}
             >
-              <Box>
-                <Typography variant="h3" color="dark" textAlign="center" sx={{ marginBottom: '30px', fontWeight: '700' }}>
-                  Login
-                </Typography>
+              <Box
+                sx={{
+                  backgroundColor: 'white', // soft background
+                  // padding: 2,
+                  width: "100px",
+                  height: "100px",
+                  marginBottom: "34px",
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: 2,
+                  marginInline: "auto",
+                  transition: 'all 0.3s',
+                  '&:hover': {
+                    transform: 'scale(1.05)',
+                    boxShadow: 4
+                  }
+                }}
+              >
+                <AccountCircleIcon variant="contained" sx={{ fontSize: 100, color: '#175EA1' }} />
               </Box>
+
+
+              {/* <Box>
+                <AccountCircleIcon sx={{ marginBottom: '30px', fontWeight: '700', fontSize: '60px' }} /> */}
+                {/* <Typography variant="h3" color="dark" textAlign="center" sx={{ marginBottom: '30px', fontWeight: '700' }}>
+                  Login
+                </Typography> */}
+              {/* </Box> */}
+
+
               <Box>
                 <AuthLogin />
               </Box>
@@ -93,20 +121,19 @@ const Login = () => {
 
           <Box
             sx={{
-              // bgcolor: 'rgb(133, 85, 85)',
-              width: "65%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              
-
+              // bgcolor: 'rgb(255, 255, 255)',
+              width: '65%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: "100%",
             }}
           >
             <Box
               sx={{
                 // bgcolor: 'pink',
                 height: '100%',
-                width: '80%',
+                width: '100%'
               }}
             >
               <Feature />
