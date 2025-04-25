@@ -191,7 +191,7 @@ const AuthLogin = ({ ...others }) => {
           <Stack direction="row" mt={1} alignItems={'center'}>
             <Link
               component={NavLink}
-              color={'#175EA1'}
+              color={'#1668B2'}
               underline="hover"
               size="small"
               sx={{ ml: 'auto', fontWeight: 600, fontSize: pxToRem(15), fontStyle: 'italic' }}
@@ -209,6 +209,7 @@ const AuthLogin = ({ ...others }) => {
               disabled={isPending}
               sx={{
                 width: '100%',
+                backgroundColor: "red",
                 height: 42,
                 transition: 'all 0.25s ease-in-out',
                 transform: isPending ? 'scale(0.98)' : 'scale(1)',

@@ -73,6 +73,16 @@
   }
 }
 
+@media (max-width: 768px) {
+  .feature-part {
+    display: none;
+  }
+}
+
+.feature-part {
+  display: block; /* Default visibility */
+}
+
  /* Asset Geo Map Dashboard Chart Custom Styling */
 .marker-cluster-custom {
   background-color: #4e79a7;

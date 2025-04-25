@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box, Typography, Stack } from '@mui/material';
 
-import firstImage from '../../../src/assets/first.jpg';
+import firstImage from '../../../src/assets/first.png';
 import secondImage from '../../../src/assets/second.png';
 import thirdImage from '../../../src/assets/third.png';
 
@@ -10,50 +10,61 @@ const slides = [
     title: 'Track Assets with Confidence',
     text: 'Stay on top of your equipment, tools, and facilities. Facilify keeps your assets organized and accessible across locations.',
     image: secondImage,
-    color: '#DFE8F7'
+    color: '#1668B2'
   },
   {
     title: 'Simplify Work Orders & Maintenance',
     text: 'From reactive tasks to preventive maintenance, Facilify helps you manage and monitor all your work orders in one place.',
     image: thirdImage,
-    color: '#F1F0E7'
+    color: '#1668B2'
+
   },
 
   {
     title: 'Your Operations at a Glance',
     text: 'Get a bird’s-eye view of your operations with our smart dashboard. Visualize performance, spot issues, and make faster decisions.',
     image: firstImage,
-    color: '#ECF4FF'
+    color: '#1668B2'
+
   }
 ];
 
 export default function Feature() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [fade, setFade] = useState(true);
-  const intervalRef = useRef(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const timeoutRef = useRef(null);
+  // const intervalRef = useRef(null);
 
-  useEffect(() => {
-    startAutoSlide();
-    return () => stopAutoSlide();
-  }, []);
+  const clearExistingTimeout = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+  };
 
-  const startAutoSlide = () => {
-    intervalRef.current = setInterval(() => {
-      triggerSlide((prev) => (prev + 1) % slides.length);
+  const startSlideTimer = () => {
+    clearExistingTimeout();
+    timeoutRef.current = setTimeout(() => {
+      fadeOutAndNextSlide();
     }, 5000);
   };
 
-  const stopAutoSlide = () => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
+
+  const fadeOutAndNextSlide = () => {
+    setFade(false);
+    setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+      setFade(true);
+    }, 300);
   };
 
-  const triggerSlide = (index) => {
-    setFade(false); // fade out
-    setTimeout(() => {
-      setActiveIndex(index);
-      setFade(true); // fade in
-    }, 200);
-  };
+  useEffect(() => {
+    if (!isPaused) {
+      startSlideTimer();
+    }
+
+    return clearExistingTimeout;
+  }, [activeIndex, isPaused]);
 
   const { title, text, image, color } = slides[activeIndex];
 
@@ -73,8 +84,8 @@ export default function Feature() {
         bgcolor: color
         // gap: '-80px',
       }}
-      onMouseEnter={stopAutoSlide}
-      onMouseLeave={startAutoSlide}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
       {/* Dynamic Illustration Box */}
       <Box
@@ -103,10 +114,10 @@ export default function Feature() {
           transition: 'opacity 0.4s ease-in-out'
         }}
       >
-        <Typography variant="h6" fontWeight="bold">
+        <Typography variant="h6" fontWeight="bold" color='white'>
           {title}
         </Typography>
-        <Typography variant="body2" color="text.secondary" maxWidth={300}>
+        <Typography variant="body2" color='white' maxWidth={300}>
           {text}
         </Typography>
 
@@ -116,17 +127,22 @@ export default function Feature() {
             <Box
               key={index}
               onClick={() => {
-                stopAutoSlide();
-                triggerSlide(index);
-                startAutoSlide();
+                setIsPaused(true);
+                setFade(false);
+                setTimeout(() => {
+                  setActiveIndex(index);
+                  setFade(true);
+                  setIsPaused(false);
+                }, 300);
               }}
               sx={{
                 cursor: 'pointer',
                 transition: 'all 0.3s',
-                width: 12,
-                height: 12,
-                bgcolor: activeIndex === index ? '#4b6fff' : '#ccc',
-                borderRadius: '50%'
+                width: 10,
+                height: 10,
+                bgcolor: activeIndex === index ? 'white' : '#999',
+                borderRadius: '50%',
+                marginTop: 1,
               }}
             />
           ))}

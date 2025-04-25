@@ -54,19 +54,26 @@ const Login = () => {
             boxShadow: 3,
             overflow: 'hidden',
             marginBlockEnd: '50px',
-            // bgcolor: 'blue'
+            // boxShadow: 5,
+            // boxShadow: '0px 8px 10px rgba(0, 0, 0, 0.35)',
+            //  boxShadow: '12px 8px 10px rgba(0, 0, 0, 0.35)',
+             boxShadow: '0px 0px 6px 2px rgba(0, 0, 0, 0.35)'
           }}
         >
           {/* left part / login part */}
 
           <Box
             sx={{
-              bgcolor: 'rgb(232, 232, 232)',
+              bgcolor: 'rgb(240, 240, 240)',
               // padding: 5,
-              width: '35%',
+              width: '37.7%',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              marginTop: "-70px",
+              '@media (max-width: 768px)': {
+                width: '100%',
+              },
             }}
           >
             <Box
@@ -99,7 +106,7 @@ const Login = () => {
                   }
                 }}
               >
-                <AccountCircleIcon variant="contained" sx={{ fontSize: 100, color: '#175EA1' }} />
+                <AccountCircleIcon variant="contained" sx={{ fontSize: 100, color: '#1668B2' }} />
               </Box>
 
 
@@ -120,13 +127,17 @@ const Login = () => {
           {/* right part / feature part */}
 
           <Box
+          className="feature-part"
             sx={{
               // bgcolor: 'rgb(255, 255, 255)',
-              width: '65%',
+              width: '62.3%',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               height: "100%",
+              '@media (max-width: 768px)': {
+                display: 'none',
+              },
             }}
           >
             <Box
