@@ -232,8 +232,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   }}
                   value={field.value ? field.value.toUpperCase() : ''}
                   sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -260,9 +262,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       <span style={{ color: 'red' }}>{errors.assetName.message}</span>
                     ) : ''
                   }
-                                    sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -285,8 +289,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   color="secondary"
                   helperText={errors.assetGlAccount ? errors.assetGlAccount.message : ''}
                   sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -315,16 +321,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       sx={{
                         backgroundColor: '#EDF3F9',
                         borderRadius: 1,
-                        '& .MuiSelect-select': {
-                          backgroundColor: 'transparent',
-                        },
-                        '& .MuiInputBase-root': {
-                          backgroundColor: '#EDF3F9',
-                        },
-                        '& .MuiInputLabel-root': {
-                          backgroundColor: '#EDF3F9',
-                          padding: '0 4px',
-                        },
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {supplier.map((item) => (
@@ -372,16 +370,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       sx={{
                         backgroundColor: '#EDF3F9',
                         borderRadius: 1,
-                        '& .MuiSelect-select': {
-                          backgroundColor: 'transparent',
-                        },
-                        '& .MuiInputBase-root': {
-                          backgroundColor: '#EDF3F9',
-                        },
-                        '& .MuiInputLabel-root': {
-                          backgroundColor: '#EDF3F9',
-                          padding: '0 4px',
-                        },
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {meters.map((item) => (
@@ -420,16 +410,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       sx={{
                         backgroundColor: '#EDF3F9',
                         borderRadius: 1,
-                        '& .MuiSelect-select': {
-                          backgroundColor: 'transparent',
-                        },
-                        '& .MuiInputBase-root': {
-                          backgroundColor: '#EDF3F9',
-                        },
-                        '& .MuiInputLabel-root': {
-                          backgroundColor: '#EDF3F9',
-                          padding: '0 4px',
-                        },
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {assetStatuses.map((item) => (
@@ -461,16 +443,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                     sx={{
                       backgroundColor: '#EDF3F9',
                       borderRadius: 1,
-                      '& .MuiSelect-select': {
-                        backgroundColor: 'transparent',
-                      },
-                      '& .MuiInputBase-root': {
-                        backgroundColor: '#EDF3F9',
-                      },
-                      '& .MuiInputLabel-root': {
-                        backgroundColor: '#EDF3F9',
-                        padding: '0 4px',
-                      },
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
                     }}>
                       {locations.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -507,16 +481,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       sx={{
                         backgroundColor: '#EDF3F9',
                         borderRadius: 1,
-                        '& .MuiSelect-select': {
-                          backgroundColor: 'transparent',
-                        },
-                        '& .MuiInputBase-root': {
-                          backgroundColor: '#EDF3F9',
-                        },
-                        '& .MuiInputLabel-root': {
-                          backgroundColor: '#EDF3F9',
-                          padding: '0 4px',
-                        },
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {safetyList.map((item) => (
@@ -554,16 +520,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       sx={{
                         backgroundColor: '#EDF3F9',
                         borderRadius: 1,
-                        '& .MuiSelect-select': {
-                          backgroundColor: 'transparent',
-                        },
-                        '& .MuiInputBase-root': {
-                          backgroundColor: '#EDF3F9',
-                        },
-                        '& .MuiInputLabel-root': {
-                          backgroundColor: '#EDF3F9',
-                          padding: '0 4px',
-                        },
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                       renderValue={() => getSelectedAssetName(assets, getValues('parentId'))}
                     >
@@ -598,16 +556,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
-                    '& .MuiSelect-select': {
-                      backgroundColor: 'transparent',
-                    },
-                    '& .MuiInputBase-root': {
-                      backgroundColor: '#EDF3F9',
-                    },
-                    '& .MuiInputLabel-root': {
-                      backgroundColor: '#EDF3F9',
-                      padding: '0 4px',
-                    },
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -631,8 +581,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   color="secondary"
                   helperText={errors.assetManufacturerName ? errors.assetManufacturerName.message : ''}
                   sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -664,8 +616,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                 )
               }}
               sx={{
-                backgroundColor: '#EDF3F9', // Apply background color here
-                borderRadius: 1
+                backgroundColor: '#EDF3F9',
+                borderRadius: 1,
+                boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                transition: 'box-shadow 0.3s ease'
               }}
             />
             {/* Display image preview */}
@@ -719,8 +673,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                 )
               }}
               sx={{
-                backgroundColor: '#EDF3F9', // Apply background color here
-                borderRadius: 1
+                backgroundColor: '#EDF3F9',
+                borderRadius: 1,
+                boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                transition: 'box-shadow 0.3s ease'
               }}
             />
 
@@ -763,8 +719,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
           <FormControl fullWidth error={Boolean(errors.specification)} size="small">
             <ChipInputField size="small" id="standard-specification-type" name="specification" control={control} label="Specifications"
             sx={{
-              backgroundColor: '#EDF3F9', // Apply background color here
-              borderRadius: 1
+              backgroundColor: '#EDF3F9',
+              borderRadius: 1,
+              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+              transition: 'box-shadow 0.3s ease'
             }} />
             <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
           </FormControl>
@@ -812,8 +770,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                                 color="secondary"
                                 label="Item"
                                 sx={{
-                                  backgroundColor: '#EDF3F9', // Apply background color here
-                                  borderRadius: 1
+                                  backgroundColor: '#EDF3F9',
+                                  borderRadius: 1,
+                                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                  transition: 'box-shadow 0.3s ease'
                                 }}
                               >
                                 {spareParts.map((item) => (
@@ -844,8 +804,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                             color="secondary"
                             helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
                             sx={{
-                              backgroundColor: '#EDF3F9', // Apply background color here
-                              borderRadius: 1
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                              transition: 'box-shadow 0.3s ease'
                             }}
                           />
                         )}
@@ -864,8 +826,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
           <Grid size={12}>
             <Button 
             sx={{
-              backgroundColor: '#EDF3F9', // Apply background color here
-              borderRadius: 1
+              backgroundColor: '#EDF3F9',
+              borderRadius: 1,
+              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+              transition: 'box-shadow 0.3s ease'
             }}
             fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
               Add Item
@@ -873,18 +837,25 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
           </Grid>
           <Grid size={12}>
             <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-              <Button
-                variant="outlined"
-                onClick={() => {
-                  replace([{ itemId: '', quantity: 1 }]);
-                  handleCloseSpareParts();
-                }}
-              >
-                Cancel
-              </Button>
-              <Button variant="contained" onClick={checkingDuplicates}>
-                Save
-              </Button>
+            <Button
+  variant="outlined"
+  onClick={() => {
+    replace([{ itemId: '', quantity: 1 }]);
+    handleCloseSpareParts();
+  }}
+  sx={{ padding: '2px 8px', minHeight: '28px', lineHeight: 1 }}
+>
+  Cancel
+</Button>
+
+<Button
+  variant="contained"
+  onClick={checkingDuplicates}
+  sx={{ padding: '2px 10px', minHeight: '28px', lineHeight: 1 }}
+>
+  Save
+</Button>
+
             </Stack>
           </Grid>
         </Grid>

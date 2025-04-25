@@ -175,6 +175,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -206,6 +208,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -235,8 +239,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   color="secondary"
                   helperText={errors.locGlAccount ? errors.locGlAccount.message : ''}
                   sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -263,8 +269,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       color="secondary"
                       label="Meter"
                       sx={{
-                        backgroundColor: '#EDF3F9', // Apply background color here
-                        borderRadius: 1
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {meters.map((item) => (
@@ -301,8 +309,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       color="secondary"
                       label="Safety"
                       sx={{
-                        backgroundColor: '#EDF3F9', // Apply background color here
-                        borderRadius: 1
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {safetyList.map((item) => (
@@ -340,8 +350,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       label="Type"
                       required
                       sx={{
-                        backgroundColor: '#EDF3F9', // Apply background color here
-                        borderRadius: 1
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {locationTypes.map((item) => (
@@ -374,8 +386,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   label={'isActive'}
                   labelPlacement="start"
                   sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -405,8 +419,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       label="Status"
                       required
                       sx={{
-                        backgroundColor: '#EDF3F9', // Apply background color here
-                        borderRadius: 1
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       {locationStatuses.map((item) => (
@@ -449,8 +465,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       }}
                       renderValue={() => getSelectedLocationName(locations, getValues('parentId'))}
                       sx={{
-                        backgroundColor: '#EDF3F9', // Apply background color here
-                        borderRadius: 1
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
                       }}
                     >
                       <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
@@ -483,7 +501,9 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         error={Boolean(errors.locAddress)}
         sx={{
           backgroundColor: '#EDF3F9',
-          borderRadius: 1
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -498,9 +518,15 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         </Grid>
         <Grid size={12}>
           <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-            <Button variant="outlined" disabled={isPending} onClick={onCancel}>
-              Cancel
-            </Button>
+          <Button
+  variant="outlined"
+  disabled={isPending}
+  onClick={onCancel}
+  sx={{ padding: '1px 6px', minHeight: '24px', lineHeight: 1 }}
+>
+  Cancel
+</Button>
+
             <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
               {editObject ? 'Save Location' : 'Add Location'}
             </LoadButton>

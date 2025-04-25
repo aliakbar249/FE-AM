@@ -63,8 +63,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   type="text"
                   {...field}
                   sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                   label="Code"
                   variant="outlined"
@@ -99,8 +101,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   color="secondary"
                   helperText={errors.name ? errors.name.message : ''}
                   sx={{
-                    backgroundColor: '#EDF3F9', // Apply background color here
-                    borderRadius: 1
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -116,8 +120,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               render={({ field }) => (
                 <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status"
                 sx={{
-                  backgroundColor: '#EDF3F9', // Apply background color here
-                  borderRadius: 1
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                  transition: 'box-shadow 0.3s ease'
                 }}
                 >
                   <MenuItem value="active">Active</MenuItem>

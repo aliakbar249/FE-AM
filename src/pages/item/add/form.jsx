@@ -125,9 +125,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         variant="outlined"
         color="secondary"
         sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-        }}
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
         onChange={(e) => {
           // Remove spaces and convert to uppercase
           const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
@@ -161,9 +163,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         variant="outlined"
         color="secondary"
         sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-        }}
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
       />
     )}
   />
@@ -188,6 +192,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 />
               )}
@@ -209,6 +215,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                     sx={{
                       backgroundColor: '#EDF3F9',
                       borderRadius: 1,
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
                     }}
                   />
                 )}
@@ -235,6 +243,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                     sx={{
                       backgroundColor: '#EDF3F9',
                       borderRadius: 1,
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
                     }}
                   >
                     {units?.map((unit) => (
@@ -267,6 +277,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                     sx={{
                       backgroundColor: '#EDF3F9',
                       borderRadius: 1,
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
                     }}
                   >
                     {units?.map((unit) => (
@@ -295,9 +307,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         variant="outlined"
         color="secondary"
         sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-        }}
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
       />
     )}
   />
@@ -327,6 +341,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -353,9 +369,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         variant="outlined"
         color="secondary"
         sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-        }}
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
       />
     )}
   />
@@ -383,9 +401,11 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         variant="outlined"
         color="secondary"
         sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-        }}
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
       />
     )}
   />

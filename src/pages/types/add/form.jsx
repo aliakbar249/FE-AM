@@ -74,6 +74,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                 sx={{
                   backgroundColor: '#EDF3F9',
                   borderRadius: 1,
+                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                  transition: 'box-shadow 0.3s ease'
                 }}
                 >
                   {entities.map((item) => (
@@ -108,6 +110,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -150,6 +154,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                 sx={{
                   backgroundColor: '#EDF3F9',
                   borderRadius: 1,
+                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                  transition: 'box-shadow 0.3s ease'
                 }}
                 >
                   <MenuItem value="active">Active</MenuItem>

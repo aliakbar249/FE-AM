@@ -139,6 +139,8 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -178,6 +180,8 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                         sx={{
                                           backgroundColor: '#EDF3F9',
                                           borderRadius: 1,
+                                          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                          transition: 'box-shadow 0.3s ease'
                                         }}
                                       >
                                         {itemsList.map((item) => (
@@ -216,6 +220,8 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                       sx={{
                                         backgroundColor: '#EDF3F9',
                                         borderRadius: 1,
+                                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                        transition: 'box-shadow 0.3s ease'
                                       }}
                                     />
                                   );
@@ -234,10 +240,12 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                   ))}
                   <Grid size={12}>
                     <Button
-                    sx={{
-                      backgroundColor: '#EDF3F9',
-                      borderRadius: 1,
-                    }}
+                   sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                       variant="outlined"
                       fullWidth
                       startIcon={<IconPlus />}
@@ -281,6 +289,8 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                   sx={{
                                     backgroundColor: '#EDF3F9',
                                     borderRadius: 1,
+                                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                    transition: 'box-shadow 0.3s ease'
                                   }}
                                 >
                                   {users.map((user) => (
@@ -327,6 +337,8 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -355,10 +367,12 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                 ))}
                 <Grid size={12}>
                   <Button
-                  sx={{
-                    backgroundColor: '#EDF3F9',
-                    borderRadius: 1,
-                  }}
+                 sx={{
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                  transition: 'box-shadow 0.3s ease'
+                }}
                     variant="outlined"
                     fullWidth
                     startIcon={<IconPlus />}
@@ -382,9 +396,11 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                 <Grid size={12}>
                   <FormControl fullWidth error={Boolean(errors.procedures)}>
                     <ChipInputField size="small" id="standard-procedures-type" name="procedures" control={control} label="Tasks"
-                     sx={{
+                    sx={{
                       backgroundColor: '#EDF3F9',
                       borderRadius: 1,
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
                     }}
                      />
                     <FormHelperText>{errors.procedures ? errors.procedures.message : ''}</FormHelperText>

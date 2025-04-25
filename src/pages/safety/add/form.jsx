@@ -75,6 +75,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -105,6 +107,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         sx={{
           backgroundColor: '#EDF3F9',
           borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
         }}
       />
     )}
@@ -134,6 +138,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
                   }}
                 >
                   <MenuItem value="active">Active</MenuItem>
@@ -147,18 +153,27 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.precaution)} required>
             <ChipInputField size="small" required id="standard-precaution-type" name="precaution" control={control} label="Precaution"
-             sx={{
-              backgroundColor: '#EDF3F9',
-              borderRadius: 1,
-            }} />
+              sx={{
+                backgroundColor: '#EDF3F9',
+                borderRadius: 1,
+                boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                transition: 'box-shadow 0.3s ease'
+              }} />
             <FormHelperText>{errors.precaution ? errors.precaution.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
         <Grid size={8}>
           <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-            <Button variant="outlined" disabled={isPending} onClick={onCancel}>
-              Cancel
-            </Button>
+          <Button
+  variant="outlined"
+  disabled={isPending}
+  onClick={onCancel}
+  sx={{ padding: '1px 6px', minHeight: '24px', lineHeight: 1 }}
+>
+  Cancel
+</Button>
+
+
             <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
               {editObject ? 'Save Safety' : 'Create Safety'}
             </LoadButton>
