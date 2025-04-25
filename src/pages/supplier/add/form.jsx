@@ -235,29 +235,32 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
 </FormControl>
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.phone)} size="small">
-            <Controller
-              name="phone"
-              control={control}
-              render={({ field }) => (
-                <PhoneField
-                  size="small"
-                  {...field}
-                  inputProps={{
-                    name: 'phone',
-                    required: true
-                  }}
-                  country={'us'}
-                  onChange={(phone) => field.onChange(phone)}
-                  inputStyle={{
-                    width: '100%',
-                    borderColor: errors.phone ? palette.error.main : undefined
-                  }}
-                />
-              )}
-            />
-            <FormHelperText>{errors.phone ? errors.phone.message : ''}</FormHelperText>
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.phone)} size="small">
+  <Controller
+    name="phone"
+    control={control}
+    render={({ field }) => (
+      <PhoneField
+        size="small"
+        {...field}
+        inputProps={{
+          name: 'phone',
+          required: true,
+        }}
+        country="us"
+        onChange={(phone) => field.onChange(phone)}
+        inputStyle={{
+          width: '100%',
+          borderColor: errors.phone ? '#d32f2f' : '#c4c4c4', // Red border on error
+          backgroundColor: errors.phone ? '#FFCDD2' : '#EDF3F9', // Red background on error
+          boxShadow: errors.phone ? '0px 4px 8px rgba(220, 0, 0, 0.2)' : '0px 4px 8px rgba(0, 0, 0, 0.1)', // Shadow on error
+        }}
+      />
+    )}
+  />
+  <FormHelperText>{errors.phone ? errors.phone.message : ''}</FormHelperText>
+</FormControl>
+
         </Grid>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.status)} required size="small">

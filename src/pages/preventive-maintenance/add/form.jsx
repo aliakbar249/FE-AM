@@ -1183,6 +1183,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                     defaultValue="none"
                     render={({ field: { onChange, value } }) => (
                       <ToggleButtonGroup
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                         exclusive
                         aria-label="priority"
                         value={value}
