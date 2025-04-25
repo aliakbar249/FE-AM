@@ -23,6 +23,9 @@ import { useLayout } from '../context';
 import Show from 'components/utils/show';
 import Collapsible from './collapsible';
 
+import Logo from '/src/assets/logo.svg';
+import Favicon from '/favicon/favicon.svg';
+
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
   const { checkChildActivation } = useParentActive();
@@ -153,6 +156,38 @@ const Sidebar = () => {
             borderBottom: '1px solid #e0e0e0',
           }}
         >
+
+{!isCollapsed ? (
+     <Box
+  component="img"
+  src={Logo}
+  alt="Logo"
+  sx={{
+    height: '60px',
+    maxWidth: '160px',
+    width: '80%',
+    mt: 1,
+    opacity: 1,
+    transform: 'scale(1)',
+    transition: 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out',
+  }}
+/>
+) : (
+<Box
+  component="img"
+  src={Favicon}
+  alt="Favicon"
+  sx={{
+    height: '36px',
+    width: '36px',
+    mt: 1,
+    opacity: 1,
+    transform: 'scale(1)',
+    transition: 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out',
+  }}
+/>
+
+    )}
           {/* Placeholder for logo area */}
         </Box>
 
@@ -182,7 +217,7 @@ const Sidebar = () => {
             background: `linear-gradient(to bottom, #1B4F91 0%, #235B9A 35%, #2C6AA8 70%, rgb(132, 142, 219) 100%)`,
             color: '#fff',
             backdropFilter: 'blur(4px)',
-            borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+            borderRight: '1px solid rgba(255, 16, 16, 0.08)',
             boxShadow: '2px 0 10px rgba(27, 79, 145, 0.4)',
             transition: 'all 0.3s ease-in-out',
             '&:hover': {
@@ -201,10 +236,12 @@ const Sidebar = () => {
       <Box
         sx={{
           marginLeft: isCollapsed ? '80px' : `${SIDEBAR_WIDTH}px`,
-          transition: 'margin-left 50ms ease-in-out',
+          transition: 'margin-left 30ms ease-in-out', // smoother and visible
         }}
+        
       >
         {/* Dashboard grid or main content here */}
+        
       </Box>
 
       <Drawer
@@ -218,7 +255,7 @@ const Sidebar = () => {
             width: `${SIDEBAR_WIDTH}px`,
             background: `linear-gradient(to bottom, #1B4F91 0%, #235B9A 35%, #2C6AA8 70%, #365E84 100%)`,
             color: '#fff',
-            borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+            borderRight: '1px solid rgba(255, 0, 0, 0.08)',
             paddingTop: 0,
           },
         }}

@@ -77,6 +77,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Entity"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 >
                   {entities.map((item) => (
                     <MenuItem key={item} value={item}>
@@ -90,26 +96,38 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
           </FormControl>
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.name)}>
-            <Controller
-              name="name"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  required
-                  size="small"
-                  error={Boolean(errors.name)}
-                  id="standard-name-type"
-                  type="text"
-                  {...field}
-                  label="Name"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.name ? errors.name.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.name)}>
+  <Controller
+    name="name"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        required
+        size="small"
+        error={Boolean(errors.name)}
+        id="standard-name-type"
+        type="text"
+        {...field}
+        label="Name"
+        variant="outlined"
+        color="secondary"
+        helperText={''}  // Removing helperText from the TextField
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.name && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.name.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         {/* <Grid size={6}>
                 <FormControl fullWidth error={Boolean(errors.code)}>
@@ -137,7 +155,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               name="status"
               control={control}
               render={({ field }) => (
-                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status">
+                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status"
+                sx={{
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                  transition: 'box-shadow 0.3s ease'
+                }}
+                >
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>
                 </Select>

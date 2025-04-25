@@ -152,54 +152,75 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.code)}>
-            <Controller
-              name="code"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  size="small"
-                  error={Boolean(errors.code)}
-                  required
-                  id="standard-code-type"
-                  type="text"
-                  {...field}
-                  label="Code"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.code ? errors.code.message : ''}
-                  onChange={(e) => {
-                    // Remove spaces and convert to uppercase
-                    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-                    field.onChange(upperCasedValue);
-                  }}
-                  value={field.value ? field.value.toUpperCase() : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.code)}>
+  <Controller
+    name="code"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        required
+        id="standard-code-type"
+        type="text"
+        {...field}
+        label="Code"
+        variant="outlined"
+        color="secondary"
+        error={Boolean(errors.code)}
+        onChange={(e) => {
+          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+          field.onChange(upperCasedValue);
+        }}
+        value={field.value ? field.value.toUpperCase() : ''}
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.code && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.code.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.name)}>
-            <Controller
-              name="name"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  size="small"
-                  error={Boolean(errors.name)}
-                  required
-                  id="standard-name-type"
-                  type="text"
-                  {...field}
-                  label="Name"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.name ? errors.name.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.name)}>
+  <Controller
+    name="name"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        required
+        id="standard-name-type"
+        type="text"
+        {...field}
+        label="Name"
+        variant="outlined"
+        color="secondary"
+        error={Boolean(errors.name)}
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.name && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.name.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
 
         <Grid size={4}>
@@ -217,6 +238,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.locGlAccount ? errors.locGlAccount.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -241,6 +268,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       variant="outlined"
                       color="secondary"
                       label="Meter"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                     >
                       {meters.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -249,6 +282,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       ))}
                     </Select>
                   )}
+                  
                 />
                 <FormHelperText>{errors.locMeterId ? errors.locMeterId.message : ''}</FormHelperText>
               </FormControl>
@@ -274,6 +308,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       variant="outlined"
                       color="secondary"
                       label="Safety"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                     >
                       {safetyList.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -309,6 +349,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       color="secondary"
                       label="Type"
                       required
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                     >
                       {locationTypes.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -339,6 +385,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   }
                   label={'isActive'}
                   labelPlacement="start"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -366,6 +418,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                       color="secondary"
                       label="Status"
                       required
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                     >
                       {locationStatuses.map((item) => (
                         <MenuItem key={item._id} value={item.name}>
@@ -406,6 +464,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                         handleCheckboxChange(newValue);
                       }}
                       renderValue={() => getSelectedLocationName(locations, getValues('parentId'))}
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                     >
                       <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
                         No Parent
@@ -420,32 +484,49 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
           </Show>
         </Grid>
         <Grid size={12}>
-          <FormControl fullWidth error={Boolean(errors.locAddress)}>
-            <Controller
-              name="locAddress"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  error={Boolean(errors.locAddress)}
-                  id="standard-locAddress-type"
-                  type="text"
-                  multiline
-                  rows={4}
-                  {...field}
-                  label="Address"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.locAddress ? errors.locAddress.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.locAddress)}>
+  <Controller
+    name="locAddress"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        id="standard-locAddress-type"
+        type="text"
+        multiline
+        rows={4}
+        {...field}
+        label="Address"
+        variant="outlined"
+        color="secondary"
+        error={Boolean(errors.locAddress)}
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.locAddress && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.locAddress.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={12}>
           <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-            <Button variant="outlined" disabled={isPending} onClick={onCancel}>
-              Cancel
-            </Button>
+          <Button
+  variant="outlined"
+  disabled={isPending}
+  onClick={onCancel}
+  sx={{ padding: '1px 6px', minHeight: '24px', lineHeight: 1 }}
+>
+  Cancel
+</Button>
+
             <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
               {editObject ? 'Save Location' : 'Add Location'}
             </LoadButton>
