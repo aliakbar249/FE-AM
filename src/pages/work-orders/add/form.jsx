@@ -240,80 +240,113 @@ const Form = ({ onSubmit, isPending, editObject }) => {
         {activeStep === 0 && (
           <>
             <Grid size={4}>
-              <FormControl fullWidth>
-                <Controller
-                  name="workorder_no"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      size="small"
-                      error={Boolean(errors.workorder_no)}
-                      required
-                      id="standard-workorder_no-type"
-                      type="text"
-                      {...field}
-                      label="Work Order No."
-                      variant="outlined"
-                      color="secondary"
-                      helperText={errors.workorder_no ? errors.workorder_no.message : ''}
-                      onChange={(e) => {
-                        const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-                        field.onChange(upperCasedValue);
-                      }}
-                      value={field.value ? field.value.toUpperCase() : ''}
-                    />
-                  )}
-                />
-              </FormControl>
+            <FormControl fullWidth>
+  <Controller
+    name="workorder_no"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        error={Boolean(errors.workorder_no)}
+        required
+        id="standard-workorder_no-type"
+        type="text"
+        {...field}
+        label="Work Order No."
+        variant="outlined"
+        color="secondary"
+        helperText={errors.workorder_no ? errors.workorder_no.message : ''}
+        onChange={(e) => {
+          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+          field.onChange(upperCasedValue);
+        }}
+        value={field.value ? field.value.toUpperCase() : ''}
+        sx={{
+          '& .MuiInputBase-root': {
+            backgroundColor: '#EDF3F9', // Background color
+            borderRadius: 1, // Border radius
+            boxShadow: 'inset -2px -2px 8px rgba(51, 31, 183, 0.2)', // Shade at top-left corner
+          },
+          '& .MuiOutlinedInput-root': {
+            borderColor: errors.workorder_no ? '#d32f2f' : 'transparent', // Optional: border color when there's an error
+          },
+        }}
+      />
+    )}
+  />
+</FormControl>
+
             </Grid>
             <Grid size={4}>
-              <FormControl fullWidth>
-                <Controller
-                  name="due_date"
-                  control={control}
-                  render={({ field }) => (
-                    <DatePicker
-                      disablePast
-                      required
-                      id="standard-due_date"
-                      {...field}
-                      label="Due Date"
-                      variant="outlined"
-                      color="secondary"
-                      helperText={errors.due_date ? errors.due_date.message : ''}
-                      slotProps={{
-                        textField: {
-                          size: 'small',
-                          helperText: errors.due_date ? errors.due_date.message : '',
-                          error: Boolean(errors.due_date)
-                        }
-                      }}
-                    />
-                  )}
-                />
-              </FormControl>
+            <FormControl fullWidth>
+  <Controller
+    name="due_date"
+    control={control}
+    render={({ field }) => (
+      <DatePicker
+        disablePast
+        required
+        id="standard-due_date"
+        {...field}
+        label="Due Date"
+        variant="outlined"
+        color="secondary"
+        helperText={errors.due_date ? errors.due_date.message : ''}
+        slotProps={{
+          textField: {
+            size: 'small',
+            helperText: errors.due_date ? errors.due_date.message : '',
+            error: Boolean(errors.due_date)
+          }
+        }}
+        sx={{
+          '& .MuiInputBase-root': {
+            backgroundColor: '#EDF3F9', // background color
+            borderRadius: 1, // border radius
+            boxShadow: 'inset -1px -1px 4px rgba(51, 31, 183, 0.2)', // shadow at the top-left corner with the specified color
+          },
+          '& .MuiOutlinedInput-root': {
+            borderColor: errors.due_date ? '#d32f2f' : 'transparent', // border color when there's an error
+          },
+        }}
+      />
+    )}
+  />
+</FormControl>
+
             </Grid>
             <Grid size={4}>
-              <FormControl fullWidth>
-                <Controller
-                  name="title"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      error={Boolean(errors.title)}
-                      size="small"
-                      id="standard-title-type"
-                      required
-                      type="text"
-                      {...field}
-                      label="Title"
-                      variant="outlined"
-                      color="secondary"
-                      helperText={errors.title ? errors.title.message : ''}
-                    />
-                  )}
-                />
-              </FormControl>
+            <FormControl fullWidth>
+  <Controller
+    name="title"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        error={Boolean(errors.title)}
+        size="small"
+        id="standard-title-type"
+        required
+        type="text"
+        {...field}
+        label="Title"
+        variant="outlined"
+        color="secondary"
+        helperText={errors.title ? errors.title.message : ''}
+        sx={{
+          '& .MuiInputBase-root': {
+            backgroundColor: '#EDF3F9', // background color
+            borderRadius: 1, // border radius
+            boxShadow: 'inset -1px -1px 4px rgba(51, 31, 183, 0.2)', // shadow at the top-left with desired color
+          },
+          '& .MuiOutlinedInput-root': {
+            borderColor: errors.title ? '#d32f2f' : 'transparent', // border color when error occurs
+          },
+        }}
+      />
+    )}
+  />
+</FormControl>
+
             </Grid>
             <Grid size={4}>
               <Show>
@@ -321,89 +354,127 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={Boolean(errors.asset_or_location_id)} required size="small">
-                    <InputLabel id="asset_or_location_id-select-label">Location / Assets</InputLabel>
-                    <Controller
-                      name="asset_or_location_id"
-                      control={control}
-                      render={({ field }) => (
-                        <Select
-                          labelId="asset_or_location_id-select-label"
-                          id="asset_or_location_id-select"
-                          {...field}
-                          variant="outlined"
-                          color="secondary"
-                          label="Location / Assets"
-                        >
-                          <ListSubheader
-                            sx={{
-                              fontWeight: 900,
-                              color: (theme) => (theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black)
-                            }}
-                          >
-                            Assets
-                          </ListSubheader>
-                          {assets.map((item) => (
-                            <MenuItem key={item._id} value={item._id}>
-                              {item.assetName}
-                            </MenuItem>
-                          ))}
+                <FormControl fullWidth error={Boolean(errors.asset_or_location_id)} required size="small">
+  <InputLabel id="asset_or_location_id-select-label">Location / Assets</InputLabel>
+  <Controller
+    name="asset_or_location_id"
+    control={control}
+    render={({ field }) => (
+      <Select
+        labelId="asset_or_location_id-select-label"
+        id="asset_or_location_id-select"
+        {...field}
+        variant="outlined"
+        color="secondary"
+        label="Location / Assets"
+        sx={{
+          backgroundColor: '#EDF3F9', // Light background color
+          borderRadius: 1, // Rounded corners
+          '& .MuiSelect-root': {
+            padding: '6px 12px', // Adjust padding
+            boxShadow: '0px 4px 10px rgba(51, 31, 183, 0.1)', // Add shadow effect
+            transition: 'box-shadow 0.3s ease, border-color 0.3s ease', // Smooth transition
+          },
+          '& .MuiOutlinedInput-root': {
+            borderColor: errors.asset_or_location_id ? '#d32f2f' : 'transparent', // Border color based on error
+            '&:hover': {
+              borderColor: errors.asset_or_location_id ? '#d32f2f' : '#3f51b5', // Hover border color
+            },
+            '&.Mui-focused': {
+              borderColor: '#3f51b5', // Focused border color
+            },
+          },
+          '& .MuiInputLabel-root': {
+            color: errors.asset_or_location_id ? '#d32f2f' : '#3f51b5', // Label color based on error or focus
+          },
+          '& .MuiOutlinedInput-notchedOutline': {
+            boxShadow: 'inset -1px -1px 6px rgba(51, 31, 183, 0.2)', // Inner shadow effect
+          },
+        }}
+      >
+        <ListSubheader
+          sx={{
+            fontWeight: 900,
+            color: (theme) =>
+              theme.palette.mode === 'dark'
+                ? theme.palette.common.white
+                : theme.palette.common.black,
+          }}
+        >
+          Assets
+        </ListSubheader>
+        {assets.map((item) => (
+          <MenuItem key={item._id} value={item._id}>
+            {item.assetName}
+          </MenuItem>
+        ))}
+        
+        <ListSubheader
+          sx={{
+            fontWeight: 900,
+            color: (theme) =>
+              theme.palette.mode === 'dark'
+                ? theme.palette.common.white
+                : theme.palette.common.black,
+          }}
+        >
+          Locations
+        </ListSubheader>
+        {locations.map((item) => (
+          <MenuItem key={item._id} value={item._id}>
+            {item.name}
+          </MenuItem>
+        ))}
+      </Select>
+    )}
+  />
+  <FormHelperText>
+    {errors.asset_or_location_id ? errors.asset_or_location_id.message : ''}
+  </FormHelperText>
+</FormControl>
 
-                          <ListSubheader
-                            sx={{
-                              fontWeight: 900,
-                              color: (theme) => (theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black)
-                            }}
-                          >
-                            Locations
-                          </ListSubheader>
-                          {locations.map((item) => (
-                            <MenuItem key={item._id} value={item._id}>
-                              {item.name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      )}
-                    />
-                    <FormHelperText>{errors.asset_or_location_id ? errors.asset_or_location_id.message : ''}</FormHelperText>
-                  </FormControl>
                 </Show.Else>
               </Show>
             </Grid>
             <Grid size={4}>
-              <FormControl fullWidth>
-                <Controller
-                  name="asset_downtime"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      error={Boolean(errors.asset_downtime)}
-                      size="small"
-                      {...field}
-                      label="Downtime(In hours)"
-                      type="number"
-                      value={field.value ?? ''}
-                      slotProps={{ htmlInput: { step: 0.1, min: 0.0 } }}
-                      variant="outlined"
-                      color="secondary"
-                      onKeyDown={(e) => {
-                        if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
-                          e.preventDefault();
-                        }
-                      }}
-                      onChange={(e) => {
-                        const value = parseFloat(e.target.value);
-                        if (value < 0) {
-                          field.onChange(0);
-                        } else {
-                          field.onChange(value);
-                        }
-                      }}
-                      helperText={errors.asset_downtime ? errors.asset_downtime.message : ''}
-                    />
-                  )}
-                />
-              </FormControl>
+            <FormControl fullWidth>
+  <Controller
+    name="asset_downtime"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        error={Boolean(errors.asset_downtime)}
+        size="small"
+        {...field}
+        label="Downtime (In hours)"
+        type="number"
+        value={field.value ?? ''}
+        slotProps={{ htmlInput: { step: 0.1, min: 0.0 } }}
+        variant="outlined"
+        color="secondary"
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          '& .MuiInputBase-root': {
+            boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+            transition: 'box-shadow 0.3s ease',
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === '-' || (e.key === 'ArrowDown' && e.target.value <= 0)) {
+            e.preventDefault();
+          }
+        }}
+        onChange={(e) => {
+          const value = parseFloat(e.target.value);
+          field.onChange(value < 0 ? 0 : value);
+        }}
+        helperText={errors.asset_downtime ? errors.asset_downtime.message : ''}
+      />
+    )}
+  />
+</FormControl>
+
             </Grid>
             <Grid size={4}>
               <Show>
@@ -411,86 +482,111 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   <FormFieldSkeleton />
                 </Show.When>
                 <Show.Else>
-                  <FormControl fullWidth error={!!errors.safety_precaution?.message} size="small">
-                    <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
-                    <Controller
-                      name="safety_precaution"
-                      control={control}
-                      render={({ field }) => (
-                        <Select
-                          labelId="safety_precaution-select-label"
-                          id="safety_precaution-select"
-                          {...field}
-                          variant="outlined"
-                          color="secondary"
-                          label="Safety Precautions"
-                        >
-                          {safetyList.map((item) => (
-                            <MenuItem key={item._id} value={item._id}>
-                              {item.name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      )}
-                    />
-                    <FormHelperText>{errors.safety_precaution ? errors.safety_precaution.message : ''}</FormHelperText>
-                  </FormControl>
+                <FormControl fullWidth error={!!errors.safety_precaution?.message} size="small">
+  <InputLabel id="entity-select-label">Safety Precautions</InputLabel>
+  <Controller
+    name="safety_precaution"
+    control={control}
+    render={({ field }) => (
+      <Select
+        labelId="safety_precaution-select-label"
+        id="safety_precaution-select"
+        {...field}
+        variant="outlined"
+        color="secondary"
+        label="Safety Precautions"
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      >
+        {safetyList.map((item) => (
+          <MenuItem key={item._id} value={item._id}>
+            {item.name}
+          </MenuItem>
+        ))}
+      </Select>
+    )}
+  />
+  <FormHelperText>
+    {errors.safety_precaution ? errors.safety_precaution.message : ''}
+  </FormHelperText>
+</FormControl>
+
                 </Show.Else>
               </Show>
             </Grid>
             <Grid size={4}>
               <InputLabel>Use Job Plan</InputLabel>
               <FormControl fullWidth>
-                <ToggleButtonGroup
-                  exclusive
-                  value={useJobPlan ? 'on' : 'off'}
-                  onChange={(_, newValue) => {
-                    if (newValue !== null) setUseJobPlan(newValue === 'on');
-                    setActiveStep(0);
-                  }}
-                  fullWidth
-                >
-                  <ToggleButton value="off" aria-label="off" disableRipple color="primary">
-                    No
-                  </ToggleButton>
-                  <ToggleButton value="on" aria-label="on" disableRipple color="success">
-                    Yes
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              </FormControl>
+  <ToggleButtonGroup
+    exclusive
+    value={useJobPlan ? 'on' : 'off'}
+    onChange={(_, newValue) => {
+      if (newValue !== null) setUseJobPlan(newValue === 'on');
+      setActiveStep(0);
+    }}
+    fullWidth
+    sx={{
+      backgroundColor: '#EDF3F9',
+      borderRadius: 1,
+      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+      transition: 'box-shadow 0.3s ease'
+    }}
+  >
+    <ToggleButton value="off" aria-label="off" disableRipple color="primary">
+      No
+    </ToggleButton>
+    <ToggleButton value="on" aria-label="on" disableRipple color="success">
+      Yes
+    </ToggleButton>
+  </ToggleButtonGroup>
+</FormControl>
+
             </Grid>
             <Grid size={8}>
               <InputLabel>Priority</InputLabel>
               <FormControl fullWidth>
-                <Controller
-                  name="priority"
-                  control={control}
-                  defaultValue="none"
-                  render={({ field: { onChange, value } }) => (
-                    <ToggleButtonGroup
-                      exclusive
-                      aria-label="priority"
-                      value={value}
-                      onChange={(_, newValue) => onChange(newValue)}
-                      fullWidth
-                    >
-                      <ToggleButton value="none" aria-label="none" disableRipple color="primary">
-                        None
-                      </ToggleButton>
-                      <ToggleButton value="L" aria-label="low" disableRipple color="success">
-                        Low
-                      </ToggleButton>
-                      <ToggleButton value="M" aria-label="medium" disableRipple color="warning">
-                        Medium
-                      </ToggleButton>
-                      <ToggleButton value="H" aria-label="high" disableRipple color="error">
-                        High
-                      </ToggleButton>
-                    </ToggleButtonGroup>
-                  )}
-                />
-                <FormHelperText color="error.main">{errors.priority ? errors.priority.message : ''}</FormHelperText>
-              </FormControl>
+  <Controller
+    name="priority"
+    control={control}
+    defaultValue="none"
+    render={({ field: { onChange, value } }) => (
+      <ToggleButtonGroup
+        exclusive
+        aria-label="priority"
+        value={value}
+        onChange={(_, newValue) => onChange(newValue)}
+        fullWidth
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      >
+        <ToggleButton value="none" aria-label="none" disableRipple color="primary">
+          None
+        </ToggleButton>
+        <ToggleButton value="L" aria-label="low" disableRipple color="success">
+          Low
+        </ToggleButton>
+        <ToggleButton value="M" aria-label="medium" disableRipple color="warning">
+          Medium
+        </ToggleButton>
+        <ToggleButton value="H" aria-label="high" disableRipple color="error">
+          High
+        </ToggleButton>
+      </ToggleButtonGroup>
+    )}
+  />
+  <FormHelperText color="error.main">
+    {errors.priority ? errors.priority.message : ''}
+  </FormHelperText>
+</FormControl>
+
             </Grid>
           </>
         )}
@@ -522,6 +618,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                     variant="outlined"
                                     color="secondary"
                                     label="User"
+                                    sx={{
+                                      backgroundColor: '#EDF3F9',
+                                      borderRadius: 1,
+                                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                      transition: 'box-shadow 0.3s ease'
+                                    }}
                                   >
                                     {users.map((item) => (
                                       <MenuItem key={item._id} value={item._id}>
@@ -554,6 +656,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 type="number"
                                 {...field}
                                 label="Hours"
+                                sx={{
+                                  backgroundColor: '#EDF3F9',
+                                  borderRadius: 1,
+                                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                  transition: 'box-shadow 0.3s ease'
+                                }}
                                 variant="outlined"
                                 color="secondary"
                                 onKeyDown={(e) => {
@@ -592,6 +700,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                 <Button
                   variant="outlined"
                   fullWidth
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                   startIcon={<IconPlus />}
                   onClick={() =>
                     appentUsers({
@@ -632,6 +746,13 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                     variant="outlined"
                                     color="secondary"
                                     label="Item"
+                                    sx={{
+                                      backgroundColor: '#EDF3F9',
+                                      borderRadius: 1,
+                                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                      transition: 'box-shadow 0.3s ease'
+                                    }}
+                                    
                                   >
                                     {itemsList.map((item) => (
                                       <MenuItem key={item._id} value={item._id}>
@@ -657,6 +778,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                                 id={`quantity-${index}`}
                                 type="number"
                                 {...field}
+                                sx={{
+                                  backgroundColor: '#EDF3F9',
+                                  borderRadius: 1,
+                                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                  transition: 'box-shadow 0.3s ease'
+                                }}
                                 label="Required Quantity"
                                 variant="outlined"
                                 color="secondary"
@@ -687,6 +814,12 @@ const Form = ({ onSubmit, isPending, editObject }) => {
               ))}
               <Grid size={12}>
                 <Button
+                sx={{
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                  transition: 'box-shadow 0.3s ease'
+                }}
                   variant="outlined"
                   fullWidth
                   startIcon={<IconPlus />}
@@ -708,7 +841,14 @@ const Form = ({ onSubmit, isPending, editObject }) => {
             <Grid container>
               <Grid size={12}>
                 <FormControl fullWidth error={Boolean(errors.task_detail)}>
-                  <ChipInputField size="small" id="task-detail-input" name="task_detail" control={control} label="Tasks" />
+                  
+                  <ChipInputField size="small" id="task-detail-input" name="task_detail" control={control} label="Tasks"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }} />
                   <FormHelperText>{errors.task_detail ? errors.task_detail.message : ''}</FormHelperText>
                 </FormControl>
               </Grid>

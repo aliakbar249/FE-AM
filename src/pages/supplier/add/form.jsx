@@ -62,52 +62,72 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
       <Grid container spacing={2}>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.code)}>
-            <Controller
-              name="code"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  size="small"
-                  error={Boolean(errors.code)}
-                  required
-                  id="standard-code-type"
-                  type="text"
-                  {...field}
-                  label="Code"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.code ? errors.code.message : ''}
-                  onChange={(e) => {
-                    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-                    field.onChange(upperCasedValue);
-                  }}
-                  value={field.value ? field.value.toUpperCase() : ''}
-                />
-              )}
-            />
-          </FormControl>
+          <Controller
+    name="code"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        required
+        id="standard-code-type"
+        type="text"
+        {...field}
+        label="Code"
+        variant="outlined"
+        color="secondary"
+        error={Boolean(errors.code)}
+        onChange={(e) => {
+          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+          field.onChange(upperCasedValue);
+        }}
+        value={field.value ? field.value.toUpperCase() : ''}
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.code && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.code.message}
+    </FormHelperText>
+  )}
+</FormControl>
         </Grid>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.name)}>
-            <Controller
-              name="name"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  size="small"
-                  required
-                  error={Boolean(errors.name)}
-                  id="standard-name-type"
-                  type="text"
-                  {...field}
-                  label="Name"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.name ? errors.name.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+          <Controller
+    name="name"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        required
+        error={Boolean(errors.name)}
+        id="standard-name-type"
+        type="text"
+        {...field}
+        label="Name"
+        variant="outlined"
+        color="secondary"
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.name && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.name.message}
+    </FormHelperText>
+  )}
+</FormControl>
         </Grid>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.country)} required size="small">
@@ -124,6 +144,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Country"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                   MenuProps={{
                     PaperProps: {
                       style: {
@@ -146,72 +172,95 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         </Grid>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.city)}>
-            <Controller
-              name="city"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  size="small"
-                  required
-                  id="standard-city-type"
-                  error={Boolean(errors.city)}
-                  type="text"
-                  {...field}
-                  label="City"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.city ? errors.city.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+          <Controller
+    name="city"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        required
+        id="standard-city-type"
+        error={Boolean(errors.city)}
+        type="text"
+        {...field}
+        label="City"
+        variant="outlined"
+        color="secondary"
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.city && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.city.message}
+    </FormHelperText>
+  )}
+</FormControl>
         </Grid>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.address)}>
             <Controller
-              name="address"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  size="small"
-                  required
-                  error={Boolean(errors.address)}
-                  id="standard-address-type"
-                  type="text"
-                  {...field}
-                  label="Address"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.address ? errors.address.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+    name="address"
+    control={control}
+    render={({ field }) => (
+      <TextField
+        size="small"
+        required
+        error={Boolean(errors.address)}
+        id="standard-address-type"
+        type="text"
+        {...field}
+        label="Address"
+        variant="outlined"
+        color="secondary"
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.address && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.address.message}
+    </FormHelperText>
+  )}
+</FormControl>
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.phone)} size="small">
-            <Controller
-              name="phone"
-              control={control}
-              render={({ field }) => (
-                <PhoneField
-                  size="small"
-                  {...field}
-                  inputProps={{
-                    name: 'phone',
-                    required: true
-                  }}
-                  country={'us'}
-                  onChange={(phone) => field.onChange(phone)}
-                  inputStyle={{
-                    width: '100%',
-                    borderColor: errors.phone ? palette.error.main : undefined
-                  }}
-                />
-              )}
-            />
-            <FormHelperText>{errors.phone ? errors.phone.message : ''}</FormHelperText>
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.phone)} size="small">
+  <Controller
+    name="phone"
+    control={control}
+    render={({ field }) => (
+      <PhoneField
+        size="small"
+        {...field}
+        inputProps={{
+          name: 'phone',
+          required: true,
+        }}
+        country="us"
+        onChange={(phone) => field.onChange(phone)}
+        inputStyle={{
+          width: '100%',
+          borderColor: errors.phone ? '#d32f2f' : '#c4c4c4', // Red border on error
+          backgroundColor: errors.phone ? '#FFCDD2' : '#EDF3F9', // Red background on error
+          boxShadow: errors.phone ? '0px 4px 8px rgba(220, 0, 0, 0.2)' : '0px 4px 8px rgba(0, 0, 0, 0.1)', // Shadow on error
+        }}
+      />
+    )}
+  />
+  <FormHelperText>{errors.phone ? errors.phone.message : ''}</FormHelperText>
+</FormControl>
+
         </Grid>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.status)} required size="small">
@@ -228,6 +277,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   label="Status"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 >
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>

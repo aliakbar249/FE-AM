@@ -110,102 +110,178 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
         <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.code)}>
-            <Controller
-              name="code"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  error={Boolean(errors.code)}
-                  required
-                  id="standard-code-type"
-                  type="text"
-                  {...field}
-                  label="Code"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.code ? errors.code.message : ''}
-                  onChange={(e) => {
-                    // Remove spaces and convert to uppercase
-                    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-                    field.onChange(upperCasedValue);
-                  }}
-                  value={field.value ? field.value.toUpperCase() : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.code)} size="small">
+  <Controller
+    name="code"
+    control={control}
+    render={({ field }) => (
+      <TextField
+  required
+  error={Boolean(errors.code)}
+  id="standard-code-type"
+  type="text"
+  {...field}
+  label="Code"
+  variant="outlined"
+  size="small"  // <-- Add this line inside TextField
+  color="secondary"
+  sx={{
+    backgroundColor: '#EDF3F9',
+    borderRadius: 1,
+    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', 
+    transition: 'box-shadow 0.3s ease',
+    '& .MuiInputBase-input': {
+      padding: '8.5px 14px', // Fine-tune padding to control the height
+    }
+  }}
+  onChange={(e) => {
+    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+    field.onChange(upperCasedValue);
+  }}
+  value={field.value ? field.value.toUpperCase() : ''}
+/>
+
+    )}
+  />
+  {errors.code && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.code.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.name)}>
-            <Controller
-              name="name"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  required
-                  error={Boolean(errors.name)}
-                  id="standard-name-type"
-                  type="text"
-                  {...field}
-                  label="Name"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.name ? errors.name.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.name)} size="small">
+  <Controller
+    name="name"
+    control={control}
+    render={({ field }) => (
+      <TextField
+      required
+      error={Boolean(errors.name)}
+      id="standard-name-type"
+      type="text"
+      {...field}
+      label="Name"
+      variant="outlined"
+      size="small" // <-- Add size small here
+      color="secondary"
+      sx={{
+        backgroundColor: '#EDF3F9',
+        borderRadius: 1,
+        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+        transition: 'box-shadow 0.3s ease',
+        '& .MuiInputBase-input': {
+          padding: '8.5px 14px', // Match the small input size
+        }
+      }}
+    />
+    
+    )}
+  />
+  {errors.name && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.name.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={6}>
-          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isServiceItem)}>
-            <Controller
-              name={'isServiceItem'}
-              control={control}
-              render={({ field: { value, onChange } }) => (
-                <FormControlLabel
-                  control={<Switch checked={value} onChange={onChange} color="primary" />}
-                  label={'isServiceItem'}
-                  labelPlacement="start"
-                />
-              )}
+  <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isServiceItem)}>
+    <Controller
+      name="isServiceItem"
+      control={control}
+      render={({ field: { value, onChange } }) => (
+        <FormControlLabel
+          control={
+            <Switch
+              checked={value}
+              onChange={onChange}
+              color="primary"
+              size="small" // <-- Make Switch smaller
             />
-            <FormHelperText>{errors.isServiceItem ? errors.isServiceItem.message : ''}</FormHelperText>
-          </StyledFormControl>
-        </Grid>
+          }
+          label="isServiceItem"
+          labelPlacement="start"
+          sx={{
+            backgroundColor: '#EDF3F9',
+            borderRadius: 1,
+            boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', 
+            minHeight: '40px', // <-- IMPORTANT: Match TextField small height
+            pl: 1.5, 
+            py: 0, // no extra vertical padding
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        />
+      )}
+    />
+    <FormHelperText>{errors.isServiceItem ? errors.isServiceItem.message : ''}</FormHelperText>
+  </StyledFormControl>
+</Grid>
+
         <Show.When isTrue={!isServiceItem}>
-          <Grid size={6}>
-            <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isSparePart)}>
-              <Controller
-                name={'isSparePart'}
-                control={control}
-                render={({ field: { value, onChange } }) => (
-                  <FormControlLabel
-                    control={<Switch checked={value} onChange={onChange} color="primary" />}
-                    label={'isSparePart'}
-                    labelPlacement="start"
-                  />
-                )}
-              />
-              <FormHelperText>{errors.isSparePart ? errors.isSparePart.message : ''}</FormHelperText>
-            </StyledFormControl>
-          </Grid>
+        <Grid size={6}>
+  <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isSparePart)}>
+    <Controller
+      name="isSparePart"
+      control={control}
+      render={({ field: { value, onChange } }) => (
+        <FormControlLabel
+          control={
+            <Switch
+              checked={value}
+              onChange={onChange}
+              color="primary"
+              size="small" // <-- Smaller switch
+            />
+          }
+          label="isSparePart"
+          labelPlacement="start"
+          sx={{
+            backgroundColor: '#EDF3F9',
+            borderRadius: 1,
+            boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+            minHeight: '40px', // <-- Same small field height
+            pl: 1.5,
+            py: 0,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        />
+      )}
+    />
+    <FormHelperText>{errors.isSparePart ? errors.isSparePart.message : ''}</FormHelperText>
+  </StyledFormControl>
+</Grid>
+
         </Show.When>
         <Show.When isTrue={!isServiceItem}>
           <Grid size={6}>
             <FormControl fullWidth error={Boolean(errors.orderUnitId)}>
-              <InputLabel id="status-select-label">Purchasing Unit</InputLabel>
+              <InputLabel
+              size="small"
+               id="status-select-label">Purchasing Unit</InputLabel>
               <Controller
                 name="orderUnitId"
                 control={control}
                 render={({ field }) => (
                   <Select
+                    size="small"
                     labelId="orderUnitId-select-label"
                     id="orderUnitId-select"
                     {...field}
                     variant="outlined"
                     color="secondary"
                     label="Purchasing Unit"
+                    sx={{
+                      backgroundColor: '#EDF3F9',
+                      borderRadius: 1,
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
+                    }}
                   >
                     {units?.map((unit) => (
                       <MenuItem key={unit._id} value={unit._id}>
@@ -222,18 +298,27 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         <Show.When isTrue={!isServiceItem}>
           <Grid size={6}>
             <FormControl fullWidth error={Boolean(errors.issuedUnitId)}>
-              <InputLabel id="status-select-label">Issue Unit</InputLabel>
+              <InputLabel 
+              size="small"
+               id="status-select-label">Issue Unit</InputLabel>
               <Controller
                 name="issuedUnitId"
                 control={control}
                 render={({ field }) => (
                   <Select
+                  size="small"
                     labelId="issuedUnitId-select-label"
                     id="issuedUnitId-select"
                     {...field}
                     variant="outlined"
                     color="secondary"
                     label="Issue Unit"
+                    sx={{
+                      backgroundColor: '#EDF3F9',
+                      borderRadius: 1,
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
+                    }}
                   >
                     {units?.map((unit) => (
                       <MenuItem key={unit._id} value={unit._id}>
@@ -248,84 +333,132 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
           </Grid>
         </Show.When>
         <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.description)}>
-            <Controller
-              name="description"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  id="standard-description-type"
-                  type="text"
-                  {...field}
-                  label="Description"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.description ? errors.description.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.description)} size="small">
+  <Controller
+    name="description"
+    control={control}
+    render={({ field }) => (
+      <TextField
+      size="small"
+        id="standard-description-type"
+        type="text"
+        {...field}
+        label="Description"
+        variant="outlined"
+        color="secondary"
+        sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
+      />
+    )}
+  />
+  {errors.description && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.description.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={6}>
-          <FormControl fullWidth error={Boolean(errors.modelName)}>
-            <Controller
-              name="modelName"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  required
-                  error={Boolean(errors.modelName)}
-                  id="standard-modelName-type"
-                  type="text"
-                  {...field}
-                  label="Model Name"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.modelName ? errors.modelName.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.modelName)} size="small">
+  <Controller
+    name="modelName"
+    control={control}
+    render={({ field }) => (
+      <TextField
+      size="small"
+        required
+        error={Boolean(errors.modelName)}
+        id="standard-modelName-type"
+        type="text"
+        {...field}
+        label="Model Name"
+        variant="outlined"
+        color="secondary"
+        sx={{
+          backgroundColor: '#EDF3F9',
+          borderRadius: 1,
+          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
+    )}
+  />
+  {errors.modelName && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.modelName.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={isServiceItem ? 6 : 12}>
-          <FormControl fullWidth error={Boolean(errors.itemGlAccount)}>
-            <Controller
-              name="itemGlAccount"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  id="standard-itemGlAccount-type"
-                  type="text"
-                  {...field}
-                  label="GL Account"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.itemGlAccount ? errors.itemGlAccount.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.itemGlAccount)} size="small">
+  <Controller
+    name="itemGlAccount"
+    control={control}
+    render={({ field }) => (
+      <TextField
+      size="small"
+        id="standard-itemGlAccount-type"
+        type="text"
+        {...field}
+        label="GL Account"
+        variant="outlined"
+        color="secondary"
+        sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
+      />
+    )}
+  />
+  {errors.itemGlAccount && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.itemGlAccount.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={12}>
-          <FormControl fullWidth error={Boolean(errors.specification)}>
-            <Controller
-              name="specification"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  id="standard-specification-type"
-                  type="text"
-                  multiline
-                  rows={6}
-                  {...field}
-                  label="Specification"
-                  variant="outlined"
-                  color="secondary"
-                  helperText={errors.specification ? errors.specification.message : ''}
-                />
-              )}
-            />
-          </FormControl>
+        <FormControl fullWidth error={Boolean(errors.specification)} size="small">
+  <Controller
+    name="specification"
+    control={control}
+    render={({ field }) => (
+      <TextField
+      size="small"
+        id="standard-specification-type"
+        type="text"
+        multiline
+        rows={6}
+        {...field}
+        label="Specification"
+        variant="outlined"
+        color="secondary"
+        sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
+      />
+    )}
+  />
+  {errors.specification && (
+    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
+      {errors.specification.message}
+    </FormHelperText>
+  )}
+</FormControl>
+
         </Grid>
         <Grid size={12}>
           <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>

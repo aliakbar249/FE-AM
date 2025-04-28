@@ -220,13 +220,23 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   label="Code"
                   variant="outlined"
                   color="secondary"
-                  helperText={errors.assetCode ? errors.assetCode.message : ''}
-                  onChange={(e) => {
+                  helperText={
+                    errors.assetCode ? (
+                      <span style={{ color: 'red' }}>{errors.assetCode.message}</span>
+                    ) : ''
+                  }
+                                    onChange={(e) => {
                     // Remove spaces and convert to uppercase
                     const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
                     field.onChange(upperCasedValue);
                   }}
                   value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -247,7 +257,17 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   label="Name"
                   variant="outlined"
                   color="secondary"
-                  helperText={errors.assetName ? errors.assetName.message : ''}
+                  helperText={
+                    errors.assetName ? (
+                      <span style={{ color: 'red' }}>{errors.assetName.message}</span>
+                    ) : ''
+                  }
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -268,6 +288,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   variant="outlined"
                   color="secondary"
                   helperText={errors.assetGlAccount ? errors.assetGlAccount.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -275,25 +301,24 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
         </Grid>
         <Grid size={4}>
           <Show>
-            <Show.When isTrue={isSupplierPending}>
+            <Show.When isTrue={isLocationsLoading}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.supplierId)} size="small">
-                <InputLabel id="supplier-select-label">Supplier</InputLabel>
+              <FormControl fullWidth error={Boolean(errors.locId)} size="small">
+                <InputLabel id="locId-select-label">Location</InputLabel>
                 <Controller
-                  name="supplierId"
+                  name="locId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="supplier-select-label"
-                      id="supplier-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Supplier"
-                    >
-                      {supplier.map((item) => (
+                    <Select labelId="locId-select-label" id="locId-select" {...field} variant="outlined" color="secondary" label="Location"
+                    sx={{
+                      backgroundColor: '#EDF3F9',
+                      borderRadius: 1,
+                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                      transition: 'box-shadow 0.3s ease'
+                    }}>
+                      {locations.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
                           {item.name}
                         </MenuItem>
@@ -301,54 +326,38 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                     </Select>
                   )}
                 />
-                <FormHelperText>{errors.supplierId ? errors.supplierId.message : ''}</FormHelperText>
+                <FormHelperText>{errors.locId ? errors.locId.message : ''}</FormHelperText>
               </FormControl>
             </Show.Else>
           </Show>
         </Grid>
         <Grid size={4}>
-          <Show>
-            <Show.When isTrue={isMeterLoading}>
-              <FormFieldSkeleton />
-            </Show.When>
-            <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.meterIds)} size="small">
-                <InputLabel id="meter-select-label">Meters</InputLabel>
-                <Controller
-                  name="meterIds"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      multiple
-                      input={<OutlinedInput label="Meters" />}
-                      renderValue={(selected) => {
-                        // Map selected IDs to their corresponding names
-                        const selectedNames = selected.map((id) => {
-                          const item = meters.find((meter) => meter._id === id);
-                          return item ? item.name : '';
-                        });
-                        return selectedNames.join(', ');
-                      }}
-                      labelId="meter-select-label"
-                      id="meter-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Meters"
-                    >
-                      {meters.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          <Checkbox checked={meterIds.includes(item._id)} />
-                          <ListItemText>{item.name}</ListItemText>
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  )}
+          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)} size="small">
+            <Controller
+              name={'status'}
+              control={control}
+              render={({ field: { value, onChange } }) => (
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={value === 'active'}
+                      onChange={(event) => onChange(event.target.checked ? 'active' : 'inActive')}
+                      color="primary"
+                    />
+                  }
+                  label={'isActive'}
+                  labelPlacement="start"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
-                <FormHelperText>{errors.meterIds ? errors.meterIds.message : ''}</FormHelperText>
-              </FormControl>
-            </Show.Else>
-          </Show>
+              )}
+            />
+            <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
+          </StyledFormControl>
         </Grid>
         <Grid size={4}>
           <Show>
@@ -369,6 +378,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Status"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                     >
                       {assetStatuses.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -385,18 +400,31 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
         </Grid>
         <Grid size={4}>
           <Show>
-            <Show.When isTrue={isLocationsLoading}>
+            <Show.When isTrue={isSupplierPending}>
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.locId)} size="small">
-                <InputLabel id="locId-select-label">Location</InputLabel>
+              <FormControl fullWidth error={Boolean(errors.supplierId)} size="small">
+                <InputLabel id="supplier-select-label">Supplier</InputLabel>
                 <Controller
-                  name="locId"
+                  name="supplierId"
                   control={control}
                   render={({ field }) => (
-                    <Select labelId="locId-select-label" id="locId-select" {...field} variant="outlined" color="secondary" label="Location">
-                      {locations.map((item) => (
+                    <Select
+                      labelId="supplier-select-label"
+                      id="supplier-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Supplier"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
+                    >
+                      {supplier.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
                           {item.name}
                         </MenuItem>
@@ -404,7 +432,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                     </Select>
                   )}
                 />
-                <FormHelperText>{errors.locId ? errors.locId.message : ''}</FormHelperText>
+                <FormHelperText>{errors.supplierId ? errors.supplierId.message : ''}</FormHelperText>
               </FormControl>
             </Show.Else>
           </Show>
@@ -428,6 +456,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Safety"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                     >
                       {safetyList.map((item) => (
                         <MenuItem key={item._id} value={item._id}>
@@ -461,6 +495,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       label="Parent"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
                       renderValue={() => getSelectedAssetName(assets, getValues('parentId'))}
                     >
                       <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
@@ -476,26 +516,54 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
           </Show>
         </Grid>
         <Grid size={4}>
-          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.status)} size="small">
-            <Controller
-              name={'status'}
-              control={control}
-              render={({ field: { value, onChange } }) => (
-                <FormControlLabel
-                  control={
-                    <Switch
-                      checked={value === 'active'}
-                      onChange={(event) => onChange(event.target.checked ? 'active' : 'inActive')}
-                      color="primary"
-                    />
-                  }
-                  label={'isActive'}
-                  labelPlacement="start"
+          <Show>
+            <Show.When isTrue={isMeterLoading}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.meterIds)} size="small">
+                <InputLabel id="meter-select-label">Meters</InputLabel>
+                <Controller
+                  name="meterIds"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      multiple
+                      input={<OutlinedInput label="Meters" />}
+                      renderValue={(selected) => {
+                        // Map selected IDs to their corresponding names
+                        const selectedNames = selected.map((id) => {
+                          const item = meters.find((meter) => meter._id === id);
+                          return item ? item.name : '';
+                        });
+                        return selectedNames.join(', ');
+                      }}
+                      labelId="meter-select-label"
+                      id="meter-select"
+                      {...field}
+                      variant="outlined"
+                      color="secondary"
+                      label="Meters"
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                        transition: 'box-shadow 0.3s ease'
+                      }}
+                    >
+                      {meters.map((item) => (
+                        <MenuItem key={item._id} value={item._id}>
+                          <Checkbox checked={meterIds.includes(item._id)} />
+                          <ListItemText>{item.name}</ListItemText>
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  )}
                 />
-              )}
-            />
-            <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
-          </StyledFormControl>
+                <FormHelperText>{errors.meterIds ? errors.meterIds.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
         </Grid>
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.assetManufacturerName)}>
@@ -512,6 +580,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   variant="outlined"
                   color="secondary"
                   helperText={errors.assetManufacturerName ? errors.assetManufacturerName.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -540,6 +614,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                     />
                   </Button>
                 )
+              }}
+              sx={{
+                backgroundColor: '#EDF3F9',
+                borderRadius: 1,
+                boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                transition: 'box-shadow 0.3s ease'
               }}
             />
             {/* Display image preview */}
@@ -592,6 +672,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   </Button>
                 )
               }}
+              sx={{
+                backgroundColor: '#EDF3F9',
+                borderRadius: 1,
+                boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                transition: 'box-shadow 0.3s ease'
+              }}
             />
 
             {/* Display selected files with the option to delete */}
@@ -631,7 +717,13 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
         </Grid>
         <Grid size={8}>
           <FormControl fullWidth error={Boolean(errors.specification)} size="small">
-            <ChipInputField size="small" id="standard-specification-type" name="specification" control={control} label="Specifications" />
+            <ChipInputField size="small" id="standard-specification-type" name="specification" control={control} label="Specifications"
+            sx={{
+              backgroundColor: '#EDF3F9',
+              borderRadius: 1,
+              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+              transition: 'box-shadow 0.3s ease'
+            }} />
             <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
@@ -677,6 +769,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                                 variant="outlined"
                                 color="secondary"
                                 label="Item"
+                                sx={{
+                                  backgroundColor: '#EDF3F9',
+                                  borderRadius: 1,
+                                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                                  transition: 'box-shadow 0.3s ease'
+                                }}
                               >
                                 {spareParts.map((item) => (
                                   <MenuItem key={item._id} value={item._id}>
@@ -705,6 +803,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                             variant="outlined"
                             color="secondary"
                             helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
+                            sx={{
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                              transition: 'box-shadow 0.3s ease'
+                            }}
                           />
                         )}
                       />
@@ -720,24 +824,38 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Grid>
           ))}
           <Grid size={12}>
-            <Button fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
+            <Button 
+            sx={{
+              backgroundColor: '#EDF3F9',
+              borderRadius: 1,
+              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+              transition: 'box-shadow 0.3s ease'
+            }}
+            fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
               Add Item
             </Button>
           </Grid>
           <Grid size={12}>
             <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-              <Button
-                variant="outlined"
-                onClick={() => {
-                  replace([{ itemId: '', quantity: 1 }]);
-                  handleCloseSpareParts();
-                }}
-              >
-                Cancel
-              </Button>
-              <Button variant="contained" onClick={checkingDuplicates}>
-                Save
-              </Button>
+            <Button
+  variant="outlined"
+  onClick={() => {
+    replace([{ itemId: '', quantity: 1 }]);
+    handleCloseSpareParts();
+  }}
+  sx={{ padding: '2px 8px', minHeight: '28px', lineHeight: 1 }}
+>
+  Cancel
+</Button>
+
+<Button
+  variant="contained"
+  onClick={checkingDuplicates}
+  sx={{ padding: '2px 10px', minHeight: '28px', lineHeight: 1 }}
+>
+  Save
+</Button>
+
             </Stack>
           </Grid>
         </Grid>

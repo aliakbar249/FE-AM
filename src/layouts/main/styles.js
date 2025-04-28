@@ -63,19 +63,24 @@ export const DesktopNavLinksContainer = styled(Box)(() => ({
 }));
 
 export const StyledListItemButton = styled(ListItemButton, {
-  shouldForwardProp: (prop) => prop !== 'isActive'
+  shouldForwardProp: (prop) => prop !== 'isActive',
 })(({ theme, isActive }) => ({
   borderRadius: theme.shape.borderRadius,
   textTransform: 'capitalize',
   padding: theme.spacing(0.8, 2),
   gap: '5px',
-  background: isActive ? alpha(theme.palette.primary.main, 0.17) : 'transparent',
-  color: isActive ? theme.palette.primary.main : theme.palette.text.primary,
+  // Change the active button background and color here
+  background: isActive ? 'rgba(173, 216, 230, 0.5)' : 'transparent',  color: isActive ? '#FFFFFF' : theme.palette.text.primary, 
   '& .MuiListItemText-primary': {
     fontSize: '14px',
     fontWeight: 500,
-    transform: 'translateY(1.1px)'
+    transform: 'translateY(1.1px)',
   },
+
+  '& svg': {
+    color: isActive ? '#FFFFFF' : theme.palette.text.secondary, // Change icon color for active state
+  },
+
   '& *': {
     color: 'inherit !important'
   },

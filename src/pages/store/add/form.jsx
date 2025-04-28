@@ -59,6 +59,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   error={Boolean(errors.code)}
                   required
                   id="standard-code-type"
@@ -74,6 +75,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                     field.onChange(upperCasedValue);
                   }}
                   value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -86,6 +93,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   required
                   id="standard-name-type"
                   error={Boolean(errors.name)}
@@ -95,6 +103,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.name ? errors.name.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -107,6 +121,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   id="standard-address-type"
                   type="text"
                   {...field}
@@ -114,6 +129,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.address ? errors.address.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -126,6 +147,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   id="standard-glAccount-type"
                   type="text"
                   {...field}
@@ -133,6 +155,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   variant="outlined"
                   color="secondary"
                   helperText={errors.glAccount ? errors.glAccount.message : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
                 />
               )}
             />
@@ -145,7 +173,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               name="status"
               control={control}
               render={({ field }) => (
-                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status">
+                <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status"
+                size="small"
+                sx={{
+                  backgroundColor: '#EDF3F9',
+                  borderRadius: 1,
+                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                  transition: 'box-shadow 0.3s ease'
+                }}>
                   <MenuItem value="active">Active</MenuItem>
                   <MenuItem value="inActive">Inactive</MenuItem>
                 </Select>
