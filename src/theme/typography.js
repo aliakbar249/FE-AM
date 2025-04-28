@@ -1,3 +1,4 @@
+import '@fontsource/lato'; 
 const Typography = (theme) => {
   return {
     // fontFamily: "'Fira Sans', sans-serif",

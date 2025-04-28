@@ -45,8 +45,7 @@ const AssetDetailsModal = ({ visible, onClose, row }) => {
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
             sx={{
-              backgroundColor: '#e8f5e9',
-              borderRadius: '8px',
+              backgroundColor: '#DEE9F4',
               p: 2
             }}
           >
@@ -73,8 +72,7 @@ const AssetDetailsModal = ({ visible, onClose, row }) => {
             <AccordionSummary
               expandIcon={<ExpandMoreIcon />}
               sx={{
-                backgroundColor: '#e8f5e9',
-                borderRadius: '8px',
+                backgroundColor: '#DEE9F4',
                 p: 2
               }}
             >

@@ -5,8 +5,10 @@ import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import 'leaflet.markercluster';
-import { Card } from '@mui/material';
+import { Card, listItemButtonClasses } from '@mui/material';
 import { useThemeConfig } from '../../../context/theme-provider';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 const markersData = [
   { lat: 37.7749, lng: -122.4194 },
@@ -37,8 +39,19 @@ const Markers = () => {
       }
     });
 
+    const iconHtml = `<div>
+  ${renderToStaticMarkup(<LocationOnIcon className="map-location-icon" />)}
+</div>`;
+
+    const customIcon = L.divIcon({
+      html: iconHtml,
+      className: '', // prevent default styles
+      iconSize: [24, 24],
+      iconAnchor: [12, 24]
+    });
+
     markersData.forEach((position) => {
-      const marker = L.marker([position.lat, position.lng]);
+      const marker = L.marker([position.lat, position.lng], { icon: customIcon });
       markerClusterGroup.addLayer(marker);
     });
 
@@ -76,7 +89,7 @@ const AssetGeoMap = () => {
           zIndex: 0
         }}
       >
-        <MapContainer center={[10, 0]} zoom={2} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }}>
+        <MapContainer center={[10, 0]} zoom={2} scrollWheelZoom={true} attributionControl={false} style={{ height: '100%', width: '100%' }}>
           <TileLayer url={tileUrl} attribution='&copy; <a href="https://carto.com/">CARTO</a>' />
           <Markers />
         </MapContainer>
