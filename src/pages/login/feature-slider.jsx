@@ -72,9 +72,7 @@ export default function Feature() {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        bgcolor: 'white',
-        paddingY: 0,
+        justifyContent: 'center',
         paddingBlockEnd: 4,
         bgcolor: color
       }}
@@ -87,7 +85,7 @@ export default function Feature() {
         src={image}
         alt={title}
         sx={{
-          height: 470,
+          height: "77%",
           objectFit: 'cover',
           mb: 3,
           width: '100%',
@@ -103,7 +101,7 @@ export default function Feature() {
         textAlign="center"
         sx={{
           opacity: fade ? 1 : 0,
-          transition: 'opacity 0.4s ease-in-out'
+          transition: 'opacity 0.4s ease-in-out',
         }}
       >
         <Typography variant="h6" fontWeight="bold" color="white">
@@ -134,7 +132,7 @@ export default function Feature() {
                 height: 10,
                 bgcolor: activeIndex === index ? 'white' : '#999',
                 borderRadius: '50%',
-                marginY: 2
+                marginBlockEnd: 2
               }}
             />
           ))}
