@@ -66,7 +66,8 @@ function useTable(props) {
       sx: {
         backgroundColor: 'transparent',
         '&:hover': {
-          backgroundColor: `${palette.background.paper}!important`
+          // backgroundColor: `${palette.background.paper}!important`
+          backgroundColor: 'gray'
         }
       }
     },
