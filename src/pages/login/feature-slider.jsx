@@ -17,7 +17,6 @@ const slides = [
     text: 'From reactive tasks to preventive maintenance, Facilify helps you manage and monitor all your work orders in one place.',
     image: thirdImage,
     color: '#1668B2'
-
   },
 
   {
@@ -25,7 +24,6 @@ const slides = [
     text: 'Get a bird’s-eye view of your operations with our smart dashboard. Visualize performance, spot issues, and make faster decisions.',
     image: firstImage,
     color: '#1668B2'
-
   }
 ];
 
@@ -34,7 +32,6 @@ export default function Feature() {
   const [fade, setFade] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const timeoutRef = useRef(null);
-  // const intervalRef = useRef(null);
 
   const clearExistingTimeout = () => {
     if (timeoutRef.current) {
@@ -48,7 +45,6 @@ export default function Feature() {
       fadeOutAndNextSlide();
     }, 5000);
   };
-
 
   const fadeOutAndNextSlide = () => {
     setFade(false);
@@ -79,10 +75,8 @@ export default function Feature() {
         justifyContent: 'space-between',
         bgcolor: 'white',
         paddingY: 0,
-        // paddingInline: 4,
         paddingBlockEnd: 4,
         bgcolor: color
-        // gap: '-80px',
       }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -93,10 +87,8 @@ export default function Feature() {
         src={image}
         alt={title}
         sx={{
-          // width: 240,
-          height: 520,
+          height: 470,
           objectFit: 'cover',
-          // borderRadius: '%',
           mb: 3,
           width: '100%',
           opacity: fade ? 1 : 0,
@@ -114,10 +106,10 @@ export default function Feature() {
           transition: 'opacity 0.4s ease-in-out'
         }}
       >
-        <Typography variant="h6" fontWeight="bold" color='white'>
+        <Typography variant="h6" fontWeight="bold" color="white">
           {title}
         </Typography>
-        <Typography variant="body2" color='white' maxWidth={300}>
+        <Typography variant="body2" color="white" maxWidth={300}>
           {text}
         </Typography>
 
@@ -142,7 +134,7 @@ export default function Feature() {
                 height: 10,
                 bgcolor: activeIndex === index ? 'white' : '#999',
                 borderRadius: '50%',
-                marginTop: 1,
+                marginY: 2
               }}
             />
           ))}

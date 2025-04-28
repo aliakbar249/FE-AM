@@ -80,15 +80,11 @@ const AuthLogin = ({ ...others }) => {
                       borderRadius: '8px',
                       overflow: 'hidden',
                       '& input': {
-                        // padding: '8px 12px',
-                        color: '#333' // text color
+                        color: '#333'
                       },
                       '& input:-webkit-autofill': {
                         WebkitBoxShadow: '0 0 0 1000px white inset',
                         transition: 'background-color 5000s ease-in-out 0s'
-                      },
-                      '& fieldset': {
-                        // borderColor: 'transparent'
                       },
                       '&.Mui-focused fieldset': {
                         borderColor: '#999'
@@ -135,16 +131,13 @@ const AuthLogin = ({ ...others }) => {
                       borderRadius: '8px',
                       overflow: 'hidden',
                       '& input': {
-                        // padding: '8px 12px',
-                        color: '#333' // text color
+                        color: '#333'
                       },
                       '& input:-webkit-autofill': {
                         WebkitBoxShadow: '0 0 0 1000px white inset',
                         transition: 'background-color 5000s ease-in-out 0s'
                       },
-                      '& fieldset': {
-                        // borderColor: 'transparent'
-                      },
+                      '& fieldset': {},
                       '&.Mui-focused fieldset': {
                         borderColor: '#999'
                       }
@@ -175,7 +168,7 @@ const AuthLogin = ({ ...others }) => {
                             onMouseDown={handleMouseDownPassword}
                             edge="end"
                             size="large"
-                            color='#175EA1'
+                            color="#175EA1"
                           >
                             {showPassword ? <IconEye /> : <IconEyeOff />}
                           </IconButton>
@@ -209,7 +202,6 @@ const AuthLogin = ({ ...others }) => {
               disabled={isPending}
               sx={{
                 width: '100%',
-                backgroundColor: "red",
                 height: 42,
                 transition: 'all 0.25s ease-in-out',
                 transform: isPending ? 'scale(0.98)' : 'scale(1)',
