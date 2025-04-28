@@ -116,27 +116,31 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     control={control}
     render={({ field }) => (
       <TextField
-        required
-        error={Boolean(errors.code)}
-        id="standard-code-type"
-        type="text"
-        {...field}
-        label="Code"
-        variant="outlined"
-        color="secondary"
-        sx={{
-                    backgroundColor: '#EDF3F9',
-                    borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
-                  }}
-        onChange={(e) => {
-          // Remove spaces and convert to uppercase
-          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-          field.onChange(upperCasedValue);
-        }}
-        value={field.value ? field.value.toUpperCase() : ''}
-      />
+  required
+  error={Boolean(errors.code)}
+  id="standard-code-type"
+  type="text"
+  {...field}
+  label="Code"
+  variant="outlined"
+  size="small"  // <-- Add this line inside TextField
+  color="secondary"
+  sx={{
+    backgroundColor: '#EDF3F9',
+    borderRadius: 1,
+    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', 
+    transition: 'box-shadow 0.3s ease',
+    '& .MuiInputBase-input': {
+      padding: '8.5px 14px', // Fine-tune padding to control the height
+    }
+  }}
+  onChange={(e) => {
+    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+    field.onChange(upperCasedValue);
+  }}
+  value={field.value ? field.value.toUpperCase() : ''}
+/>
+
     )}
   />
   {errors.code && (
@@ -154,21 +158,26 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     control={control}
     render={({ field }) => (
       <TextField
-        required
-        error={Boolean(errors.name)}
-        id="standard-name-type"
-        type="text"
-        {...field}
-        label="Name"
-        variant="outlined"
-        color="secondary"
-        sx={{
-                    backgroundColor: '#EDF3F9',
-                    borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
-                  }}
-      />
+      required
+      error={Boolean(errors.name)}
+      id="standard-name-type"
+      type="text"
+      {...field}
+      label="Name"
+      variant="outlined"
+      size="small" // <-- Add size small here
+      color="secondary"
+      sx={{
+        backgroundColor: '#EDF3F9',
+        borderRadius: 1,
+        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+        transition: 'box-shadow 0.3s ease',
+        '& .MuiInputBase-input': {
+          padding: '8.5px 14px', // Match the small input size
+        }
+      }}
+    />
+    
     )}
   />
   {errors.name && (
@@ -180,60 +189,87 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
 
         </Grid>
         <Grid size={6}>
-          <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isServiceItem)}>
-            <Controller
-              name={'isServiceItem'}
-              control={control}
-              render={({ field: { value, onChange } }) => (
-                <FormControlLabel
-                  control={<Switch checked={value} onChange={onChange} color="primary" />}
-                  label={'isServiceItem'}
-                  labelPlacement="start"
-                  sx={{
-                    backgroundColor: '#EDF3F9',
-                    borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
-                  }}
-                />
-              )}
+  <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isServiceItem)}>
+    <Controller
+      name="isServiceItem"
+      control={control}
+      render={({ field: { value, onChange } }) => (
+        <FormControlLabel
+          control={
+            <Switch
+              checked={value}
+              onChange={onChange}
+              color="primary"
+              size="small" // <-- Make Switch smaller
             />
-            <FormHelperText>{errors.isServiceItem ? errors.isServiceItem.message : ''}</FormHelperText>
-          </StyledFormControl>
-        </Grid>
+          }
+          label="isServiceItem"
+          labelPlacement="start"
+          sx={{
+            backgroundColor: '#EDF3F9',
+            borderRadius: 1,
+            boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', 
+            minHeight: '40px', // <-- IMPORTANT: Match TextField small height
+            pl: 1.5, 
+            py: 0, // no extra vertical padding
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        />
+      )}
+    />
+    <FormHelperText>{errors.isServiceItem ? errors.isServiceItem.message : ''}</FormHelperText>
+  </StyledFormControl>
+</Grid>
+
         <Show.When isTrue={!isServiceItem}>
-          <Grid size={6}>
-            <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isSparePart)}>
-              <Controller
-                name={'isSparePart'}
-                control={control}
-                render={({ field: { value, onChange } }) => (
-                  <FormControlLabel
-                    control={<Switch checked={value} onChange={onChange} color="primary" />}
-                    label={'isSparePart'}
-                    labelPlacement="start"
-                    sx={{
-                      backgroundColor: '#EDF3F9',
-                      borderRadius: 1,
-                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                      transition: 'box-shadow 0.3s ease'
-                    }}
-                  />
-                )}
-              />
-              <FormHelperText>{errors.isSparePart ? errors.isSparePart.message : ''}</FormHelperText>
-            </StyledFormControl>
-          </Grid>
+        <Grid size={6}>
+  <StyledFormControl fullWidth variant="outlined" error={Boolean(errors.isSparePart)}>
+    <Controller
+      name="isSparePart"
+      control={control}
+      render={({ field: { value, onChange } }) => (
+        <FormControlLabel
+          control={
+            <Switch
+              checked={value}
+              onChange={onChange}
+              color="primary"
+              size="small" // <-- Smaller switch
+            />
+          }
+          label="isSparePart"
+          labelPlacement="start"
+          sx={{
+            backgroundColor: '#EDF3F9',
+            borderRadius: 1,
+            boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+            minHeight: '40px', // <-- Same small field height
+            pl: 1.5,
+            py: 0,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        />
+      )}
+    />
+    <FormHelperText>{errors.isSparePart ? errors.isSparePart.message : ''}</FormHelperText>
+  </StyledFormControl>
+</Grid>
+
         </Show.When>
         <Show.When isTrue={!isServiceItem}>
           <Grid size={6}>
             <FormControl fullWidth error={Boolean(errors.orderUnitId)}>
-              <InputLabel id="status-select-label">Purchasing Unit</InputLabel>
+              <InputLabel
+              size="small"
+               id="status-select-label">Purchasing Unit</InputLabel>
               <Controller
                 name="orderUnitId"
                 control={control}
                 render={({ field }) => (
                   <Select
+                    size="small"
                     labelId="orderUnitId-select-label"
                     id="orderUnitId-select"
                     {...field}
@@ -262,12 +298,15 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         <Show.When isTrue={!isServiceItem}>
           <Grid size={6}>
             <FormControl fullWidth error={Boolean(errors.issuedUnitId)}>
-              <InputLabel id="status-select-label">Issue Unit</InputLabel>
+              <InputLabel 
+              size="small"
+               id="status-select-label">Issue Unit</InputLabel>
               <Controller
                 name="issuedUnitId"
                 control={control}
                 render={({ field }) => (
                   <Select
+                  size="small"
                     labelId="issuedUnitId-select-label"
                     id="issuedUnitId-select"
                     {...field}
@@ -300,6 +339,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     control={control}
     render={({ field }) => (
       <TextField
+      size="small"
         id="standard-description-type"
         type="text"
         {...field}
@@ -330,6 +370,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     control={control}
     render={({ field }) => (
       <TextField
+      size="small"
         required
         error={Boolean(errors.modelName)}
         id="standard-modelName-type"
@@ -362,6 +403,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     control={control}
     render={({ field }) => (
       <TextField
+      size="small"
         id="standard-itemGlAccount-type"
         type="text"
         {...field}
@@ -392,6 +434,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     control={control}
     render={({ field }) => (
       <TextField
+      size="small"
         id="standard-specification-type"
         type="text"
         multiline
