@@ -44,6 +44,8 @@ const AssetsProvider = ({ children }) => {
     }
   });
 
+// console.log('response.data:', response.data);
+// console.log('statusFilter:', statusFilter);
 
   const filteredData = useMemo(() => {
     if (
@@ -62,6 +64,10 @@ const AssetsProvider = ({ children }) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
       const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
       const matchesLocation = locationFilter ? locationFilter.includes(item.locId) : true;
+      console.log("logs start here")
+      console.log("ITEM STATUS why is this not called", matchesStatus);
+      console.log("STATUS FILTER whu is this not called", matchesLocation);
+      console.log("logs end here")
       return matchesStatus && matchesType && matchesLocation;
     };
 

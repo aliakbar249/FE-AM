@@ -118,16 +118,24 @@ const Table = () => {
         size: 200
       },
       {
+        id: 'actions',
+        header: 'Actions',
+        size: 120,
         accessorFn: (row) => (
-          <Tooltip title="View Asset Details">
-          <IconButton onClick={() => handleAssetModalOpen(row)}>
-            <IconEye />
-          </IconButton>
-          </Tooltip>
+          <Box>
+            <Tooltip title="View Asset Details">
+              <IconButton onClick={() => handleAssetModalOpen(row)}>
+                <IconEye />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Edit Asset">
+              <IconButton disabled>
+                <IconPencil />
+              </IconButton>
+            </Tooltip>
+          </Box>
         ),
-        header: 'Details',
-        size: 80
-      }
+      },
     ];
   }, [handleMeterModalOpen, handleSafetyModalOpen, handleAssetModalOpen]);
 
@@ -139,16 +147,7 @@ const Table = () => {
     state: { showSkeletons: isPending },
     initialState: { density: 'compact', showGlobalFilter: true },
     getSubRows: (originalRow) => originalRow.children,
-    enableRowActions: true,
-    renderRowActions: () => {
-      return (
-        <Box>
-          <IconButton disabled>
-            <IconPencil />
-          </IconButton>
-        </Box>
-      );
-    }
+    enableRowActions: false,
   });
 
   const meterColumns = [

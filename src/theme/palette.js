@@ -25,7 +25,9 @@ const DefaultPalette = (mode) => {
       lightBg: '#F4F5FA',
       primaryGradient: primaryGradient(),
       bodyBg: mode === 'light' ? '#F4F5FA' : '#28243D',
-      tableHeaderBg: mode === 'light' ? '#F9FAFC' : '#3D3759'
+      tableHeaderBg: mode === 'light' ? '#F9FAFC' : '#3D3759',
+      tableRowOdd: mode === 'light' ? '#FFF' : '#161C2A',
+      tableRowEven: mode === 'light' ? '#EDF3F9' : '#222835'
     },
     common: {
       black: '#000',
@@ -100,6 +102,7 @@ const DefaultPalette = (mode) => {
       // primary: `rgba(${mainColor}, 1)`,
       primary: `rgba(${mainColor}, 0.8)`,
       secondary: `rgba(${mainColor}, 0.5)`,
+      listing: `rgba(${mainColor}, 0.6)`,
       disabled: `rgba(${mainColor}, 0.38)`
     },
     divider: `rgba(${mainColor}, 0.12)`,

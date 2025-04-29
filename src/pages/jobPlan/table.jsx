@@ -62,7 +62,9 @@ const Table = () => {
 
   return (
     <>
-      <MaterialReactTable table={table} />
+      <MaterialReactTable
+        table={table}
+      />
       {selectedRow && <JPDetailModal visible={modalVisible} onClose={() => setModalVisible(false)} row={selectedRow} />}
     </>
   );
