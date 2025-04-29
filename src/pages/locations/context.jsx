@@ -52,6 +52,11 @@ const LocationProvider = ({ children }) => {
 
     const matchesCriteria = (item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
+      console.log("logs start here")
+      console.log("ITEM STATUS why is this not called", item.status, statusFilter);
+      console.log("STATUS FILTER whu is this not called", statusFilter);
+      console.log("logs end here")
+
       const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
       const matchesSafety = SafetyIdsArray.length > 0 ? SafetyIdsArray.includes(item.typeId) : true;
       const matchesMeter = meterIdsArray.length > 0 ? meterIdsArray.includes(item.typeId) : true;

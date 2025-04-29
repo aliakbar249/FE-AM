@@ -62,12 +62,25 @@ function useTable(props) {
         boxShadow: 'none'
       }
     },
+    muiTableHeadCellProps: {
+      sx: {
+        paddingBlock: '10px'
+      }
+    },
     muiTableBodyRowProps: {
       sx: {
         backgroundColor: 'transparent',
         '&:hover': {
           // backgroundColor: `${palette.background.paper}!important`
-          backgroundColor: 'gray'
+          // backgroundColor: `${palette.background.paper}!important`
+          // backgroundColor: "red",
+          backgroundColor: palette.action.hover,
+        },
+        '&:nth-of-type(odd)': {
+          backgroundColor: palette.customColors.tableRowOdd,
+        },
+        '&:nth-of-type(even)': {
+          backgroundColor: palette.customColors.tableRowEven,
         }
       }
     },
@@ -84,6 +97,19 @@ function useTable(props) {
     muiPaginationProps: {
       sx: {
         backgroundColor: 'transparent'
+      }
+    },
+    muiTableBodyCellProps: {
+      sx: {
+        paddingBlock: '6px',
+        fontSize: '0.9rem',
+        // fontWeight: "600",
+        color: palette.text.listing,
+        '& .MuiIconButton-root': {
+        // color: palette.text.listing
+        // color: palette.text.listing
+        color: "#3972C1"
+        }
       }
     },
     ...props
