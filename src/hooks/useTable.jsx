@@ -1,6 +1,7 @@
 // @mui
 import { useTheme } from '@mui/material';
 import { useMaterialReactTable } from 'material-react-table';
+import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
 
 function useTable(props) {
   const { palette } = useTheme();
@@ -72,9 +73,6 @@ function useTable(props) {
         backgroundColor: 'transparent',
         '&:hover': {
           // backgroundColor: `${palette.background.paper}!important`
-          // backgroundColor: `${palette.background.paper}!important`
-          // backgroundColor: "red",
-          backgroundColor: palette.action.hover,
         },
         '&:nth-of-type(odd)': {
           backgroundColor: palette.customColors.tableRowOdd,
@@ -99,16 +97,21 @@ function useTable(props) {
         backgroundColor: 'transparent'
       }
     },
+    muiExpandButtonProps: ({ row, table }) => ({
+      children: row.getIsExpanded() ? <IconChevronDown size={32} /> : <IconChevronRight size={32} />,
+      sx: {
+        padding: '5px', 
+      }
+    }),
     muiTableBodyCellProps: {
       sx: {
         paddingBlock: '6px',
         fontSize: '0.9rem',
-        // fontWeight: "600",
         color: palette.text.listing,
         '& .MuiIconButton-root': {
         // color: palette.text.listing
-        // color: palette.text.listing
-        color: "#3972C1"
+        color: palette.primary.main
+        // color: "#3972C1"
         }
       }
     },
