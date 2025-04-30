@@ -101,14 +101,7 @@ const Login = () => {
               }
             }}
           >
-            <Box
-              sx={{
-                height: '100%',
-                width: '100%'
-              }}
-            >
               <Feature />
-            </Box>
           </Box>
         </Box>
       </Wrapper>

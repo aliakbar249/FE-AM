@@ -131,6 +131,7 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
     control={control}
     render={({ field }) => (
       <TextField
+      size="small"
         {...field}
         label="Job Title"
         error={!!errors.jp_title}
@@ -246,6 +247,7 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                     boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
                     transition: 'box-shadow 0.3s ease'
                   }}
+                  size="small"
                       variant="outlined"
                       fullWidth
                       startIcon={<IconPlus />}
@@ -373,6 +375,7 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                   boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
                   transition: 'box-shadow 0.3s ease'
                 }}
+                size="small"
                     variant="outlined"
                     fullWidth
                     startIcon={<IconPlus />}

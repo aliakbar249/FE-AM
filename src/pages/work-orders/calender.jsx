@@ -1,8 +1,7 @@
 import React, { useMemo } from 'react';
-
-// @project
 import Calender from 'components/mui/calender';
-import { useWorkOrder } from './context';
+import { useDispatch, useSelector } from 'react-redux';
+import { setViewType } from 'features/workOrders/workOrdersSlice'; // Make sure to add the action to change viewType
 
 const PriorityEnum = {
   none: 'primary',
@@ -10,12 +9,18 @@ const PriorityEnum = {
   M: 'warning',
   H: 'error'
 };
+
 const CalenderView = () => {
-  const { filterdData, isPending, viewEnum, setViewType } = useWorkOrder();
+  const dispatch = useDispatch();
+  const { filterdData, isPending, viewEnum } = useSelector((state) => state.workOrders); // Access state from Redux
 
   const datedData = useMemo(() => {
     return filterdData.map((item) => ({ ...item, date: item.due_date }));
   }, [filterdData]);
+
+  const handleListViewToggle = () => {
+    dispatch(setViewType(viewEnum.list)); // Dispatch action to change view type
+  };
 
   return (
     <Calender
@@ -25,15 +30,11 @@ const CalenderView = () => {
         listToggler: {
           text: 'List View',
           hint: 'Toggle list view',
-          click: function () {
-            setViewType(viewEnum.list);
-          }
+          click: handleListViewToggle, // Updated to dispatch action
         }
       }}
       headerToolbar={{ start: 'prev, next, title, listToggler', end: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth' }}
-      eventClassNames={function ({ event: calendarEvent }) {
-        return `bg-${PriorityEnum[calendarEvent.extendedProps.priority]}`;
-      }}
+      eventClassNames={({ event: calendarEvent }) => `bg-${PriorityEnum[calendarEvent.extendedProps.priority]}`}
     />
   );
 };

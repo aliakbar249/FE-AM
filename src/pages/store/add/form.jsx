@@ -59,6 +59,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   error={Boolean(errors.code)}
                   required
                   id="standard-code-type"
@@ -92,6 +93,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   required
                   id="standard-name-type"
                   error={Boolean(errors.name)}
@@ -119,6 +121,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   id="standard-address-type"
                   type="text"
                   {...field}
@@ -144,6 +147,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <TextField
+                size="small"
                   id="standard-glAccount-type"
                   type="text"
                   {...field}
@@ -170,6 +174,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
               control={control}
               render={({ field }) => (
                 <Select labelId="status-select-label" id="status-select" {...field} variant="outlined" color="secondary" label="Status"
+                size="small"
                 sx={{
                   backgroundColor: '#EDF3F9',
                   borderRadius: 1,

@@ -1,63 +1,53 @@
-import React, { useContext, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { createContext } from 'react';
-import { getWorkOrders } from 'services/work-order';
+// import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+// import { getWorkOrders } from 'services/work-order';
 
-const viewEnum = { list: 'list', calender: 'calender' };
-const defaultValues = {
-  rawData: [],
-  filterdData: [],
-  statusFilter: '',
-  setStatusFilter: () => null,
-  countryFilter: '',
-  setCountryFilter: () => null,
-  viewType: 'list',
-  setViewType: () => null,
-  viewEnum
-};
-const WorkOrderContext = createContext(defaultValues);
+// export const fetchWorkOrders = createAsyncThunk(
+//   'workOrders/fetchWorkOrders',
+//   async () => {
+//     const response = await getWorkOrders();
+//     return response.data;
+//   }
+// );
 
-export const useWorkOrder = () => {
-  const context = useContext(WorkOrderContext);
-  if (!context) {
-    throw new Error('useWorkOrder must be used within an WorkOrderProvider');
-  }
-  return context;
-};
+// const initialState = {
+//   data: [],
+//   filteredData: [],
+//   statusFilter: '',
+//   countryFilter: '',
+//   viewType: 'list',
+//   viewEnum: { list: 'list', calender: 'calender' },
+//   isPending: false
+// };
 
-const WorkOrderProvider = ({ children }) => {
-  const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
-  const [countryFilter, setCountryFilter] = useState(defaultValues.countryFilter);
-  const [viewType, setViewType] = useState(defaultValues.viewType);
+// const workOrdersSlice = createSlice({
+//   name: 'workOrders',
+//   initialState,
+//   reducers: {
+//     setStatusFilter: (state, action) => {
+//       state.statusFilter = action.payload;
+//     },
+//     setCountryFilter: (state, action) => {
+//       state.countryFilter = action.payload;
+//     },
+//     setViewType: (state, action) => {
+//       state.viewType = action.payload;
+//     }
+//   },
+//   extraReducers: (builder) => {
+//     builder
+//       .addCase(fetchWorkOrders.pending, (state) => {
+//         state.isPending = true;
+//       })
+//       .addCase(fetchWorkOrders.fulfilled, (state, action) => {
+//         state.isPending = false;
+//         state.data = action.payload;
+//       })
+//       .addCase(fetchWorkOrders.rejected, (state) => {
+//         state.isPending = false;
+//       });
+//   }
+// });
 
-  const response = useQuery({
-    queryKey: ['work-orders-list'],
-    queryFn: async () => {
-      return await getWorkOrders();
-    }
-  });
-  const filterdData = useMemo(() => {
-    if (statusFilter === '' && countryFilter === '') return response.data;
-    return response.data.filter((item) => {
-      const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesEntity = countryFilter ? item.entity === countryFilter : true;
-      return matchesStatus && matchesEntity;
-    });
-  }, [statusFilter, countryFilter, response.data]);
+// export const { setStatusFilter, setCountryFilter, setViewType } = workOrdersSlice.actions;
 
-  const value = {
-    statusFilter,
-    setStatusFilter,
-    countryFilter,
-    setCountryFilter,
-    rawData: response.data ?? [],
-    filterdData: filterdData ?? [],
-    viewType,
-    setViewType,
-    viewEnum,
-    ...response
-  };
-  return <WorkOrderContext.Provider value={value}>{children}</WorkOrderContext.Provider>;
-};
-
-export default WorkOrderProvider;
+// export default workOrdersSlice.reducer;
