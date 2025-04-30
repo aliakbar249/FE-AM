@@ -5,7 +5,6 @@ import Stack from '@mui/material/Stack';
 import Chip from '@mui/material/Chip';
 
 // @project
-import useActiveMeters from 'hooks/data-hooks/useMeter';
 import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import useActiveTypes from 'hooks/data-hooks/useType';
 import Autocomplete from 'components/mui/autocomplete';
@@ -14,19 +13,16 @@ import { useAssets } from './context';
 import MultiSelectWithLevels from 'components/mui/deep-multi-select';
 
 // @icons
-import { status, safety, types, meter, location } from 'layouts/navigation';
+import { status, safety, types, location } from 'layouts/navigation';
 
 const statuses = ['active', 'inActive'];
 
 const Filters = () => {
-  const { data: metersList, isPending: isMeterLoading } = useActiveMeters();
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
   const { data: locationsList, isPending: isLocationLoading } = useActiveLocations();
 
   const {
-    setMeterFilter,
-    meterFilter,
     typeFilter,
     setTypeFilter,
     setStatusFilter,
@@ -40,7 +36,6 @@ const Filters = () => {
   const StatusIcon = status.icon;
   const SafetyIcon = safety.icon;
   const TypeIcon = types.icon;
-  const MeterIcon = meter.icon;
   const LocationIcon = location.icon;
 
   return (
@@ -109,24 +104,6 @@ const Filters = () => {
           loading: isSafetyListLoading,
           onChange: (event, newValue) => {
             setSafetyFilter(newValue);
-          }
-        }}
-      />
-      <Autocomplete
-        buttonProps={{
-          children: 'Meter',
-          startIcon: <MeterIcon />,
-          endIcon: meterFilter.length > 0 && <Chip label={meterFilter.length} size="small" color="primary" />
-        }}
-        minWidth={'400px'}
-        autoCompleteProps={{
-          multiple: true,
-          options: metersList,
-          getOptionLabel: (option) => option.name,
-          value: meterFilter,
-          loading: isMeterLoading,
-          onChange: (event, newValue) => {
-            setMeterFilter(newValue);
           }
         }}
       />

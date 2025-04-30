@@ -14,8 +14,6 @@ const defaultValues = {
   setTypeFilter: () => null,
   safetyFilter: [],
   setSafetyFilter: () => null,
-  meterFilter: [],
-  setMeterFilter: () => null,
   locationFilter: [],
   setLocationFilter: () => null
 };
@@ -34,7 +32,6 @@ const AssetsProvider = ({ children }) => {
   const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
   const [typeFilter, setTypeFilter] = useState(defaultValues.typeFilter);
   const [safetyFilter, setSafetyFilter] = useState(defaultValues.safetyFilter);
-  const [meterFilter, setMeterFilter] = useState(defaultValues.meterFilter);
   const [locationFilter, setLocationFilter] = useState(defaultValues.locationFilter);
 
   const response = useQuery({
@@ -52,41 +49,51 @@ const AssetsProvider = ({ children }) => {
       statusFilter === '' &&
       typeFilter.length === 0 &&
       safetyFilter.length === 0 &&
-      meterFilter.length === 0 &&
       locationFilter.length === 0
     ) {
       return response.data;
     }
     console.log('locationFilter', locationFilter);
     const typeFilterIdsArray = typeFilter.map((item) => item._id);
+    const safetyFilterIdsArray = safetyFilter.map((item) => item._id);
 
     const matchesCriteria = (item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
       const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
-      const matchesLocation = locationFilter ? locationFilter.includes(item.locId) : true;
+      const matchesLocation = locationFilter.length > 0 ? locationFilter.includes(item.locId) : true;
+      const matchesSafety = safetyFilter.length > 0 ? safetyFilterIdsArray.includes(item.safetyId) : true;
+      
       console.log("logs start here")
       console.log("ITEM STATUS why is this not called", matchesStatus);
       console.log("STATUS FILTER whu is this not called", matchesLocation);
       console.log("logs end here")
-      return matchesStatus && matchesType && matchesLocation;
+      return matchesStatus && matchesType && matchesLocation && matchesSafety;
     };
 
     const deepFilter = (data) => {
+
+
       return data.filter((item) => {
         const matches = matchesCriteria(item);
-
-        // If the item has children, recursively filter them
-        if (item.children && item.children.length > 0) {
-          const filteredChildren = deepFilter(item.children);
-          return matches || filteredChildren.length > 0;
-        }
-
         return matches;
       });
+
+
+      // return data.filter((item) => {
+      //   const matches = matchesCriteria(item);
+
+      //   // If the item has children, recursively filter them
+      //   if (item.children && item.children.length > 0) {
+      //     const filteredChildren = deepFilter(item.children);
+      //     return matches || filteredChildren.length > 0;
+      //   }
+
+      //   return matches;
+      // });
     };
 
     return response?.data ? deepFilter(response.data) : [];
-  }, [statusFilter, typeFilter, safetyFilter, meterFilter, locationFilter, response.data]);
+  }, [statusFilter, typeFilter, safetyFilter, locationFilter, response.data]);
 
   const value = {
     statusFilter,
@@ -95,8 +102,6 @@ const AssetsProvider = ({ children }) => {
     setTypeFilter,
     safetyFilter,
     setSafetyFilter,
-    meterFilter,
-    setMeterFilter,
     locationFilter,
     setLocationFilter,
     rawData: response.data ?? [],
