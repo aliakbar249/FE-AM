@@ -41,16 +41,8 @@ const AssetsProvider = ({ children }) => {
     }
   });
 
-// console.log('response.data:', response.data);
-// console.log('statusFilter:', statusFilter);
-
   const filteredData = useMemo(() => {
-    if (
-      statusFilter === '' &&
-      typeFilter.length === 0 &&
-      safetyFilter.length === 0 &&
-      locationFilter.length === 0
-    ) {
+    if (statusFilter === '' && typeFilter.length === 0 && safetyFilter.length === 0 && locationFilter.length === 0) {
       return response.data;
     }
     console.log('locationFilter', locationFilter);
@@ -62,34 +54,15 @@ const AssetsProvider = ({ children }) => {
       const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
       const matchesLocation = locationFilter.length > 0 ? locationFilter.includes(item.locId) : true;
       const matchesSafety = safetyFilter.length > 0 ? safetyFilterIdsArray.includes(item.safetyId) : true;
-      
-      console.log("logs start here")
-      console.log("ITEM STATUS why is this not called", matchesStatus);
-      console.log("STATUS FILTER whu is this not called", matchesLocation);
-      console.log("logs end here")
+
       return matchesStatus && matchesType && matchesLocation && matchesSafety;
     };
 
     const deepFilter = (data) => {
-
-
       return data.filter((item) => {
         const matches = matchesCriteria(item);
         return matches;
       });
-
-
-      // return data.filter((item) => {
-      //   const matches = matchesCriteria(item);
-
-      //   // If the item has children, recursively filter them
-      //   if (item.children && item.children.length > 0) {
-      //     const filteredChildren = deepFilter(item.children);
-      //     return matches || filteredChildren.length > 0;
-      //   }
-
-      //   return matches;
-      // });
     };
 
     return response?.data ? deepFilter(response.data) : [];

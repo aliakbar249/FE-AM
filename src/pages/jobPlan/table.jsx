@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 
 // @mui
-import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
@@ -62,9 +61,7 @@ const Table = () => {
 
   return (
     <>
-      <MaterialReactTable
-        table={table}
-      />
+      <MaterialReactTable table={table} />
       {selectedRow && <JPDetailModal visible={modalVisible} onClose={() => setModalVisible(false)} row={selectedRow} />}
     </>
   );

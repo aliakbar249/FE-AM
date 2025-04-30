@@ -47,31 +47,21 @@ const LocationProvider = ({ children }) => {
     }
 
     const typeFilterIdsArray = typeFilter.map((item) => item._id);
-    const SafetyIdsArray = safetyFilter.map((item) => item._id);
-    const meterIdsArray = meterFilter.map((item) => item._id);
+    const safetyFilterIdsArray = safetyFilter.map((item) => item._id);
+    const meterFilterIdsArray = meterFilter.map((item) => item._id);
 
     const matchesCriteria = (item) => {
       const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      console.log("logs start here")
-      console.log("ITEM STATUS why is this not called", item.status, statusFilter);
-      console.log("STATUS FILTER whu is this not called", statusFilter);
-      console.log("logs end here")
 
       const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
-      const matchesSafety = SafetyIdsArray.length > 0 ? SafetyIdsArray.includes(item.typeId) : true;
-      const matchesMeter = meterIdsArray.length > 0 ? meterIdsArray.includes(item.typeId) : true;
+      const matchesSafety = safetyFilter.length > 0 ? safetyFilterIdsArray.includes(item.safetyTypeId) : true;
+      const matchesMeter = meterFilter.length > 0 ? meterFilterIdsArray.includes(item.locMeterId) : true;
       return matchesStatus && matchesType && matchesSafety && matchesMeter;
     };
 
     const deepFilter = (data) => {
       return data.filter((item) => {
         const matches = matchesCriteria(item);
-
-        if (item.children && item.children.length > 0) {
-          const filteredChildren = deepFilter(item.children);
-          return matches || filteredChildren.length > 0;
-        }
-
         return matches;
       });
     };

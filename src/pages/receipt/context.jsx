@@ -6,10 +6,8 @@ import { getReceipts } from 'services/receipt';
 const defaultValues = {
   rawData: [],
   filterdData: [],
-  statusFilter: '',
-  setStatusFilter: () => null,
-  entityFilter: '',
-  setEntityFilter: () => null
+  totalStockFilter: '',
+  setTotalStockFilter: () => null
 };
 const ReceiptContext = createContext(defaultValues);
 
@@ -22,8 +20,7 @@ export const useReceipt = () => {
 };
 
 const ReceiptProvider = ({ children }) => {
-  const [statusFilter, setStatusFilter] = useState(defaultValues.statusFilter);
-  const [entityFilter, setEntityFilter] = useState(defaultValues.entityFilter);
+  const [totalStockFilter, setTotalStockFilter] = useState(defaultValues.totalStockFilter);
 
   const response = useQuery({
     queryKey: ['receipt-list'],
@@ -33,20 +30,51 @@ const ReceiptProvider = ({ children }) => {
   });
 
   const filterdData = useMemo(() => {
-    if (statusFilter === '' && entityFilter === '') return response.data;
+    if (totalStockFilter === '') return response.data;
 
     return response.data.filter((item) => {
-      const matchesStatus = statusFilter ? item.status === statusFilter : true;
-      const matchesEntity = entityFilter ? item.entity === entityFilter : true;
-      return matchesStatus && matchesEntity;
+      // Handle quantity range filtering
+      let matchesTotalStock = true;
+      if (totalStockFilter) {
+        const quantity = parseInt(item.totalQuantity);
+
+        // Handle exact quantity match
+        if (totalStockFilter.startsWith('exact-')) {
+          const exactValue = parseInt(totalStockFilter.split('-')[1]);
+          matchesTotalStock = quantity === exactValue;
+        } else {
+          switch (totalStockFilter) {
+            case '0-5':
+              matchesTotalStock = quantity >= 0 && quantity <= 5;
+              break;
+            case '6-10':
+              matchesTotalStock = quantity >= 6 && quantity <= 10;
+              break;
+            case '11-20':
+              matchesTotalStock = quantity >= 11 && quantity <= 20;
+              break;
+            case '21-50':
+              matchesTotalStock = quantity >= 21 && quantity <= 50;
+              break;
+            case '51-100':
+              matchesTotalStock = quantity >= 51 && quantity <= 100;
+              break;
+            case '100+':
+              matchesTotalStock = quantity >= 100;
+              break;
+            default:
+              matchesTotalStock = true;
+          }
+        }
+      }
+
+      return matchesTotalStock;
     });
-  }, [statusFilter, entityFilter, response.data]);
+  }, [totalStockFilter, response.data]);
 
   const value = {
-    statusFilter,
-    setStatusFilter,
-    entityFilter,
-    setEntityFilter,
+    totalStockFilter,
+    setTotalStockFilter,
     rawData: response.data ?? [],
     filterdData: filterdData ?? [],
     ...response

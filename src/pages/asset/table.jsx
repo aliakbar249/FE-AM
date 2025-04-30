@@ -134,8 +134,8 @@ const Table = () => {
               </IconButton>
             </Tooltip>
           </Box>
-        ),
-      },
+        )
+      }
     ];
   }, [handleMeterModalOpen, handleSafetyModalOpen, handleAssetModalOpen]);
 
@@ -147,7 +147,7 @@ const Table = () => {
     state: { showSkeletons: isPending },
     initialState: { density: 'compact', showGlobalFilter: true },
     getSubRows: (originalRow) => originalRow.children,
-    enableRowActions: false,
+    enableRowActions: false
   });
 
   const meterColumns = [

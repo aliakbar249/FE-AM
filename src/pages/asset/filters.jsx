@@ -22,16 +22,8 @@ const Filters = () => {
   const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
   const { data: locationsList, isPending: isLocationLoading } = useActiveLocations();
 
-  const {
-    typeFilter,
-    setTypeFilter,
-    setStatusFilter,
-    statusFilter,
-    safetyFilter,
-    setSafetyFilter,
-    locationFilter,
-    setLocationFilter
-  } = useAssets();
+  const { typeFilter, setTypeFilter, setStatusFilter, statusFilter, safetyFilter, setSafetyFilter, locationFilter, setLocationFilter } =
+    useAssets();
 
   const StatusIcon = status.icon;
   const SafetyIcon = safety.icon;
