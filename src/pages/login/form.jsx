@@ -70,27 +70,21 @@ const AuthLogin = ({ ...others }) => {
                   type="text"
                   {...field}
                   label="Username"
-                  helperText={errors.username ? errors.username.message : '\u00A0'}
-                  FormHelperTextProps={{
-                    sx: {
-                      minHeight: '1.5em',
-                      color: '#999'
-                    }
-                  }}
+                  color="secondary"
+                  variant="outlined"
+                  helperText={errors.username ? errors.username.message : ''}
                   sx={{
                     '& .MuiOutlinedInput-root': {
                       height: 42,
-                      bgcolor: 'white',
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? theme.palette.background.default : theme.palette.common.white),
                       borderRadius: '8px',
                       overflow: 'hidden',
                       '& input': {
-                        color: 'black'
+                        color: '#333'
                       },
                       '& input:-webkit-autofill': {
                         WebkitBoxShadow: '0 0 0 1000px white inset',
-                        transition: 'background-color 5000s ease-in-out 0s',
-                        color: 'black',
-                        WebkitTextFillColor: 'black'
+                        transition: 'background-color 5000s ease-in-out 0s'
                       },
                       '&.Mui-focused fieldset': {
                         borderColor: '#999'
@@ -98,19 +92,17 @@ const AuthLogin = ({ ...others }) => {
                     },
 
                     '& label': {
-                      top: '31%',
+                      top: '50%',
                       transform: 'translateY(-50%)',
                       fontSize: '0.9rem',
                       fontWeight: '500',
                       paddingLeft: '16px',
-                      transition: 'all 0.2s ease-in-out',
-                      color: '#999',
-                      marginTop: '1px'
+                      transition: 'all 0.2s ease-in-out'
                     },
                     '& label.MuiInputLabel-shrink': {
                       top: '-8px',
                       paddingLeft: '22px',
-                      color: '#999',
+
                       transform: 'translateY(0%) scale(0.75)'
                     }
                   }}
@@ -130,28 +122,20 @@ const AuthLogin = ({ ...others }) => {
                   type={showPassword ? 'text' : 'password'}
                   {...field}
                   label="Password"
-                  helperText={errors.password ? errors.password.message : '\u00A0'}
-                  FormHelperTextProps={{
-                    sx: {
-                      minHeight: '1.5em',
-                      color: '#999'
-                    }
-                  }}
+                  variant="outlined"
+                  color="secondary"
                   sx={{
                     '& .MuiOutlinedInput-root': {
                       height: 42,
-                      bgcolor: 'white',
-
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? theme.palette.background.default : theme.palette.common.white),
                       borderRadius: '8px',
                       overflow: 'hidden',
                       '& input': {
-                        color: 'black'
+                        color: '#333'
                       },
                       '& input:-webkit-autofill': {
                         WebkitBoxShadow: '0 0 0 1000px white inset',
-                        transition: 'background-color 5000s ease-in-out 0s',
-                        color: 'black',
-                        WebkitTextFillColor: 'black'
+                        transition: 'background-color 5000s ease-in-out 0s'
                       },
                       '& fieldset': {},
                       '&.Mui-focused fieldset': {
@@ -160,19 +144,16 @@ const AuthLogin = ({ ...others }) => {
                     },
 
                     '& label': {
-                      top: '31%',
+                      top: '50%',
                       transform: 'translateY(-50%)',
                       fontSize: '0.9rem',
                       fontWeight: '500',
                       paddingLeft: '16px',
-                      transition: 'all 0.2s ease-in-out',
-                      color: '#999',
-                      marginTop: '1px'
+                      transition: 'all 0.2s ease-in-out'
                     },
                     '& label.MuiInputLabel-shrink': {
                       top: '-8px',
                       paddingLeft: '22px',
-                      color: '#999',
 
                       transform: 'translateY(0%) scale(0.75)'
                     }
@@ -187,7 +168,7 @@ const AuthLogin = ({ ...others }) => {
                             onMouseDown={handleMouseDownPassword}
                             edge="end"
                             size="large"
-                            sx={{ color: '#999' }}
+                            color="#175EA1"
                           >
                             {showPassword ? <IconEye /> : <IconEyeOff />}
                           </IconButton>
@@ -195,6 +176,7 @@ const AuthLogin = ({ ...others }) => {
                       )
                     }
                   }}
+                  helperText={errors.password ? errors.password.message : ''}
                 />
               )}
             />
