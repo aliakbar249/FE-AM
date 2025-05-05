@@ -11,8 +11,8 @@ export const getActivePreventiveMaintenances = async () => {
   return (await axiosInstance.get('/preventive-maintenance/active/all')).data;
 };
 
-export const getPreventiveMaintenance = async (id) => {
-  return (await axiosInstance.get(`/preventive-maintenance/${id}`)).data;
+export const getPreventiveMaintenance = async () => {
+  return (await axiosInstance.get(`/preventive-maintenance`)).data;
 };
 
 export const putPreventiveMaintenance = async (id, body) => {

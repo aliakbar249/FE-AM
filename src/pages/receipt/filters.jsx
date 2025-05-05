@@ -9,18 +9,21 @@ import Grid from '@mui/material/Grid2';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 
-// @project
-import { useReceipt } from './context';
+// @redux
+import { useDispatch, useSelector } from 'react-redux';
+import { setEntityFilter, setStatusFilter, selectReceiptFilters } from 'features/receipt/receiptSlice';
 
 // @icons
 import { IconX } from '@tabler/icons-react';
+
 const entities = ['location', 'asset', 'inventory'];
 
 const Tabs = () => {
-  const { entityFilter, setEntityFilter, statusFilter, setStatusFilter } = useReceipt();
+  const dispatch = useDispatch();
+  const { entityFilter, statusFilter } = useSelector(selectReceiptFilters);
 
-  const handleClearEntity = () => setEntityFilter('');
-  const handleClearStatus = () => setStatusFilter('');
+  const handleClearEntity = () => dispatch(setEntityFilter(''));
+  const handleClearStatus = () => dispatch(setStatusFilter(''));
 
   return (
     <Box component={'form'} width={'100%'}>
@@ -33,7 +36,7 @@ const Tabs = () => {
               id="entity-select"
               value={entityFilter}
               label="Entity"
-              onChange={(e) => setEntityFilter(e.target.value)}
+              onChange={(e) => dispatch(setEntityFilter(e.target.value))}
             >
               {entities.map((option, index) => (
                 <MenuItem key={index} value={option}>
@@ -49,7 +52,7 @@ const Tabs = () => {
                 right: 25,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                visibility: entityFilter === '' ? 'hidden' : 'visible'
+                visibility: entityFilter === '' ? 'hidden' : 'visible',
               }}
             >
               <IconX fontSize="small" />
@@ -64,7 +67,7 @@ const Tabs = () => {
               id="status-select"
               value={statusFilter}
               label="Status"
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => dispatch(setStatusFilter(e.target.value))}
             >
               <MenuItem value={'active'}>Active</MenuItem>
               <MenuItem value={'inActive'}>In-Active</MenuItem>
@@ -77,7 +80,7 @@ const Tabs = () => {
                 right: 25,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                visibility: statusFilter === '' ? 'hidden' : 'visible'
+                visibility: statusFilter === '' ? 'hidden' : 'visible',
               }}
             >
               <IconX fontSize="small" />

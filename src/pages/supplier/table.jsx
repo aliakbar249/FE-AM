@@ -2,73 +2,80 @@ import React, { useMemo } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 import { useNavigate } from 'react-router-dom';
 
+// @redux
+import { useSelector } from 'react-redux';
+import { selectSupplierData, selectSupplierLoading } from 'features/supplier/supplierSlice';
+
 // @project
 import useTable from 'hooks/useTable';
-import { useSupplier } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
-import { supplier_add } from 'layouts/navigation';
 import Box from '@mui/material/Box';
+import { supplier_add } from 'layouts/navigation';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
 
 const Table = () => {
-  const { filterdData, isPending } = useSupplier();
   const navigate = useNavigate();
+
+  // Redux selectors
+  const data = useSelector(selectSupplierData);
+  const isPending = useSelector(selectSupplierLoading);
+
   const columns = useMemo(() => {
     const statusEnum = {
       active: <Chip skin="light" label="Active" color="success" />,
-      inActive: <Chip skin="light" label="In-Active" color="error" />
+      inActive: <Chip skin="light" label="In-Active" color="error" />,
     };
     return [
       {
         accessorKey: 'name',
         header: 'Name',
         size: 150,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'code',
         header: 'Code',
         size: 100,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'country',
         header: 'Country',
         size: 100,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'city',
         header: 'City',
         size: 100,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'address',
         header: 'Address',
         size: 100,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'phone',
         header: 'Phone',
         size: 100,
-        grow: true
+        grow: true,
       },
       {
-        accessorFn: (row) => statusEnum[row.status],
+        accessorFn: (row) => statusEnum[row.status] || 'N/A',
         header: 'Status',
         size: 150,
-        grow: true
-      }
+        grow: true,
+      },
     ];
   }, []);
 
   const table = useTable({
-    data: filterdData,
+    data: data || [], // Ensure data is an array
     columns,
     enableRowActions: true,
     renderRowActions: ({ row }) => {
@@ -80,9 +87,14 @@ const Table = () => {
         </Box>
       );
     },
-    state: { showSkeletons: isPending }
+    state: { showSkeletons: isPending },
   });
-  return <MaterialReactTable table={table} />;
+
+  return isPending ? (
+    <div>Loading...</div> // Replace with a skeleton loader if needed
+  ) : (
+    <MaterialReactTable table={table} />
+  );
 };
 
 export default Table;

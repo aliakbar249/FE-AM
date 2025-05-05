@@ -2,9 +2,12 @@ import React, { useMemo } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 import { useNavigate } from 'react-router-dom';
 
+// @redux
+import { useSelector } from 'react-redux';
+import { selectFilteredData, selectIsPending } from 'features/meter/meterSlice';
+
 // @project
 import useTable from 'hooks/useTable';
-import { useMeter } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
@@ -14,8 +17,12 @@ import { meter_add } from 'layouts/navigation';
 import { IconPencil } from '@tabler/icons-react';
 
 const Table = () => {
-  const { filterdData, isPending } = useMeter();
   const navigate = useNavigate();
+
+  // Redux selectors
+  const filteredData = useSelector(selectFilteredData);
+  const isPending = useSelector(selectIsPending);
+
   const columns = useMemo(() => {
     const statusEnum = {
       active: <Chip skin="light" label="Active" color="success" />,
@@ -35,7 +42,7 @@ const Table = () => {
         grow: true
       },
       {
-        accessorFn: (row) => `${row['unitConfig'].name} (${row['unitConfig'].code})`,
+        accessorFn: (row) => `${row?.unitConfig?.name || 'N/A'} (${row?.unitConfig?.code || 'N/A'})`,
         header: 'Unit of measurement',
         size: 150,
         grow: true
@@ -53,7 +60,7 @@ const Table = () => {
         grow: true
       },
       {
-        accessorFn: (row) => statusEnum[row.status],
+        accessorFn: (row) => statusEnum[row?.status] || 'N/A',
         header: 'Status',
         size: 150,
         grow: true
@@ -62,7 +69,7 @@ const Table = () => {
   }, []);
 
   const table = useTable({
-    data: filterdData,
+    data: filteredData || [], // Ensure data is an array
     columns,
     enableRowActions: true,
     renderRowActions: ({ row }) => {
@@ -76,7 +83,12 @@ const Table = () => {
     },
     state: { showSkeletons: isPending }
   });
-  return <MaterialReactTable table={table} />;
+
+  return isPending ? (
+    <div>Loading...</div> // Replace with a skeleton loader if needed
+  ) : (
+    <MaterialReactTable table={table} />
+  );
 };
 
 export default Table;

@@ -10,16 +10,14 @@ import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
 // @project
 import LoadButton from 'components/load-button';
 import useActiveUnits from 'hooks/data-hooks/useActiveUnits';
-import { meterTypeEnum, readingTypeEnum } from '../context';
-
-// ============================|| Add Type ||============================ //
+import { meterTypeEnum, readingTypeEnum } from 'features/meter/meterSlice';
 
 const validationSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
@@ -30,17 +28,25 @@ const validationSchema = Yup.object().shape({
   meterType: Yup.string().oneOf(meterTypeEnum).required('Meter Type is required')
 });
 
-const defaultValues = { uomId: '', name: '', code: '', status: 'active', meterType: '', readingType: '' };
+const defaultValues = {
+  uomId: '',
+  name: '',
+  code: '',
+  status: 'active',
+  meterType: '',
+  readingType: ''
+};
 
 const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   const { data: units, isPending: isUnitPending } = useActiveUnits();
+
   const {
     control,
     handleSubmit,
     setValue,
     formState: { errors }
   } = useForm({
-    defaultValues: defaultValues,
+    defaultValues,
     resolver: yupResolver(validationSchema)
   });
 
@@ -61,100 +67,79 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
   }, [isUnitPending, editObject, setValue]);
 
   return (
-    <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
+    <Stack component="form" noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
-        <Grid size={4}>
-        <FormControl fullWidth error={Boolean(errors.code)}>
-  <Controller
-    name="code"
-    control={control}
-    render={({ field }) => (
-      <TextField
-        size="small"
-        required
-        id="standard-code-type"
-        type="text"
-        {...field}
-        label="Code"
-        variant="outlined"
-        color="secondary"
-        error={Boolean(errors.code)}
-        onChange={(e) => {
-          // Remove spaces and convert to uppercase
-          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-          field.onChange(upperCasedValue);
-        }}
-        value={field.value ? field.value.toUpperCase() : ''}
-        sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-          transition: 'box-shadow 0.3s ease'
-        }}
-      />
-    )}
-  />
-  {errors.code && (
-    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
-      {errors.code.message}
-    </FormHelperText>
-  )}
-</FormControl>
-
+        <Grid item xs={4}>
+          <FormControl fullWidth error={!!errors.code}>
+            <Controller
+              name="code"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  size="small"
+                  required
+                  label="Code"
+                  variant="outlined"
+                  color="secondary"
+                  {...field}
+                  onChange={(e) => {
+                    const formatted = e.target.value.toUpperCase().replace(/\s/g, '');
+                    field.onChange(formatted);
+                  }}
+                  value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
+                  }}
+                />
+              )}
+            />
+            <FormHelperText>{errors.code?.message}</FormHelperText>
+          </FormControl>
         </Grid>
-        <Grid size={4}>
-        <FormControl fullWidth error={Boolean(errors.name)}>
-  <Controller
-    name="name"
-    control={control}
-    render={({ field }) => (
-      <TextField
-        size="small"
-        required
-        id="standard-name-type"
-        type="text"
-        {...field}
-        label="Name"
-        variant="outlined"
-        color="secondary"
-        error={Boolean(errors.name)}
-        sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-          transition: 'box-shadow 0.3s ease'
-        }}
-      />
-    )}
-  />
-  {errors.name && (
-    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
-      {errors.name.message}
-    </FormHelperText>
-  )}
-</FormControl>
 
+        <Grid item xs={4}>
+          <FormControl fullWidth error={!!errors.name}>
+            <Controller
+              name="name"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  size="small"
+                  required
+                  label="Name"
+                  variant="outlined"
+                  color="secondary"
+                  {...field}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
+                  }}
+                />
+              )}
+            />
+            <FormHelperText>{errors.name?.message}</FormHelperText>
+          </FormControl>
         </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.uomId)} required size="small">
-            <InputLabel id="status-select-label">Unit of measurement</InputLabel>
+
+        <Grid item xs={4}>
+          <FormControl fullWidth error={!!errors.uomId} size="small">
+            <InputLabel>Unit of measurement</InputLabel>
             <Controller
               name="uomId"
               control={control}
               render={({ field }) => (
                 <Select
-                  required
-                  labelId="uomId-select-label"
-                  id="uomId-select"
                   {...field}
+                  label="Unit of measurement"
                   variant="outlined"
                   color="secondary"
-                  label="Unit of measurement"
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
                   }}
                 >
                   {units?.map((unit) => (
@@ -165,29 +150,26 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                 </Select>
               )}
             />
-            <FormHelperText>{errors.readingType ? errors.readingType.message : ''}</FormHelperText>
+            <FormHelperText>{errors.uomId?.message}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.readingType)} required size="small">
-            <InputLabel id="status-select-label">Reading Type</InputLabel>
+
+        <Grid item xs={4}>
+          <FormControl fullWidth error={!!errors.readingType} size="small">
+            <InputLabel>Reading Type</InputLabel>
             <Controller
               name="readingType"
               control={control}
               render={({ field }) => (
                 <Select
-                  required
-                  labelId="readingType-select-label"
-                  id="readingType-select"
                   {...field}
+                  label="Reading Type"
                   variant="outlined"
                   color="secondary"
-                  label="Reading Type"
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
                   }}
                 >
                   {readingTypeEnum.map((rt) => (
@@ -198,29 +180,26 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                 </Select>
               )}
             />
-            <FormHelperText>{errors.readingType ? errors.readingType.message : ''}</FormHelperText>
+            <FormHelperText>{errors.readingType?.message}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.meterType)} required size="small">
-            <InputLabel id="status-select-label">Meter Type</InputLabel>
+
+        <Grid item xs={4}>
+          <FormControl fullWidth error={!!errors.meterType} size="small">
+            <InputLabel>Meter Type</InputLabel>
             <Controller
               name="meterType"
               control={control}
               render={({ field }) => (
                 <Select
-                  required
-                  labelId="meterType-select-label"
-                  id="meterType-select"
                   {...field}
+                  label="Meter Type"
                   variant="outlined"
                   color="secondary"
-                  label="Meter Type"
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
                   }}
                 >
                   {meterTypeEnum.map((mt) => (
@@ -231,29 +210,26 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                 </Select>
               )}
             />
-            <FormHelperText>{errors.meterType ? errors.meterType.message : ''}</FormHelperText>
+            <FormHelperText>{errors.meterType?.message}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.status)} required size="small">
-            <InputLabel id="status-select-label">Status</InputLabel>
+
+        <Grid item xs={4}>
+          <FormControl fullWidth error={!!errors.status} size="small">
+            <InputLabel>Status</InputLabel>
             <Controller
               name="status"
               control={control}
               render={({ field }) => (
                 <Select
-                  required
-                  labelId="status-select-label"
-                  id="status-select"
                   {...field}
+                  label="Status"
                   variant="outlined"
                   color="secondary"
-                  label="Status"
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
                   }}
                 >
                   <MenuItem value="active">Active</MenuItem>
@@ -261,21 +237,22 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                 </Select>
               )}
             />
-            <FormHelperText>{errors.status ? errors.status.message : ''}</FormHelperText>
+            <FormHelperText>{errors.status?.message}</FormHelperText>
           </FormControl>
         </Grid>
-        <Grid size={12}>
-          <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-          <Button
-  variant="outlined"
-  disabled={isPending}
-  onClick={onCancel}
-  sx={{ padding: '1px 6px', minHeight: '24px', lineHeight: 1 }}
->
-  Cancel
-</Button>
 
-            <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
+        <Grid item xs={12}>
+          <Stack direction="row" justifyContent="flex-end" gap={1}>
+            <Button
+              variant="outlined"
+              disabled={isPending}
+              onClick={onCancel}
+              sx={{ padding: '1px 6px', minHeight: '24px', lineHeight: 1 }}
+            >
+              Cancel
+            </Button>
+
+            <LoadButton type="submit" variant="contained" disabled={isPending} isLoading={isPending}>
               {editObject ? 'Save Meter' : 'Create Meter'}
             </LoadButton>
           </Stack>

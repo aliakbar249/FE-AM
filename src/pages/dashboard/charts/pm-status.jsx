@@ -1,49 +1,41 @@
 import React, { useMemo } from 'react';
 import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Card, Typography, Box } from '@mui/material';
-
-import { useWorkOrder } from '../../preventive-maintenance/context';
+import { useSelector } from 'react-redux';
+import { selectWorkOrders } from '../../../features/workOrders/workOrdersSlice'; // Update path if needed
 
 const ScatterChartK = () => {
-  const { rawData } = useWorkOrder();
+  const rawData = useSelector(selectWorkOrders);
   const pmOrders = rawData;
 
-  // Process PM data to track generated vs pending by month
   const chartData = useMemo(() => {
-    // Get the current date and calculate 5 months back
     const currentDate = new Date();
     const fiveMonthsAgo = new Date();
     fiveMonthsAgo.setMonth(currentDate.getMonth() - 5);
 
-    // Create arrays to hold pending and generated data
     const pendingData = [];
     const generatedData = [];
-
-    // Create a map for the last 5 months
     const months = [];
+
     for (let i = 0; i < 6; i++) {
       const date = new Date();
       date.setMonth(currentDate.getMonth() - i);
-      months.unshift(date.toISOString().slice(0, 7)); // Format: YYYY-MM
+      months.unshift(date.toISOString().slice(0, 7)); // YYYY-MM
     }
 
-    // Initialize counts for each month
     const monthlyCounts = {};
     months.forEach((month, index) => {
       monthlyCounts[month] = {
         pending: 0,
         generated: 0,
-        monthIndex: index + 1 // Use as x-axis value (1-6)
+        monthIndex: index + 1
       };
     });
 
-    // Count PMs by month and status
     if (Array.isArray(pmOrders)) {
       pmOrders.forEach((pm) => {
         if (pm && pm.createdDate) {
           const pmMonth = new Date(pm.createdDate).toISOString().slice(0, 7);
-
-          // Only count if within our 5-month window
           if (monthlyCounts[pmMonth]) {
             if (pm.generated_status === true) {
               monthlyCounts[pmMonth].generated++;
@@ -55,20 +47,18 @@ const ScatterChartK = () => {
       });
     }
 
-    // Convert to format suitable for scatter chart
     Object.entries(monthlyCounts).forEach(([month, counts]) => {
       pendingData.push({
         x: counts.monthIndex,
         y: counts.pending,
-        month: month,
+        month,
         pending: counts.pending,
         generated: counts.generated
       });
-
       generatedData.push({
         x: counts.monthIndex,
         y: counts.generated,
-        month: month,
+        month,
         pending: counts.pending,
         generated: counts.generated
       });
@@ -81,16 +71,10 @@ const ScatterChartK = () => {
     };
   }, [pmOrders]);
 
-  // Custom tooltip to show month name and both pending & generated values
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
-      // Get the month from the first item
       const month = payload[0].payload.month;
-
-      // Format month for display (convert YYYY-MM to Month name)
       const displayMonth = new Date(month + '-01').toLocaleString('default', { month: 'long', year: 'numeric' });
-
-      // Get pending and generated values - they're now included in both datasets
       const pending = payload[0].payload.pending;
       const generated = payload[0].payload.generated;
 

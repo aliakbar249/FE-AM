@@ -2,9 +2,12 @@ import React, { useMemo } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 import { useNavigate } from 'react-router-dom';
 
+// @redux
+import { useSelector } from 'react-redux';
+import { selectStatusData, selectStatusLoading } from 'features/status/statusSlice';
+
 // @project
 import useTable from 'hooks/useTable';
-import { useStatus } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
@@ -14,43 +17,45 @@ import { configuration, status_add } from 'layouts/navigation';
 import { IconPencil } from '@tabler/icons-react';
 
 const Table = () => {
-  const { filterdData, isPending } = useStatus();
+  const data = useSelector(selectStatusData);
+  const isPending = useSelector(selectStatusLoading);
   const navigate = useNavigate();
+
   const columns = useMemo(() => {
     const statusEnum = {
       active: <Chip skin="light" label="Active" color="success" />,
-      inActive: <Chip skin="light" label="In-Active" color="error" />
+      inActive: <Chip skin="light" label="In-Active" color="error" />,
     };
     return [
       {
         accessorKey: 'entity',
         header: 'Entity',
         size: 140,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'name',
         header: 'Name',
         size: 150,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'code',
         header: 'Code',
         size: 100,
-        grow: true
+        grow: true,
       },
       {
         accessorFn: (row) => statusEnum[row.status],
         header: 'Status',
         size: 150,
-        grow: true
-      }
+        grow: true,
+      },
     ];
   }, []);
 
   const table = useTable({
-    data: filterdData,
+    data: data || [], // Ensure data is always an array
     columns,
     enableRowActions: true,
     renderRowActions: ({ row }) => {
@@ -62,8 +67,9 @@ const Table = () => {
         </Box>
       );
     },
-    state: { showSkeletons: isPending }
+    state: { showSkeletons: isPending },
   });
+
   return <MaterialReactTable table={table} />;
 };
 

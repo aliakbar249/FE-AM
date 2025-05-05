@@ -7,10 +7,10 @@ export const fetchWorkOrders = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       const response = await getWorkOrders();
-      console.log('Fetched work orders:', response); // ADD THIS
+      console.log('Fetched work orders:', response); 
       return response;
     } catch (error) {
-        console.error('Fetch failed', error); // ADD THIS
+        console.error('Fetch failed', error);
       return thunkAPI.rejectWithValue(
         error.response?.data?.message || error.message || 'Failed to fetch work orders'
       );
@@ -25,7 +25,7 @@ const initialState = {
   viewType: 'list',
   viewEnum: {
     list: 'list',
-    calendar: 'calendar', // fixed spelling
+    calendar: 'calendar', 
   },
 };
 
@@ -53,6 +53,10 @@ const workOrdersSlice = createSlice({
       });
   },
 });
+
+
+export const selectWorkOrders = (state) => state.workOrders.data;
+export const selectIsLoading = (state) => state.workOrders.isLoading;
 
 export const { setViewType } = workOrdersSlice.actions;
 export default workOrdersSlice.reducer;
