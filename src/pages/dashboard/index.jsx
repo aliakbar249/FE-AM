@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 
 // API
 import WorkOrderProvider from './context';
-import PMProvider from '../preventive-maintenance/context';
+// import PMProvider from '../preventive-maintenance/context';
 import DashboardCards from './cards';
 import WorkOrderChart from './charts/work-order-graph';
 import AssetDownTimeChartWrapper from './charts/asset-down-time';
@@ -45,9 +45,9 @@ const Dashboard = () => {
         </Grid>
 
         <Grid size={4}>
-          <PMProvider>
+          {/* <PMProvider> */}
             <ScatterChartK />
-          </PMProvider>
+          {/* </PMProvider> */}
         </Grid>
 
         <Grid size={7.3}>

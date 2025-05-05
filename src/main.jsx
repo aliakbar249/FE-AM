@@ -21,5 +21,5 @@ createRoot(document.getElementById('root')).render(
         <App />
       </ThemeConfigProvider>
     </Provider>
-  //  </StrictMode>
+    // </StrictMode>
 );

@@ -5,15 +5,18 @@ import { MaterialReactTable } from 'material-react-table';
 import IconButton from '@mui/material/IconButton';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
+// @redux
+import { useSelector } from 'react-redux';
+import { selectJobPlanData, selectJobPlanLoading } from 'features/jobPlan/jobPlanSlice';
+
 // @project
 import useTable from 'hooks/useTable';
-import Chip from 'components/mui/chip';
-import { useWorkOrder } from './context';
 import { getUserDate } from 'utils/date-formatter';
 import JPDetailModal from './view/JobPlanDetailsModal';
 
 const Table = () => {
-  const { filterdData, isPending } = useWorkOrder();
+  const data = useSelector(selectJobPlanData);
+  const isPending = useSelector(selectJobPlanLoading);
   const [selectedRow, setSelectedRow] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
 
@@ -28,17 +31,17 @@ const Table = () => {
       {
         accessorKey: 'jp_no',
         header: 'ID #',
-        size: 60
+        size: 60,
       },
       {
         accessorKey: 'jp_title',
         header: 'Title',
-        size: 150
+        size: 150,
       },
       {
         accessorFn: (row) => getUserDate(row.createdDate),
         header: 'Created Date',
-        size: 100
+        size: 100,
       },
       {
         accessorKey: 'actions',
@@ -48,15 +51,15 @@ const Table = () => {
           <IconButton onClick={() => handleViewClick(row.original)} color="primary" size="small">
             <VisibilityIcon />
           </IconButton>
-        )
-      }
+        ),
+      },
     ];
   }, []);
 
   const table = useTable({
-    data: filterdData,
+    data: data || [], // Ensure data is always an array
     columns,
-    state: { showSkeletons: isPending }
+    state: { showSkeletons: isPending },
   });
 
   return (
