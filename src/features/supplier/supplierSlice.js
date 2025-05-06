@@ -1,12 +1,12 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getSuppliers } from 'services/supplier'; // Replace with your actual API call
 
-// Async thunk to fetch supplier data
+// Async thunk to fetch supplier data with caching
 export const fetchSuppliers = createAsyncThunk('supplier/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already fetched
-  if (state.supplier.isFetched) {
+  // Check if data is already cached
+  if (state.supplier.data.length > 0) {
     console.log('Using cached supplier data...');
     return state.supplier.data; // Return cached data
   }
@@ -25,20 +25,19 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
-  isFetched: false,
-  countryFilter: [], // Initialize as an empty array
-  statusFilter: '', // Initialize as an empty string
+  statusFilter: '',
+  countryFilter: [],
 };
 
 const supplierSlice = createSlice({
   name: 'supplier',
   initialState,
   reducers: {
-    setCountryFilter: (state, action) => {
-      state.countryFilter = action.payload;
-    },
     setStatusFilter: (state, action) => {
       state.statusFilter = action.payload;
+    },
+    setCountryFilter: (state, action) => {
+      state.countryFilter = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -48,25 +47,47 @@ const supplierSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchSuppliers.fulfilled, (state, action) => {
+        console.log('Fetched Suppliers:', action.payload);
         state.loading = false;
         state.data = action.payload;
-        state.isFetched = true;
       })
       .addCase(fetchSuppliers.rejected, (state, action) => {
+        console.error('Fetch Suppliers Failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   },
 });
 
-export const { setCountryFilter, setStatusFilter } = supplierSlice.actions;
+export const { setStatusFilter, setCountryFilter } = supplierSlice.actions;
 
-export const selectSupplierFilters = (state) => ({
-  countryFilter: state.supplier.countryFilter,
-  statusFilter: state.supplier.statusFilter,
-});
-
+// Selectors
 export const selectSupplierData = (state) => state.supplier.data;
 export const selectSupplierLoading = (state) => state.supplier.loading;
+export const selectSupplierFilters = (state) => ({
+  statusFilter: state.supplier.statusFilter,
+  countryFilter: state.supplier.countryFilter,
+});
+
+// Add selector for filtered data
+export const selectFilteredSuppliers = (state) => {
+  const { data, statusFilter, countryFilter } = state.supplier;
+  
+  if (!statusFilter && countryFilter.length === 0) return data;
+
+  const countryCodeList = countryFilter.map((item) => item.code);
+
+  return data.filter((item) => {
+    const matchesStatus = statusFilter 
+      ? item.status?.toLowerCase() === statusFilter.toLowerCase() 
+      : true;
+    
+    const matchesCountry = countryFilter.length > 0 
+      ? countryCodeList.includes(item.country) 
+      : true;
+
+    return matchesStatus && matchesCountry;
+  });
+};
 
 export default supplierSlice.reducer;

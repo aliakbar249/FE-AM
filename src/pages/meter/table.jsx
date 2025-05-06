@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectFilteredData, selectIsPending } from 'features/meter/meterSlice';
+import { selectFilteredMeters, selectMeterLoading } from 'features/meter/meterSlice';
 
 // @project
 import useTable from 'hooks/useTable';
@@ -20,8 +20,8 @@ const Table = () => {
   const navigate = useNavigate();
 
   // Redux selectors
-  const filteredData = useSelector(selectFilteredData);
-  const isPending = useSelector(selectIsPending);
+  const filteredData = useSelector(selectFilteredMeters);
+  const isPending = useSelector(selectMeterLoading);
 
   const columns = useMemo(() => {
     const statusEnum = {

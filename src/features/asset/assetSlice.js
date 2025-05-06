@@ -108,4 +108,60 @@ export const selectAssetData = (state) => state.asset.data;
 export const selectAssetLoading = (state) => state.asset.loading;
 export const selectAssetError = (state) => state.asset.error;
 
+export const selectFilteredAssets = (state) => {
+  const { data, statusFilter, typeFilter, safetyFilter, locationFilter } = state.asset;
+
+  if (!data) return [];
+
+  if (
+    statusFilter === '' &&
+    typeFilter.length === 0 &&
+    safetyFilter.length === 0 &&
+    locationFilter.length === 0
+  ) {
+    return data;
+  }
+
+  const typeFilterIdsArray = typeFilter.map((item) => item._id);
+  const safetyFilterIdsArray = safetyFilter.map((item) => item._id);
+
+  const matchesCriteria = (item) => {
+    // Convert both to lowercase for case-insensitive comparison
+    const matchesStatus = statusFilter 
+      ? item.status?.toLowerCase() === statusFilter.toLowerCase() 
+      : true;
+    
+    const matchesType = typeFilter.length > 0 
+      ? typeFilterIdsArray.includes(item.typeId) 
+      : true;
+    
+    const matchesLocation = locationFilter.length > 0 
+      ? locationFilter.includes(item.locId) 
+      : true;
+    
+    const matchesSafety = safetyFilter.length > 0 
+      ? safetyFilterIdsArray.includes(item.safetyId) 
+      : true;
+
+    // Debug logging
+    console.log('Filtering item:', {
+      item,
+      matchesStatus,
+      matchesType,
+      matchesLocation,
+      matchesSafety,
+      statusFilter,
+      typeFilterIdsArray,
+      locationFilter,
+      safetyFilterIdsArray
+    });
+    
+    return matchesStatus && matchesType && matchesLocation && matchesSafety;
+  };
+
+  const filteredData = data.filter(matchesCriteria);
+  console.log('Filtered results:', filteredData);
+  return filteredData;
+};
+
 export default assetSlice.reducer;

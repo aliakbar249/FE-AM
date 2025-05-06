@@ -9,12 +9,13 @@ import { Button, List, ListItem, ListItemIcon, ListItemText } from '@mui/materia
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectSafetyData, selectSafetyLoading } from 'features/safety/safetySlice';
+import { selectFilteredSafetyData, selectSafetyLoading } from 'features/safety/safetySlice';
 
 // @project
 import Chip from 'components/mui/chip';
 import Modal from 'components/mui/modal';
 import { safety_add } from 'layouts/navigation';
+import useTable from 'hooks/useTable';
 
 // @icons
 import { IconPencil, IconCornerDownRightDouble } from '@tabler/icons-react';
@@ -23,7 +24,7 @@ const Table = () => {
   const [modelProps, setModalProps] = useState({ visible: false, selectedPrecautionList: [] });
 
   // Redux selectors
-  const data = useSelector(selectSafetyData);
+  const data = useSelector(selectFilteredSafetyData);
   const isPending = useSelector(selectSafetyLoading);
 
   const navigate = useNavigate();
@@ -43,11 +44,13 @@ const Table = () => {
         accessorKey: 'name',
         header: 'Name',
         size: 150,
+        grow: true,
       },
       {
         accessorKey: 'code',
         header: 'Code',
         size: 100,
+        grow: true,
       },
       {
         accessorFn: (row) => (
@@ -62,25 +65,28 @@ const Table = () => {
         accessorFn: (row) => statusEnum[row.status],
         header: 'Status',
         size: 150,
+        grow: true,
       },
     ];
   }, []);
 
+  const table = useTable({
+    data: data || [], // Ensure data is always an array
+    columns,
+    enableRowActions: true,
+    renderRowActions: ({ row }) => (
+      <Box>
+        <IconButton onClick={() => navigate(`${safety_add.parent.path + safety_add.path}/${row.original._id}`)}>
+          <IconPencil />
+        </IconButton>
+      </Box>
+    ),
+    state: { showSkeletons: isPending },
+  });
+
   return (
     <>
-      <MaterialReactTable
-        data={data || []} // Ensure data is always an array
-        columns={columns}
-        state={{ showSkeletons: isPending }}
-        enableRowActions
-        renderRowActions={({ row }) => (
-          <Box>
-            <IconButton onClick={() => navigate(`${safety_add.parent.path + safety_add.path}/${row.original._id}`)}>
-              <IconPencil />
-            </IconButton>
-          </Box>
-        )}
-      />
+      <MaterialReactTable table={table} />
       <Modal onClose={handleCloseModal} open={modelProps.visible} heading={'Precautions'}>
         <List>
           {modelProps.selectedPrecautionList.map((item) => (

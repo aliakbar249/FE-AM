@@ -1,22 +1,22 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getReceipts } from 'services/receipt'; // Replace with your actual API call
 
-// Async thunk to fetch receipt data
+// Async thunk to fetch receipt data with caching
 export const fetchReceipts = createAsyncThunk('receipt/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already fetched
-  if (state.receipt.isFetched) {
+  // Check if data is already cached
+  if (state.receipt.data.length > 0) {
     console.log('Using cached receipt data...');
     return state.receipt.data; // Return cached data
   }
 
   try {
     console.log('Fetching receipt data from API...');
-    const response = await getReceipts(); // API call
-    return response;
+    const data = await getReceipts(); // API call
+    return data;
   } catch (error) {
-    console.error('Error fetching receipts:', error);
+    console.error('Error fetching receipt data:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch receipts');
   }
 });
@@ -25,20 +25,15 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
-  isFetched: false, // Cache flag
-  entityFilter: '',
-  statusFilter: '',
+  totalStockFilter: '', // For quantity range filtering
 };
 
 const receiptSlice = createSlice({
   name: 'receipt',
   initialState,
   reducers: {
-    setEntityFilter: (state, action) => {
-      state.entityFilter = action.payload;
-    },
-    setStatusFilter: (state, action) => {
-      state.statusFilter = action.payload;
+    setTotalStockFilter: (state, action) => {
+      state.totalStockFilter = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -48,24 +43,52 @@ const receiptSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchReceipts.fulfilled, (state, action) => {
+        console.log('Fetched Receipts:', action.payload);
         state.loading = false;
         state.data = action.payload;
-        state.isFetched = true; // Mark data as fetched
       })
       .addCase(fetchReceipts.rejected, (state, action) => {
+        console.error('Fetch Receipts Failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   },
 });
 
-export const { setEntityFilter, setStatusFilter } = receiptSlice.actions;
+export const { setTotalStockFilter } = receiptSlice.actions;
 
+// Selectors
 export const selectReceiptData = (state) => state.receipt.data;
 export const selectReceiptLoading = (state) => state.receipt.loading;
 export const selectReceiptFilters = (state) => ({
-  entityFilter: state.receipt.entityFilter,
-  statusFilter: state.receipt.statusFilter,
+  totalStockFilter: state.receipt.totalStockFilter,
 });
+
+// Add selector for filtered data
+export const selectFilteredReceipts = (state) => {
+  const { data, totalStockFilter } = state.receipt;
+  
+  if (!totalStockFilter) return data;
+
+  // Handle exact quantity filter
+  if (totalStockFilter.startsWith('exact-')) {
+    const exactQuantity = parseInt(totalStockFilter.split('-')[1]);
+    return data.filter((item) => {
+      const quantity = parseInt(item.totalQuantity);
+      return quantity === exactQuantity;
+    });
+  }
+
+  // Handle range filters
+  if (totalStockFilter === '100+') {
+    return data.filter((item) => parseInt(item.totalQuantity) > 100);
+  }
+
+  const [min, max] = totalStockFilter.split('-').map(Number);
+  return data.filter((item) => {
+    const quantity = parseInt(item.totalQuantity);
+    return quantity >= min && quantity <= max;
+  });
+};
 
 export default receiptSlice.reducer;

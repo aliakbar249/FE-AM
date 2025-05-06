@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectItemData, selectItemLoading } from 'features/item/itemslice';
+import { selectFilteredItems, selectItemLoading } from 'features/item/itemslice';
 
 // @project
 import useTable from 'hooks/useTable';
@@ -17,7 +17,7 @@ import Box from '@mui/material/Box';
 import { IconPencil } from '@tabler/icons-react';
 
 const Table = () => {
-  const data = useSelector(selectItemData);
+  const data = useSelector(selectFilteredItems);
   const isPending = useSelector(selectItemLoading);
   const navigate = useNavigate();
 

@@ -3,16 +3,23 @@ import React from 'react';
 // @mui
 import Stack from '@mui/material/Stack';
 
+// @redux
+import { useDispatch, useSelector } from 'react-redux';
+import { setTotalStockFilter, selectReceiptFilters } from 'features/receipt/receiptSlice';
+
 // @project
-import { useReceipt } from './context';
 import QuantityFilter from './components/quantity_filter';
 
 const Filters = () => {
-  const { totalStockFilter, setTotalStockFilter } = useReceipt();
+  const dispatch = useDispatch();
+  const { totalStockFilter } = useSelector(selectReceiptFilters);
 
   return (
-    <Stack direction={'row'} spacing={1}>
-      <QuantityFilter value={totalStockFilter} onChange={setTotalStockFilter} />
+    <Stack direction={'row'} spacing={1} marginLeft={2}>
+      <QuantityFilter 
+        value={totalStockFilter} 
+        onChange={(value) => dispatch(setTotalStockFilter(value))} 
+      />
     </Stack>
   );
 };

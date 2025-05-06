@@ -11,36 +11,31 @@ import useActiveTypes from 'hooks/data-hooks/useType';
 import Autocomplete from 'components/mui/autocomplete';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import MultiSelectWithLevels from 'components/mui/deep-multi-select';
-
-// @icons
-import { status, safety, types, location } from 'layouts/navigation';
-
-// @redux
 import {
   setLocationFilter,
   setStatusFilter,
   setTypeFilter,
   setSafetyFilter,
-  setMeterFilter,
   selectAssetFilters
 } from 'features/asset/assetSlice';
+
+// @icons
+import { status, safety, types, location } from 'layouts/navigation';
 
 const statuses = ['active', 'inActive'];
 
 const Filters = () => {
   const dispatch = useDispatch();
-  const {
-    locationFilter,
-    statusFilter,
-    typeFilter,
-    safetyFilter,
-    meterFilter
-  } = useSelector(selectAssetFilters);
-
-  const { data: metersList, isPending: isMeterLoading } = useActiveMeters();
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
   const { data: locationsList, isPending: isLocationLoading } = useActiveLocations();
+
+  const {
+    typeFilter,
+    statusFilter,
+    safetyFilter,
+    locationFilter
+  } = useSelector(selectAssetFilters);
 
   const StatusIcon = status.icon;
   const SafetyIcon = safety.icon;
@@ -48,7 +43,7 @@ const Filters = () => {
   const LocationIcon = location.icon;
 
   return (
-    <Stack direction="row" spacing={1}>
+    <Stack direction={'row'} spacing={1}>
       <MultiSelectWithLevels
         buttonProps={{
           children: 'Location',
@@ -59,7 +54,10 @@ const Filters = () => {
         autoCompleteProps={{
           options: locationsList,
           value: locationFilter,
-          onChange: (event, newValue) => dispatch(setLocationFilter(newValue))
+          onChange: (event, newValue) => {
+            console.log('Location filter changed:', newValue);
+            dispatch(setLocationFilter(newValue));
+          }
         }}
       />
       <Autocomplete
@@ -68,11 +66,14 @@ const Filters = () => {
           startIcon: <StatusIcon />,
           endIcon: statusFilter && <Chip label={1} size="small" color="primary" />
         }}
-        minWidth="400px"
+        minWidth={'400px'}
         autoCompleteProps={{
           options: statuses,
           value: statusFilter,
-          onChange: (event, newValue) => dispatch(setStatusFilter(newValue))
+          onChange: (event, newValue) => {
+            console.log('Status filter changed:', newValue);
+            dispatch(setStatusFilter(newValue));
+          }
         }}
       />
       <Autocomplete
@@ -81,30 +82,37 @@ const Filters = () => {
           startIcon: <TypeIcon />,
           endIcon: typeFilter.length > 0 && <Chip label={typeFilter.length} size="small" color="primary" />
         }}
-        minWidth="400px"
+        minWidth={'400px'}
         autoCompleteProps={{
           multiple: true,
           options: typesList,
           getOptionLabel: (option) => option.name,
           value: typeFilter,
           loading: isTypesLoading,
-          onChange: (event, newValue) => dispatch(setTypeFilter(newValue))
+          onChange: (event, newValue) => {
+            console.log('Type filter changed:', newValue);
+            dispatch(setTypeFilter(newValue));
+          }
         }}
       />
+
       <Autocomplete
         buttonProps={{
           children: 'Safety',
           startIcon: <SafetyIcon />,
           endIcon: safetyFilter.length > 0 && <Chip label={safetyFilter.length} size="small" color="primary" />
         }}
-        minWidth="400px"
+        minWidth={'400px'}
         autoCompleteProps={{
           multiple: true,
           options: safetyList,
           getOptionLabel: (option) => option.name,
           value: safetyFilter,
           loading: isSafetyListLoading,
-          onChange: (event, newValue) => dispatch(setSafetyFilter(newValue))
+          onChange: (event, newValue) => {
+            console.log('Safety filter changed:', newValue);
+            dispatch(setSafetyFilter(newValue));
+          }
         }}
       />
     </Stack>

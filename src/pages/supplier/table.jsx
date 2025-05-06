@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectSupplierData, selectSupplierLoading } from 'features/supplier/supplierSlice';
+import { selectFilteredSuppliers, selectSupplierLoading } from 'features/supplier/supplierSlice';
 
 // @project
 import useTable from 'hooks/useTable';
@@ -20,7 +20,7 @@ const Table = () => {
   const navigate = useNavigate();
 
   // Redux selectors
-  const data = useSelector(selectSupplierData);
+  const data = useSelector(selectFilteredSuppliers);
   const isPending = useSelector(selectSupplierLoading);
 
   const columns = useMemo(() => {

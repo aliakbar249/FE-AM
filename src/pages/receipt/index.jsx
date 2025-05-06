@@ -41,10 +41,10 @@ const Receipt = () => {
           New Receipt
         </Button>
       </Stack>
+      <Filters />
       <Stack mt={2}>
         <Card>
           <Divider />
-          <Filters />
           <Table />
         </Card>
       </Stack>

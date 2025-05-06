@@ -54,10 +54,21 @@ const safetySlice = createSlice({
 });
 
 export const { setStatusFilter } = safetySlice.actions;
+
+// Selectors
 export const selectSafetyData = (state) => state.safety.data;
 export const selectSafetyLoading = (state) => state.safety.loading;
 export const selectSafetyFilters = (state) => ({
   statusFilter: state.safety.statusFilter,
 });
+
+// Add selector for filtered data
+export const selectFilteredSafetyData = (state) => {
+  const { data, statusFilter } = state.safety;
+  
+  if (!statusFilter) return data;
+
+  return data.filter((item) => item.status === statusFilter);
+};
 
 export default safetySlice.reducer;

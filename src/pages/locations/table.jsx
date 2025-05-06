@@ -14,7 +14,7 @@ import SimpleDataTable from 'components/simple-table';
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectFilteredData, selectIsPending } from 'features/locations/locationsSlice';
+import { selectFilteredLocations, selectLocationLoading } from 'features/locations/locationsSlice';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
@@ -45,8 +45,8 @@ const Table = () => {
   };
 
   // Redux selectors
-  const filteredData = useSelector((state) => state.location.data || []); // Adjust selector to match your slice
-  const isPending = useSelector((state) => state.location.loading);
+  const filteredData = useSelector(selectFilteredLocations);
+  const isPending = useSelector(selectLocationLoading);
 
   console.log('Filtered Data:', filteredData);
   console.log('Is Pending:', isPending);

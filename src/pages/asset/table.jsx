@@ -15,6 +15,7 @@ import useTable from 'hooks/useTable';
 import Modal from 'components/mui/modal';
 import SimpleDataTable from 'components/simple-table';
 import AssetDetailsModal from './view/AssetDetailsModal';
+import { selectFilteredAssets, selectAssetLoading } from 'features/asset/assetSlice';
 
 // @icons
 import { IconPencil, IconEye, IconCornerDownRightDouble } from '@tabler/icons-react';
@@ -29,7 +30,8 @@ const Table = () => {
   const [meterModalProps, setMeterModalProps] = useState(defaultMeterModalProps);
   const [assetModalProps, setAssetModalProps] = useState(defaultAssetModalProps);
 
-  const { data: filteredData = [], loading: isPending } = useSelector((state) => state.asset);
+  const filteredData = useSelector(selectFilteredAssets);
+  const isPending = useSelector(selectAssetLoading);
 
   const { mutate: fetchAssetMeters, isPending: isMetersLoading } = useMutation({
     mutationFn: async (id) => {
@@ -73,16 +75,17 @@ const Table = () => {
     { accessorKey: 'locationConfig.name', header: 'Location', size: 200 },
     { accessorKey: 'statusConfig.name', header: 'Status', size: 120 },
     {
-      accessorFn: (row) => (row?.typeConfig?.name ? row.typeConfig.name : 'N/A'),
+      accessorFn: (row) => row?.typeConfig?.name || 'N/A',
       header: 'Type',
       size: 120
     },
     {
-      accessorFn: (row) => (
-        <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
-          Meter
-        </Button>
-      ),
+      accessorFn: (row) =>
+        row.meters?.length ? (
+          <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
+            View Meters
+          </Button>
+        ) : 'N/A',
       header: 'Meter',
       size: 120
     },
@@ -92,43 +95,6 @@ const Table = () => {
           <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
             {row.safetyConfig.name}
           </Button>
-        ),
-        header: 'Meter',
-        size: 120
-      },
-      {
-        accessorFn: (row) =>
-          row['safetyConfig']?.name ? (
-            <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
-              {row['safetyConfig']?.name}
-            </Button>
-          ) : (
-            'N/A'
-          ),
-        header: 'Safety',
-        size: 200
-      },
-      {
-        id: 'actions',
-        header: 'Actions',
-        size: 120,
-        accessorFn: (row) => (
-          <Box>
-            <Tooltip title="View Asset Details">
-              <IconButton onClick={() => handleAssetModalOpen(row)}>
-                <IconEye />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="Edit Asset">
-              <IconButton disabled>
-                <IconPencil />
-              </IconButton>
-            </Tooltip>
-          </Box>
-        )
-      }
-    ];
-  }, [handleMeterModalOpen, handleSafetyModalOpen, handleAssetModalOpen]);
         ) : 'N/A',
       header: 'Safety',
       size: 200
@@ -150,8 +116,8 @@ const Table = () => {
             </IconButton>
           </Tooltip>
         </Box>
-      ),
-    },
+      )
+    }
   ], [handleMeterModalOpen, handleSafetyModalOpen, handleAssetModalOpen]);
 
   const table = useTable({

@@ -23,6 +23,14 @@ const Filters = () => {
 
   const StatusIcon = status.icon;
 
+  const handleSparePartChange = (newValue) => {
+    dispatch(setIsSparePart(newValue));
+  };
+
+  const handleServiceItemChange = (newValue) => {
+    dispatch(setIsServiceItem(newValue));
+  };
+
   return (
     <Stack direction={'row'} spacing={1}>
       <Autocomplete
@@ -42,13 +50,23 @@ const Filters = () => {
       />
       <ButtonStyleSwitch
         value={isSparePart}
-        setValue={(newValue) => dispatch(setIsSparePart(newValue))}
+        setValue={handleSparePartChange}
         label="is Spare Part"
+        onClick={(e) => {
+          // Prevent default to avoid double handling
+          e.preventDefault();
+          handleSparePartChange(!isSparePart);
+        }}
       />
       <ButtonStyleSwitch
         value={isServiceItem}
-        setValue={(newValue) => dispatch(setIsServiceItem(newValue))}
+        setValue={handleServiceItemChange}
         label="is Service Item"
+        onClick={(e) => {
+          // Prevent default to avoid double handling
+          e.preventDefault();
+          handleServiceItemChange(!isServiceItem);
+        }}
       />
     </Stack>
   );

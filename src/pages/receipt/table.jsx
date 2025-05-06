@@ -10,7 +10,7 @@ import IconButton from '@mui/material/IconButton';
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectReceiptData, selectReceiptLoading } from 'features/receipt/receiptSlice';
+import { selectFilteredReceipts, selectReceiptLoading } from 'features/receipt/receiptSlice';
 
 // @project
 import useTable from 'hooks/useTable';
@@ -25,7 +25,7 @@ import { IconPencil } from '@tabler/icons-react';
 const Table = () => {
   const [modelProps, setModalProps] = useState({ visible: false, row: {}, selectedItemData: [] });
 
-  const data = useSelector(selectReceiptData);
+  const data = useSelector(selectFilteredReceipts);
   const isPending = useSelector(selectReceiptLoading);
   const navigate = useNavigate();
 
