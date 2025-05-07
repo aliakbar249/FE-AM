@@ -1,50 +1,43 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getAssets } from 'services/assets';
 
-
 const persistIsFetched = (value) => {
   localStorage.setItem('assetIsFetched', JSON.stringify(value));
 };
-
 
 const getPersistedIsFetched = () => {
   const value = localStorage.getItem('assetIsFetched');
   return value ? JSON.parse(value) : false;
 };
 
-
-export const fetchAssets = createAsyncThunk(
-  'asset/fetchAll',
-  async (_, thunkAPI) => {
-    const state = thunkAPI.getState();
-    if (state.asset.isFetched && state.asset.data.length > 0) {
-      console.log('Using cached asset data...');
-      return state.asset.data; // Use cached data
-    }
-
-    try {
-      console.log('Fetching asset data from API...');
-      const data = await getAssets();
-      return data;
-    } catch (error) {
-      console.error('Error fetching assets:', error);
-      return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch assets');
-    }
+export const fetchAssets = createAsyncThunk('asset/fetchAll', async (_, thunkAPI) => {
+  const state = thunkAPI.getState();
+  if (state.asset.isFetched && state.asset.data.length > 0) {
+    console.log('Using cached asset data...');
+    return state.asset.data;
   }
-);
+
+  try {
+    console.log('Fetching asset data from API...');
+    const data = await getAssets();
+    return data;
+  } catch (error) {
+    console.error('Error fetching assets:', error);
+    return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch assets');
+  }
+});
 
 const initialState = {
   data: [],
   loading: false,
   error: null,
-  isFetched: getPersistedIsFetched(), // Retrieve persisted isFetched flag
+  isFetched: getPersistedIsFetched(),
 
-  // Filters
   locationFilter: [],
   statusFilter: '',
   typeFilter: [],
   safetyFilter: [],
-  meterFilter: [],
+  meterFilter: []
 };
 
 const assetSlice = createSlice({
@@ -65,7 +58,7 @@ const assetSlice = createSlice({
     },
     setMeterFilter: (state, action) => {
       state.meterFilter = action.payload;
-    },
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -76,32 +69,26 @@ const assetSlice = createSlice({
       .addCase(fetchAssets.fulfilled, (state, action) => {
         state.loading = false;
         state.data = action.payload;
-        state.isFetched = true; 
-        persistIsFetched(true); 
-        console.log('Assets fetched and stored in Redux state:', state.data); 
+        state.isFetched = true;
+        persistIsFetched(true);
+        console.log('Assets fetched and stored in Redux state:', state.data);
       })
       .addCase(fetchAssets.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-        console.error('Fetch Assets Failed:', action.payload); 
+        console.error('Fetch Assets Failed:', action.payload);
       });
-  },
+  }
 });
 
-export const {
-  setLocationFilter,
-  setStatusFilter,
-  setTypeFilter,
-  setSafetyFilter,
-  setMeterFilter,
-} = assetSlice.actions;
+export const { setLocationFilter, setStatusFilter, setTypeFilter, setSafetyFilter, setMeterFilter } = assetSlice.actions;
 
 export const selectAssetFilters = (state) => ({
   locationFilter: state.asset.locationFilter,
   statusFilter: state.asset.statusFilter,
   typeFilter: state.asset.typeFilter,
   safetyFilter: state.asset.safetyFilter,
-  meterFilter: state.asset.meterFilter,
+  meterFilter: state.asset.meterFilter
 });
 
 export const selectAssetData = (state) => state.asset.data;
@@ -113,12 +100,7 @@ export const selectFilteredAssets = (state) => {
 
   if (!data) return [];
 
-  if (
-    statusFilter === '' &&
-    typeFilter.length === 0 &&
-    safetyFilter.length === 0 &&
-    locationFilter.length === 0
-  ) {
+  if (statusFilter === '' && typeFilter.length === 0 && safetyFilter.length === 0 && locationFilter.length === 0) {
     return data;
   }
 
@@ -126,24 +108,14 @@ export const selectFilteredAssets = (state) => {
   const safetyFilterIdsArray = safetyFilter.map((item) => item._id);
 
   const matchesCriteria = (item) => {
-    // Convert both to lowercase for case-insensitive comparison
-    const matchesStatus = statusFilter 
-      ? item.status?.toLowerCase() === statusFilter.toLowerCase() 
-      : true;
-    
-    const matchesType = typeFilter.length > 0 
-      ? typeFilterIdsArray.includes(item.typeId) 
-      : true;
-    
-    const matchesLocation = locationFilter.length > 0 
-      ? locationFilter.includes(item.locId) 
-      : true;
-    
-    const matchesSafety = safetyFilter.length > 0 
-      ? safetyFilterIdsArray.includes(item.safetyId) 
-      : true;
+    const matchesStatus = statusFilter ? item.status?.toLowerCase() === statusFilter.toLowerCase() : true;
 
-    // Debug logging
+    const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeId) : true;
+
+    const matchesLocation = locationFilter.length > 0 ? locationFilter.includes(item.locId) : true;
+
+    const matchesSafety = safetyFilter.length > 0 ? safetyFilterIdsArray.includes(item.safetyId) : true;
+
     console.log('Filtering item:', {
       item,
       matchesStatus,
@@ -155,7 +127,7 @@ export const selectFilteredAssets = (state) => {
       locationFilter,
       safetyFilterIdsArray
     });
-    
+
     return matchesStatus && matchesType && matchesLocation && matchesSafety;
   };
 

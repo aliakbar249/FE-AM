@@ -25,7 +25,7 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
-  totalStockFilter: '', // For quantity range filtering
+  totalStockFilter: '' // For quantity range filtering
 };
 
 const receiptSlice = createSlice({
@@ -34,7 +34,7 @@ const receiptSlice = createSlice({
   reducers: {
     setTotalStockFilter: (state, action) => {
       state.totalStockFilter = action.payload;
-    },
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -52,7 +52,7 @@ const receiptSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       });
-  },
+  }
 });
 
 export const { setTotalStockFilter } = receiptSlice.actions;
@@ -61,13 +61,13 @@ export const { setTotalStockFilter } = receiptSlice.actions;
 export const selectReceiptData = (state) => state.receipt.data;
 export const selectReceiptLoading = (state) => state.receipt.loading;
 export const selectReceiptFilters = (state) => ({
-  totalStockFilter: state.receipt.totalStockFilter,
+  totalStockFilter: state.receipt.totalStockFilter
 });
 
 // Add selector for filtered data
 export const selectFilteredReceipts = (state) => {
   const { data, totalStockFilter } = state.receipt;
-  
+
   if (!totalStockFilter) return data;
 
   // Handle exact quantity filter

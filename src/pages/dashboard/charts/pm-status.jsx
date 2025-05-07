@@ -1,12 +1,15 @@
 import React, { useMemo } from 'react';
 import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Card, Typography, Box } from '@mui/material';
+import { Card, Typography, Box, CircularProgress } from '@mui/material';
 import { useSelector } from 'react-redux';
-import { selectWorkOrders } from '../../../features/workOrders/workOrdersSlice'; // Update path if needed
+import {
+  selectPreventiveMaintenanceData,
+  selectPreventiveMaintenanceLoading
+} from '../../../features/preventive-maintenance/preventiveMaintenanceSlice';
 
-const ScatterChartK = () => {
-  const rawData = useSelector(selectWorkOrders);
-  const pmOrders = rawData;
+const ScatterChartK = ({ isLoading }) => {
+  const pmData = useSelector(selectPreventiveMaintenanceData);
+  const loading = useSelector(selectPreventiveMaintenanceLoading) || isLoading;
 
   const chartData = useMemo(() => {
     const currentDate = new Date();
@@ -32,8 +35,8 @@ const ScatterChartK = () => {
       };
     });
 
-    if (Array.isArray(pmOrders)) {
-      pmOrders.forEach((pm) => {
+    if (Array.isArray(pmData)) {
+      pmData.forEach((pm) => {
         if (pm && pm.createdDate) {
           const pmMonth = new Date(pm.createdDate).toISOString().slice(0, 7);
           if (monthlyCounts[pmMonth]) {
@@ -69,7 +72,7 @@ const ScatterChartK = () => {
       generatedData,
       months
     };
-  }, [pmOrders]);
+  }, [pmData]);
 
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
@@ -106,47 +109,53 @@ const ScatterChartK = () => {
         </Typography>
       </Box>
 
-      <div className="dashboard-chart">
-        <ResponsiveContainer width="100%" height="100%">
-          <ScatterChart>
-            <CartesianGrid stroke="#e0e0e0" />
-            <XAxis
-              type="number"
-              dataKey="x"
-              name="Month"
-              domain={[0.5, 6.5]}
-              ticks={[1, 2, 3, 4, 5, 6]}
-              tickFormatter={(value) => {
-                const monthIndex = value - 1;
-                return chartData.months[monthIndex]
-                  ? new Date(chartData.months[monthIndex] + '-01').toLocaleString('default', { month: 'short' })
-                  : '';
-              }}
-              tick={{ fontSize: 12 }}
-            />
-            <YAxis type="number" dataKey="y" name="Count" tick={{ fontSize: 12 }} allowDecimals={false} />
-            <ZAxis type="number" range={[60]} />
-            <Tooltip content={<CustomTooltip />} />
-            <Legend />
-            <Scatter
-              name="Pending"
-              data={chartData.pendingData}
-              fill="#8884d8"
-              line={{ stroke: '#8884d8', strokeWidth: 2 }}
-              shape="circle"
-              legendType="circle"
-            />
-            <Scatter
-              name="Generated"
-              data={chartData.generatedData}
-              fill="#82ca9d"
-              line={{ stroke: '#82ca9d', strokeWidth: 2 }}
-              shape="diamond"
-              legendType="diamond"
-            />
-          </ScatterChart>
-        </ResponsiveContainer>
-      </div>
+      {loading ? (
+        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '300px' }}>
+          <CircularProgress sx={{ color: '#1968B2' }} />
+        </Box>
+      ) : (
+        <div className="dashboard-chart">
+          <ResponsiveContainer width="100%" height="100%">
+            <ScatterChart>
+              <CartesianGrid stroke="#e0e0e0" />
+              <XAxis
+                type="number"
+                dataKey="x"
+                name="Month"
+                domain={[0.5, 6.5]}
+                ticks={[1, 2, 3, 4, 5, 6]}
+                tickFormatter={(value) => {
+                  const monthIndex = value - 1;
+                  return chartData.months[monthIndex]
+                    ? new Date(chartData.months[monthIndex] + '-01').toLocaleString('default', { month: 'short' })
+                    : '';
+                }}
+                tick={{ fontSize: 12 }}
+              />
+              <YAxis type="number" dataKey="y" name="Count" tick={{ fontSize: 12 }} allowDecimals={false} />
+              <ZAxis type="number" range={[60]} />
+              <Tooltip content={<CustomTooltip />} />
+              <Legend />
+              <Scatter
+                name="Pending"
+                data={chartData.pendingData}
+                fill="#8884d8"
+                line={{ stroke: '#8884d8', strokeWidth: 2 }}
+                shape="circle"
+                legendType="circle"
+              />
+              <Scatter
+                name="Generated"
+                data={chartData.generatedData}
+                fill="#82ca9d"
+                line={{ stroke: '#82ca9d', strokeWidth: 2 }}
+                shape="diamond"
+                legendType="diamond"
+              />
+            </ScatterChart>
+          </ResponsiveContainer>
+        </div>
+      )}
     </Card>
   );
 };

@@ -1,22 +1,22 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getTypes } from 'services/type'; // Replace with your actual API call
+import { getTypes } from 'services/type';
 
-// Async thunk to fetch type data
+// Async thunk to fetch types data with caching
 export const fetchTypes = createAsyncThunk('type/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already fetched
-  if (state.type.isFetched) {
-    console.log('Using cached type data...');
-    return state.type.data; // Return cached data
+  // Check if data is already cached
+  if (state.type.data.length > 0) {
+    console.log('Using cached types data...');
+    return state.type.data;
   }
 
   try {
-    console.log('Fetching type data from API...');
-    const response = await getTypes(); // API call
-    return response;
+    console.log('Fetching types data from API...');
+    const data = await getTypes();
+    return data;
   } catch (error) {
-    console.error('Error fetching types:', error);
+    console.error('Error fetching types data:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch types');
   }
 });
@@ -25,12 +25,12 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
-  isFetched: false, // Cache flag
-  entityFilter: [], // Added entityFilter for filters
-  statusFilter: '', // Added statusFilter for filters
+  entityFilter: [],
+  statusFilter: '',
+  codeFilter: [], // Array of code strings
 };
 
-const typeSlice = createSlice({
+const typesSlice = createSlice({
   name: 'type',
   initialState,
   reducers: {
@@ -40,6 +40,10 @@ const typeSlice = createSlice({
     setStatusFilter: (state, action) => {
       state.statusFilter = action.payload;
     },
+    setCodeFilter: (state, action) => {
+      // Ensure we're storing just the code strings
+      state.codeFilter = action.payload.map(item => item.code);
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -48,24 +52,41 @@ const typeSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchTypes.fulfilled, (state, action) => {
+        console.log('Fetched Types:', action.payload);
         state.loading = false;
         state.data = action.payload;
-        state.isFetched = true; // Mark data as fetched
       })
       .addCase(fetchTypes.rejected, (state, action) => {
+        console.error('Fetch Types Failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   },
 });
 
-export const { setEntityFilter, setStatusFilter } = typeSlice.actions;
+export const { setEntityFilter, setStatusFilter, setCodeFilter } = typesSlice.actions;
 
-export const selectTypeData = (state) => state.type.data;
-export const selectTypeLoading = (state) => state.type.loading;
-export const selectTypeFilters = (state) => ({
+// Selectors
+export const selectTypesData = (state) => state.type.data;
+export const selectTypesLoading = (state) => state.type.loading;
+export const selectTypesFilters = (state) => ({
   entityFilter: state.type.entityFilter,
   statusFilter: state.type.statusFilter,
-}); // Added selectTypeFilters selector
+  codeFilter: state.type.codeFilter.map(code => ({ code })), // Convert back to objects for Autocomplete
+});
 
-export default typeSlice.reducer;
+// Add selector for filtered data
+export const selectFilteredTypes = (state) => {
+  const { data, entityFilter, statusFilter, codeFilter } = state.type;
+  
+  if (!entityFilter.length && !statusFilter && !codeFilter.length) return data;
+
+  return data.filter((type) => {
+    const matchesEntity = entityFilter.length > 0 ? entityFilter.includes(type.entity) : true;
+    const matchesStatus = statusFilter ? type.status === statusFilter : true;
+    const matchesCode = codeFilter.length > 0 ? codeFilter.includes(type.code) : true;
+    return matchesEntity && matchesStatus && matchesCode;
+  });
+};
+
+export default typesSlice.reducer;

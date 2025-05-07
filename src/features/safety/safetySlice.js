@@ -27,12 +27,12 @@ const safetySlice = createSlice({
     data: [],
     loading: false,
     error: null,
-    statusFilter: '', // Add this field for filters
+    statusFilter: '' // Add this field for filters
   },
   reducers: {
     setStatusFilter: (state, action) => {
       state.statusFilter = action.payload;
-    },
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -50,7 +50,7 @@ const safetySlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       });
-  },
+  }
 });
 
 export const { setStatusFilter } = safetySlice.actions;
@@ -59,13 +59,13 @@ export const { setStatusFilter } = safetySlice.actions;
 export const selectSafetyData = (state) => state.safety.data;
 export const selectSafetyLoading = (state) => state.safety.loading;
 export const selectSafetyFilters = (state) => ({
-  statusFilter: state.safety.statusFilter,
+  statusFilter: state.safety.statusFilter
 });
 
 // Add selector for filtered data
 export const selectFilteredSafetyData = (state) => {
   const { data, statusFilter } = state.safety;
-  
+
   if (!statusFilter) return data;
 
   return data.filter((item) => item.status === statusFilter);

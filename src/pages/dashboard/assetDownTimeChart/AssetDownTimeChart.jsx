@@ -1,16 +1,25 @@
-import React, { useState } from 'react';
-import WorkOrderProvider, { useWorkOrder } from './../context';
+import React, { useState, useEffect } from 'react';
 import ChartOne from './ChartOne';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { ToggleButton, ToggleButtonGroup, Box, Card, CircularProgress } from '@mui/material';
 import ChartTwo from './ChartTwo';
+import { useSelector, useDispatch } from 'react-redux';
+import { fetchWorkOrders, selectWorkOrders } from '../../../features/workOrders/workOrdersSlice';
 
 const AssetDownTimeChart = () => {
-  const { workOrdersData, isLoading } = useWorkOrder();
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.workOrders.isPending);
+  const workOrders = useSelector(selectWorkOrders);
   const [viewMode, setViewMode] = useState('month');
   const [selectedDate, setSelectedDate] = useState(null);
+
+  useEffect(() => {
+    if (!workOrders || workOrders.length === 0) {
+      dispatch(fetchWorkOrders());
+    }
+  }, [dispatch, workOrders]);
 
   return (
     <div>
@@ -62,10 +71,10 @@ const AssetDownTimeChart = () => {
       ) : (
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2 }}>
           <Card sx={cardStyles}>
-            <ChartOne workOrders={workOrdersData} selectedDate={selectedDate} viewMode={viewMode} />
+            <ChartOne workOrders={workOrders} selectedDate={selectedDate} viewMode={viewMode} />
           </Card>
-          <Card sx={{width: "500px"}}>
-            <ChartTwo workOrders={workOrdersData} selectedDate={selectedDate} viewMode={viewMode} />
+          <Card sx={{ width: '500px' }}>
+            <ChartTwo selectedDate={selectedDate} viewMode={viewMode} />
           </Card>
         </Box>
       )}
@@ -80,10 +89,4 @@ const cardStyles = {
   borderRadius: '10px'
 };
 
-const AssetDownTimeChartWrapper = () => (
-  <WorkOrderProvider>
-    <AssetDownTimeChart />
-  </WorkOrderProvider>
-);
-
-export default AssetDownTimeChartWrapper;
+export default AssetDownTimeChart;

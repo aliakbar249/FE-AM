@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { Box, Card, CircularProgress, Typography } from '@mui/material';
-
-import { useWorkOrder } from '../context';
+import { useSelector } from 'react-redux';
+import { selectWorkOrders, selectIsLoading } from '../../../features/workOrders/workOrdersSlice';
 
 const COLORS = [
   ['#9575cd', '#dfd9f1'],
@@ -12,8 +12,8 @@ const COLORS = [
 
 const PieChartOne = () => {
   const [activeIndex, setActiveIndex] = useState(null);
-
-  const { workOrdersData, isLoading, error } = useWorkOrder();
+  const workOrdersData = useSelector(selectWorkOrders);
+  const isLoading = useSelector(selectIsLoading);
 
   const totalPending = workOrdersData.filter((order) => order.status === 'pending').length;
   const totalInProgress = workOrdersData.filter((order) => order.status === 'inProgress').length;

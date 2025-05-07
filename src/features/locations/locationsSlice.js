@@ -1,13 +1,12 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getLocations } from 'services/location'; // Replace with your API call
+import { getLocations } from 'services/location';
 
 export const fetchLocations = createAsyncThunk('location/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already fetched
   if (state.location.data && state.location.data.length > 0) {
     console.log('Using cached data');
-    return state.location.data; // Use cached data
+    return state.location.data;
   }
 
   try {
@@ -30,7 +29,7 @@ const locationSlice = createSlice({
     typeFilter: [],
     safetyFilter: [],
     meterFilter: [],
-    statusFilter: '',
+    statusFilter: ''
   },
   reducers: {
     setTypeFilter: (state, action) => {
@@ -44,7 +43,7 @@ const locationSlice = createSlice({
     },
     setStatusFilter: (state, action) => {
       state.statusFilter = action.payload;
-    },
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -62,21 +61,16 @@ const locationSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       });
-  },
+  }
 });
 
-export const {
-  setTypeFilter,
-  setSafetyFilter,
-  setMeterFilter,
-  setStatusFilter,
-} = locationSlice.actions;
+export const { setTypeFilter, setSafetyFilter, setMeterFilter, setStatusFilter } = locationSlice.actions;
 
 export const selectLocationFilters = (state) => ({
   typeFilter: state.location.typeFilter,
   safetyFilter: state.location.safetyFilter,
   meterFilter: state.location.meterFilter,
-  statusFilter: state.location.statusFilter,
+  statusFilter: state.location.statusFilter
 });
 
 export const selectLocationData = (state) => state.location.data;
@@ -88,12 +82,7 @@ export const selectFilteredLocations = (state) => {
 
   if (!data) return [];
 
-  if (
-    !statusFilter &&
-    typeFilter.length === 0 &&
-    safetyFilter.length === 0 &&
-    meterFilter.length === 0
-  ) {
+  if (!statusFilter && typeFilter.length === 0 && safetyFilter.length === 0 && meterFilter.length === 0) {
     return data;
   }
 
@@ -102,7 +91,6 @@ export const selectFilteredLocations = (state) => {
   const meterFilterIdsArray = meterFilter.map((item) => item._id);
 
   const matchesCriteria = (item) => {
-    // Debug logging
     console.log('Filtering location:', {
       item,
       statusFilter,
@@ -111,30 +99,21 @@ export const selectFilteredLocations = (state) => {
       meterFilterIdsArray
     });
 
-    const matchesStatus = statusFilter 
-      ? item.status?.toLowerCase() === statusFilter.toLowerCase() 
-      : true;
-    
-    const matchesType = typeFilter.length > 0 
-      ? typeFilterIdsArray.includes(item.typeConfig?._id) 
-      : true;
-    
-    const matchesSafety = safetyFilter.length > 0 
-      ? safetyFilterIdsArray.includes(item.safetyConfig?._id) 
-      : true;
-    
-    const matchesMeter = meterFilter.length > 0 
-      ? meterFilterIdsArray.includes(item.meterConfig?._id) 
-      : true;
+    const matchesStatus = statusFilter ? item.status?.toLowerCase() === statusFilter.toLowerCase() : true;
 
-    // Debug logging
+    const matchesType = typeFilter.length > 0 ? typeFilterIdsArray.includes(item.typeConfig?._id) : true;
+
+    const matchesSafety = safetyFilter.length > 0 ? safetyFilterIdsArray.includes(item.safetyConfig?._id) : true;
+
+    const matchesMeter = meterFilter.length > 0 ? meterFilterIdsArray.includes(item.meterConfig?._id) : true;
+
     console.log('Filter matches:', {
       matchesStatus,
       matchesType,
       matchesSafety,
       matchesMeter
     });
-    
+
     return matchesStatus && matchesType && matchesSafety && matchesMeter;
   };
 

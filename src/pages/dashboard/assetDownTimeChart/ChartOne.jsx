@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { BarChart } from '@mui/x-charts/BarChart';
 import { Box, Card, CircularProgress, Stack, Typography } from '@mui/material';
 import { ResponsiveContainer } from 'recharts';
+import { useSelector } from 'react-redux';
+import { selectWorkOrders } from '../../../features/workOrders/workOrdersSlice';
 
-const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
-  const processWorkOrders = () => {
+const ChartOne = ({ selectedDate, viewMode, loading }) => {
+  const workOrders = useSelector(selectWorkOrders);
+
+  const balanceSheet = useMemo(() => {
     const result = {};
     const allDates = new Set();
 
@@ -33,14 +37,8 @@ const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
     const sortedDates = Array.from(allDates).sort((a, b) => new Date(a) - new Date(b));
     const finalData = sortedDates.map((date) => result[date] || { date, corrective: 0, preventive: 0 });
 
-    return finalData;
-  };
-
-  let balanceSheet = processWorkOrders();
-
-  if (balanceSheet.length === 0) {
-    balanceSheet = [{ date: 'No Data', corrective: 0, preventive: 0 }];
-  }
+    return finalData.length === 0 ? [{ date: 'No Data', corrective: 0, preventive: 0 }] : finalData;
+  }, [workOrders, selectedDate, viewMode]);
 
   return (
     <Card
@@ -96,7 +94,6 @@ const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
                 }
               ]}
               grid={{ vertical: false, horizontal: true }}
-              // slotProps={{ legend: { hidden: false }, labelStyle: { fontSize: 12 } }}
               slotProps={{
                 legend: {
                   hidden: true

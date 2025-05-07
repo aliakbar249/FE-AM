@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getMeters } from 'services/meter'; // Import the API function
 
 export const readingTypeEnum = ['actual', 'delta'];
-export const meterTypeEnum = ['continuous', 'characteristics', 'guage']; 
+export const meterTypeEnum = ['continuous', 'characteristics', 'guage'];
 const initialState = {
   data: [],
   loading: false,
@@ -10,7 +10,7 @@ const initialState = {
   statusFilter: '',
   unitFilter: [],
   readingTypeFilter: '',
-  meterTypeFilter: '',
+  meterTypeFilter: ''
 };
 
 // Define the fetchMeters async thunk with caching logic
@@ -48,7 +48,7 @@ const meterSlice = createSlice({
     },
     setMeterTypeFilter: (state, action) => {
       state.meterTypeFilter = action.payload;
-    },
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -66,15 +66,10 @@ const meterSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       });
-  },
+  }
 });
 
-export const {
-  setStatusFilter,
-  setUnitFilter,
-  setReadingTypeFilter,
-  setMeterTypeFilter,
-} = meterSlice.actions;
+export const { setStatusFilter, setUnitFilter, setReadingTypeFilter, setMeterTypeFilter } = meterSlice.actions;
 
 // Selectors
 export const selectMeterData = (state) => state.meter.data;
@@ -90,12 +85,7 @@ export const selectFilteredMeters = (state) => {
 
   if (!data) return [];
 
-  if (
-    !statusFilter &&
-    unitFilter.length === 0 &&
-    !readingTypeFilter &&
-    !meterTypeFilter
-  ) {
+  if (!statusFilter && unitFilter.length === 0 && !readingTypeFilter && !meterTypeFilter) {
     return data;
   }
 
@@ -111,21 +101,13 @@ export const selectFilteredMeters = (state) => {
       meterTypeFilter
     });
 
-    const matchesStatus = statusFilter 
-      ? item.status?.toLowerCase() === statusFilter.toLowerCase() 
-      : true;
-    
-    const matchesUnit = unitFilter.length > 0 
-      ? unitFilterIdsArray.includes(item.uomId) 
-      : true;
-    
-    const matchesReading = readingTypeFilter 
-      ? item.readingType === readingTypeFilter 
-      : true;
-    
-    const matchesMeter = meterTypeFilter 
-      ? item.meterType === meterTypeFilter
-      : true;
+    const matchesStatus = statusFilter ? item.status?.toLowerCase() === statusFilter.toLowerCase() : true;
+
+    const matchesUnit = unitFilter.length > 0 ? unitFilterIdsArray.includes(item.uomId) : true;
+
+    const matchesReading = readingTypeFilter ? item.readingType === readingTypeFilter : true;
+
+    const matchesMeter = meterTypeFilter ? item.meterType === meterTypeFilter : true;
 
     // Debug logging
     console.log('Filter matches:', {
@@ -134,7 +116,7 @@ export const selectFilteredMeters = (state) => {
       matchesReading,
       matchesMeter
     });
-    
+
     return matchesStatus && matchesUnit && matchesReading && matchesMeter;
   };
 

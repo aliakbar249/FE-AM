@@ -1,11 +1,9 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getItems } from 'services/item'; // Replace with your actual API call
 
-// Async thunk to fetch item data with caching
 export const fetchItems = createAsyncThunk('item/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already cached
   if (state.item.data.length > 0) {
     console.log('Using cached item data...');
     return state.item.data;
@@ -27,7 +25,7 @@ const initialState = {
   error: null,
   statusFilter: '',
   isSparePart: false,
-  isServiceItem: false,
+  isServiceItem: false
 };
 
 const itemSlice = createSlice({
@@ -42,7 +40,7 @@ const itemSlice = createSlice({
     },
     setIsServiceItem: (state, action) => {
       state.isServiceItem = action.payload;
-    },
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -60,24 +58,22 @@ const itemSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       });
-  },
+  }
 });
 
 export const { setStatusFilter, setIsSparePart, setIsServiceItem } = itemSlice.actions;
 
-// Selectors
 export const selectItemData = (state) => state.item.data;
 export const selectItemLoading = (state) => state.item.loading;
 export const selectItemFilters = (state) => ({
   statusFilter: state.item.statusFilter,
   isSparePart: state.item.isSparePart,
-  isServiceItem: state.item.isServiceItem,
+  isServiceItem: state.item.isServiceItem
 });
 
-// Add selector for filtered data
 export const selectFilteredItems = (state) => {
   const { data, statusFilter, isSparePart, isServiceItem } = state.item;
-  
+
   if (!statusFilter && !isSparePart && !isServiceItem) return data;
 
   return data.filter((item) => {

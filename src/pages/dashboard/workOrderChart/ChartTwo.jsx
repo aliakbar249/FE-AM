@@ -1,8 +1,14 @@
 import React, { useMemo } from 'react';
 import { LineChart, lineElementClasses, markElementClasses } from '@mui/x-charts/LineChart';
 import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
+import { selectWorkOrders } from '../../../features/workOrders/workOrdersSlice';
+import { selectPreventiveMaintenanceData } from '../../../features/preventive-maintenance/preventiveMaintenanceSlice';
 
-const ChartTwo = ({ pmOrders, workOrders, selectedDate, viewMode }) => {
+const ChartTwo = ({ selectedDate, viewMode }) => {
+  const workOrders = useSelector(selectWorkOrders);
+  const pmOrders = useSelector(selectPreventiveMaintenanceData);
+
   const aggregatedData = useMemo(() => {
     const dataMap = {};
 

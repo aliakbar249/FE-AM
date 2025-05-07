@@ -1,19 +1,17 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getJobPlans } from 'services/job-plan'; // Replace with your actual API call
+import { getJobPlans } from 'services/job-plan';
 
-// Async thunk to fetch job plan data
 export const fetchJobPlans = createAsyncThunk('jobPlan/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already fetched
   if (state.jobPlan.isFetched) {
     console.log('Using cached job plan data...');
-    return state.jobPlan.data; // Return cached data
+    return state.jobPlan.data;
   }
 
   try {
     console.log('Fetching job plan data from API...');
-    const response = await getJobPlans(); // API call
+    const response = await getJobPlans();
     return response;
   } catch (error) {
     console.error('Error fetching job plans:', error);
@@ -25,7 +23,7 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
-  isFetched: false, // Cache flag
+  isFetched: false
 };
 
 const jobPlanSlice = createSlice({
@@ -41,13 +39,13 @@ const jobPlanSlice = createSlice({
       .addCase(fetchJobPlans.fulfilled, (state, action) => {
         state.loading = false;
         state.data = action.payload;
-        state.isFetched = true; // Mark data as fetched
+        state.isFetched = true;
       })
       .addCase(fetchJobPlans.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });
-  },
+  }
 });
 
 export const selectJobPlanData = (state) => state.jobPlan.data;

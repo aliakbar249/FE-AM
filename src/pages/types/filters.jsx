@@ -6,46 +6,54 @@ import Chip from '@mui/material/Chip';
 
 // @redux
 import { useDispatch, useSelector } from 'react-redux';
-import { setEntityFilter, setStatusFilter, selectTypeFilters } from 'features/types/typesSlice';
+import { setCodeFilter, setStatusFilter, selectTypesFilters, selectTypesData } from 'features/types/typesSlice';
 
 // @project
 import Autocomplete from 'components/mui/autocomplete';
 
-// Icons
-import { IconPresentation } from '@tabler/icons-react';
-import { status } from 'layouts/navigation';
+// @icons
+import { status, types } from 'layouts/navigation';
 
-const entities = ['location', 'asset', 'inventory'];
 const statuses = ['active', 'inActive'];
 
-const Filters = () => {
+const Filter = () => {
   const dispatch = useDispatch();
-  const { entityFilter, statusFilter } = useSelector(selectTypeFilters);
+  const { codeFilter, statusFilter } = useSelector(selectTypesFilters);
+  const rawData = useSelector(selectTypesData);
+
   const StatusIcon = status.icon;
+  const TypeIcon = types.icon;
+
+  // Extract unique codes from raw data
+  const uniqueCodes = React.useMemo(() => {
+    if (!rawData) return [];
+    return [...new Set(rawData.map((item) => item.code))].map((code) => ({ code }));
+  }, [rawData]);
 
   return (
     <Stack direction={'row'} spacing={1}>
       <Autocomplete
         buttonProps={{
-          children: 'Entity',
-          startIcon: <IconPresentation />,
-          endIcon: entityFilter.length > 0 && <Chip label={entityFilter.length} size="small" color="primary" />,
+          children: 'Code',
+          startIcon: <TypeIcon />,
+          endIcon: codeFilter.length > 0 && <Chip label={codeFilter.length} size="small" color="primary" />
         }}
         minWidth={'400px'}
         autoCompleteProps={{
           multiple: true,
-          options: entities,
-          value: entityFilter,
+          options: uniqueCodes,
+          getOptionLabel: (option) => option.code,
+          value: codeFilter,
           onChange: (event, newValue) => {
-            dispatch(setEntityFilter(newValue));
-          },
+            dispatch(setCodeFilter(newValue));
+          }
         }}
       />
       <Autocomplete
         buttonProps={{
           children: 'Status',
           startIcon: <StatusIcon />,
-          endIcon: statusFilter && <Chip label={1} size="small" color="primary" />,
+          endIcon: statusFilter && <Chip label={1} size="small" color="primary" />
         }}
         minWidth={'400px'}
         autoCompleteProps={{
@@ -53,11 +61,11 @@ const Filters = () => {
           value: statusFilter,
           onChange: (event, newValue) => {
             dispatch(setStatusFilter(newValue));
-          },
+          }
         }}
       />
     </Stack>
   );
 };
 
-export default Filters;
+export default Filter;

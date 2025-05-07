@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectMeasurementData, selectMeasurementLoading } from 'features/measurement/measurementSlice';
+import { selectFilteredMeasurements, selectMeasurementLoading } from 'features/measurement/measurementSlice';
 
 // @project
 import useTable from 'hooks/useTable';
@@ -17,55 +17,53 @@ import { measurement_add, configuration } from 'layouts/navigation';
 import { IconPencil } from '@tabler/icons-react';
 
 const Table = () => {
-  const data = useSelector(selectMeasurementData);
+  const data = useSelector(selectFilteredMeasurements);
   const isPending = useSelector(selectMeasurementLoading);
   const navigate = useNavigate();
 
   const columns = useMemo(() => {
     const statusEnum = {
       active: <Chip skin="light" label="Active" color="success" />,
-      inActive: <Chip skin="light" label="In-Active" color="error" />,
+      inActive: <Chip skin="light" label="In-Active" color="error" />
     };
     return [
       {
         accessorKey: 'name',
         header: 'Name',
         size: 150,
-        grow: true,
+        grow: true
       },
       {
         accessorKey: 'code',
         header: 'Code',
         size: 100,
-        grow: true,
+        grow: true
       },
       {
         accessorFn: (row) => statusEnum[row.status],
         header: 'Status',
         size: 150,
-        grow: true,
-      },
+        grow: true
+      }
     ];
   }, []);
 
   const table = useTable({
-    data: data || [], // Ensure data is always an array
+    data: data || [],
     columns,
     enableRowActions: true,
     renderRowActions: ({ row }) => {
       return (
         <Box>
           <IconButton
-            onClick={() =>
-              navigate(`${configuration.path + measurement_add.parent.path + measurement_add.path}/${row.original._id}`)
-            }
+            onClick={() => navigate(`${configuration.path + measurement_add.parent.path + measurement_add.path}/${row.original._id}`)}
           >
             <IconPencil />
           </IconButton>
         </Box>
       );
     },
-    state: { showSkeletons: isPending },
+    state: { showSkeletons: isPending }
   });
 
   return <MaterialReactTable table={table} />;
