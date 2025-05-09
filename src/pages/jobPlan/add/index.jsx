@@ -2,6 +2,8 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { invalidateCache, fetchJobPlans } from 'features/jobPlan/jobPlanSlice';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -19,6 +21,7 @@ import JobPlanPage from './form';
 const AddStore = () => {
   const handleBack = useBack();
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const {
     data: editObject,
@@ -53,6 +56,8 @@ const AddStore = () => {
       return await addJobPlans(formattedBody);
     },
     onSuccess: () => {
+      dispatch(invalidateCache());
+      dispatch(fetchJobPlans());
       toast.success(`Job Plan ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }

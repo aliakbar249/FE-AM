@@ -1,98 +1,55 @@
-import React from 'react';
-import { toast } from 'sonner';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { useParams } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { invalidateCache, fetchStatuses } from 'features/status/statusSlice';
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // @mui
 import Stack from '@mui/material/Stack';
-import Skeleton from '@mui/material/Skeleton';
-import Grid from '@mui/material/Grid2';
-import { CardContent, Card } from '@mui/material';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import Divider from '@mui/material/Divider';
+
+// @redux
+import { useDispatch } from 'react-redux';
+import { fetchStatuses } from 'features/status/statusSlice';
 
 // @project
-import MinimalHeader from 'layouts/minimal/header';
-import Form from './form';
-import useBack from 'hooks/useBack';
-import { addStatus, getStatus, putStatus } from 'services/status';
-import MainCard from 'components/main-card';
+import { Heading } from 'components/heading';
+import Filters from './filters';
+import { configuration, status_add } from 'layouts/navigation';
+import Table from './table';
 
-const AddStatus = () => {
-  const handleBack = useBack();
-  const { id } = useParams();
+// @icon
+import { IconPlus } from '@tabler/icons-react';
+
+const Status = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const {
-    data: editObject,
-    isLoading,
-    isError,
-    error
-  } = useQuery({
-    queryKey: ['status_edit', id],
-    queryFn: async () => {
-      return await getStatus(id);
-    },
-    enabled: !!id
-  });
+  const openCreateForm = () => {
+    navigate(`${configuration.path + status_add.parent.path + status_add.path}`);
+  };
 
-  const { mutate: submit, isPending } = useMutation({
-    mutationFn: async (body) => {
-      if (id) {
-        return await putStatus(id, body);
-      }
-      return await addStatus(body);
-    },
-    onSuccess: () => {
-      dispatch(invalidateCache());
-      dispatch(fetchStatuses());
-      toast.success(`Status ${id ? 'edited' : 'created'} successfully`);
-      handleBack();
-    }
-  });
-
-  // Error handling for the query
-  if (isError) {
-    return (
-      <div>
-        <MinimalHeader heading={'Add Status'} onClose={handleBack} />
-        <p>Error fetching status data: {error.message}</p>
-        <button onClick={handleBack}>Go Back</button>
-      </div>
-    );
-  }
-
-  // Loading state
-  if (isLoading) {
-    return (
-      <div>
-        <MinimalHeader heading={'Edit Status'} onClose={handleBack} />
-        <Stack justifyContent={'center'} alignItems={'center'} height={'calc(100vh - 82px)'}>
-          <Card sx={{ width: '100%', maxWidth: 'md' }}>
-            <CardContent>
-              <Grid container spacing={2}>
-                <Grid size={6}>
-                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
-                </Grid>
-                <Grid size={6}>
-                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
-                </Grid>
-                <Grid size={12}>
-                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
-                </Grid>
-              </Grid>
-            </CardContent>
-          </Card>
-        </Stack>
-      </div>
-    );
-  }
+  // Fetch status data on mount
+  useEffect(() => {
+    dispatch(fetchStatuses());
+  }, [dispatch]);
 
   return (
-    <MainCard header={<MinimalHeader heading={id ? 'Edit Status' : 'Add Status'} onClose={handleBack} />}>
-      <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject} />
-    </MainCard>
+    <div>
+      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+        <Heading>Status</Heading>
+        <Button variant="contained" startIcon={<IconPlus />} onClick={openCreateForm}>
+          New Status
+        </Button>
+      </Stack>
+      <Filters />
+      <Stack mt={2}>
+        <Card>
+          <Divider />
+          <Table />
+        </Card>
+      </Stack>
+    </div>
   );
 };
 
-export default AddStatus;
+export default Status;

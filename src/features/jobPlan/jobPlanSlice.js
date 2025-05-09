@@ -29,7 +29,12 @@ const initialState = {
 const jobPlanSlice = createSlice({
   name: 'jobPlan',
   initialState,
-  reducers: {},
+  reducers: {
+    invalidateCache: (state) => {
+      console.log('JobPlan: Cache invalidated');
+      state.isFetched = false;
+    }
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchJobPlans.pending, (state) => {
@@ -50,5 +55,6 @@ const jobPlanSlice = createSlice({
 
 export const selectJobPlanData = (state) => state.jobPlan.data;
 export const selectJobPlanLoading = (state) => state.jobPlan.loading;
+export const { invalidateCache } = jobPlanSlice.actions;
 
 export default jobPlanSlice.reducer;

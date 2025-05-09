@@ -40,6 +40,10 @@ const receiptSlice = createSlice({
   reducers: {
     setTotalStockFilter: (state, action) => {
       state.totalStockFilter = action.payload;
+    },
+    invalidateCache: (state) => {
+      console.log('Receipts: Cache invalidated');
+      state.data = [];
     }
   },
   extraReducers: (builder) => {
@@ -66,7 +70,7 @@ const receiptSlice = createSlice({
   }
 });
 
-export const { setTotalStockFilter } = receiptSlice.actions;
+export const { setTotalStockFilter, invalidateCache } = receiptSlice.actions;
 
 // Selectors
 export const selectReceiptData = (state) => state.receipt.data;
