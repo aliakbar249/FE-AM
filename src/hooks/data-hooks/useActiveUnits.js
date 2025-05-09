@@ -1,14 +1,20 @@
-import { useQuery } from '@tanstack/react-query';
-import { getActiveUnits } from 'services/measurement-unit';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchSafetyOptions, selectSafetyOptions } from 'features/filters/filterOptionsSlice';
+import React from 'react';
 
-const useActiveUnits = () => {
-  const response = useQuery({
-    queryKey: ['active-units-list'],
-    queryFn: async () => {
-      return await getActiveUnits();
-    }
-  });
-  return response;
+const useActiveSafetyList = () => {
+  const dispatch = useDispatch();
+  const { data, loading: isPending, error } = useSelector(selectSafetyOptions);
+
+  React.useEffect(() => {
+    dispatch(fetchSafetyOptions());
+  }, [dispatch]);
+
+  return {
+    data,
+    isPending,
+    error
+  };
 };
 
-export default useActiveUnits;
+export default useActiveSafetyList;

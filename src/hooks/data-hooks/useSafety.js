@@ -1,14 +1,20 @@
-import { useQuery } from '@tanstack/react-query';
-import { getActiveSafties } from 'services/safety';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchSafetyOptions, selectSafetyOptions } from 'features/filters/filterOptionsSlice';
+import React from 'react';
 
 const useActiveSafetyList = () => {
-  const response = useQuery({
-    queryKey: ['active-safety-list'],
-    queryFn: async () => {
-      return await getActiveSafties();
-    }
-  });
-  return response;
+  const dispatch = useDispatch();
+  const { data, loading: isPending, error } = useSelector(selectSafetyOptions);
+
+  React.useEffect(() => {
+    dispatch(fetchSafetyOptions());
+  }, [dispatch]);
+
+  return {
+    data,
+    isPending,
+    error
+  };
 };
 
 export default useActiveSafetyList;

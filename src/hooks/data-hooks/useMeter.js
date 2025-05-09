@@ -1,14 +1,20 @@
-import { useQuery } from '@tanstack/react-query';
-import { getActiveMeters } from 'services/meter';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchMeterOptions, selectMeterOptions } from 'features/filters/filterOptionsSlice';
+import React from 'react';
 
 const useActiveMeters = () => {
-  const response = useQuery({
-    queryKey: ['active-meter-list'],
-    queryFn: async () => {
-      return await getActiveMeters();
-    }
-  });
-  return response;
+  const dispatch = useDispatch();
+  const { data, loading: isPending, error } = useSelector(selectMeterOptions);
+
+  React.useEffect(() => {
+    dispatch(fetchMeterOptions());
+  }, [dispatch]);
+
+  return {
+    data,
+    isPending,
+    error
+  };
 };
 
 export default useActiveMeters;

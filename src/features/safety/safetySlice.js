@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getSafetyItems } from 'services/safety'; // Replace with your actual API call
+import { getActiveSafties } from 'services/safety'; // Replace with your actual API call
 
 // Async thunk to fetch safety items with caching
 export const fetchSafetyItems = createAsyncThunk('safety/fetchAll', async (_, thunkAPI) => {
@@ -14,6 +15,8 @@ export const fetchSafetyItems = createAsyncThunk('safety/fetchAll', async (_, th
   try {
     console.log('Fetching safety items from API...');
     const data = await getSafetyItems(); // API call
+    const safetyList = await getActiveSafties();
+    console.log("SAFETLY L*IST FROM SLICE", safetyList)
     return data;
   } catch (error) {
     console.error('Error fetching safety items:', error);
