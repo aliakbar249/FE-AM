@@ -6,6 +6,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import Divider from '@mui/material/Divider';
+import { CircularProgress, Box } from '@mui/material';
 
 // @project
 import { Heading } from 'components/heading';
@@ -59,7 +60,9 @@ const Status = () => {
         <Card>
           <Divider />
           {loading ? (
-            <p>Loading meters...</p>
+            <Box display="flex" justifyContent="center" alignItems="center" minHeight={120}>
+              <CircularProgress size={32} color="primary" />
+            </Box>
           ) : error ? (
             <p>Error fetching meters: {error}</p>
           ) : (

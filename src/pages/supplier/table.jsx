@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 import { useNavigate } from 'react-router-dom';
+import CircularProgress from '@mui/material/CircularProgress';
+import Box from '@mui/material/Box';
 
 // @redux
 import { useSelector } from 'react-redux';
@@ -10,7 +12,6 @@ import { selectFilteredSuppliers, selectSupplierLoading } from 'features/supplie
 import useTable from 'hooks/useTable';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
-import Box from '@mui/material/Box';
 import { supplier_add } from 'layouts/navigation';
 
 // @icons
@@ -91,7 +92,9 @@ const Table = () => {
   });
 
   return isPending ? (
-    <div>Loading...</div> // Replace with a skeleton loader if needed
+    <Box display="flex" justifyContent="center" alignItems="center" minHeight={120}>
+      <CircularProgress size={32} color="primary" />
+    </Box>
   ) : (
     <MaterialReactTable table={table} />
   );
