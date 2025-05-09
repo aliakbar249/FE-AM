@@ -32,6 +32,8 @@ const Filters = () => {
 
   const { data: metersList, isPending: isMeterLoading } = useActiveMeters();
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
+  console.log("UseSafetyHook", safetyList)
+
   const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
 
   const SafetyIcon = safety.icon;

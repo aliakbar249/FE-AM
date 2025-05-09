@@ -13,6 +13,7 @@ import jobPlanReducer from 'features/jobPlan/jobPlanSlice';
 import typeReducer from 'features/types/typesSlice';
 import statusReducer from 'features/status/statusSlice';
 import measurementReducer from 'features/measurement/measurementSlice';
+import filterOptionsReducer from 'features/filters/filterOptionsSlice';
 
 const store = configureStore({
   reducer: {
@@ -29,7 +30,8 @@ const store = configureStore({
     jobPlan: jobPlanReducer,
     type: typeReducer,
     status: statusReducer,
-    measurement: measurementReducer
+    measurement: measurementReducer,
+    filterOptions: filterOptionsReducer
   }
 });
 
