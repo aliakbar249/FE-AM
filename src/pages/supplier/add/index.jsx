@@ -2,6 +2,8 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { invalidateCache, fetchSuppliers } from 'features/supplier/supplierSlice';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -19,6 +21,7 @@ import MainCard from 'components/main-card';
 const AddTypes = () => {
   const handleBack = useBack();
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const {
     data: editObject,
@@ -26,7 +29,7 @@ const AddTypes = () => {
     isError,
     error
   } = useQuery({
-    queryKey: ['type_edit', id],
+    queryKey: ['supplier_edit', id],
     queryFn: async () => {
       return await getSupplier(id);
     },
@@ -41,6 +44,8 @@ const AddTypes = () => {
       return await addSupplier(body);
     },
     onSuccess: () => {
+      dispatch(invalidateCache());
+      dispatch(fetchSuppliers());
       toast.success(`Supplier ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
@@ -51,7 +56,7 @@ const AddTypes = () => {
     return (
       <div>
         <MinimalHeader heading={'Add Supplier'} onClose={handleBack} />
-        <p>Error fetching type data: {error.message}</p>
+        <p>Error fetching supplier data: {error.message}</p>
         <button onClick={handleBack}>Go Back</button>
       </div>
     );
@@ -66,18 +71,6 @@ const AddTypes = () => {
           <Card sx={{ width: '100%', maxWidth: 'md' }}>
             <CardContent>
               <Grid container spacing={2}>
-                <Grid size={6}>
-                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
-                </Grid>
-                <Grid size={6}>
-                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
-                </Grid>
-                <Grid size={6}>
-                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
-                </Grid>
-                <Grid size={6}>
-                  <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
-                </Grid>
                 <Grid size={6}>
                   <Skeleton variant="rectangular" animation="wave" height={50} sx={{ borderRadius: 1 }} />
                 </Grid>

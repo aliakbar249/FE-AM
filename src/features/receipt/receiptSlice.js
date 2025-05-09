@@ -14,7 +14,13 @@ export const fetchReceipts = createAsyncThunk('receipt/fetchAll', async (_, thun
   try {
     console.log('Fetching receipt data from API...');
     const data = await getReceipts(); // API call
-    return data;
+    // Sort data by createdAt in descending order (newest first)
+    const sortedData = [...data].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.updatedAt);
+      const dateB = new Date(b.createdAt || b.updatedAt);
+      return dateB - dateA;
+    });
+    return sortedData;
   } catch (error) {
     console.error('Error fetching receipt data:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch receipts');
@@ -45,7 +51,12 @@ const receiptSlice = createSlice({
       .addCase(fetchReceipts.fulfilled, (state, action) => {
         console.log('Fetched Receipts:', action.payload);
         state.loading = false;
-        state.data = action.payload;
+        // Sort data by createdAt in descending order (newest first)
+        state.data = [...action.payload].sort((a, b) => {
+          const dateA = new Date(a.createdAt || a.updatedAt);
+          const dateB = new Date(b.createdAt || b.updatedAt);
+          return dateB - dateA;
+        });
       })
       .addCase(fetchReceipts.rejected, (state, action) => {
         console.error('Fetch Receipts Failed:', action.payload);

@@ -5,18 +5,24 @@ import { getSuppliers } from 'services/supplier'; // Replace with your actual AP
 export const fetchSuppliers = createAsyncThunk('supplier/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already cached
-  if (state.supplier.data.length > 0) {
-    console.log('Using cached supplier data...');
-    return state.supplier.data; // Return cached data
+  // If we have data and it's less than 5 minutes old, return cached data
+  if (state.supplier.data && state.supplier.data.length > 0 && state.supplier.lastFetched && (Date.now() - state.supplier.lastFetched < 5 * 60 * 1000)) {
+    console.log('Supplier: Using cached data, last fetched:', new Date(state.supplier.lastFetched).toLocaleTimeString());
+    return state.supplier.data;
   }
 
   try {
-    console.log('Fetching supplier data from API...');
-    const data = await getSuppliers(); // API call
-    return data;
+    console.log('Supplier: Cache miss or expired, fetching fresh data');
+    const data = await getSuppliers();
+    // Sort data by createdAt in descending order (newest first)
+    const sortedData = [...data].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.updatedAt);
+      const dateB = new Date(b.createdAt || b.updatedAt);
+      return dateB - dateA;
+    });
+    return sortedData;
   } catch (error) {
-    console.error('Error fetching supplier data:', error);
+    console.error('Supplier: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch suppliers');
   }
 });
@@ -25,6 +31,7 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
+  lastFetched: null,
   statusFilter: '',
   countryFilter: [],
 };
@@ -39,6 +46,10 @@ const supplierSlice = createSlice({
     setCountryFilter: (state, action) => {
       state.countryFilter = action.payload;
     },
+    invalidateCache: (state) => {
+      console.log('Supplier: Cache invalidated');
+      state.lastFetched = null;
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -47,19 +58,25 @@ const supplierSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchSuppliers.fulfilled, (state, action) => {
-        console.log('Fetched Suppliers:', action.payload);
+        console.log('Supplier: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
-        state.data = action.payload;
+        // Sort data by createdAt in descending order (newest first)
+        state.data = [...action.payload].sort((a, b) => {
+          const dateA = new Date(a.createdAt || a.updatedAt);
+          const dateB = new Date(b.createdAt || b.updatedAt);
+          return dateB - dateA;
+        });
+        state.lastFetched = Date.now();
       })
       .addCase(fetchSuppliers.rejected, (state, action) => {
-        console.error('Fetch Suppliers Failed:', action.payload);
+        console.error('Supplier: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   },
 });
 
-export const { setStatusFilter, setCountryFilter } = supplierSlice.actions;
+export const { setStatusFilter, setCountryFilter, invalidateCache } = supplierSlice.actions;
 
 // Selectors
 export const selectSupplierData = (state) => state.supplier.data;

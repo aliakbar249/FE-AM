@@ -5,18 +5,24 @@ import { getStores } from 'services/store'; // Replace with your actual API call
 export const fetchStores = createAsyncThunk('store/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already cached
-  if (state.store.data.length > 0) {
-    console.log('Using cached store data...');
-    return state.store.data; // Return cached data
+  // If we have data and it's less than 5 minutes old, return cached data
+  if (state.store.data && state.store.data.length > 0 && state.store.lastFetched && (Date.now() - state.store.lastFetched < 5 * 60 * 1000)) {
+    console.log('Stores: Using cached data, last fetched:', new Date(state.store.lastFetched).toLocaleTimeString());
+    return state.store.data;
   }
 
   try {
-    console.log('Fetching store data from API...');
-    const data = await getStores(); // API call
-    return data;
+    console.log('Stores: Cache miss or expired, fetching fresh data');
+    const data = await getStores();
+    // Sort data by createdAt in descending order (newest first)
+    const sortedData = [...data].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.updatedAt);
+      const dateB = new Date(b.createdAt || b.updatedAt);
+      return dateB - dateA;
+    });
+    return sortedData;
   } catch (error) {
-    console.error('Error fetching store data:', error);
+    console.error('Stores: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch stores');
   }
 });
@@ -25,6 +31,7 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
+  lastFetched: null,
   statusFilter: '',
 };
 
@@ -35,6 +42,10 @@ const storeSlice = createSlice({
     setStatusFilter: (state, action) => {
       state.statusFilter = action.payload;
     },
+    invalidateCache: (state) => {
+      console.log('Stores: Cache invalidated');
+      state.lastFetched = null;
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -43,19 +54,25 @@ const storeSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchStores.fulfilled, (state, action) => {
-        console.log('Fetched Stores:', action.payload);
+        console.log('Stores: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
-        state.data = action.payload;
+        // Sort data by createdAt in descending order (newest first)
+        state.data = [...action.payload].sort((a, b) => {
+          const dateA = new Date(a.createdAt || a.updatedAt);
+          const dateB = new Date(b.createdAt || b.updatedAt);
+          return dateB - dateA;
+        });
+        state.lastFetched = Date.now();
       })
       .addCase(fetchStores.rejected, (state, action) => {
-        console.error('Fetch Stores Failed:', action.payload);
+        console.error('Stores: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   },
 });
 
-export const { setStatusFilter } = storeSlice.actions;
+export const { setStatusFilter, invalidateCache } = storeSlice.actions;
 
 // Selectors
 export const selectStoreData = (state) => state.store.data;

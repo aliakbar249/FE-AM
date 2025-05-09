@@ -2,6 +2,8 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { invalidateCache, fetchSafetyItems } from 'features/safety/safetySlice';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -19,6 +21,7 @@ import MainCard from 'components/main-card';
 const AddTypes = () => {
   const handleBack = useBack();
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const {
     data: editObject,
@@ -44,6 +47,8 @@ const AddTypes = () => {
       return await addSafety({ ...body, precaution });
     },
     onSuccess: () => {
+      dispatch(invalidateCache());
+      dispatch(fetchSafetyItems());
       toast.success(`Safety ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
@@ -53,8 +58,8 @@ const AddTypes = () => {
   if (isError) {
     return (
       <div>
-        <MinimalHeader heading={'Add Safety'} onClose={handleBack} createBtnCaption="Create Type" />
-        <p>Error fetching type data: {error.message}</p>
+        <MinimalHeader heading={'Add Safety'} onClose={handleBack} createBtnCaption="Create Safety" />
+        <p>Error fetching safety data: {error.message}</p>
         <button onClick={handleBack}>Go Back</button>
       </div>
     );

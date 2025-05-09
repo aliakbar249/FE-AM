@@ -2,6 +2,7 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -18,8 +19,10 @@ import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 import MainCard from 'components/main-card';
 import { getPayloadDate } from 'utils/date-formatter';
+import { invalidateCache, fetchWorkOrders } from 'features/workOrders/workOrdersSlice';
 
 const AddStore = () => {
+  const dispatch = useDispatch();
   const handleBack = useBack();
   const { id } = useParams();
   const { data: locations } = useActiveLocations();
@@ -58,6 +61,9 @@ const AddStore = () => {
       return await addWorkOrder(body);
     },
     onSuccess: () => {
+      // Invalidate cache and refetch data
+      dispatch(invalidateCache());
+      dispatch(fetchWorkOrders());
       toast.success(`Work Order ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }

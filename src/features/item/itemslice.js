@@ -4,17 +4,24 @@ import { getItems } from 'services/item'; // Replace with your actual API call
 export const fetchItems = createAsyncThunk('item/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  if (state.item.data.length > 0) {
-    console.log('Using cached item data...');
+  // If we have data and it's less than 5 minutes old, return cached data
+  if (state.item.data && state.item.data.length > 0 && state.item.lastFetched && (Date.now() - state.item.lastFetched < 5 * 60 * 1000)) {
+    console.log('Items: Using cached data, last fetched:', new Date(state.item.lastFetched).toLocaleTimeString());
     return state.item.data;
   }
 
   try {
-    console.log('Fetching item data from API...');
+    console.log('Items: Cache miss or expired, fetching fresh data');
     const data = await getItems();
-    return data;
+    // Sort data by createdAt in descending order (newest first)
+    const sortedData = [...data].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.updatedAt);
+      const dateB = new Date(b.createdAt || b.updatedAt);
+      return dateB - dateA;
+    });
+    return sortedData;
   } catch (error) {
-    console.error('Error fetching items:', error);
+    console.error('Items: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch items');
   }
 });
@@ -23,6 +30,7 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
+  lastFetched: null,
   statusFilter: '',
   isSparePart: false,
   isServiceItem: false
@@ -40,6 +48,10 @@ const itemSlice = createSlice({
     },
     setIsServiceItem: (state, action) => {
       state.isServiceItem = action.payload;
+    },
+    invalidateCache: (state) => {
+      console.log('Items: Cache invalidated');
+      state.lastFetched = null;
     }
   },
   extraReducers: (builder) => {
@@ -49,19 +61,25 @@ const itemSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchItems.fulfilled, (state, action) => {
-        console.log('Fetched Items:', action.payload);
+        console.log('Items: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
-        state.data = action.payload;
+        // Sort data by createdAt in descending order (newest first)
+        state.data = [...action.payload].sort((a, b) => {
+          const dateA = new Date(a.createdAt || a.updatedAt);
+          const dateB = new Date(b.createdAt || b.updatedAt);
+          return dateB - dateA;
+        });
+        state.lastFetched = Date.now();
       })
       .addCase(fetchItems.rejected, (state, action) => {
-        console.error('Fetch Items Failed:', action.payload);
+        console.error('Items: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   }
 });
 
-export const { setStatusFilter, setIsSparePart, setIsServiceItem } = itemSlice.actions;
+export const { setStatusFilter, setIsSparePart, setIsServiceItem, invalidateCache } = itemSlice.actions;
 
 export const selectItemData = (state) => state.item.data;
 export const selectItemLoading = (state) => state.item.loading;

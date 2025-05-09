@@ -2,64 +2,70 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getPreventiveMaintenance } from 'services/pm';
 
-export const fetchPreventiveMaintenance = createAsyncThunk('preventiveMaintenance/fetchAll', async (_, thunkAPI) => {
-  const state = thunkAPI.getState();
+export const fetchPreventiveMaintenance = createAsyncThunk(
+  'preventiveMaintenance/fetchPreventiveMaintenance',
+  async (_, { getState, rejectWithValue }) => {
+    try {
+      const state = getState();
+      const { lastFetched, data } = state.preventiveMaintenance;
+      
+      // If we have data and it's less than 5 minutes old, return cached data
+      if (data && data.length > 0 && lastFetched && (Date.now() - lastFetched < 5 * 60 * 1000)) {
+        console.log('PM: Using cached data, last fetched:', new Date(lastFetched).toLocaleTimeString());
+        return data;
+      }
 
-  // Check if data is already cached
-  if (state.preventiveMaintenance.data.length > 0) {
-    console.log('Using cached preventive maintenance data...');
-    return state.preventiveMaintenance.data;
+      console.log('PM: Cache miss or expired, fetching fresh data');
+      const response = await getPreventiveMaintenance();
+      return response;
+    } catch (error) {
+      console.error('PM: Fetch failed', error);
+      return rejectWithValue(
+        error.response?.data?.message || error.message || 'Failed to fetch preventive maintenance data'
+      );
+    }
   }
+);
 
-  try {
-    console.log('Fetching preventive maintenance data from API...');
-    const data = await getPreventiveMaintenance();
-    return data;
-  } catch (error) {
-    return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch data');
-  }
-});
+const initialState = {
+  data: [],
+  isPending: false,
+  error: null,
+  lastFetched: null,
+  loaded: false
+};
 
 const preventiveMaintenanceSlice = createSlice({
   name: 'preventiveMaintenance',
-  initialState: {
-    data: [],
-    loading: false,
-    loaded: false,
-    error: null
-  },
+  initialState,
   reducers: {
-    resetPreventiveMaintenance: (state) => {
-      state.data = [];
-      state.loading = false;
-      state.loaded = false;
-      state.error = null;
+    invalidateCache: (state) => {
+      console.log('PM: Cache invalidated');
+      state.lastFetched = null;
     }
   },
   extraReducers: (builder) => {
     builder
       .addCase(fetchPreventiveMaintenance.pending, (state) => {
-        state.loading = true;
+        state.isPending = true;
         state.error = null;
       })
       .addCase(fetchPreventiveMaintenance.fulfilled, (state, action) => {
-        state.loading = false;
-        state.loaded = true;
         state.data = action.payload;
+        state.isPending = false;
+        state.lastFetched = Date.now();
+        state.loaded = true;
+        console.log('PM: Data updated, cache timestamp:', new Date(state.lastFetched).toLocaleTimeString());
       })
       .addCase(fetchPreventiveMaintenance.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || 'Failed to load preventive maintenance data';
+        state.isPending = false;
+        state.error = action.payload;
       });
-  }
+  },
 });
 
-// Export actions and selectors
-export const { resetPreventiveMaintenance } = preventiveMaintenanceSlice.actions;
-
+export const { invalidateCache } = preventiveMaintenanceSlice.actions;
 export const selectPreventiveMaintenanceData = (state) => state.preventiveMaintenance.data;
-export const selectPreventiveMaintenanceLoading = (state) => state.preventiveMaintenance.loading;
+export const selectPreventiveMaintenanceLoading = (state) => state.preventiveMaintenance.isPending;
 export const selectPreventiveMaintenanceLoaded = (state) => state.preventiveMaintenance.loaded;
-export const selectPreventiveMaintenanceError = (state) => state.preventiveMaintenance.error;
-
 export default preventiveMaintenanceSlice.reducer;

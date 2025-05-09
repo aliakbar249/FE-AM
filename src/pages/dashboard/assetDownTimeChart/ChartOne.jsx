@@ -103,16 +103,17 @@ const ChartOne = ({ selectedDate, viewMode, loading }) => {
           )}
         </ResponsiveContainer>
 
-        <Box>
+        <Box sx={{ mt: 0.5 }}>
           <Stack direction="row" spacing={3} justifyContent="center">
             {customLegendItems.map((item, idx) => (
               <Stack key={idx} direction="row" alignItems="center" spacing={1}>
                 <Box
                   sx={{
-                    width: 12,
+                    width: 24,
                     height: 12,
-                    borderRadius: '50%',
-                    backgroundColor: item.color
+                    borderRadius: '2px',
+                    backgroundColor: item.color,
+                    border: '1px solid #ccc'
                   }}
                 />
                 <Typography sx={{ fontSize: 14 }} color="text.secondary">

@@ -2,6 +2,8 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { invalidateCache, fetchMeasurements } from 'features/measurement/measurementSlice';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -19,6 +21,7 @@ import MainCard from 'components/main-card';
 const AddStatus = () => {
   const handleBack = useBack();
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const {
     data: editObject,
@@ -41,6 +44,8 @@ const AddStatus = () => {
       return await addUnit(body);
     },
     onSuccess: () => {
+      dispatch(invalidateCache());
+      dispatch(fetchMeasurements());
       toast.success(`Unit ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
@@ -51,7 +56,7 @@ const AddStatus = () => {
     return (
       <div>
         <MinimalHeader heading={'Add Unit'} onClose={handleBack} />
-        <p>Error fetching type data: {error.message}</p>
+        <p>Error fetching unit data: {error.message}</p>
         <button onClick={handleBack}>Go Back</button>
       </div>
     );

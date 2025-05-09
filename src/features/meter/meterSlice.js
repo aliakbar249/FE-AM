@@ -7,6 +7,7 @@ const initialState = {
   data: [],
   loading: false,
   error: null,
+  lastFetched: null,
   statusFilter: '',
   unitFilter: [],
   readingTypeFilter: '',
@@ -17,18 +18,24 @@ const initialState = {
 export const fetchMeters = createAsyncThunk('meter/fetchMeters', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
 
-  // Check if data is already fetched
-  if (state.meter.data && state.meter.data.length > 0) {
-    console.log('Using cached meter data...');
-    return state.meter.data; // Return cached data
+  // If we have data and it's less than 5 minutes old, return cached data
+  if (state.meter.data && state.meter.data.length > 0 && state.meter.lastFetched && (Date.now() - state.meter.lastFetched < 5 * 60 * 1000)) {
+    console.log('Meters: Using cached data, last fetched:', new Date(state.meter.lastFetched).toLocaleTimeString());
+    return state.meter.data;
   }
 
   try {
-    console.log('Fetching meter data from API...');
-    const response = await getMeters(); // Call the API function
-    return response; // Return the data
+    console.log('Meters: Cache miss or expired, fetching fresh data');
+    const response = await getMeters();
+    // Sort data by createdAt in descending order (newest first)
+    const sortedData = [...response].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.updatedAt);
+      const dateB = new Date(b.createdAt || b.updatedAt);
+      return dateB - dateA;
+    });
+    return sortedData;
   } catch (error) {
-    console.error('Error fetching meter data:', error);
+    console.error('Meters: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch meters');
   }
 });
@@ -48,6 +55,10 @@ const meterSlice = createSlice({
     },
     setMeterTypeFilter: (state, action) => {
       state.meterTypeFilter = action.payload;
+    },
+    invalidateCache: (state) => {
+      console.log('Meters: Cache invalidated');
+      state.lastFetched = null;
     }
   },
   extraReducers: (builder) => {
@@ -57,19 +68,25 @@ const meterSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchMeters.fulfilled, (state, action) => {
-        console.log('Fetched Meters:', action.payload); // Debugging log
+        console.log('Meters: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
-        state.data = action.payload;
+        // Sort data by createdAt in descending order (newest first)
+        state.data = [...action.payload].sort((a, b) => {
+          const dateA = new Date(a.createdAt || a.updatedAt);
+          const dateB = new Date(b.createdAt || b.updatedAt);
+          return dateB - dateA;
+        });
+        state.lastFetched = Date.now();
       })
       .addCase(fetchMeters.rejected, (state, action) => {
-        console.error('Fetch Meters Failed:', action.payload); // Debugging log
+        console.error('Meters: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   }
 });
 
-export const { setStatusFilter, setUnitFilter, setReadingTypeFilter, setMeterTypeFilter } = meterSlice.actions;
+export const { setStatusFilter, setUnitFilter, setReadingTypeFilter, setMeterTypeFilter, invalidateCache } = meterSlice.actions;
 
 // Selectors
 export const selectMeterData = (state) => state.meter.data;

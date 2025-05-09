@@ -12,7 +12,7 @@ const getPersistedIsFetched = () => {
 
 export const fetchAssets = createAsyncThunk('asset/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
-  if (state.asset.isFetched && state.asset.data.length > 0) {
+  if (state.asset.isFetched && state.asset.data.length > 0 && state.asset.lastFetched && (Date.now() - state.asset.lastFetched < 5 * 60 * 1000)) {
     console.log('Using cached asset data...');
     return state.asset.data;
   }
@@ -20,7 +20,13 @@ export const fetchAssets = createAsyncThunk('asset/fetchAll', async (_, thunkAPI
   try {
     console.log('Fetching asset data from API...');
     const data = await getAssets();
-    return data;
+    // Sort data by createdAt in descending order (newest first)
+    const sortedData = [...data].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.updatedAt);
+      const dateB = new Date(b.createdAt || b.updatedAt);
+      return dateB - dateA;
+    });
+    return sortedData;
   } catch (error) {
     console.error('Error fetching assets:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch assets');
@@ -32,6 +38,7 @@ const initialState = {
   loading: false,
   error: null,
   isFetched: getPersistedIsFetched(),
+  lastFetched: null,
 
   locationFilter: [],
   statusFilter: '',
@@ -58,6 +65,12 @@ const assetSlice = createSlice({
     },
     setMeterFilter: (state, action) => {
       state.meterFilter = action.payload;
+    },
+    invalidateCache: (state) => {
+      console.log('Assets: Cache invalidated');
+      state.lastFetched = null;
+      state.isFetched = false;
+      persistIsFetched(false);
     }
   },
   extraReducers: (builder) => {
@@ -68,8 +81,14 @@ const assetSlice = createSlice({
       })
       .addCase(fetchAssets.fulfilled, (state, action) => {
         state.loading = false;
-        state.data = action.payload;
+        // Sort data by createdAt in descending order (newest first)
+        state.data = [...action.payload].sort((a, b) => {
+          const dateA = new Date(a.createdAt || a.updatedAt);
+          const dateB = new Date(b.createdAt || b.updatedAt);
+          return dateB - dateA;
+        });
         state.isFetched = true;
+        state.lastFetched = Date.now();
         persistIsFetched(true);
         console.log('Assets fetched and stored in Redux state:', state.data);
       })
@@ -81,7 +100,7 @@ const assetSlice = createSlice({
   }
 });
 
-export const { setLocationFilter, setStatusFilter, setTypeFilter, setSafetyFilter, setMeterFilter } = assetSlice.actions;
+export const { setLocationFilter, setStatusFilter, setTypeFilter, setSafetyFilter, setMeterFilter, invalidateCache } = assetSlice.actions;
 
 export const selectAssetFilters = (state) => ({
   locationFilter: state.asset.locationFilter,

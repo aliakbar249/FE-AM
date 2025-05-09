@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Grid from '@mui/material/Grid2';
 import { Box } from '@mui/material';
@@ -45,20 +45,29 @@ const DataFetcher = () => {
     [workOrders, pmData, assets, suppliers, isWorkOrdersLoading, isPmLoading, isAssetLoading, isSupplierLoading]
   );
 
-  useEffect(() => {
-    if (!memoizedData.workOrders || memoizedData.workOrders.length === 0) {
+  const fetchData = useCallback(() => {
+    console.log('Dashboard: Checking data requirements...');
+    if (!workOrders || workOrders.length === 0) {
+      console.log('Dashboard: Fetching work orders...');
       dispatch(fetchWorkOrders());
     }
-    if (!memoizedData.pmData || memoizedData.pmData.length === 0) {
+    if (!pmData || pmData.length === 0) {
+      console.log('Dashboard: Fetching PM data...');
       dispatch(fetchPreventiveMaintenance());
     }
-    if (!memoizedData.assets || memoizedData.assets.length === 0) {
+    if (!assets || assets.length === 0) {
+      console.log('Dashboard: Fetching assets...');
       dispatch(fetchAssets());
     }
-    if (!memoizedData.suppliers || memoizedData.suppliers.length === 0) {
+    if (!suppliers || suppliers.length === 0) {
+      console.log('Dashboard: Fetching suppliers...');
       dispatch(fetchSuppliers());
     }
-  }, [dispatch, memoizedData]);
+  }, [dispatch, workOrders, pmData, assets, suppliers]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   return memoizedData;
 };

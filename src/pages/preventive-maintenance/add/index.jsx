@@ -2,6 +2,7 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -13,13 +14,15 @@ import { CardContent, Card } from '@mui/material';
 import MinimalHeader from 'layouts/minimal/header';
 import Form from './form';
 import useBack from 'hooks/useBack';
-import { getPreventiveMaintenance, addPreventiveMaintenance } from 'services/pm';
+import { addPreventiveMaintenance, getPreventiveMaintenance } from 'services/pm';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 import MainCard from 'components/main-card';
 import { getPayloadDate } from 'utils/date-formatter';
+import { invalidateCache, fetchPreventiveMaintenance } from 'features/preventive-maintenance/preventiveMaintenanceSlice';
 
 const AddStore = () => {
+  const dispatch = useDispatch();
   const handleBack = useBack();
   const { id } = useParams();
   const { data: locations } = useActiveLocations();
@@ -31,7 +34,7 @@ const AddStore = () => {
     isError,
     error
   } = useQuery({
-    queryKey: ['work_order_edit', id],
+    queryKey: ['preventive_maintenance_edit', id],
     queryFn: async () => {
       return await getPreventiveMaintenance(id);
     },
@@ -55,12 +58,14 @@ const AddStore = () => {
       if (!body.jp_id) {
         body.procedures = body.procedures.map((item) => ({ task: item }));
       }
-      // body.procedures = body.procedures.map((item) => ({ task: item }));
       body.start_date = getPayloadDate(body.start_date);
       body.end_date = getPayloadDate(body.end_date);
       return await addPreventiveMaintenance(body);
     },
     onSuccess: () => {
+      // Invalidate cache and refetch data
+      dispatch(invalidateCache());
+      dispatch(fetchPreventiveMaintenance());
       toast.success(`Preventive Maintenance ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
@@ -70,7 +75,7 @@ const AddStore = () => {
   if (isError) {
     return (
       <div>
-        <MinimalHeader heading={'Add Work Order'} onClose={handleBack} />
+        <MinimalHeader heading={'Add Preventive Maintenance'} onClose={handleBack} />
         <p>Error fetching type data: {error.message}</p>
         <button onClick={handleBack}>Go Back</button>
       </div>
@@ -110,9 +115,7 @@ const AddStore = () => {
   }
 
   return (
-    <MainCard
-      header={<MinimalHeader heading={id ? 'Edit Preventive Maintenance' : 'Create Preventive Maintenance'} onClose={handleBack} />}
-    >
+    <MainCard header={<MinimalHeader heading={id ? 'Edit Preventive Maintenance' : 'Create Preventive Maintenance'} onClose={handleBack} />}>
       <Form onSubmit={submit} onCancel={handleBack} isPending={isPending} editObject={editObject} />
     </MainCard>
   );

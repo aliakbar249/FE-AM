@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -18,8 +19,10 @@ import { fileUploadSingle, fileUploadMultiple } from 'services/attachment';
 import { bucketName } from 'config';
 import { clearPayload } from 'utils/cleanPayload';
 import MainCard from 'components/main-card';
+import { invalidateCache, fetchAssets } from 'features/asset/assetSlice';
 
 const AddStatus = () => {
+  const dispatch = useDispatch();
   const handleBack = useBack();
   const { id } = useParams();
   const [assetImage, setAssetImage] = useState(null);
@@ -85,7 +88,10 @@ const AddStatus = () => {
     }
   });
   const success = () => {
-    toast.success(`Status ${id ? 'edited' : 'created'} successfully`);
+    // Invalidate cache and refetch data
+    dispatch(invalidateCache());
+    dispatch(fetchAssets());
+    toast.success(`Asset ${id ? 'edited' : 'created'} successfully`);
     handleBack();
   };
   // Error handling for the query

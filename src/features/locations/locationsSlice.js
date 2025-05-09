@@ -3,17 +3,25 @@ import { getLocations } from 'services/location';
 
 export const fetchLocations = createAsyncThunk('location/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
-
-  if (state.location.data && state.location.data.length > 0) {
-    console.log('Using cached data');
+  
+  // If we have data and it's less than 5 minutes old, return cached data
+  if (state.location.data && state.location.data.length > 0 && state.location.lastFetched && (Date.now() - state.location.lastFetched < 5 * 60 * 1000)) {
+    console.log('Locations: Using cached data, last fetched:', new Date(state.location.lastFetched).toLocaleTimeString());
     return state.location.data;
   }
 
   try {
-    console.log('Fetching data from API...');
+    console.log('Locations: Cache miss or expired, fetching fresh data');
     const data = await getLocations();
-    return data;
+    // Sort data by createdAt in descending order (newest first)
+    const sortedData = [...data].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.updatedAt);
+      const dateB = new Date(b.createdAt || b.updatedAt);
+      return dateB - dateA;
+    });
+    return sortedData;
   } catch (error) {
+    console.error('Locations: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch locations');
   }
 });
@@ -24,6 +32,7 @@ const locationSlice = createSlice({
     data: [],
     loading: false,
     error: null,
+    lastFetched: null,
 
     // Filters
     typeFilter: [],
@@ -43,6 +52,10 @@ const locationSlice = createSlice({
     },
     setStatusFilter: (state, action) => {
       state.statusFilter = action.payload;
+    },
+    invalidateCache: (state) => {
+      console.log('Locations: Cache invalidated');
+      state.lastFetched = null;
     }
   },
   extraReducers: (builder) => {
@@ -52,19 +65,25 @@ const locationSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchLocations.fulfilled, (state, action) => {
-        console.log('Fetched Locations:', action.payload);
+        console.log('Locations: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
-        state.data = action.payload;
+        // Sort data by createdAt in descending order (newest first)
+        state.data = [...action.payload].sort((a, b) => {
+          const dateA = new Date(a.createdAt || a.updatedAt);
+          const dateB = new Date(b.createdAt || b.updatedAt);
+          return dateB - dateA;
+        });
+        state.lastFetched = Date.now();
       })
       .addCase(fetchLocations.rejected, (state, action) => {
-        console.error('Fetch Locations Failed:', action.payload);
+        console.error('Locations: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
   }
 });
 
-export const { setTypeFilter, setSafetyFilter, setMeterFilter, setStatusFilter } = locationSlice.actions;
+export const { setTypeFilter, setSafetyFilter, setMeterFilter, setStatusFilter, invalidateCache } = locationSlice.actions;
 
 export const selectLocationFilters = (state) => ({
   typeFilter: state.location.typeFilter,
