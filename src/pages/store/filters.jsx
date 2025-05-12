@@ -12,6 +12,7 @@ import Autocomplete from 'components/mui/autocomplete';
 
 // @icons
 import { status } from 'layouts/navigation';
+import { Box } from '@mui/material';
 
 const statuses = ['active', 'inActive'];
 
@@ -22,21 +23,24 @@ const Filters = () => {
   const StatusIcon = status.icon;
 
   return (
-    <Autocomplete
-      buttonProps={{
-        children: 'Status',
-        startIcon: <StatusIcon />,
-        endIcon: statusFilter && <Chip label={1} size="small" color="primary" />,
-      }}
-      minWidth={'400px'}
-      autoCompleteProps={{
-        options: statuses,
-        value: statusFilter,
-        onChange: (event, newValue) => {
-          dispatch(setStatusFilter(newValue));
-        },
-      }}
-    />
+    <Box sx={{ p: 2 }}>
+  <Autocomplete
+    buttonProps={{
+      children: 'Status',
+      startIcon: <StatusIcon />,
+      endIcon: statusFilter && <Chip label={1} size="small" color="primary" />,
+    }}
+    minWidth="400px"
+    autoCompleteProps={{
+      options: statuses,
+      value: statusFilter,
+      onChange: (event, newValue) => {
+        dispatch(setStatusFilter(newValue));
+      },
+    }}
+  />
+</Box>
+
   );
 };
 

@@ -15,7 +15,8 @@ const Filters = () => {
   const { totalStockFilter } = useSelector(selectReceiptFilters);
 
   return (
-    <Stack direction={'row'} spacing={1}>
+    <Stack direction={'row'} spacing={1} padding={2}>
+      {/* Quantity Filter */}
       <QuantityFilter 
         value={totalStockFilter} 
         onChange={(value) => dispatch(setTotalStockFilter(value))} 

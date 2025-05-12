@@ -57,7 +57,7 @@ function Children() {
       </Stack>
 
         <Filters />
-      <Stack mt={2}>
+      <Stack mt={0.5}>
         <Show>
           <Show.When isTrue={viewType === viewEnum.list}>
             <Card>

@@ -43,7 +43,7 @@ const Supplier = () => {
         </Button>
       </Stack>
       <Filters />
-      <Stack mt={2}>
+      <Stack mt={0.5}>
         <Card>
           <Divider />
           <Table isLoading={isLoading} />

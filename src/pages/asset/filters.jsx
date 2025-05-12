@@ -35,7 +35,7 @@ const Filters = () => {
   const TypeIcon = types.icon;
   const LocationIcon = location.icon;
   return (
-    <Stack direction={'row'} spacing={1}>
+    <Stack direction={'row'} spacing={1} padding={2}>
       <MultiSelectWithLevels
         buttonProps={{
           children: 'Location',

@@ -27,7 +27,7 @@ const Filters = () => {
 
   return (
     <Box component={'form'} width={'100%'}>
-      <Stack direction={'row'} spacing={1}>
+      <Stack direction={'row'} spacing={1} padding={2}>
         <Autocomplete
           buttonProps={{
             children: 'Country',

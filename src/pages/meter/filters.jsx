@@ -43,7 +43,7 @@ const Filter = () => {
   const StatusIcon = status.icon;
 
   return (
-    <Stack direction="row" spacing={1}>
+    <Stack direction="row" spacing={1} padding={2}>
       <Autocomplete
         buttonProps={{
           children: 'Unit',

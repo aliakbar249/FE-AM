@@ -61,7 +61,7 @@ function Children() {
         </Button>
       </Stack>
         <Filters />
-      <Stack mt={2} spacing={2}>
+      <Stack mt={0.5} spacing={2}>
         <Card>
           <Table />
         </Card>
