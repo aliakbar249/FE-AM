@@ -60,8 +60,8 @@ function Children() {
           PM
         </Button>
       </Stack>
-      <Stack mt={2} spacing={2}>
         <Filters />
+      <Stack mt={2} spacing={2}>
         <Card>
           <Table />
         </Card>
