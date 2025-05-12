@@ -7,12 +7,10 @@ export const fetchTypes = createAsyncThunk('type/fetchAll', async (_, thunkAPI) 
 
   // If we have data and it's less than 5 minutes old, return cached data
   if (state.type.data && state.type.data.length > 0 && state.type.lastFetched && (Date.now() - state.type.lastFetched < 5 * 60 * 1000)) {
-    console.log('Types: Using cached data, last fetched:', new Date(state.type.lastFetched).toLocaleTimeString());
     return state.type.data;
   }
 
   try {
-    console.log('Types: Cache miss or expired, fetching fresh data');
     const data = await getTypes();
     // Sort data by createdAt in descending order (newest first)
     const sortedData = [...data].sort((a, b) => {
@@ -52,7 +50,6 @@ const typesSlice = createSlice({
       state.codeFilter = action.payload.map(item => item.code);
     },
     invalidateCache: (state) => {
-      console.log('Types: Cache invalidated');
       state.lastFetched = null;
     }
   },
@@ -63,7 +60,6 @@ const typesSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchTypes.fulfilled, (state, action) => {
-        console.log('Types: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
         // Sort data by createdAt in descending order (newest first)
         state.data = [...action.payload].sort((a, b) => {

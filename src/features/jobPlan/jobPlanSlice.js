@@ -5,16 +5,13 @@ export const fetchJobPlans = createAsyncThunk('jobPlan/fetchAll', async (_, thun
   const state = thunkAPI.getState();
 
   if (state.jobPlan.isFetched) {
-    console.log('Using cached job plan data...');
     return state.jobPlan.data;
   }
 
   try {
-    console.log('Fetching job plan data from API...');
     const response = await getJobPlans();
     return response;
   } catch (error) {
-    console.error('Error fetching job plans:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch job plans');
   }
 });
@@ -31,7 +28,6 @@ const jobPlanSlice = createSlice({
   initialState,
   reducers: {
     invalidateCache: (state) => {
-      console.log('JobPlan: Cache invalidated');
       state.isFetched = false;
     }
   },

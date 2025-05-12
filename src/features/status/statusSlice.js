@@ -7,12 +7,10 @@ export const fetchStatuses = createAsyncThunk('status/fetchAll', async (_, thunk
 
   // If we have data and it's less than 5 minutes old, return cached data
   if (state.status.data && state.status.data.length > 0 && state.status.lastFetched && (Date.now() - state.status.lastFetched < 5 * 60 * 1000)) {
-    console.log('Statuses: Using cached data, last fetched:', new Date(state.status.lastFetched).toLocaleTimeString());
     return state.status.data;
   }
 
   try {
-    console.log('Statuses: Cache miss or expired, fetching fresh data');
     const data = await getStatuses();
     // Sort data by createdAt in descending order (newest first)
     const sortedData = [...data].sort((a, b) => {
@@ -22,7 +20,6 @@ export const fetchStatuses = createAsyncThunk('status/fetchAll', async (_, thunk
     });
     return sortedData;
   } catch (error) {
-    console.error('Statuses: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch statuses');
   }
 });
@@ -47,7 +44,6 @@ const statusSlice = createSlice({
       state.statusFilter = action.payload;
     },
     invalidateCache: (state) => {
-      console.log('Statuses: Cache invalidated');
       state.lastFetched = null;
     }
   },
@@ -58,7 +54,6 @@ const statusSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchStatuses.fulfilled, (state, action) => {
-        console.log('Statuses: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
         // Sort data by createdAt in descending order (newest first)
         state.data = [...action.payload].sort((a, b) => {
@@ -69,7 +64,6 @@ const statusSlice = createSlice({
         state.lastFetched = Date.now();
       })
       .addCase(fetchStatuses.rejected, (state, action) => {
-        console.error('Statuses: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });

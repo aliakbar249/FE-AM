@@ -1,22 +1,28 @@
+// hooks/data-hooks/useWorkOrderFilters.js
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect } from 'react';
-import { fetchWorkOrderFilters, selectWorkOrderFilterOptions } from 'features/filters/workOrderFilterOptionsSlice';
+import { fetchWorkOrders, selectWorkOrders } from 'features/workOrders/workOrdersSlice';
+import React from 'react';
 
-const useActiveWorkOrderFilters = () => {
+const useWorkOrderFilters = () => {
   const dispatch = useDispatch();
-  const { statuses, priorities, codeOptions, loading, error } = useSelector(selectWorkOrderFilterOptions);
+  const { data, isPending, error } = useSelector(selectWorkOrders);
 
-  useEffect(() => {
-    dispatch(fetchWorkOrderFilters());
+  React.useEffect(() => {
+    dispatch(fetchWorkOrders());
   }, [dispatch]);
 
+  // Extract priorities from data
+  const priorities = React.useMemo(() => {
+    if (!data) return [];
+    return [...new Set(data.map(item => item.priority))].map(priority => ({ name: priority }));
+  }, [data]);
+
   return {
-    statuses,
+    data,
     priorities,
-    codeOptions,
-    isPending: loading,
+    isPending,
     error
   };
 };
 
-export default useActiveWorkOrderFilters;
+export default useWorkOrderFilters;

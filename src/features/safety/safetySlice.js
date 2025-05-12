@@ -7,16 +7,18 @@ export const fetchSafetyItems = createAsyncThunk('safety/fetchAll', async (_, th
   const state = thunkAPI.getState();
 
   // If we have data and it's less than 5 minutes old, return cached data
-  if (state.safety.data && state.safety.data.length > 0 && state.safety.lastFetched && (Date.now() - state.safety.lastFetched < 5 * 60 * 1000)) {
-    console.log('Safety: Using cached data, last fetched:', new Date(state.safety.lastFetched).toLocaleTimeString());
+  if (
+    state.safety.data &&
+    state.safety.data.length > 0 &&
+    state.safety.lastFetched &&
+    Date.now() - state.safety.lastFetched < 5 * 60 * 1000
+  ) {
     return state.safety.data;
   }
 
   try {
-    console.log('Safety: Cache miss or expired, fetching fresh data');
     const data = await getSafetyItems();
     const safetyList = await getActiveSafties();
-    console.log("SAFETLY LIST FROM SLICE", safetyList);
     // Sort data by createdAt in descending order (newest first)
     const sortedData = [...data].sort((a, b) => {
       const dateA = new Date(a.createdAt || a.updatedAt);
@@ -25,7 +27,6 @@ export const fetchSafetyItems = createAsyncThunk('safety/fetchAll', async (_, th
     });
     return sortedData;
   } catch (error) {
-    console.error('Safety: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch safety items');
   }
 });
@@ -44,7 +45,6 @@ const safetySlice = createSlice({
       state.statusFilter = action.payload;
     },
     invalidateCache: (state) => {
-      console.log('Safety: Cache invalidated');
       state.lastFetched = null;
     }
   },
@@ -55,7 +55,6 @@ const safetySlice = createSlice({
         state.error = null;
       })
       .addCase(fetchSafetyItems.fulfilled, (state, action) => {
-        console.log('Safety: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
         // Sort data by createdAt in descending order (newest first)
         state.data = [...action.payload].sort((a, b) => {
@@ -66,7 +65,6 @@ const safetySlice = createSlice({
         state.lastFetched = Date.now();
       })
       .addCase(fetchSafetyItems.rejected, (state, action) => {
-        console.error('Safety: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });

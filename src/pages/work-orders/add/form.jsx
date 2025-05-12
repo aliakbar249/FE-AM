@@ -222,7 +222,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
     control,
     name: 'items'
   });
-  console.log(errors);
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Stack direction={'row'} justifyContent={'center'} p={4}>
@@ -801,7 +800,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                           color="error"
                           disabled={itemsListValue.length <= 0}
                           onClick={() => {
-                            console.log('Removing index:', index);
                             removeItems(index);
                           }}
                         >

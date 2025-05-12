@@ -16,6 +16,7 @@ import Card from '@mui/material/Card';
 // @project
 import { Heading } from 'components/heading';
 import Table from './table';
+import Filters from './filters';
 import { preventiveMaintenance_add } from 'layouts/navigation';
 import Show from 'components/utils/show';
 
@@ -59,7 +60,8 @@ function Children() {
           PM
         </Button>
       </Stack>
-      <Stack mt={2}>
+      <Stack mt={2} spacing={2}>
+        <Filters />
         <Card>
           <Table />
         </Card>

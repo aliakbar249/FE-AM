@@ -28,9 +28,7 @@ const Table = () => {
   const [meterModalProps, setMeterModalProps] = useState(defaultMeterModalProps);
 
   const handleSafetyModalOpen = (row) => {
-    const parsedPrecautions = row?.safetyConfig?.precaution
-      ? JSON.parse(row.safetyConfig.precaution)
-      : [];
+    const parsedPrecautions = row?.safetyConfig?.precaution ? JSON.parse(row.safetyConfig.precaution) : [];
     setSafetyModalProps({ visible: true, row, safetyPrecautions: parsedPrecautions });
   };
   const handleSafetyModalClose = () => {
@@ -48,9 +46,6 @@ const Table = () => {
   const filteredData = useSelector(selectFilteredLocations);
   const isPending = useSelector(selectLocationLoading);
 
-  console.log('Filtered Data:', filteredData);
-  console.log('Is Pending:', isPending);
-
   const columns = useMemo(
     () => [
       { accessorKey: 'code', header: 'Code', size: 100 },
@@ -58,7 +53,7 @@ const Table = () => {
       {
         accessorFn: (row) => row?.typeConfig?.name || 'N/A',
         header: 'Type',
-        size: 100,
+        size: 100
       },
       { accessorKey: 'locAddress', header: 'Address', size: 200 },
       { accessorKey: 'locStatusVal', header: 'Status', size: 120 },
@@ -72,7 +67,7 @@ const Table = () => {
             'N/A'
           ),
         header: 'Meter',
-        size: 120,
+        size: 120
       },
       {
         accessorFn: (row) =>
@@ -84,8 +79,8 @@ const Table = () => {
             'N/A'
           ),
         header: 'Safety',
-        size: 200,
-      },
+        size: 200
+      }
     ],
     []
   );
@@ -105,14 +100,14 @@ const Table = () => {
           <IconPencil />
         </IconButton>
       </Box>
-    ),
+    )
   });
 
   const meterColumns = [
     { accessorKey: 'name', header: 'Name' },
     { accessorKey: 'code', header: 'Code' },
     { accessorKey: 'readingType', header: 'Reading Type' },
-    { accessorKey: 'meterType', header: 'Meter Type' },
+    { accessorKey: 'meterType', header: 'Meter Type' }
   ];
 
   return (
@@ -131,12 +126,7 @@ const Table = () => {
         </List>
       </Modal>
       <Modal open={meterModalProps.visible} heading={'Meter Detail'} onClose={handleMeterModalClose}>
-        <SimpleDataTable
-          data={[meterModalProps.meterConfig]}
-          columns={meterColumns}
-          showPagination={false}
-          showSearch={false}
-        />
+        <SimpleDataTable data={[meterModalProps.meterConfig]} columns={meterColumns} showPagination={false} showSearch={false} />
       </Modal>
     </>
   );

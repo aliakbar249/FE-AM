@@ -17,12 +17,10 @@ const getPersistedIsFetched = (key) => {
 export const fetchTypeOptions = createAsyncThunk('filterOptions/fetchTypes', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
   if (state.filterOptions.types.isFetched && state.filterOptions.types.data.length > 0) {
-    console.log('Using cached type options...');
     return state.filterOptions.types.data;
   }
 
   try {
-    console.log('Fetching type options from API...');
     const data = await getActiveTypes();
     return data;
   } catch (error) {
@@ -34,16 +32,13 @@ export const fetchTypeOptions = createAsyncThunk('filterOptions/fetchTypes', asy
 export const fetchSafetyOptions = createAsyncThunk('filterOptions/fetchSafety', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
   if (state.filterOptions.safety.isFetched && state.filterOptions.safety.data.length > 0) {
-    console.log('Using cached safety options...');
     return state.filterOptions.safety.data;
   }
 
   try {
-    console.log('Fetching safety options from API...');
     const data = await getActiveSafties();
     return data;
   } catch (error) {
-    console.error('Error fetching safety options:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch safety options');
   }
 });
@@ -51,16 +46,13 @@ export const fetchSafetyOptions = createAsyncThunk('filterOptions/fetchSafety', 
 export const fetchLocationOptions = createAsyncThunk('filterOptions/fetchLocations', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
   if (state.filterOptions.locations.isFetched && state.filterOptions.locations.data.length > 0) {
-    console.log('Using cached location options...');
     return state.filterOptions.locations.data;
   }
 
   try {
-    console.log('Fetching location options from API...');
     const data = await getActiveLocations();
     return data;
   } catch (error) {
-    console.error('Error fetching location options:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch location options');
   }
 });
@@ -68,16 +60,13 @@ export const fetchLocationOptions = createAsyncThunk('filterOptions/fetchLocatio
 export const fetchMeterOptions = createAsyncThunk('filterOptions/fetchMeters', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
   if (state.filterOptions.meters.isFetched && state.filterOptions.meters.data.length > 0) {
-    console.log('Using cached meter options...');
     return state.filterOptions.meters.data;
   }
 
   try {
-    console.log('Fetching meter options from API...');
     const data = await getActiveMeters();
     return data;
   } catch (error) {
-    console.error('Error fetching meter options:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch meter options');
   }
 });
@@ -85,16 +74,13 @@ export const fetchMeterOptions = createAsyncThunk('filterOptions/fetchMeters', a
 export const fetchUnitOptions = createAsyncThunk('filterOptions/fetchUnits', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
   if (state.filterOptions.units.isFetched && state.filterOptions.units.data.length > 0) {
-    console.log('Using cached unit options...');
     return state.filterOptions.units.data;
   }
 
   try {
-    console.log('Fetching unit options from API...');
     const data = await getActiveUnits();
     return data;
   } catch (error) {
-    console.error('Error fetching unit options:', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch unit options');
   }
 });

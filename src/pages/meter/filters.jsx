@@ -23,7 +23,7 @@ import {
   selectUnitFilter,
   selectMeterTypeFilter,
   selectReadingTypeFilter,
-  selectStatusFilter,
+  selectStatusFilter
 } from 'features/meter/meterSlice';
 
 const statuses = ['active', 'inActive'];
@@ -42,19 +42,13 @@ const Filter = () => {
   const MeterIcon = meter.icon;
   const StatusIcon = status.icon;
 
-  // Debugging logs to verify filter values
-  console.log('Unit Filter:', unitFilter);
-  console.log('Meter Type Filter:', meterTypeFilter);
-  console.log('Reading Type Filter:', readingTypeFilter);
-  console.log('Status Filter:', statusFilter);
-
   return (
     <Stack direction="row" spacing={1}>
       <Autocomplete
         buttonProps={{
           children: 'Unit',
           startIcon: <IconAtom2 />,
-          endIcon: unitFilter.length > 0 && <Chip label={unitFilter.length} size="small" color="primary" />,
+          endIcon: unitFilter.length > 0 && <Chip label={unitFilter.length} size="small" color="primary" />
         }}
         minWidth="400px"
         autoCompleteProps={{
@@ -64,9 +58,8 @@ const Filter = () => {
           getOptionLabel: (option) => `${option.name} (${option.code})`,
           value: unitFilter,
           onChange: (event, newValue) => {
-            console.log('Unit Filter Changed:', newValue);
             dispatch(setUnitFilter(newValue));
-          },
+          }
         }}
       />
 
@@ -74,16 +67,15 @@ const Filter = () => {
         buttonProps={{
           children: 'Meter Type',
           startIcon: <MeterIcon />,
-          endIcon: meterTypeFilter && <Chip label={1} size="small" color="primary" />,
+          endIcon: meterTypeFilter && <Chip label={1} size="small" color="primary" />
         }}
         minWidth="400px"
         autoCompleteProps={{
           options: meterTypeEnum,
           value: meterTypeFilter,
           onChange: (event, newValue) => {
-            console.log('Meter Type Filter Changed:', newValue);
             dispatch(setMeterTypeFilter(newValue));
-          },
+          }
         }}
       />
 
@@ -91,16 +83,15 @@ const Filter = () => {
         buttonProps={{
           children: 'Reading Type',
           startIcon: <IconSortAscending />,
-          endIcon: readingTypeFilter && <Chip label={1} size="small" color="primary" />,
+          endIcon: readingTypeFilter && <Chip label={1} size="small" color="primary" />
         }}
         minWidth="400px"
         autoCompleteProps={{
           options: readingTypeEnum,
           value: readingTypeFilter,
           onChange: (event, newValue) => {
-            console.log('Reading Type Filter Changed:', newValue);
             dispatch(setReadingTypeFilter(newValue));
-          },
+          }
         }}
       />
 
@@ -108,16 +99,15 @@ const Filter = () => {
         buttonProps={{
           children: 'Status',
           startIcon: <StatusIcon />,
-          endIcon: statusFilter && <Chip label={1} size="small" color="primary" />,
+          endIcon: statusFilter && <Chip label={1} size="small" color="primary" />
         }}
         minWidth="400px"
         autoCompleteProps={{
           options: statuses,
           value: statusFilter,
           onChange: (event, newValue) => {
-            console.log('Status Filter Changed:', newValue);
             dispatch(setStatusFilter(newValue));
-          },
+          }
         }}
       />
     </Stack>

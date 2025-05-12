@@ -46,21 +46,16 @@ const DataFetcher = () => {
   );
 
   const fetchData = useCallback(() => {
-    console.log('Dashboard: Checking data requirements...');
     if (!workOrders || workOrders.length === 0) {
-      console.log('Dashboard: Fetching work orders...');
       dispatch(fetchWorkOrders());
     }
     if (!pmData || pmData.length === 0) {
-      console.log('Dashboard: Fetching PM data...');
       dispatch(fetchPreventiveMaintenance());
     }
     if (!assets || assets.length === 0) {
-      console.log('Dashboard: Fetching assets...');
       dispatch(fetchAssets());
     }
     if (!suppliers || suppliers.length === 0) {
-      console.log('Dashboard: Fetching suppliers...');
       dispatch(fetchSuppliers());
     }
   }, [dispatch, workOrders, pmData, assets, suppliers]);

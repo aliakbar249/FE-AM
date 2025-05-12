@@ -1,92 +1,104 @@
 import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
-import Button from '@mui/material/Button';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
-import Grid from '@mui/material/Grid2';
-import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
 
-// @mui
-import { IconWorld, IconFilter, IconMapPin, IconCalendarDue } from '@tabler/icons-react';
-import { IconChartBar, IconBookmark, IconRestore } from '@tabler/icons-react';
+// @project
+import Autocomplete from 'components/mui/autocomplete';
+import {
+  setCodeFilter,
+  setPriorityFilter,
+  setGeneratedStatusFilter,
+  selectPreventiveMaintenanceFilters,
+  selectPreventiveMaintenanceData
+} from 'features/preventive-maintenance/preventiveMaintenanceSlice';
 
-const Tabs = () => {
-  const [age, setAge] = React.useState('');
+// @icons
+import { IconClipboardText, IconAlertTriangle, IconCheck } from '@tabler/icons-react';
 
-  const handleChange = (event) => {
-    setAge(event.target.value);
-  };
+const generatedStatuses = [
+  { name: 'Generated', value: 'generated' },
+  { name: 'Not Generated', value: 'not_generated' }
+];
 
-  const buttonOptions = [
-    { label: 'Filter', icon: <IconFilter /> },
-    { label: 'Everyone', icon: <IconWorld /> },
-    { label: 'Anywhere', icon: <IconMapPin /> },
-    { label: 'Any Day', icon: <IconCalendarDue /> },
-    { label: 'Open, On Hold, In Progress', icon: null },
-    { label: 'Any Priority', icon: <IconChartBar /> },
-    { label: 'Bookmarked', icon: <IconBookmark /> },
-    { label: 'Reset', icon: <IconRestore />, sx: { color: 'error.main' } }
-  ];
+const Filters = () => {
+  const dispatch = useDispatch();
+  const data = useSelector(selectPreventiveMaintenanceData);
+  
+  const {
+    codeFilter,
+    priorityFilter,
+    generatedStatusFilter
+  } = useSelector(selectPreventiveMaintenanceFilters);
+
+  // Extract unique PM numbers from raw data
+  const uniquePMNumbers = React.useMemo(() => {
+    if (!data) return [];
+    return [...new Set(data.map((item) => item.pm_no))].map((code) => ({ code }));
+  }, [data]);
+
+  // Extract unique priorities from raw data
+  const uniquePriorities = React.useMemo(() => {
+    if (!data) return [];
+    return [...new Set(data.map((item) => item.priority))].map((priority) => ({ name: priority }));
+  }, [data]);
 
   return (
-    <Box component={'form'} width={'100%'}>
-      <Grid container spacing={1}>
-        <Grid size={4}>
-          <FormControl fullWidth>
-            <InputLabel id="demo-simple-select-label">Age</InputLabel>
-            <Select labelId="demo-simple-select-label" id="demo-simple-select" value={age} label="Age" onChange={handleChange}>
-              {buttonOptions.map((option, index) => (
-                <MenuItem key={index} value={option.label}>
-                  {option.icon && <span style={{ marginRight: 8 }}>{option.icon}</span>}
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth>
-            <InputLabel id="demo-simple-select-label">Age</InputLabel>
-            <Select labelId="demo-simple-select-label" id="demo-simple-select" value={age} label="Age" onChange={handleChange}>
-              {buttonOptions.map((option, index) => (
-                <MenuItem key={index} value={option.label}>
-                  {option.icon && <span style={{ marginRight: 8 }}>{option.icon}</span>}
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth>
-            <InputLabel id="demo-simple-select-label">Age</InputLabel>
-            <Select labelId="demo-simple-select-label" id="demo-simple-select" value={age} label="Age" onChange={handleChange}>
-              {buttonOptions.map((option, index) => (
-                <MenuItem key={index} value={option.label}>
-                  {option.icon && <span style={{ marginRight: 8 }}>{option.icon}</span>}
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid size={12}>
-          <Stack direction={'row'} alignItems={'center'} justifyContent={'flex-end'} gap={1}>
-            <Button variant="outlined" startIcon={<IconRestore />}>
-              Reset
-            </Button>
-            <Button variant="contained" startIcon={<IconFilter />}>
-              Filter
-            </Button>
-          </Stack>
-        </Grid>
-      </Grid>
-    </Box>
+    <Stack direction="row" spacing={1}>
+      <Autocomplete
+        buttonProps={{
+          children: 'PM Code',
+          startIcon: <IconClipboardText />,
+          endIcon: codeFilter?.length > 0 && <Chip label={codeFilter.length} size="small" color="primary" />
+        }}
+        minWidth="400px"
+        autoCompleteProps={{
+          multiple: true,
+          options: uniquePMNumbers,
+          getOptionLabel: (option) => option?.code || '',
+          value: codeFilter || [],
+          onChange: (event, newValue) => {
+            dispatch(setCodeFilter(newValue));
+          }
+        }}
+      />
+      <Autocomplete
+        buttonProps={{
+          children: 'Generated Status',
+          startIcon: <IconCheck />,
+          endIcon: generatedStatusFilter && <Chip label={1} size="small" color="primary" />
+        }}
+        minWidth="400px"
+        autoCompleteProps={{
+          options: generatedStatuses,
+          getOptionLabel: (option) => option?.name || '',
+          value: generatedStatuses.find(s => s.value === generatedStatusFilter) || null,
+          onChange: (event, newValue) => {
+            dispatch(setGeneratedStatusFilter(newValue?.value || ''));
+          }
+        }}
+      />
+      <Autocomplete
+        buttonProps={{
+          children: 'Priority',
+          startIcon: <IconAlertTriangle />,
+          endIcon: priorityFilter?.length > 0 && <Chip label={priorityFilter.length} size="small" color="primary" />
+        }}
+        minWidth="400px"
+        autoCompleteProps={{
+          multiple: true,
+          options: uniquePriorities,
+          getOptionLabel: (option) => option?.name || '',
+          value: priorityFilter || [],
+          onChange: (event, newValue) => {
+            dispatch(setPriorityFilter(newValue));
+          }
+        }}
+      />
+    </Stack>
   );
 };
 
-export default Tabs;
+export default Filters;

@@ -14,11 +14,11 @@ import Chip from 'components/mui/chip';
 import { getUserDate } from 'utils/date-formatter';
 import PMDetailModal from './view/PMDetailModal';
 import { GenerateWorkOrder } from 'services/work-order';
+import { selectFilteredPreventiveMaintenance } from 'features/preventive-maintenance/preventiveMaintenanceSlice';
 
 const Table = () => {
-  const { data: preventiveMaintenanceData, isPending } = useSelector(
-    (state) => state.preventiveMaintenance
-  );
+  const filteredData = useSelector(selectFilteredPreventiveMaintenance);
+  const isPending = useSelector((state) => state.preventiveMaintenance.isPending);
 
   const [selectedRow, setSelectedRow] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -112,7 +112,7 @@ const Table = () => {
   }, [loadingId, handleGenerateWorkOrder]);
 
   const table = useTable({
-    data: preventiveMaintenanceData,
+    data: filteredData,
     columns,
     state: { showSkeletons: isPending }
   });

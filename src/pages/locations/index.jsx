@@ -30,7 +30,6 @@ const Locations = () => {
 
   // Fetch location data on mount
   useEffect(() => {
-    console.log('Dispatching fetchLocations...');
     dispatch(fetchLocations());
   }, [dispatch]);
 

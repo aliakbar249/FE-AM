@@ -1,10 +1,8 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-
 // @mui
 import Stack from '@mui/material/Stack';
 import Chip from '@mui/material/Chip';
-
 // @project
 import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import useActiveTypes from 'hooks/data-hooks/useType';
@@ -12,34 +10,30 @@ import Autocomplete from 'components/mui/autocomplete';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import MultiSelectWithLevels from 'components/mui/deep-multi-select';
 import {
-  setCodeFilter,
-  setPriorityFilter,
+  setLocationFilter,
   setStatusFilter,
-} from 'features/workOrders/workOrdersSlice';
-
+  setTypeFilter,
+  setSafetyFilter,
+  selectAssetFilters
+} from 'features/asset/assetSlice';
 // @icons
 import { status, safety, types, location } from 'layouts/navigation';
-import { IconClipboardText, IconAlertTriangle, IconCheck } from '@tabler/icons-react'; // use these icons
-
-
+const statuses = ['active', 'inActive'];
 const Filters = () => {
   const dispatch = useDispatch();
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
   const { data: locationsList, isPending: isLocationLoading } = useActiveLocations();
-
   const {
     typeFilter,
     statusFilter,
     safetyFilter,
     locationFilter
   } = useSelector(selectAssetFilters);
-
   const StatusIcon = status.icon;
   const SafetyIcon = safety.icon;
   const TypeIcon = types.icon;
   const LocationIcon = location.icon;
-
   return (
     <Stack direction={'row'} spacing={1}>
       <MultiSelectWithLevels
@@ -53,7 +47,6 @@ const Filters = () => {
           options: locationsList,
           value: locationFilter,
           onChange: (event, newValue) => {
-            console.log('Location filter changed:', newValue);
             dispatch(setLocationFilter(newValue));
           }
         }}
@@ -69,7 +62,6 @@ const Filters = () => {
           options: statuses,
           value: statusFilter,
           onChange: (event, newValue) => {
-            console.log('Status filter changed:', newValue);
             dispatch(setStatusFilter(newValue));
           }
         }}
@@ -88,12 +80,10 @@ const Filters = () => {
           value: typeFilter,
           loading: isTypesLoading,
           onChange: (event, newValue) => {
-            console.log('Type filter changed:', newValue);
             dispatch(setTypeFilter(newValue));
           }
         }}
       />
-
       <Autocomplete
         buttonProps={{
           children: 'Safety',
@@ -108,7 +98,6 @@ const Filters = () => {
           value: safetyFilter,
           loading: isSafetyListLoading,
           onChange: (event, newValue) => {
-            console.log('Safety filter changed:', newValue);
             dispatch(setSafetyFilter(newValue));
           }
         }}
@@ -116,5 +105,4 @@ const Filters = () => {
     </Stack>
   );
 };
-
 export default Filters;

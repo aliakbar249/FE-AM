@@ -30,7 +30,6 @@ const Safety = () => {
 
   // Fetch safety data on mount
   useEffect(() => {
-    console.log('Dispatching fetchSafetyItems...');
     dispatch(fetchSafetyItems());
   }, [dispatch]);
 

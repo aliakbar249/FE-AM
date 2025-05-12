@@ -7,12 +7,10 @@ export const fetchMeasurements = createAsyncThunk('measurement/fetchAll', async 
 
   // If we have data and it's less than 5 minutes old, return cached data
   if (state.measurement.data && state.measurement.data.length > 0 && state.measurement.lastFetched && (Date.now() - state.measurement.lastFetched < 5 * 60 * 1000)) {
-    console.log('Units: Using cached data, last fetched:', new Date(state.measurement.lastFetched).toLocaleTimeString());
     return state.measurement.data;
   }
 
   try {
-    console.log('Units: Cache miss or expired, fetching fresh data');
     const data = await getUnits(); // Correct API call
     // Sort data by createdAt in descending order (newest first)
     const sortedData = [...data].sort((a, b) => {
@@ -22,7 +20,6 @@ export const fetchMeasurements = createAsyncThunk('measurement/fetchAll', async 
     });
     return sortedData;
   } catch (error) {
-    console.error('Units: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch units');
   }
 });
@@ -52,7 +49,6 @@ const measurementSlice = createSlice({
       state.codeFilter = action.payload.map((item) => item.code);
     },
     invalidateCache: (state) => {
-      console.log('Units: Cache invalidated');
       state.lastFetched = null;
     }
   },
@@ -63,7 +59,6 @@ const measurementSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchMeasurements.fulfilled, (state, action) => {
-        console.log('Units: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
         // Sort data by createdAt in descending order (newest first)
         state.data = [...action.payload].sort((a, b) => {

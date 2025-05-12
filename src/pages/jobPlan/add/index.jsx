@@ -38,7 +38,6 @@ const AddStore = () => {
 
   const { mutate: submit, isPending } = useMutation({
     mutationFn: async (body) => {
-      console.log('Submitting Job Plan:', body);
 
       const formattedBody = {
         ...body,

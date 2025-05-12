@@ -43,7 +43,6 @@ const AddStore = () => {
 
   const { mutate: submit, isPending } = useMutation({
     mutationFn: async (body) => {
-      console.log('Final body before submission:', JSON.stringify(body, null, 2));
 
       const assetExists = assets.some((asset) => asset._id === body.asset_or_location_id);
       const locationExists = locations.some((location) => location._id === body.asset_or_location_id);

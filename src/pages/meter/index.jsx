@@ -32,15 +32,11 @@ const Status = () => {
 
   // Fetch meter data on component mount using Redux
   useEffect(() => {
-    console.log('Dispatching fetchMeters...');
     dispatch(fetchMeters());
   }, [dispatch]);
 
   // Debugging logs
   useEffect(() => {
-    console.log('Meters:', meters);
-    console.log('Loading:', loading);
-    console.log('Error:', error);
   }, [meters, loading, error]);
 
   const openCreateForm = () => {

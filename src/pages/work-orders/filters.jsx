@@ -11,22 +11,40 @@ import {
   setCodeFilter,
   setPriorityFilter,
   setStatusFilter,
-  selectWorkOrdersFilters
+  selectWorkOrdersFilters,
+  selectWorkOrders
 } from 'features/workOrders/workOrdersSlice';
-import useWorkOrderFilters from 'hooks/data-hooks/useWorkOrderFilters';
 
 // @icons
 import { IconClipboardText, IconAlertTriangle, IconCheck } from '@tabler/icons-react';
 
+const workOrderStatuses = [
+  { name: 'Pending', value: 'pending' },
+  { name: 'In Progress', value: 'inProgress' },
+  { name: 'Completed', value: 'completed' }
+];
+
 const Filters = () => {
   const dispatch = useDispatch();
-  const { statuses, codeOptions, priorities, isPending } = useWorkOrderFilters();
+  const data = useSelector(selectWorkOrders);
   
   const {
     codeFilter,
     priorityFilter,
     statusFilter
   } = useSelector(selectWorkOrdersFilters);
+
+  // Extract unique work order numbers from raw data
+  const uniqueWorkOrderNumbers = React.useMemo(() => {
+    if (!data) return [];
+    return [...new Set(data.map((item) => item.workorder_no))].map((code) => ({ code }));
+  }, [data]);
+
+  // Extract unique priorities from raw data
+  const uniquePriorities = React.useMemo(() => {
+    if (!data) return [];
+    return [...new Set(data.map((item) => item.priority))].map((priority) => ({ name: priority }));
+  }, [data]);
 
   return (
     <Stack direction="row" spacing={1}>
@@ -39,12 +57,10 @@ const Filters = () => {
         minWidth="400px"
         autoCompleteProps={{
           multiple: true,
-          options: codeOptions || [],
-          getOptionLabel: (option) => option,
+          options: uniqueWorkOrderNumbers,
+          getOptionLabel: (option) => option?.code || '',
           value: codeFilter || [],
-          loading: isPending,
           onChange: (event, newValue) => {
-            console.log('Code filter changed:', newValue);
             dispatch(setCodeFilter(newValue));
           }
         }}
@@ -57,13 +73,11 @@ const Filters = () => {
         }}
         minWidth="400px"
         autoCompleteProps={{
-          options: statuses || [],
-          getOptionLabel: (option) => option.name,
-          value: statusFilter || '',
-          loading: isPending,
+          options: workOrderStatuses,
+          getOptionLabel: (option) => option?.name || '',
+          value: workOrderStatuses.find(s => s.value === statusFilter) || null,
           onChange: (event, newValue) => {
-            console.log('Status filter changed:', newValue);
-            dispatch(setStatusFilter(newValue));
+            dispatch(setStatusFilter(newValue?.value || ''));
           }
         }}
       />
@@ -76,11 +90,10 @@ const Filters = () => {
         minWidth="400px"
         autoCompleteProps={{
           multiple: true,
-          options: priorities || [],
-          getOptionLabel: (option) => option.name,
+          options: uniquePriorities,
+          getOptionLabel: (option) => option?.name || '',
           value: priorityFilter || [],
           onChange: (event, newValue) => {
-            console.log('Priority filter changed:', newValue);
             dispatch(setPriorityFilter(newValue));
           }
         }}

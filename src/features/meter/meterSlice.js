@@ -19,13 +19,11 @@ export const fetchMeters = createAsyncThunk('meter/fetchMeters', async (_, thunk
   const state = thunkAPI.getState();
 
   // If we have data and it's less than 5 minutes old, return cached data
-  if (state.meter.data && state.meter.data.length > 0 && state.meter.lastFetched && (Date.now() - state.meter.lastFetched < 5 * 60 * 1000)) {
-    console.log('Meters: Using cached data, last fetched:', new Date(state.meter.lastFetched).toLocaleTimeString());
+  if (state.meter.data && state.meter.data.length > 0 && state.meter.lastFetched && Date.now() - state.meter.lastFetched < 5 * 60 * 1000) {
     return state.meter.data;
   }
 
   try {
-    console.log('Meters: Cache miss or expired, fetching fresh data');
     const response = await getMeters();
     // Sort data by createdAt in descending order (newest first)
     const sortedData = [...response].sort((a, b) => {
@@ -35,7 +33,6 @@ export const fetchMeters = createAsyncThunk('meter/fetchMeters', async (_, thunk
     });
     return sortedData;
   } catch (error) {
-    console.error('Meters: Fetch failed', error);
     return thunkAPI.rejectWithValue(error.response?.data || 'Failed to fetch meters');
   }
 });
@@ -57,7 +54,6 @@ const meterSlice = createSlice({
       state.meterTypeFilter = action.payload;
     },
     invalidateCache: (state) => {
-      console.log('Meters: Cache invalidated');
       state.lastFetched = null;
     }
   },
@@ -68,7 +64,6 @@ const meterSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchMeters.fulfilled, (state, action) => {
-        console.log('Meters: Data updated, cache timestamp:', new Date(Date.now()).toLocaleTimeString());
         state.loading = false;
         // Sort data by createdAt in descending order (newest first)
         state.data = [...action.payload].sort((a, b) => {
@@ -79,7 +74,6 @@ const meterSlice = createSlice({
         state.lastFetched = Date.now();
       })
       .addCase(fetchMeters.rejected, (state, action) => {
-        console.error('Meters: Fetch failed:', action.payload);
         state.loading = false;
         state.error = action.payload;
       });
@@ -109,15 +103,6 @@ export const selectFilteredMeters = (state) => {
   const unitFilterIdsArray = unitFilter.map((item) => item._id);
 
   const matchesCriteria = (item) => {
-    // Debug logging
-    console.log('Filtering meter:', {
-      item,
-      statusFilter,
-      unitFilterIdsArray,
-      readingTypeFilter,
-      meterTypeFilter
-    });
-
     const matchesStatus = statusFilter ? item.status?.toLowerCase() === statusFilter.toLowerCase() : true;
 
     const matchesUnit = unitFilter.length > 0 ? unitFilterIdsArray.includes(item.uomId) : true;
@@ -126,19 +111,10 @@ export const selectFilteredMeters = (state) => {
 
     const matchesMeter = meterTypeFilter ? item.meterType === meterTypeFilter : true;
 
-    // Debug logging
-    console.log('Filter matches:', {
-      matchesStatus,
-      matchesUnit,
-      matchesReading,
-      matchesMeter
-    });
-
     return matchesStatus && matchesUnit && matchesReading && matchesMeter;
   };
 
   const filteredData = data.filter(matchesCriteria);
-  console.log('Filtered meters:', filteredData);
   return filteredData;
 };
 

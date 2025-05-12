@@ -12,13 +12,16 @@ const getPersistedIsFetched = () => {
 
 export const fetchAssets = createAsyncThunk('asset/fetchAll', async (_, thunkAPI) => {
   const state = thunkAPI.getState();
-  if (state.asset.isFetched && state.asset.data.length > 0 && state.asset.lastFetched && (Date.now() - state.asset.lastFetched < 5 * 60 * 1000)) {
-    console.log('Using cached asset data...');
+  if (
+    state.asset.isFetched &&
+    state.asset.data.length > 0 &&
+    state.asset.lastFetched &&
+    Date.now() - state.asset.lastFetched < 5 * 60 * 1000
+  ) {
     return state.asset.data;
   }
 
   try {
-    console.log('Fetching asset data from API...');
     const data = await getAssets();
     // Sort data by createdAt in descending order (newest first)
     const sortedData = [...data].sort((a, b) => {
@@ -67,7 +70,6 @@ const assetSlice = createSlice({
       state.meterFilter = action.payload;
     },
     invalidateCache: (state) => {
-      console.log('Assets: Cache invalidated');
       state.lastFetched = null;
       state.isFetched = false;
       persistIsFetched(false);
@@ -90,7 +92,6 @@ const assetSlice = createSlice({
         state.isFetched = true;
         state.lastFetched = Date.now();
         persistIsFetched(true);
-        console.log('Assets fetched and stored in Redux state:', state.data);
       })
       .addCase(fetchAssets.rejected, (state, action) => {
         state.loading = false;
@@ -135,23 +136,10 @@ export const selectFilteredAssets = (state) => {
 
     const matchesSafety = safetyFilter.length > 0 ? safetyFilterIdsArray.includes(item.safetyId) : true;
 
-    console.log('Filtering item:', {
-      item,
-      matchesStatus,
-      matchesType,
-      matchesLocation,
-      matchesSafety,
-      statusFilter,
-      typeFilterIdsArray,
-      locationFilter,
-      safetyFilterIdsArray
-    });
-
     return matchesStatus && matchesType && matchesLocation && matchesSafety;
   };
 
   const filteredData = data.filter(matchesCriteria);
-  console.log('Filtered results:', filteredData);
   return filteredData;
 };
 

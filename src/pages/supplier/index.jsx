@@ -31,7 +31,6 @@ const Supplier = () => {
 
   // Fetch supplier data on mount
   useEffect(() => {
-    console.log('Dispatching fetchSuppliers...');
     dispatch(fetchSuppliers());
   }, [dispatch]);
 

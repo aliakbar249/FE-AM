@@ -20,6 +20,7 @@ import Chip from 'components/mui/chip';
 import SimpleDataTable from 'components/simple-table';
 import Modal from 'components/mui/modal';
 import WorkOrderDetailsModal from './view/WorkOrderDetailsModel';
+import { selectFilteredWorkOrders, selectIsLoading } from 'features/workOrders/workOrdersSlice';
 
 import { IconCornerDownRightDouble, IconCalendarMonth } from '@tabler/icons-react';
 
@@ -27,9 +28,9 @@ const tasksModalDefaultProps = { visible: false, row: null };
 const itemsModalDefaultProps = { visible: false, row: null };
 
 const Table = () => {
-  const { setViewType, viewEnum } = useSelector((state) => state.workOrders); // Use Redux state
-  const workOrders = useSelector((state) => state.workOrders.data);
-  const isPending = useSelector((state) => state.workOrders.isPending);
+  const filteredData = useSelector(selectFilteredWorkOrders);
+  const isPending = useSelector(selectIsLoading);
+  const { setViewType, viewEnum } = useSelector((state) => state.workOrders);
 
   const [tasksModalProps, setTasksModalProps] = useState(tasksModalDefaultProps);
   const [itemsModalProps, setItemsModalProps] = useState(itemsModalDefaultProps);
@@ -100,7 +101,7 @@ const Table = () => {
   }, []);
 
   const table = useTable({
-    data: workOrders,
+    data: filteredData,
     columns,
     state: { showSkeletons: isPending },
     renderToolbarInternalActions: ({ table }) => (
