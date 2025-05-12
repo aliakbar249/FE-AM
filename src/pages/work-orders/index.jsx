@@ -14,6 +14,7 @@ import { work_add } from 'layouts/navigation';
 import CalenderView from './calender';
 import Show from 'components/utils/show';
 import { IconPlus } from '@tabler/icons-react';
+import Filters from './filters';
 
 const WorkOrders = () => {
   const dispatch = useDispatch();
@@ -56,6 +57,7 @@ function Children() {
       </Stack>
 
       <Stack mt={2}>
+        <Filters />
         <Show>
           <Show.When isTrue={viewType === viewEnum.list}>
             <Card>

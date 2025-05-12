@@ -12,17 +12,15 @@ import Autocomplete from 'components/mui/autocomplete';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import MultiSelectWithLevels from 'components/mui/deep-multi-select';
 import {
-  setLocationFilter,
+  setCodeFilter,
+  setPriorityFilter,
   setStatusFilter,
-  setTypeFilter,
-  setSafetyFilter,
-  selectAssetFilters
-} from 'features/asset/assetSlice';
+} from 'features/workOrders/workOrdersSlice';
 
 // @icons
 import { status, safety, types, location } from 'layouts/navigation';
+import { IconClipboardText, IconAlertTriangle, IconCheck } from '@tabler/icons-react'; // use these icons
 
-const statuses = ['active', 'inActive'];
 
 const Filters = () => {
   const dispatch = useDispatch();

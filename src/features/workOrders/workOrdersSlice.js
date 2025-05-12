@@ -33,6 +33,9 @@ const initialState = {
   error: null,
   viewType: 'list',
   lastFetched: null,
+  codeFilter: [],
+  priorityFilter: [],
+  statusFilter: [],
   viewEnum: {
     list: 'list',
     calendar: 'calendar', 
@@ -43,6 +46,15 @@ const workOrdersSlice = createSlice({
   name: 'workOrders',
   initialState,
   reducers: {
+    setCodeFilter: (state, action) => {
+      state.codeFilter = action.payload;
+    },
+    setPriorityFilter: (state, action) => {
+      state.priorityFilter = action.payload;
+    },
+    setStatusFilter: (state, action) => {
+      state.statusFilter = action.payload;
+    },
     setViewType: (state, action) => {
       state.viewType = action.payload;
     },
@@ -70,7 +82,46 @@ const workOrdersSlice = createSlice({
   },
 });
 
-export const { setViewType, invalidateCache } = workOrdersSlice.actions;
+export const { 
+  setViewType, 
+  invalidateCache, 
+  setCodeFilter, 
+  setStatusFilter, 
+  setPriorityFilter 
+} = workOrdersSlice.actions;
+
 export const selectWorkOrders = (state) => state.workOrders.data;
 export const selectIsLoading = (state) => state.workOrders.isPending;
+
+export const selectWorkOrdersFilters = (state) => ({
+  codeFilter: state.workOrders.codeFilter,
+  priorityFilter: state.workOrders.priorityFilter,
+  statusFilter: state.workOrders.statusFilter,
+});
+
+export const selectFilteredWorkOrders = (state) => {
+  const { data, codeFilter, priorityFilter, statusFilter } = state.workOrders;
+
+  if (!data) return [];
+
+  if (codeFilter.length === 0 && priorityFilter.length === 0 && statusFilter.length === 0) {
+    return data;
+  }
+
+
+  const matchesCriteria = (item) => {
+    const matchesCode = !codeFilter || 
+      (item.workorder_no && item.workorder_no.toLowerCase().includes(codeFilter.toLowerCase()));
+
+    const matchesPriority = !priorityFilter || item.priority === priorityFilter;
+
+    const matchesStatus = !statusFilter || item.status === statusFilter;
+
+    return matchesCode && matchesPriority && matchesStatus;
+  };
+
+  const filteredData = data.filter(matchesCriteria);
+  return filteredData;
+};
+
 export default workOrdersSlice.reducer;

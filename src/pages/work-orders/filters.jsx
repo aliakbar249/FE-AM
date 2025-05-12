@@ -1,92 +1,92 @@
 import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
-import Button from '@mui/material/Button';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
-import Grid from '@mui/material/Grid2';
-import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
 
-// @mui
-import { IconWorld, IconFilter, IconMapPin, IconCalendarDue } from '@tabler/icons-react';
-import { IconChartBar, IconBookmark, IconRestore } from '@tabler/icons-react';
+// @project
+import Autocomplete from 'components/mui/autocomplete';
+import {
+  setCodeFilter,
+  setPriorityFilter,
+  setStatusFilter,
+  selectWorkOrdersFilters
+} from 'features/workOrders/workOrdersSlice';
+import useWorkOrderFilters from 'hooks/data-hooks/useWorkOrderFilters';
 
-const Tabs = () => {
-  const [age, setAge] = React.useState('');
+// @icons
+import { IconClipboardText, IconAlertTriangle, IconCheck } from '@tabler/icons-react';
 
-  const handleChange = (event) => {
-    setAge(event.target.value);
-  };
-
-  const buttonOptions = [
-    { label: 'Filter', icon: <IconFilter /> },
-    { label: 'Everyone', icon: <IconWorld /> },
-    { label: 'Anywhere', icon: <IconMapPin /> },
-    { label: 'Any Day', icon: <IconCalendarDue /> },
-    { label: 'Open, On Hold, In Progress', icon: null },
-    { label: 'Any Priority', icon: <IconChartBar /> },
-    { label: 'Bookmarked', icon: <IconBookmark /> },
-    { label: 'Reset', icon: <IconRestore />, sx: { color: 'error.main' } }
-  ];
+const Filters = () => {
+  const dispatch = useDispatch();
+  const { statuses, codeOptions, priorities, isPending } = useWorkOrderFilters();
+  
+  const {
+    codeFilter,
+    priorityFilter,
+    statusFilter
+  } = useSelector(selectWorkOrdersFilters);
 
   return (
-    <Box component={'form'} width={'100%'}>
-      <Grid container spacing={1}>
-        <Grid size={4}>
-          <FormControl fullWidth>
-            <InputLabel id="demo-simple-select-label">Age</InputLabel>
-            <Select labelId="demo-simple-select-label" id="demo-simple-select" value={age} label="Age" onChange={handleChange}>
-              {buttonOptions.map((option, index) => (
-                <MenuItem key={index} value={option.label}>
-                  {option.icon && <span style={{ marginRight: 8 }}>{option.icon}</span>}
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth>
-            <InputLabel id="demo-simple-select-label">Age</InputLabel>
-            <Select labelId="demo-simple-select-label" id="demo-simple-select" value={age} label="Age" onChange={handleChange}>
-              {buttonOptions.map((option, index) => (
-                <MenuItem key={index} value={option.label}>
-                  {option.icon && <span style={{ marginRight: 8 }}>{option.icon}</span>}
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid size={4}>
-          <FormControl fullWidth>
-            <InputLabel id="demo-simple-select-label">Age</InputLabel>
-            <Select labelId="demo-simple-select-label" id="demo-simple-select" value={age} label="Age" onChange={handleChange}>
-              {buttonOptions.map((option, index) => (
-                <MenuItem key={index} value={option.label}>
-                  {option.icon && <span style={{ marginRight: 8 }}>{option.icon}</span>}
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid size={12}>
-          <Stack direction={'row'} alignItems={'center'} justifyContent={'flex-end'} gap={1}>
-            <Button variant="outlined" startIcon={<IconRestore />}>
-              Reset
-            </Button>
-            <Button variant="contained" startIcon={<IconFilter />}>
-              Filter
-            </Button>
-          </Stack>
-        </Grid>
-      </Grid>
-    </Box>
+    <Stack direction="row" spacing={1}>
+      <Autocomplete
+        buttonProps={{
+          children: 'Code',
+          startIcon: <IconClipboardText />,
+          endIcon: codeFilter?.length > 0 && <Chip label={codeFilter.length} size="small" color="primary" />
+        }}
+        minWidth="400px"
+        autoCompleteProps={{
+          multiple: true,
+          options: codeOptions || [],
+          getOptionLabel: (option) => option,
+          value: codeFilter || [],
+          loading: isPending,
+          onChange: (event, newValue) => {
+            console.log('Code filter changed:', newValue);
+            dispatch(setCodeFilter(newValue));
+          }
+        }}
+      />
+      <Autocomplete
+        buttonProps={{
+          children: 'Status',
+          startIcon: <IconCheck />,
+          endIcon: statusFilter && <Chip label={1} size="small" color="primary" />
+        }}
+        minWidth="400px"
+        autoCompleteProps={{
+          options: statuses || [],
+          getOptionLabel: (option) => option.name,
+          value: statusFilter || '',
+          loading: isPending,
+          onChange: (event, newValue) => {
+            console.log('Status filter changed:', newValue);
+            dispatch(setStatusFilter(newValue));
+          }
+        }}
+      />
+      <Autocomplete
+        buttonProps={{
+          children: 'Priority',
+          startIcon: <IconAlertTriangle />,
+          endIcon: priorityFilter?.length > 0 && <Chip label={priorityFilter.length} size="small" color="primary" />
+        }}
+        minWidth="400px"
+        autoCompleteProps={{
+          multiple: true,
+          options: priorities || [],
+          getOptionLabel: (option) => option.name,
+          value: priorityFilter || [],
+          onChange: (event, newValue) => {
+            console.log('Priority filter changed:', newValue);
+            dispatch(setPriorityFilter(newValue));
+          }
+        }}
+      />
+    </Stack>
   );
 };
 
-export default Tabs;
+export default Filters;
