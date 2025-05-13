@@ -59,7 +59,7 @@ const AuthLogin = ({ ...others }) => {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} {...others}>
-      <Grid container gap={3}>
+      <Grid container gap={1}>
         <Grid size={12}>
           <FormControl fullWidth error={Boolean(errors.username)}>
             <Controller
