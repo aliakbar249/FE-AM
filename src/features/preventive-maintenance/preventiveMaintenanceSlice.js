@@ -48,6 +48,13 @@ const preventiveMaintenanceSlice = createSlice({
     },
     setGeneratedStatusFilter: (state, action) => {
       state.generatedStatusFilter = action.payload;
+    },
+    updateGeneratedStatus: (state, action) => {
+      const { pm_id } = action.payload;
+      const index = state.data.findIndex((item) => item._id === pm_id);
+      if (index !== -1) {
+        state.data[index].generated_status =true; 
+      }
     }
   },
   extraReducers: (builder) => {
@@ -69,7 +76,7 @@ const preventiveMaintenanceSlice = createSlice({
   }
 });
 
-export const { invalidateCache, setCodeFilter, setPriorityFilter, setGeneratedStatusFilter } = preventiveMaintenanceSlice.actions;
+export const { invalidateCache, setCodeFilter, setPriorityFilter, setGeneratedStatusFilter, updateGeneratedStatus } = preventiveMaintenanceSlice.actions;
 
 export const selectPreventiveMaintenanceData = (state) => state.preventiveMaintenance.data;
 export const selectPreventiveMaintenanceLoading = (state) => state.preventiveMaintenance.isPending;

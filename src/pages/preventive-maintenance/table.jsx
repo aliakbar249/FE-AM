@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { MaterialReactTable } from 'material-react-table';
 import { toast } from 'sonner';
@@ -14,7 +15,8 @@ import Chip from 'components/mui/chip';
 import { getUserDate } from 'utils/date-formatter';
 import PMDetailModal from './view/PMDetailModal';
 import { GenerateWorkOrder } from 'services/work-order';
-import { selectFilteredPreventiveMaintenance } from 'features/preventive-maintenance/preventiveMaintenanceSlice';
+import { selectFilteredPreventiveMaintenance, updateGeneratedStatus } from 'features/preventive-maintenance/preventiveMaintenanceSlice';
+import { fetchWorkOrders } from 'features/workOrders/workOrdersSlice';
 
 const Table = () => {
   const filteredData = useSelector(selectFilteredPreventiveMaintenance);
@@ -23,6 +25,8 @@ const Table = () => {
   const [selectedRow, setSelectedRow] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [loadingId, setLoadingId] = useState(null);
+
+  const dispatch = useDispatch();
 
   const handleViewClick = (row) => {
     setSelectedRow(row);
@@ -38,9 +42,9 @@ const Table = () => {
     try {
       setLoadingId(pm_id);
       await GenerateWorkOrder(pm_id);
-
+      dispatch(updateGeneratedStatus({ pm_id }));
+      dispatch(fetchWorkOrders());
       toast.success('Work Order Generated Successfully!');
-      // Consider dispatching fetchPreventiveMaintenanceList() here to refresh data from server
     } catch (error) {
       toast.error('Failed to generate work order.');
     } finally {
@@ -82,12 +86,7 @@ const Table = () => {
           row.generated_status === '1' || row.generated_status === true ? (
             'Generated'
           ) : (
-            <Button
-              variant="outlined"
-              size="small"
-              onClick={() => handleGenerateWorkOrder(row._id)}
-              disabled={loadingId === row._id}
-            >
+            <Button variant="outlined" size="small" onClick={() => handleGenerateWorkOrder(row._id)} disabled={loadingId === row._id}>
               {loadingId === row._id ? 'Generating...' : 'Generate work order(s)'}
             </Button>
           ),
@@ -99,11 +98,7 @@ const Table = () => {
         header: 'Action',
         size: 60,
         Cell: ({ row }) => (
-          <IconButton
-            onClick={() => handleViewClick(row.original)}
-            color="primary"
-            size="small"
-          >
+          <IconButton onClick={() => handleViewClick(row.original)} color="primary" size="small">
             <VisibilityIcon />
           </IconButton>
         )
@@ -120,13 +115,7 @@ const Table = () => {
   return (
     <>
       <MaterialReactTable table={table} />
-      {selectedRow && (
-        <PMDetailModal
-          visible={modalVisible}
-          onClose={() => setModalVisible(false)}
-          row={selectedRow}
-        />
-      )}
+      {selectedRow && <PMDetailModal visible={modalVisible} onClose={() => setModalVisible(false)} row={selectedRow} />}
     </>
   );
 };
