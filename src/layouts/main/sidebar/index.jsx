@@ -23,8 +23,8 @@ import { useLayout } from '../context';
 import Show from 'components/utils/show';
 import Collapsible from './collapsible';
 
-import Logo from '/src/assets/logo.svg';
-import Favicon from '/favicon/favicon.svg';
+import Logo from '/src/assets/New-logo.png';
+import Favicon from '/favicon/facilifi-logo.png';
 
 const Sidebar = () => {
   const { navVisibility, toggleNav } = useLayout();
@@ -156,38 +156,46 @@ const Sidebar = () => {
             borderBottom: '1px solid #e0e0e0',
           }}
         >
-
-{!isCollapsed ? (
-     <Box
-  component="img"
-  src={Logo}
-  alt="Logo"
-  sx={{
-    height: '60px',
-    maxWidth: '160px',
-    width: '80%',
-    mt: 1,
-    opacity: 1,
-    transform: 'scale(1)',
-    transition: 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out',
-  }}
-/>
-) : (
-<Box
-  component="img"
-  src={Favicon}
-  alt="Favicon"
-  sx={{
-    height: '36px',
-    width: '36px',
-    mt: 1,
-    opacity: 1,
-    transform: 'scale(1)',
-    transition: 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out',
-  }}
-/>
-
-    )}
+          {!isCollapsed ? (
+            <Box
+              component="img"
+              src={Logo}
+              alt="Logo"
+              sx={{
+                height: '65px',
+                maxWidth: '200px',
+                width: 'auto',
+                mt: 1,
+                opacity: 1,
+                transform: 'translateX(0)',
+                transition: 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.4,0,0.2,1)',
+              }}
+            />
+          ) : (
+            <Box
+              component="img"
+              src={Favicon}
+              alt="Favicon"
+              sx={{
+                height: '110px',
+                width: '85px',
+                display: 'block',
+                margin: 'auto',
+                opacity: 1,
+                mt: -3.5,
+                transform: 'translateX(0)',
+                transition: 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.4,0,0.2,1)',
+                '&.fade-exit': {
+                  opacity: 0,
+                  transform: 'translateX(-20px)',
+                },
+                '&.fade-enter': {
+                  opacity: 1,
+                  transform: 'translateX(0)',
+                },
+              }}
+            />
+          )}
           {/* Placeholder for logo area */}
         </Box>
 
