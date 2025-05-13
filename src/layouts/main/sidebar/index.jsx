@@ -27,16 +27,11 @@ import Logo from '/src/assets/New-logo.png';
 import Favicon from '/favicon/facilifi-logo.png';
 
 const Sidebar = () => {
-  const { navVisibility, toggleNav } = useLayout();
+  const { navVisibility, toggleNav, isCollapsed, handleCollapseToggle } = useLayout();
   const { checkChildActivation } = useParentActive();
 
-  const [isCollapsed, setIsCollapsed] = useState(true);
   const [hoveredItem, setHoveredItem] = useState(null);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
-
-  const handleCollapseToggle = () => {
-    setIsCollapsed((prev) => !prev);
-  };
 
   const list = navigation.map((item, index) => {
     if (item.children) {
@@ -165,37 +160,15 @@ const Sidebar = () => {
                 height: '65px',
                 maxWidth: '200px',
                 width: 'auto',
-                mt: 1,
-                opacity: 1,
-                transform: 'translateX(0)',
-                transition: 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.4,0,0.2,1)',
-              }}
-            />
-          ) : (
-            <Box
-              component="img"
-              src={Favicon}
-              alt="Favicon"
-              sx={{
-                height: '110px',
-                width: '85px',
                 display: 'block',
                 margin: 'auto',
+                mt: -0.5,
                 opacity: 1,
-                mt: -3.5,
                 transform: 'translateX(0)',
-                transition: 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.4,0,0.2,1)',
-                '&.fade-exit': {
-                  opacity: 0,
-                  transform: 'translateX(-20px)',
-                },
-                '&.fade-enter': {
-                  opacity: 1,
-                  transform: 'translateX(0)',
-                },
+                transition: 'opacity 0.4s, transform 0.4s, margin 0.4s',
               }}
             />
-          )}
+          ) : null}
           {/* Placeholder for logo area */}
         </Box>
 
