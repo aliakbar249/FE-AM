@@ -1,9 +1,9 @@
-
 import React, { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { NavLink } from 'react-router-dom';
+import { Box } from '@mui/material';
 
 // material-ui
 import FormControl from '@mui/material/FormControl';
@@ -243,6 +243,20 @@ const AuthLogin = ({ ...others }) => {
           </Stack>
         </Grid>
       </Grid>
+      <Box
+        sx={{
+          position: 'fixed',
+          bottom: 16,
+          left: 0,
+          width: '100%',
+          textAlign: 'center',
+          color: 'grey.600',
+          fontSize: 14,
+          zIndex: 100,
+        }}
+      >
+        © {new Date().getFullYear()} Powered by FACILIFI
+      </Box>
     </form>
   );
 };
