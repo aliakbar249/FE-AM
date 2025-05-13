@@ -4,7 +4,7 @@ import React from 'react';
 import Box from '@mui/material/Box';
 
 // logo
-import logo from 'assets/logo.svg';
+import logo from 'assets/facilifi logo (1).png';  
 
 const LogoContainer = ({ sx, ...props }) => {
   return (

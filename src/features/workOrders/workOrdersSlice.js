@@ -26,6 +26,7 @@ const initialState = {
   error: null,
   viewType: 'list',
   lastFetched: null,
+  lastGenerated: null,
   codeFilter: [],
   priorityFilter: [],
   statusFilter: '',
@@ -53,6 +54,9 @@ const workOrdersSlice = createSlice({
     },
     invalidateCache: (state) => {
       state.lastFetched = null;
+    },
+    setLastGenerated: (state, action) => {
+      state.lastGenerated = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -65,6 +69,7 @@ const workOrdersSlice = createSlice({
         state.data = action.payload;
         state.isPending = false;
         state.lastFetched = Date.now();
+        state.lastGenerated = null; // Reset lastGenerated after fetching
       })
       .addCase(fetchWorkOrders.rejected, (state, action) => {
         state.isPending = false;
@@ -73,7 +78,7 @@ const workOrdersSlice = createSlice({
   }
 });
 
-export const { setViewType, invalidateCache, setCodeFilter, setStatusFilter, setPriorityFilter } = workOrdersSlice.actions;
+export const { setViewType, invalidateCache, setCodeFilter, setStatusFilter, setPriorityFilter, setLastGenerated } = workOrdersSlice.actions;
 
 export const selectWorkOrders = (state) => state.workOrders.data;
 export const selectIsLoading = (state) => state.workOrders.isPending;

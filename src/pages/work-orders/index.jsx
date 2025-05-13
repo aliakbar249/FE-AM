@@ -19,12 +19,14 @@ import Filters from './filters';
 const WorkOrders = () => {
   const dispatch = useDispatch();
   const workOrders = useSelector((state) => state.workOrders.data);
+  const lastGenerated = useSelector((state) => state.workOrders.lastGenerated);
 
   useEffect(() => {
-    if (!workOrders || workOrders.length === 0) {
+    // Fetch data if there's no data or if we just generated a work order
+    if (!workOrders || workOrders.length === 0 || lastGenerated) {
       dispatch(fetchWorkOrders());
     }
-  }, [dispatch, workOrders]);
+  }, [dispatch, workOrders, lastGenerated]);
 
   return <Children />;
 };
@@ -57,7 +59,7 @@ function Children() {
       </Stack>
 
         <Filters />
-      <Stack mt={0.5}>
+      
         <Show>
           <Show.When isTrue={viewType === viewEnum.list}>
             <Card>
@@ -68,7 +70,6 @@ function Children() {
             <CalenderView />
           </Show.Else>
         </Show>
-      </Stack>
     </div>
   );
 }

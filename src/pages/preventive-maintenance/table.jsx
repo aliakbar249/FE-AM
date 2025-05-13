@@ -16,11 +16,13 @@ import { getUserDate } from 'utils/date-formatter';
 import PMDetailModal from './view/PMDetailModal';
 import { GenerateWorkOrder } from 'services/work-order';
 import { selectFilteredPreventiveMaintenance, updateGeneratedStatus } from 'features/preventive-maintenance/preventiveMaintenanceSlice';
-import { fetchWorkOrders } from 'features/workOrders/workOrdersSlice';
+import { fetchWorkOrders, invalidateCache, selectFilteredWorkOrders, selectIsLoading, setLastGenerated } from 'features/workOrders/workOrdersSlice';
 
 const Table = () => {
   const filteredData = useSelector(selectFilteredPreventiveMaintenance);
   const isPending = useSelector((state) => state.preventiveMaintenance.isPending);
+  const workOrders = useSelector(selectFilteredWorkOrders);
+  const workOrdersLoading = useSelector(selectIsLoading);
 
   const [selectedRow, setSelectedRow] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -51,7 +53,10 @@ const Table = () => {
       const response = await GenerateWorkOrder(pm_id);
       if (response) {
         dispatch(updateGeneratedStatus({ pm_id }));
-        dispatch(fetchWorkOrders());
+        // Set lastGenerated and fetch fresh data
+        dispatch(setLastGenerated(Date.now()));
+        dispatch(invalidateCache());
+        await dispatch(fetchWorkOrders()).unwrap();
         toast.success('Work Order Generated Successfully!');
       }
     } catch (error) {
