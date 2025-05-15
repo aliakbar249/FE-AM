@@ -98,6 +98,8 @@ const Table = () => {
     ];
   }, []);
 
+  
+
   const table = useTable({
     data: filteredData,
     columns,
