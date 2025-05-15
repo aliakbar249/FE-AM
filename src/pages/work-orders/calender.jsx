@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import Calender from 'components/mui/calender';
 import { useDispatch, useSelector } from 'react-redux';
-import { setViewType } from 'features/workOrders/workOrdersSlice'; // Make sure to add the action to change viewType
+import { setViewType, selectFilteredWorkOrders } from 'features/workOrders/workOrdersSlice'; // Make sure to add the action to change viewType
 
 const PriorityEnum = {
   none: 'primary',
@@ -12,7 +12,8 @@ const PriorityEnum = {
 
 const CalenderView = () => {
   const dispatch = useDispatch();
-  const { filterdData, isPending, viewEnum } = useSelector((state) => state.workOrders); // Access state from Redux
+  const { isPending, viewEnum } = useSelector((state) => state.workOrders); // Access state from Redux
+  const filterdData = useSelector(selectFilteredWorkOrders);
 
   const datedData = useMemo(() => {
     return filterdData.map((item) => ({ ...item, date: item.due_date }));
@@ -30,7 +31,7 @@ const CalenderView = () => {
         listToggler: {
           text: 'List View',
           hint: 'Toggle list view',
-          click: handleListViewToggle, // Updated to dispatch action
+          click: handleListViewToggle // Updated to dispatch action
         }
       }}
       headerToolbar={{ start: 'prev, next, title, listToggler', end: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth' }}

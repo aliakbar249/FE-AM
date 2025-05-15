@@ -1,10 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  MaterialReactTable,
-  MRT_ShowHideColumnsButton,
-  MRT_ToggleFullScreenButton,
-  MRT_ToggleFiltersButton
-} from 'material-react-table';
+import { MaterialReactTable, MRT_ShowHideColumnsButton, MRT_ToggleFullScreenButton, MRT_ToggleFiltersButton } from 'material-react-table';
 
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -13,7 +8,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import useTable from 'hooks/useTable';
 import Chip from 'components/mui/chip';
@@ -24,13 +19,16 @@ import { selectFilteredWorkOrders, selectIsLoading } from 'features/workOrders/w
 
 import { IconCornerDownRightDouble, IconCalendarMonth } from '@tabler/icons-react';
 
+import { setViewType } from '../../features/workOrders/workOrdersSlice';
+
 const tasksModalDefaultProps = { visible: false, row: null };
 const itemsModalDefaultProps = { visible: false, row: null };
 
 const Table = () => {
   const filteredData = useSelector(selectFilteredWorkOrders);
   const isPending = useSelector(selectIsLoading);
-  const { setViewType, viewEnum } = useSelector((state) => state.workOrders);
+  const { viewEnum } = useSelector((state) => state.workOrders);
+  const dispatch = useDispatch();
 
   const [tasksModalProps, setTasksModalProps] = useState(tasksModalDefaultProps);
   const [itemsModalProps, setItemsModalProps] = useState(itemsModalDefaultProps);
@@ -107,7 +105,7 @@ const Table = () => {
     renderToolbarInternalActions: ({ table }) => (
       <>
         <Tooltip title="Toggle calendar view">
-          <IconButton onClick={() => setViewType(viewEnum.calender)}>
+          <IconButton onClick={() => dispatch(setViewType(viewEnum.calender))}>
             <IconCalendarMonth />
           </IconButton>
         </Tooltip>
