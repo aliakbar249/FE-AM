@@ -2,20 +2,25 @@ import React, { useMemo } from 'react';
 import { MaterialReactTable } from 'material-react-table';
 import { useNavigate } from 'react-router-dom';
 
+// @redux
+import { useSelector } from 'react-redux';
+import { selectFilteredTypes, selectTypesLoading } from 'features/types/typesSlice';
+
 // @project
 import useTable from 'hooks/useTable';
-import { useTypes } from './context';
 import Chip from 'components/mui/chip';
 import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
+import { type_add, configuration } from 'layouts/navigation';
 
 // @icons
 import { IconPencil } from '@tabler/icons-react';
-import { configuration, type_add } from 'layouts/navigation';
 
 const Table = () => {
-  const { filterdData, isPending } = useTypes();
+  const data = useSelector(selectFilteredTypes);
+  const isPending = useSelector(selectTypesLoading);
   const navigate = useNavigate();
+
   const columns = useMemo(() => {
     const statusEnum = {
       active: <Chip skin="light" label="Active" color="success" />,
@@ -25,7 +30,7 @@ const Table = () => {
       {
         accessorKey: 'entity',
         header: 'Entity',
-        size: 140,
+        size: 150,
         grow: true
       },
       {
@@ -50,7 +55,7 @@ const Table = () => {
   }, []);
 
   const table = useTable({
-    data: filterdData,
+    data: data || [],
     columns,
     enableRowActions: true,
     renderRowActions: ({ row }) => {
@@ -64,6 +69,7 @@ const Table = () => {
     },
     state: { showSkeletons: isPending }
   });
+
   return <MaterialReactTable table={table} />;
 };
 

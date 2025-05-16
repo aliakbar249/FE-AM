@@ -39,7 +39,6 @@ const blankEvent = {
 
 const Calender = (props) => {
   function handleSelectEvent(info) {
-    console.log(info);
   }
   const calenderOptions = {
     plugins: [interactionPlugin, dayGridPlugin, timeGridPlugin, listPlugin],

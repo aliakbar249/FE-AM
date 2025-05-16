@@ -3,6 +3,7 @@ import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { NavLink } from 'react-router-dom';
+import { Box } from '@mui/material';
 
 // material-ui
 import FormControl from '@mui/material/FormControl';
@@ -58,7 +59,7 @@ const AuthLogin = ({ ...others }) => {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} {...others}>
-      <Grid container gap={3}>
+      <Grid container gap={1}>
         <Grid size={12}>
           <FormControl fullWidth error={Boolean(errors.username)}>
             <Controller
@@ -70,21 +71,27 @@ const AuthLogin = ({ ...others }) => {
                   type="text"
                   {...field}
                   label="Username"
-                  color="secondary"
-                  variant="outlined"
-                  helperText={errors.username ? errors.username.message : ''}
+                  helperText={errors.username ? errors.username.message : '\u00A0'}
+                  FormHelperTextProps={{
+                    sx: {
+                      minHeight: '1.5em',
+                      color: '#999'
+                    }
+                  }}
                   sx={{
                     '& .MuiOutlinedInput-root': {
                       height: 42,
-                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? theme.palette.background.default : theme.palette.common.white),
+                      bgcolor: 'white',
                       borderRadius: '8px',
                       overflow: 'hidden',
                       '& input': {
-                        color: '#333'
+                        color: 'black'
                       },
                       '& input:-webkit-autofill': {
                         WebkitBoxShadow: '0 0 0 1000px white inset',
-                        transition: 'background-color 5000s ease-in-out 0s'
+                        transition: 'background-color 5000s ease-in-out 0s',
+                        color: 'black',
+                        WebkitTextFillColor: 'black'
                       },
                       '&.Mui-focused fieldset': {
                         borderColor: '#999'
@@ -92,17 +99,19 @@ const AuthLogin = ({ ...others }) => {
                     },
 
                     '& label': {
-                      top: '50%',
+                      top: '31%',
                       transform: 'translateY(-50%)',
                       fontSize: '0.9rem',
                       fontWeight: '500',
                       paddingLeft: '16px',
-                      transition: 'all 0.2s ease-in-out'
+                      transition: 'all 0.2s ease-in-out',
+                      color: '#999',
+                      marginTop: '1px'
                     },
                     '& label.MuiInputLabel-shrink': {
                       top: '-8px',
                       paddingLeft: '22px',
-
+                      color: '#999',
                       transform: 'translateY(0%) scale(0.75)'
                     }
                   }}
@@ -122,20 +131,28 @@ const AuthLogin = ({ ...others }) => {
                   type={showPassword ? 'text' : 'password'}
                   {...field}
                   label="Password"
-                  variant="outlined"
-                  color="secondary"
+                  helperText={errors.password ? errors.password.message : '\u00A0'}
+                  FormHelperTextProps={{
+                    sx: {
+                      minHeight: '1.5em',
+                      color: '#999'
+                    }
+                  }}
                   sx={{
                     '& .MuiOutlinedInput-root': {
                       height: 42,
-                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? theme.palette.background.default : theme.palette.common.white),
+                      bgcolor: 'white',
+
                       borderRadius: '8px',
                       overflow: 'hidden',
                       '& input': {
-                        color: '#333'
+                        color: 'black'
                       },
                       '& input:-webkit-autofill': {
                         WebkitBoxShadow: '0 0 0 1000px white inset',
-                        transition: 'background-color 5000s ease-in-out 0s'
+                        transition: 'background-color 5000s ease-in-out 0s',
+                        color: 'black',
+                        WebkitTextFillColor: 'black'
                       },
                       '& fieldset': {},
                       '&.Mui-focused fieldset': {
@@ -144,16 +161,19 @@ const AuthLogin = ({ ...others }) => {
                     },
 
                     '& label': {
-                      top: '50%',
+                      top: '31%',
                       transform: 'translateY(-50%)',
                       fontSize: '0.9rem',
                       fontWeight: '500',
                       paddingLeft: '16px',
-                      transition: 'all 0.2s ease-in-out'
+                      transition: 'all 0.2s ease-in-out',
+                      color: '#999',
+                      marginTop: '1px'
                     },
                     '& label.MuiInputLabel-shrink': {
                       top: '-8px',
                       paddingLeft: '22px',
+                      color: '#999',
 
                       transform: 'translateY(0%) scale(0.75)'
                     }
@@ -168,7 +188,7 @@ const AuthLogin = ({ ...others }) => {
                             onMouseDown={handleMouseDownPassword}
                             edge="end"
                             size="large"
-                            color="#175EA1"
+                            sx={{ color: '#999' }}
                           >
                             {showPassword ? <IconEye /> : <IconEyeOff />}
                           </IconButton>
@@ -176,7 +196,6 @@ const AuthLogin = ({ ...others }) => {
                       )
                     }
                   }}
-                  helperText={errors.password ? errors.password.message : ''}
                 />
               )}
             />
@@ -224,6 +243,20 @@ const AuthLogin = ({ ...others }) => {
           </Stack>
         </Grid>
       </Grid>
+      <Box
+        sx={{
+          position: 'fixed',
+          bottom: 16,
+          left: 0,
+          width: '100%',
+          textAlign: 'center',
+          color: 'grey.600',
+          fontSize: 14,
+          zIndex: 100,
+        }}
+      >
+        © {new Date().getFullYear()} Powered by FACILIFI
+      </Box>
     </form>
   );
 };

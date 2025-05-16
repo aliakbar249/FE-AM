@@ -1,14 +1,16 @@
-import { useQuery } from '@tanstack/react-query';
-import { getActiveUnits } from 'services/measurement-unit';
-
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchUnitOptions, selectUnitOptions } from 'features/filters/filterOptionsSlice';
+import React from 'react';
 const useActiveUnits = () => {
-  const response = useQuery({
-    queryKey: ['active-units-list'],
-    queryFn: async () => {
-      return await getActiveUnits();
-    }
-  });
-  return response;
+  const dispatch = useDispatch();
+  const { data, loading: isPending, error } = useSelector(selectUnitOptions);
+  React.useEffect(() => {
+    dispatch(fetchUnitOptions());
+  }, [dispatch]);
+  return {
+    data,
+    isPending,
+    error
+  };
 };
-
 export default useActiveUnits;

@@ -20,8 +20,10 @@ const ButtonStyleSwitch = ({ value, setValue, label = 'Place label here' }) => {
     palette: { mode }
   } = useTheme();
 
-  const handleToggle = () => {
-    setValue((prev) => !prev);
+  const handleToggle = (e) => {
+    // Prevent default to avoid double handling
+    e.preventDefault();
+    setValue(!value);
   };
 
   return (
@@ -32,7 +34,13 @@ const ButtonStyleSwitch = ({ value, setValue, label = 'Place label here' }) => {
       onClick={handleToggle}
       aria-pressed={value}
     >
-      <Switch checked={value} onChange={(e) => setValue(e.target.checked)} inputProps={{ 'aria-label': 'controlled' }} size="small" />
+      <Switch 
+        checked={value} 
+        onChange={(e) => setValue(e.target.checked)} 
+        inputProps={{ 'aria-label': 'controlled' }} 
+        size="small"
+        onClick={(e) => e.stopPropagation()} // Prevent event bubbling
+      />
       {label}
     </ToggleButton>
   );

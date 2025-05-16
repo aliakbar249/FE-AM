@@ -2,6 +2,8 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { invalidateCache, fetchStores } from 'features/store/storeSlice';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -19,6 +21,7 @@ import MainCard from 'components/main-card';
 const AddStore = () => {
   const handleBack = useBack();
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const {
     data: editObject,
@@ -41,6 +44,8 @@ const AddStore = () => {
       return await addStore(body);
     },
     onSuccess: () => {
+      dispatch(invalidateCache());
+      dispatch(fetchStores());
       toast.success(`Store ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }

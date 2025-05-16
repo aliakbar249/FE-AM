@@ -5,36 +5,30 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { ToggleButton, ToggleButtonGroup, Box, Card, CircularProgress } from '@mui/material';
-
-// API
-import { getWorkOrders } from 'services/work-order';
-import { getPreventiveMaintenances } from 'services/pm';
+import { useSelector, useDispatch } from 'react-redux';
+import { selectWorkOrders, selectIsLoading, fetchWorkOrders } from '../../../features/workOrders/workOrdersSlice';
+import {
+  selectPreventiveMaintenanceData,
+  fetchPreventiveMaintenance
+} from '../../../features/preventive-maintenance/preventiveMaintenanceSlice';
 import TechnicianAssigned from '../technician-assigned';
 
 const WorkOrderChart = () => {
-  const [workOrders, setWorkOrders] = useState([]);
-  const [pmOrders, setPmOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const [workOrdersData, pmOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
-        setWorkOrders(workOrdersData);
-        setPmOrders(pmOrdersData);
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
+  const dispatch = useDispatch();
+  const workOrders = useSelector(selectWorkOrders);
+  const pmOrders = useSelector(selectPreventiveMaintenanceData);
+  const isLoading = useSelector((state) => state.workOrders.isPending);
   const [viewMode, setViewMode] = useState('month');
   const [selectedDate, setSelectedDate] = useState(null);
+
+  useEffect(() => {
+    if (!workOrders || workOrders.length === 0) {
+      dispatch(fetchWorkOrders());
+    }
+    if (!pmOrders || pmOrders.length === 0) {
+      dispatch(fetchPreventiveMaintenance());
+    }
+  }, [dispatch, workOrders, pmOrders]);
 
   return (
     <>
@@ -84,6 +78,7 @@ const WorkOrderChart = () => {
               Month View
             </ToggleButton>
           </ToggleButtonGroup>
+
           <DatePicker
             views={viewMode === 'date' ? ['year', 'month', 'day'] : ['year', 'month']}
             label={viewMode === 'date' ? 'Select Date' : 'Select Month'}
@@ -124,7 +119,7 @@ const WorkOrderChart = () => {
             }}
           />
         </LocalizationProvider>
-        {loading ? (
+        {isLoading ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '300px' }}>
             <CircularProgress sx={{ color: '#1968B2' }} />
           </Box>
@@ -134,12 +129,12 @@ const WorkOrderChart = () => {
               <ChartOne workOrders={workOrders} selectedDate={selectedDate} viewMode={viewMode} />
             </Card>
             <Card sx={cardStyles}>
-              <ChartTwo workOrders={workOrders} pmOrders={pmOrders} selectedDate={selectedDate} viewMode={viewMode} />
+              <ChartTwo selectedDate={selectedDate} viewMode={viewMode} />
             </Card>
           </Box>
         )}
       </div>
-      {!loading && (
+      {!isLoading && (
         <div style={{ marginTop: '25px' }}>
           <TechnicianAssigned workOrders={workOrders} />
         </div>

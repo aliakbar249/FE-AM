@@ -1,50 +1,41 @@
 import React from 'react';
-
+import { useDispatch, useSelector } from 'react-redux';
 // @mui
 import Stack from '@mui/material/Stack';
 import Chip from '@mui/material/Chip';
-
 // @project
-import useActiveMeters from 'hooks/data-hooks/useMeter';
 import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import useActiveTypes from 'hooks/data-hooks/useType';
 import Autocomplete from 'components/mui/autocomplete';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
-import { useAssets } from './context';
 import MultiSelectWithLevels from 'components/mui/deep-multi-select';
-
+import {
+  setLocationFilter,
+  setStatusFilter,
+  setTypeFilter,
+  setSafetyFilter,
+  selectAssetFilters
+} from 'features/asset/assetSlice';
 // @icons
-import { status, safety, types, meter, location } from 'layouts/navigation';
-
+import { status, safety, types, location } from 'layouts/navigation';
 const statuses = ['active', 'inActive'];
-
 const Filters = () => {
-  const { data: metersList, isPending: isMeterLoading } = useActiveMeters();
+  const dispatch = useDispatch();
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
   const { data: locationsList, isPending: isLocationLoading } = useActiveLocations();
-
   const {
-    setMeterFilter,
-    meterFilter,
     typeFilter,
-    setTypeFilter,
-    setStatusFilter,
     statusFilter,
     safetyFilter,
-    setSafetyFilter,
-    locationFilter,
-    setLocationFilter
-  } = useAssets();
-
+    locationFilter
+  } = useSelector(selectAssetFilters);
   const StatusIcon = status.icon;
   const SafetyIcon = safety.icon;
   const TypeIcon = types.icon;
-  const MeterIcon = meter.icon;
   const LocationIcon = location.icon;
-
   return (
-    <Stack direction={'row'} spacing={1}>
+    <Stack direction={'row'} spacing={1} padding={2}>
       <MultiSelectWithLevels
         buttonProps={{
           children: 'Location',
@@ -56,7 +47,7 @@ const Filters = () => {
           options: locationsList,
           value: locationFilter,
           onChange: (event, newValue) => {
-            setLocationFilter(newValue);
+            dispatch(setLocationFilter(newValue));
           }
         }}
       />
@@ -71,7 +62,7 @@ const Filters = () => {
           options: statuses,
           value: statusFilter,
           onChange: (event, newValue) => {
-            setStatusFilter(newValue);
+            dispatch(setStatusFilter(newValue));
           }
         }}
       />
@@ -89,11 +80,10 @@ const Filters = () => {
           value: typeFilter,
           loading: isTypesLoading,
           onChange: (event, newValue) => {
-            setTypeFilter(newValue);
+            dispatch(setTypeFilter(newValue));
           }
         }}
       />
-
       <Autocomplete
         buttonProps={{
           children: 'Safety',
@@ -108,30 +98,11 @@ const Filters = () => {
           value: safetyFilter,
           loading: isSafetyListLoading,
           onChange: (event, newValue) => {
-            setSafetyFilter(newValue);
-          }
-        }}
-      />
-      <Autocomplete
-        buttonProps={{
-          children: 'Meter',
-          startIcon: <MeterIcon />,
-          endIcon: meterFilter.length > 0 && <Chip label={meterFilter.length} size="small" color="primary" />
-        }}
-        minWidth={'400px'}
-        autoCompleteProps={{
-          multiple: true,
-          options: metersList,
-          getOptionLabel: (option) => option.name,
-          value: meterFilter,
-          loading: isMeterLoading,
-          onChange: (event, newValue) => {
-            setMeterFilter(newValue);
+            dispatch(setSafetyFilter(newValue));
           }
         }}
       />
     </Stack>
   );
 };
-
 export default Filters;

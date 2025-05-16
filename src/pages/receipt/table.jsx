@@ -8,9 +8,12 @@ import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 
+// @redux
+import { useSelector } from 'react-redux';
+import { selectFilteredReceipts, selectReceiptLoading } from 'features/receipt/receiptSlice';
+
 // @project
 import useTable from 'hooks/useTable';
-import { useReceipt } from './context';
 import Modal from 'components/mui/modal';
 import { inventory, receipt_add } from 'layouts/navigation';
 import { getitemInStores } from 'services/receipt';
@@ -22,7 +25,8 @@ import { IconPencil } from '@tabler/icons-react';
 const Table = () => {
   const [modelProps, setModalProps] = useState({ visible: false, row: {}, selectedItemData: [] });
 
-  const { filterdData, isPending } = useReceipt();
+  const data = useSelector(selectFilteredReceipts);
+  const isPending = useSelector(selectReceiptLoading);
   const navigate = useNavigate();
 
   const { mutate: getItemData, isPending: isItemDataLoading } = useMutation({
@@ -31,8 +35,9 @@ const Table = () => {
     },
     onSuccess: (response) => {
       setModalProps((prev) => ({ ...prev, selectedItemData: response }));
-    }
+    },
   });
+
   const handleModal = useCallback(
     (row) => {
       getItemData(row.itemId);
@@ -42,19 +47,20 @@ const Table = () => {
   );
 
   const handleCloseModal = () => setModalProps({ visible: false, row: {} });
+
   const columns = useMemo(() => {
     return [
       {
         accessorKey: 'itemName',
         header: 'Item Name',
         size: 150,
-        grow: true
+        grow: true,
       },
       {
         accessorKey: 'totalQuantity',
         header: 'Total Stock',
         size: 100,
-        grow: true
+        grow: true,
       },
       {
         accessorFn: (row) => (
@@ -63,13 +69,13 @@ const Table = () => {
           </Button>
         ),
         header: 'Store',
-        size: 100
-      }
+        size: 100,
+      },
     ];
   }, [handleModal]);
 
   const table = useTable({
-    data: filterdData,
+    data: data || [], // Ensure data is always an array
     columns,
     enableRowActions: true,
     renderRowActions: ({ row }) => {
@@ -84,13 +90,14 @@ const Table = () => {
         </Box>
       );
     },
-    state: { showSkeletons: isPending }
+    state: { showSkeletons: isPending },
   });
 
   const modelColumns = [
     { accessorKey: 'storeName', header: 'Store Name' },
-    { accessorKey: 'quantity', header: 'Quantity' }
+    { accessorKey: 'quantity', header: 'Quantity' },
   ];
+
   return (
     <>
       <MaterialReactTable table={table} />

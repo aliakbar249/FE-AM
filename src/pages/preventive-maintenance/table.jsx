@@ -1,4 +1,6 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useCallback, useRef } from 'react';
+import { useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { MaterialReactTable } from 'material-react-table';
 import { toast } from 'sonner';
 
@@ -10,45 +12,61 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 // @project
 import useTable from 'hooks/useTable';
 import Chip from 'components/mui/chip';
-import { useWorkOrder } from './context';
 import { getUserDate } from 'utils/date-formatter';
 import PMDetailModal from './view/PMDetailModal';
 import { GenerateWorkOrder } from 'services/work-order';
+import { selectFilteredPreventiveMaintenance, updateGeneratedStatus } from 'features/preventive-maintenance/preventiveMaintenanceSlice';
+import { fetchWorkOrders, invalidateCache, selectFilteredWorkOrders, selectIsLoading, setLastGenerated } from 'features/workOrders/workOrdersSlice';
 
 const Table = () => {
-  const { filterdData, isPending } = useWorkOrder();
-  const [tableData, setTableData] = useState([]);
+  const filteredData = useSelector(selectFilteredPreventiveMaintenance);
+  const isPending = useSelector((state) => state.preventiveMaintenance.isPending);
+  const workOrders = useSelector(selectFilteredWorkOrders);
+  const workOrdersLoading = useSelector(selectIsLoading);
+
   const [selectedRow, setSelectedRow] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
-  const [loadingId, setLoadingId] = useState(false);
+  const [processingIds, setProcessingIds] = useState(new Set());
+  const processingIdsRef = useRef(new Set());
 
-  useEffect(() => {
-    setTableData(filterdData);
-  }, [filterdData]);
+  const dispatch = useDispatch();
 
   const handleViewClick = (row) => {
     setSelectedRow(row);
     setModalVisible(true);
   };
 
-  const handleGenerateWorkOrder = async (pm_id) => {
+  const handleGenerateWorkOrder = useCallback(async (pm_id) => {
     if (!pm_id) {
       toast.error('Error: PM ID is missing!');
       return;
     }
+
+    // Synchronously check and set in the ref
+    if (processingIdsRef.current.has(pm_id)) {
+      return;
+    }
+    processingIdsRef.current.add(pm_id);
+    setProcessingIds(new Set(processingIdsRef.current)); // update state for UI
+
     try {
-      setLoadingId(pm_id);
-      await GenerateWorkOrder(pm_id);
-
-      setTableData((prevData) => prevData.map((item) => (item._id === pm_id ? { ...item, generated_status: '1' } : item)));
-
-      toast.success('Work Order Generated Successfully!');
+      const response = await GenerateWorkOrder(pm_id);
+      if (response) {
+        dispatch(updateGeneratedStatus({ pm_id }));
+        // Set lastGenerated and fetch fresh data
+        dispatch(setLastGenerated(Date.now()));
+        dispatch(invalidateCache());
+        await dispatch(fetchWorkOrders()).unwrap();
+        toast.success('Work Order Generated Successfully!');
+      }
     } catch (error) {
+      console.error('Error generating work order:', error);
       toast.error('Failed to generate work order.');
     } finally {
-      setLoadingId(null);
+      processingIdsRef.current.delete(pm_id);
+      setProcessingIds(new Set(processingIdsRef.current));
     }
-  };
+  }, [dispatch]);
 
   const columns = useMemo(() => {
     const PriorityEnum = {
@@ -80,17 +98,28 @@ const Table = () => {
         size: 100
       },
       {
-        accessorFn: (row) => {
-          return row.generated_status === '1' || row.generated_status === true ? (
-            'Generated'
+        accessorFn: (row) =>
+          row.generated_status === '1' || row.generated_status === true ? (
+            <Chip color="success" skin="light" label="Generated" sx={{ py: 1, px: 2 }} />
           ) : (
-            <Button variant="outlined" size="small" onClick={() => handleGenerateWorkOrder(row._id)} disabled={loadingId === row._id}>
-              {loadingId === row._id ? 'Generating...' : 'Generate work order(s)'}
+            <Button 
+              variant="outlined" 
+              size="small" 
+              onClick={() => handleGenerateWorkOrder(row._id)} 
+              disabled={processingIds.has(row._id) || row.generated_status === '1' || row.generated_status === true}
+              sx={{
+                minWidth: '150px',
+                '&.Mui-disabled': {
+                  backgroundColor: '#f5f5f5',
+                  color: 'rgba(0, 0, 0, 0.26)'
+                }
+              }}
+            >
+              {processingIds.has(row._id) ? 'Generating...' : 'Generate work order(s)'}
             </Button>
-          );
-        },
+          ),
         header: 'Generated Status',
-        size: 100
+        size: 150
       },
       {
         accessorKey: 'actions',
@@ -103,10 +132,10 @@ const Table = () => {
         )
       }
     ];
-  }, [loadingId]);
+  }, [processingIds, handleGenerateWorkOrder]);
 
   const table = useTable({
-    data: tableData,
+    data: filteredData,
     columns,
     state: { showSkeletons: isPending }
   });

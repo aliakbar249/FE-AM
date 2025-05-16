@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { BarChart } from '@mui/x-charts/BarChart';
 import { Box, Card, CircularProgress, Stack, Typography } from '@mui/material';
 import { ResponsiveContainer } from 'recharts';
+import { useSelector } from 'react-redux';
+import { selectWorkOrders } from '../../../features/workOrders/workOrdersSlice';
 
-const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
-  const processWorkOrders = () => {
+const ChartOne = ({ selectedDate, viewMode, loading }) => {
+  const workOrders = useSelector(selectWorkOrders);
+
+  const balanceSheet = useMemo(() => {
     const result = {};
     const allDates = new Set();
 
@@ -33,14 +37,8 @@ const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
     const sortedDates = Array.from(allDates).sort((a, b) => new Date(a) - new Date(b));
     const finalData = sortedDates.map((date) => result[date] || { date, corrective: 0, preventive: 0 });
 
-    return finalData;
-  };
-
-  let balanceSheet = processWorkOrders();
-
-  if (balanceSheet.length === 0) {
-    balanceSheet = [{ date: 'No Data', corrective: 0, preventive: 0 }];
-  }
+    return finalData.length === 0 ? [{ date: 'No Data', corrective: 0, preventive: 0 }] : finalData;
+  }, [workOrders, selectedDate, viewMode]);
 
   return (
     <Card
@@ -96,7 +94,6 @@ const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
                 }
               ]}
               grid={{ vertical: false, horizontal: true }}
-              // slotProps={{ legend: { hidden: false }, labelStyle: { fontSize: 12 } }}
               slotProps={{
                 legend: {
                   hidden: true
@@ -106,16 +103,17 @@ const ChartOne = ({ workOrders, loading, selectedDate, viewMode }) => {
           )}
         </ResponsiveContainer>
 
-        <Box>
+        <Box sx={{ mt: 0.5 }}>
           <Stack direction="row" spacing={3} justifyContent="center">
             {customLegendItems.map((item, idx) => (
               <Stack key={idx} direction="row" alignItems="center" spacing={1}>
                 <Box
                   sx={{
-                    width: 12,
+                    width: 24,
                     height: 12,
-                    borderRadius: '50%',
-                    backgroundColor: item.color
+                    borderRadius: '2px',
+                    backgroundColor: item.color,
+                    border: '1px solid #ccc'
                   }}
                 />
                 <Typography sx={{ fontSize: 14 }} color="text.secondary">

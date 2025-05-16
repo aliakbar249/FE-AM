@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { useEffect, useMemo, useCallback } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import Grid from '@mui/material/Grid2';
 import { Box } from '@mui/material';
 
-// API
-import WorkOrderProvider from './context';
-import PMProvider from '../preventive-maintenance/context';
+import { fetchWorkOrders, selectWorkOrders } from '../../features/workOrders/workOrdersSlice';
+import {
+  fetchPreventiveMaintenance,
+  selectPreventiveMaintenanceData,
+  selectPreventiveMaintenanceLoading
+} from '../../features/preventive-maintenance/preventiveMaintenanceSlice';
+import { fetchAssets, selectAssetData } from '../../features/asset/assetSlice';
+import { fetchSuppliers, selectSupplierData } from '../../features/supplier/supplierSlice';
+
 import DashboardCards from './cards';
 import WorkOrderChart from './charts/work-order-graph';
 import AssetDownTimeChartWrapper from './charts/asset-down-time';
@@ -16,54 +23,94 @@ import LineBar from './charts/line-bar';
 import ScatterChartK from './charts/pm-status';
 import VerticalComposedChartK from './charts/location-type';
 
+const DataFetcher = () => {
+  const dispatch = useDispatch();
+  const workOrders = useSelector(selectWorkOrders);
+  const pmData = useSelector(selectPreventiveMaintenanceData);
+  const assets = useSelector(selectAssetData);
+  const suppliers = useSelector(selectSupplierData);
+  const isWorkOrdersLoading = useSelector((state) => state.workOrders.isPending);
+  const isPmLoading = useSelector(selectPreventiveMaintenanceLoading);
+  const isAssetLoading = useSelector((state) => state.asset.loading);
+  const isSupplierLoading = useSelector((state) => state.supplier.loading);
+
+  const memoizedData = useMemo(
+    () => ({
+      workOrders,
+      pmData,
+      assets,
+      suppliers,
+      isLoading: isWorkOrdersLoading || isPmLoading || isAssetLoading || isSupplierLoading
+    }),
+    [workOrders, pmData, assets, suppliers, isWorkOrdersLoading, isPmLoading, isAssetLoading, isSupplierLoading]
+  );
+
+  const fetchData = useCallback(() => {
+    if (!workOrders || workOrders.length === 0) {
+      dispatch(fetchWorkOrders());
+    }
+    if (!pmData || pmData.length === 0) {
+      dispatch(fetchPreventiveMaintenance());
+    }
+    if (!assets || assets.length === 0) {
+      dispatch(fetchAssets());
+    }
+    if (!suppliers || suppliers.length === 0) {
+      dispatch(fetchSuppliers());
+    }
+  }, [dispatch, workOrders, pmData, assets, suppliers]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  return memoizedData;
+};
+
 const Dashboard = () => {
+  const data = DataFetcher();
+
   return (
     <Box>
       <Grid container width={'100%'} mt={2} mb={2} spacing={2} alignItems={'stretch'}>
         <Box sx={{ width: '100%' }}>
-          <WorkOrderProvider>
-            <DashboardCards />
-          </WorkOrderProvider>
+          <DashboardCards isLoading={data.isLoading} />
         </Box>
 
         <Grid size={4.7}>
-          <WorkOrderProvider>
-            <PieChartOne />
-          </WorkOrderProvider>
+          <PieChartOne isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={7.3}>
-          <AssetGeoMap />
+          <AssetGeoMap isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={4}>
-          <AssetDownTimeChartWrapper />
+          <AssetDownTimeChartWrapper isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={4}>
-          <WorkOrderChart />
+          <WorkOrderChart isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={4}>
-          <PMProvider>
-            <ScatterChartK />
-          </PMProvider>
+          <ScatterChartK isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={7.3}>
-          <VerticalComposedChartK />
+          <VerticalComposedChartK isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={4.7}>
-          <PieChartTwo />
+          <PieChartTwo isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={4.7}>
-          <RadarChartK />
+          <RadarChartK isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={7.3}>
-          <LineBar />
+          <LineBar isLoading={data.isLoading} />
         </Grid>
       </Grid>
     </Box>

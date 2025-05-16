@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { MaterialReactTable } from 'material-react-table';
 import { useMutation } from '@tanstack/react-query';
 
@@ -11,10 +12,10 @@ import Tooltip from '@mui/material/Tooltip';
 
 // @project
 import useTable from 'hooks/useTable';
-import { useAssets } from './context';
 import Modal from 'components/mui/modal';
 import SimpleDataTable from 'components/simple-table';
 import AssetDetailsModal from './view/AssetDetailsModal';
+import { selectFilteredAssets, selectAssetLoading } from 'features/asset/assetSlice';
 
 // @icons
 import { IconPencil, IconEye, IconCornerDownRightDouble } from '@tabler/icons-react';
@@ -29,107 +30,104 @@ const Table = () => {
   const [meterModalProps, setMeterModalProps] = useState(defaultMeterModalProps);
   const [assetModalProps, setAssetModalProps] = useState(defaultAssetModalProps);
 
+  const filteredData = useSelector(selectFilteredAssets);
+  const isPending = useSelector(selectAssetLoading);
+
+  // Fetch meters for a specific asset
   const { mutate: fetchAssetMeters, isPending: isMetersLoading } = useMutation({
     mutationFn: async (id) => {
       return await getAssetMeters(id);
     },
     onSuccess: (res) => {
       setMeterModalProps((prev) => ({ ...prev, meters: res.meters }));
-    }
+    },
   });
 
+  // Open Safety Modal
   const handleSafetyModalOpen = (row) => {
     const parsedPrecautions = JSON.parse(row.safetyConfig.precaution);
     setSafetyModalProps({ visible: true, row, safetyPrecautions: parsedPrecautions });
   };
+
+  // Close Safety Modal
   const handleSafetyModalClose = () => {
     setSafetyModalProps(defaultSafetyModalProps);
   };
 
-  const handleMeterModalOpen = useCallback(
-    (row) => {
-      fetchAssetMeters(row._id);
-      setMeterModalProps({ visible: true, row });
-    },
-    [fetchAssetMeters, setMeterModalProps]
-  );
+  // Open Meter Modal
+  const handleMeterModalOpen = useCallback((row) => {
+    fetchAssetMeters(row._id); // Always fetch meters when opening the modal
+    setMeterModalProps({ visible: true, row });
+  }, [fetchAssetMeters]);
 
+  // Close Meter Modal
   const handleMeterModalClose = () => {
     setMeterModalProps(defaultMeterModalProps);
   };
 
+  // Open Asset Details Modal
   const handleAssetModalOpen = (row) => {
     const meters = row.meters || [];
     setAssetModalProps({ visible: true, row: { ...row, meters } });
   };
 
+  // Close Asset Details Modal
   const handleAssetModalClose = () => {
     setAssetModalProps(defaultAssetModalProps);
   };
 
-  const { filteredData, isPending } = useAssets();
-
-  const columns = useMemo(() => {
-    return [
-      {
-        accessorKey: 'assetCode',
-        header: 'Code',
-        size: 100
-      },
-      {
-        accessorKey: 'assetName',
-        header: 'Name',
-        size: 140
-      },
-      {
-        accessorKey: 'locationConfig.name',
-        header: 'Location',
-        size: 200
-      },
-      {
-        accessorKey: 'statusConfig.name',
-        header: 'Status',
-        size: 120
-      },
-      {
-        accessorFn: (row) => (row?.typeConfig?.name ? row?.typeConfig?.name : 'N/A'),
-        header: 'Type',
-        size: 120
-      },
-      {
-        accessorFn: (row) => (
-          <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
-            Meter
+  // Define table columns
+  const columns = useMemo(() => [
+    { accessorKey: 'assetCode', header: 'Code', size: 100 },
+    { accessorKey: 'assetName', header: 'Name', size: 140 },
+    { accessorKey: 'locationConfig.name', header: 'Location', size: 200 },
+    { accessorKey: 'statusConfig.name', header: 'Status', size: 120 },
+    {
+      accessorFn: (row) => (row?.typeConfig?.name ? row.typeConfig.name : 'N/A'),
+      header: 'Type',
+      size: 120,
+    },
+    {
+      accessorFn: (row) => (
+        <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
+          Meter
+        </Button>
+      ),
+      header: 'Meter',
+      size: 120,
+    },
+    {
+      accessorFn: (row) =>
+        row.safetyConfig?.name ? (
+          <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
+            {row.safetyConfig.name}
           </Button>
+        ) : (
+          'N/A'
         ),
-        header: 'Meter',
-        size: 120
-      },
-      {
-        accessorFn: (row) =>
-          row['safetyConfig']?.name ? (
-            <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
-              {row['safetyConfig']?.name}
-            </Button>
-          ) : (
-            'N/A'
-          ),
-        header: 'Safety',
-        size: 200
-      },
-      {
-        accessorFn: (row) => (
+      header: 'Safety',
+      size: 200,
+    },
+    {
+      id: 'actions',
+      header: 'Actions',
+      size: 120,
+      accessorFn: (row) => (
+        <Box>
           <Tooltip title="View Asset Details">
-          <IconButton onClick={() => handleAssetModalOpen(row)}>
-            <IconEye />
-          </IconButton>
+            <IconButton onClick={() => handleAssetModalOpen(row)}>
+              <IconEye />
+            </IconButton>
           </Tooltip>
-        ),
-        header: 'Details',
-        size: 80
-      }
-    ];
-  }, [handleMeterModalOpen, handleSafetyModalOpen, handleAssetModalOpen]);
+          <Tooltip title="Edit Asset">
+            <IconButton disabled>
+              <IconPencil />
+            </IconButton>
+          </Tooltip>
+        </Box>
+      ),
+    },
+  ], [handleMeterModalOpen, handleSafetyModalOpen, handleAssetModalOpen]);
 
   const table = useTable({
     data: filteredData,
@@ -139,23 +137,14 @@ const Table = () => {
     state: { showSkeletons: isPending },
     initialState: { density: 'compact', showGlobalFilter: true },
     getSubRows: (originalRow) => originalRow.children,
-    enableRowActions: true,
-    renderRowActions: () => {
-      return (
-        <Box>
-          <IconButton disabled>
-            <IconPencil />
-          </IconButton>
-        </Box>
-      );
-    }
+    enableRowActions: false,
   });
 
   const meterColumns = [
     { accessorKey: 'name', header: 'Name' },
     { accessorKey: 'code', header: 'Code' },
     { accessorKey: 'readingType', header: 'Reading Type' },
-    { accessorKey: 'meterType', header: 'Meter Type' }
+    { accessorKey: 'meterType', header: 'Meter Type' },
   ];
 
   return (
@@ -174,7 +163,11 @@ const Table = () => {
         </List>
       </Modal>
       <Modal open={meterModalProps.visible} heading="Meter Detail" onClose={handleMeterModalClose}>
-        <SimpleDataTable data={meterModalProps.meters} columns={meterColumns} loading={isMetersLoading} />
+        <SimpleDataTable
+          data={meterModalProps.meters || []}
+          columns={meterColumns}
+          loading={isMetersLoading}
+        />
       </Modal>
       <AssetDetailsModal visible={assetModalProps.visible} onClose={handleAssetModalClose} row={assetModalProps.row} />
     </>

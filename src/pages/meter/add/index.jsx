@@ -2,6 +2,7 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -15,8 +16,10 @@ import Form from './form';
 import useBack from 'hooks/useBack';
 import { addMeter, getMeter, putMeter } from 'services/meter';
 import MainCard from 'components/main-card';
+import { invalidateCache, fetchMeters } from 'features/meter/meterSlice';
 
 const AddStatus = () => {
+  const dispatch = useDispatch();
   const handleBack = useBack();
   const { id } = useParams();
 
@@ -41,7 +44,11 @@ const AddStatus = () => {
       return await addMeter(body);
     },
     onSuccess: () => {
-      toast.success(`Unit ${id ? 'edited' : 'created'} successfully`);
+      // Invalidate cache and refetch meters data
+      dispatch(invalidateCache());
+      dispatch(fetchMeters());
+      
+      toast.success(`Meter ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
   });
@@ -50,8 +57,8 @@ const AddStatus = () => {
   if (isError) {
     return (
       <div>
-        <MinimalHeader heading={'Add Unit'} onClose={handleBack} />
-        <p>Error fetching type data: {error.message}</p>
+        <MinimalHeader heading={'Add Meter'} onClose={handleBack} createBtnCaption="Create Meter" />
+        <p>Error fetching meter data: {error.message}</p>
         <button onClick={handleBack}>Go Back</button>
       </div>
     );

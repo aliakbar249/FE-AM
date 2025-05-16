@@ -1,29 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { useSelector } from 'react-redux';
 import ChartOne from '../workOrderChart/ChartOne';
+import { selectWorkOrders } from '../../../features/workOrders/workOrdersSlice';
 
-// API
-import { getWorkOrders } from 'services/work-order';
-import { getPreventiveMaintenances } from 'services/pm';
-
-const WorkOrderChart = () => {
-  const [workOrders, setWorkOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const [workOrdersData] = await Promise.all([getWorkOrders(), getPreventiveMaintenances()]);
-        setWorkOrders(workOrdersData);
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
+const WorkOrderChart = ({ isLoading }) => {
+  const workOrders = useSelector(selectWorkOrders);
+  const loading = useSelector((state) => state.workOrders.isPending) || isLoading;
 
   return (
     <>

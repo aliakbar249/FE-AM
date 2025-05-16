@@ -1,6 +1,7 @@
 // @mui
 import { useTheme } from '@mui/material';
 import { useMaterialReactTable } from 'material-react-table';
+import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
 
 function useTable(props) {
   const { palette } = useTheme();
@@ -62,11 +63,22 @@ function useTable(props) {
         boxShadow: 'none'
       }
     },
+    muiTableHeadCellProps: {
+      sx: {
+        paddingBlock: '10px'
+      }
+    },
     muiTableBodyRowProps: {
       sx: {
         backgroundColor: 'transparent',
         '&:hover': {
-          backgroundColor: `${palette.background.paper}!important`
+          // backgroundColor: `${palette.background.paper}!important`
+        },
+        '&:nth-of-type(odd)': {
+          backgroundColor: palette.customColors.tableRowOdd,
+        },
+        '&:nth-of-type(even)': {
+          backgroundColor: palette.customColors.tableRowEven,
         }
       }
     },
@@ -83,6 +95,24 @@ function useTable(props) {
     muiPaginationProps: {
       sx: {
         backgroundColor: 'transparent'
+      }
+    },
+    muiExpandButtonProps: ({ row, table }) => ({
+      children: row.getIsExpanded() ? <IconChevronDown size={32} /> : <IconChevronRight size={32} />,
+      sx: {
+        padding: '5px', 
+      }
+    }),
+    muiTableBodyCellProps: {
+      sx: {
+        paddingBlock: '6px',
+        fontSize: '0.9rem',
+        color: palette.text.listing,
+        '& .MuiIconButton-root': {
+        // color: palette.text.listing
+        color: palette.primary.main
+        // color: "#3972C1"
+        }
       }
     },
     ...props

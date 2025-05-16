@@ -23,20 +23,15 @@ import { useLayout } from '../context';
 import Show from 'components/utils/show';
 import Collapsible from './collapsible';
 
-import Logo from '/src/assets/logo.svg';
-import Favicon from '/favicon/favicon.svg';
+import Logo from '/src/assets/New-logo.png';
+import Favicon from '/favicon/facilifi-logo.png';
 
 const Sidebar = () => {
-  const { navVisibility, toggleNav } = useLayout();
+  const { navVisibility, toggleNav, isCollapsed, handleCollapseToggle } = useLayout();
   const { checkChildActivation } = useParentActive();
 
-  const [isCollapsed, setIsCollapsed] = useState(true);
   const [hoveredItem, setHoveredItem] = useState(null);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
-
-  const handleCollapseToggle = () => {
-    setIsCollapsed((prev) => !prev);
-  };
 
   const list = navigation.map((item, index) => {
     if (item.children) {
@@ -156,38 +151,24 @@ const Sidebar = () => {
             borderBottom: '1px solid #e0e0e0',
           }}
         >
-
-{!isCollapsed ? (
-     <Box
-  component="img"
-  src={Logo}
-  alt="Logo"
-  sx={{
-    height: '60px',
-    maxWidth: '160px',
-    width: '80%',
-    mt: 1,
-    opacity: 1,
-    transform: 'scale(1)',
-    transition: 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out',
-  }}
-/>
-) : (
-<Box
-  component="img"
-  src={Favicon}
-  alt="Favicon"
-  sx={{
-    height: '36px',
-    width: '36px',
-    mt: 1,
-    opacity: 1,
-    transform: 'scale(1)',
-    transition: 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out',
-  }}
-/>
-
-    )}
+          {!isCollapsed ? (
+            <Box
+              component="img"
+              src={Logo}
+              alt="Logo"
+              sx={{
+                height: '65px',
+                maxWidth: '200px',
+                width: 'auto',
+                display: 'block',
+                margin: 'auto',
+                mt: -0.5,
+                opacity: 1,
+                transform: 'translateX(0)',
+                transition: 'opacity 0.4s, transform 0.4s, margin 0.4s',
+              }}
+            />
+          ) : null}
           {/* Placeholder for logo area */}
         </Box>
 

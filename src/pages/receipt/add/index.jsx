@@ -2,6 +2,8 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { invalidateCache, fetchReceipts } from 'features/receipt/receiptSlice';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -19,6 +21,7 @@ import MainCard from 'components/main-card';
 const AddTypes = () => {
   const handleBack = useBack();
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const {
     data: editObject,
@@ -43,6 +46,8 @@ const AddTypes = () => {
       return await addReceipt(modifiedBody);
     },
     onSuccess: () => {
+      dispatch(invalidateCache());
+      dispatch(fetchReceipts());
       toast.success(`Receipt ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }

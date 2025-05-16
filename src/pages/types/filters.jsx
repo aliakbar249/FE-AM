@@ -4,36 +4,48 @@ import React from 'react';
 import Stack from '@mui/material/Stack';
 import Chip from '@mui/material/Chip';
 
+// @redux
+import { useDispatch, useSelector } from 'react-redux';
+import { setCodeFilter, setStatusFilter, selectTypesFilters, selectTypesData } from 'features/types/typesSlice';
+
 // @project
-import { useTypes } from './context';
 import Autocomplete from 'components/mui/autocomplete';
 
-// Icons
-import { IconPresentation } from '@tabler/icons-react';
-import { status } from 'layouts/navigation';
+// @icons
+import { status, types } from 'layouts/navigation';
 
-const entities = ['location', 'asset', 'inventory'];
 const statuses = ['active', 'inActive'];
 
-const Filters = () => {
-  const { entityFilter, setEntityFilter, statusFilter, setStatusFilter } = useTypes();
+const Filter = () => {
+  const dispatch = useDispatch();
+  const { codeFilter, statusFilter } = useSelector(selectTypesFilters);
+  const rawData = useSelector(selectTypesData);
+
   const StatusIcon = status.icon;
+  const TypeIcon = types.icon;
+
+  // Extract unique codes from raw data
+  const uniqueCodes = React.useMemo(() => {
+    if (!rawData) return [];
+    return [...new Set(rawData.map((item) => item.code))].map((code) => ({ code }));
+  }, [rawData]);
 
   return (
-    <Stack direction={'row'} spacing={1}>
+    <Stack direction={'row'} spacing={1} padding={2}>
       <Autocomplete
         buttonProps={{
-          children: 'Entity',
-          startIcon: <IconPresentation />,
-          endIcon: entityFilter.length > 0 && <Chip label={entityFilter.length} size="small" color="primary" />
+          children: 'Code',
+          startIcon: <TypeIcon />,
+          endIcon: codeFilter.length > 0 && <Chip label={codeFilter.length} size="small" color="primary" />
         }}
         minWidth={'400px'}
         autoCompleteProps={{
           multiple: true,
-          options: entities,
-          value: entityFilter,
+          options: uniqueCodes,
+          getOptionLabel: (option) => option.code,
+          value: codeFilter,
           onChange: (event, newValue) => {
-            setEntityFilter(newValue);
+            dispatch(setCodeFilter(newValue));
           }
         }}
       />
@@ -48,7 +60,7 @@ const Filters = () => {
           options: statuses,
           value: statusFilter,
           onChange: (event, newValue) => {
-            setStatusFilter(newValue);
+            dispatch(setStatusFilter(newValue));
           }
         }}
       />
@@ -56,4 +68,4 @@ const Filters = () => {
   );
 };
 
-export default Filters;
+export default Filter;

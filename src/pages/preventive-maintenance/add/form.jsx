@@ -194,7 +194,6 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   };
 
   const getCurrentStepFields = (step, isJBSelected) => {
-    console.log(step, isJBSelected);
 
     if (!isJBSelected) {
       switch (step) {

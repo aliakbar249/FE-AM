@@ -36,7 +36,7 @@ const Login = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              marginTop: '-70px',
+              marginTop: '-50px',
               '@media (max-width: 768px)': {
                 width: '100%'
               }

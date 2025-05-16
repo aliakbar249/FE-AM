@@ -21,7 +21,8 @@ import {
   IconTransformPoint,
   IconReceipt,
   IconBriefcase,
-  IconChartLine
+  IconChartLine,
+  IconClock
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -45,7 +46,7 @@ export const assetDownTimeChartNav = {
   id: 'assetDownTime',
   path: 'asset',
   label: 'Asset DownTime',
-  icon: IconBriefcase
+  icon: IconClock
 };
 
 export const Reporting = {

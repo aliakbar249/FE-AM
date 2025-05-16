@@ -2,6 +2,7 @@ import React from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -15,8 +16,10 @@ import Form from './form';
 import useBack from 'hooks/useBack';
 import { addLocation, putLocation, getLocation } from 'services/location';
 import MainCard from 'components/main-card';
+import { invalidateCache, fetchLocations } from 'features/locations/locationsSlice';
 
 const AddTypes = () => {
+  const dispatch = useDispatch();
   const handleBack = useBack();
   const { id } = useParams();
 
@@ -41,7 +44,11 @@ const AddTypes = () => {
       return await addLocation(body);
     },
     onSuccess: () => {
-      toast.success(`Type ${id ? 'edited' : 'created'} successfully`);
+      // Invalidate cache and refetch locations data
+      dispatch(invalidateCache());
+      dispatch(fetchLocations());
+      
+      toast.success(`Location ${id ? 'edited' : 'created'} successfully`);
       handleBack();
     }
   });
@@ -50,8 +57,8 @@ const AddTypes = () => {
   if (isError) {
     return (
       <div>
-        <MinimalHeader heading={'Add Location'} onClose={handleBack} createBtnCaption="Create Type" />
-        <p>Error fetching type data: {error.message}</p>
+        <MinimalHeader heading={'Add Location'} onClose={handleBack} createBtnCaption="Create Location" />
+        <p>Error fetching location data: {error.message}</p>
         <button onClick={handleBack}>Go Back</button>
       </div>
     );
