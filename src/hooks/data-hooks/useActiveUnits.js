@@ -1,20 +1,16 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchSafetyOptions, selectSafetyOptions } from 'features/filters/filterOptionsSlice';
+import { fetchUnitOptions, selectUnitOptions } from 'features/filters/filterOptionsSlice';
 import React from 'react';
-
-const useActiveSafetyList = () => {
+const useActiveUnits = () => {
   const dispatch = useDispatch();
-  const { data, loading: isPending, error } = useSelector(selectSafetyOptions);
-
+  const { data, loading: isPending, error } = useSelector(selectUnitOptions);
   React.useEffect(() => {
-    dispatch(fetchSafetyOptions());
+    dispatch(fetchUnitOptions());
   }, [dispatch]);
-
   return {
     data,
     isPending,
     error
   };
 };
-
-export default useActiveSafetyList;
+export default useActiveUnits;
