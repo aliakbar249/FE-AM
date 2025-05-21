@@ -16,29 +16,29 @@ const TechnicianAssigned = ({ workOrders }) => {
   const columns = useMemo(
     () => [
       {
-        accessorKey: 'asset',
+        accessorFn: (row) => (row?.asset_code ? row.asset_code : row.asset_or_location_name || 'N/A'),
         header: 'Asset ID',
-        Cell: ({ row }) => row.original.asset_code || row.original.asset_or_location_name || 'N/A'
+        size: 120
       },
       {
-        accessorKey: 'technician',
+        accessorFn: (row) => (row?.assignee?.length ? row.assignee.map((a) => a.user_name).join(', ') : 'Unassigned'),
         header: 'Technician',
-        Cell: ({ row }) => (row.original.assignee?.length ? row.original.assignee.map((a) => a.user_name).join(', ') : 'Unassigned')
+        size: 120
       },
       {
-        accessorKey: 'priority',
+        accessorFn: (row) => `${row?.priority || 'N/A'}`,
         header: 'Priority',
-        Cell: ({ row }) => row.original.priority || 'Normal'
+        size: 120
       },
       {
-        accessorKey: 'dueDate',
-        header: 'Due Date',
-        Cell: ({ row }) => (row.original.due_date ? new Date(row.original.due_date).toLocaleDateString() : 'N/A')
+        accessorFn: (row) => (row?.due_date ? new Date(row.due_date).toLocaleDateString() : 'N/A'),
+        header: 'Due Date'
       },
       {
-        accessorKey: 'status',
+        accessorFn: (row) => row.status || 'pending',
         header: 'Status',
-        Cell: ({ row }) => chipEnum[row.original.status] || chipEnum.pending
+        size: 120,
+        Cell: ({ cell }) => chipEnum[cell.getValue()]
       }
     ],
     []

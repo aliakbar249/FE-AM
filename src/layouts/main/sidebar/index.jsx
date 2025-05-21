@@ -231,7 +231,7 @@ const Sidebar = () => {
         variant="temporary"
         ModalProps={{ keepMounted: true }}
         sx={{
-          display: { xs: 'block', sm: 'none' },
+          display: { xs: 'block', sm: 'block' },
           '& .MuiDrawer-paper': {
             width: `${SIDEBAR_WIDTH}px`,
             background: `linear-gradient(to bottom, #1B4F91 0%, #235B9A 35%, #2C6AA8 70%, #365E84 100%)`,

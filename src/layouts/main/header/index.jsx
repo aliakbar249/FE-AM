@@ -56,7 +56,7 @@ const Header = () => {
         <Stack flex={1} direction={'row'} justifyContent={'space-between'} alignItems={'center'} pl={{ xs: 2, md: 0 }} pr={2}>
           <Stack direction={'row'} alignItems={'center'}>
             <IconButton color="secondary" onClick={toggleNav} sx={{ display: { xs: 'flex', md: 'none' } }}>
-              <IconMenu2 />
+              <IconMenu2 color='black' />
             </IconButton>
             {/* <GlobalSearch /> */}
           </Stack>
