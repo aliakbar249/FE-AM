@@ -78,14 +78,22 @@ const Table = () => {
 
   // Define table columns
   const columns = useMemo(() => [
-    { accessorKey: 'assetCode', header: 'Code', size: 100 },
+    { accessorKey: 'assetCode', header: 'Code', size: 110 },
     { accessorKey: 'assetName', header: 'Name', size: 140 },
-    { accessorKey: 'locationConfig.name', header: 'Location', size: 200 },
-    { accessorKey: 'statusConfig.name', header: 'Status', size: 120 },
+    {
+      accessorFn: (row) => (row?.locationConfig?.name ? row.locationConfig.name : 'N/A'),
+      header: 'Location',
+      size: 130,
+    },
+    {
+      accessorFn: (row) => (row?.statusConfig?.name ? row.statusConfig.name : 'N/A'),
+      header: 'Status',
+      size: 130,
+    },
     {
       accessorFn: (row) => (row?.typeConfig?.name ? row.typeConfig.name : 'N/A'),
       header: 'Type',
-      size: 120,
+      size: 130,
     },
     {
       accessorFn: (row) => (
@@ -94,7 +102,7 @@ const Table = () => {
         </Button>
       ),
       header: 'Meter',
-      size: 120,
+      size: 130,
     },
     {
       accessorFn: (row) =>
@@ -106,12 +114,12 @@ const Table = () => {
           'N/A'
         ),
       header: 'Safety',
-      size: 200,
+      size: 130,
     },
     {
       id: 'actions',
       header: 'Actions',
-      size: 120,
+      size: 130,
       accessorFn: (row) => (
         <Box>
           <Tooltip title="View Asset Details">
