@@ -21,6 +21,7 @@ import OutlinedInput from '@mui/material/OutlinedInput';
 import Checkbox from '@mui/material/Checkbox';
 import Box from '@mui/material/Box';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import { Autocomplete } from '@mui/material';
 
 // @project
 import LoadButton from 'components/load-button';
@@ -220,12 +221,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   label="Code"
                   variant="outlined"
                   color="secondary"
-                  helperText={
-                    errors.assetCode ? (
-                      <span style={{ color: 'red' }}>{errors.assetCode.message}</span>
-                    ) : ''
-                  }
-                                    onChange={(e) => {
+                  onChange={(e) => {
                     // Remove spaces and convert to uppercase
                     const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
                     field.onChange(upperCasedValue);
@@ -240,6 +236,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                 />
               )}
             />
+            <FormHelperText>{errors.assetCode ? errors.assetCode.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
         <Grid size={4}>
@@ -257,11 +254,6 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   label="Name"
                   variant="outlined"
                   color="secondary"
-                  helperText={
-                    errors.assetName ? (
-                      <span style={{ color: 'red' }}>{errors.assetName.message}</span>
-                    ) : ''
-                  }
                   sx={{
                     backgroundColor: '#EDF3F9',
                     borderRadius: 1,
@@ -271,6 +263,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                 />
               )}
             />
+            <FormHelperText>{errors.assetName ? errors.assetName.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
         <Grid size={4}>
@@ -306,27 +299,48 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.locId)} size="small">
-                <InputLabel id="locId-select-label">Location</InputLabel>
                 <Controller
                   name="locId"
                   control={control}
                   render={({ field }) => (
-                    <Select labelId="locId-select-label" id="locId-select" {...field} variant="outlined" color="secondary" label="Location"
-                    sx={{
-                      backgroundColor: '#EDF3F9',
-                      borderRadius: 1,
-                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                      transition: 'box-shadow 0.3s ease'
-                    }}>
-                      {locations.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    <Autocomplete
+                      id="location-autocomplete"
+                      options={locations}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={locations.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Location"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          error={Boolean(errors.locId)}
+                          helperText={errors.locId ? errors.locId.message : ''}
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.locId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
+                      }}
+                    />
                   )}
                 />
-                <FormHelperText>{errors.locId ? errors.locId.message : ''}</FormHelperText>
               </FormControl>
             </Show.Else>
           </Show>
@@ -366,31 +380,46 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.statusId)} size="small">
-                <InputLabel id="statusId-select-label">Status</InputLabel>
                 <Controller
                   name="statusId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="statusId-select-label"
-                      id="statusId-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Status"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="status-autocomplete"
+                      options={assetStatuses}
+                      getOptionLabel={(option) => option.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={assetStatuses.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Status"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          error={Boolean(errors.statusId)}
+                          helperText={errors.statusId ? errors.statusId.message : ''}
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.statusId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {assetStatuses.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.statusId ? errors.statusId.message : ''}</FormHelperText>
@@ -405,31 +434,46 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.supplierId)} size="small">
-                <InputLabel id="supplier-select-label">Supplier</InputLabel>
                 <Controller
                   name="supplierId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="supplier-select-label"
-                      id="supplier-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Supplier"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="supplier-autocomplete"
+                      options={supplier}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={supplier.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Supplier"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          error={Boolean(errors.supplierId)}
+                          helperText={errors.supplierId ? errors.supplierId.message : ''}
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.supplierId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {supplier.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.supplierId ? errors.supplierId.message : ''}</FormHelperText>
@@ -444,31 +488,46 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.safetyId)} size="small">
-                <InputLabel id="entity-select-label">Safety</InputLabel>
                 <Controller
                   name="safetyId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="safetyId-select-label"
-                      id="safetyId-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Safety"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="safety-autocomplete"
+                      options={safetyList}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={safetyList.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Safety"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          error={Boolean(errors.safetyId)}
+                          helperText={errors.safetyId ? errors.safetyId.message : ''}
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.safetyId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {safetyList.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.safetyId ? errors.safetyId.message : ''}</FormHelperText>
@@ -522,42 +581,47 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.meterIds)} size="small">
-                <InputLabel id="meter-select-label">Meters</InputLabel>
                 <Controller
                   name="meterIds"
                   control={control}
                   render={({ field }) => (
-                    <Select
+                    <Autocomplete
+                      id="meter-autocomplete"
                       multiple
-                      input={<OutlinedInput label="Meters" />}
-                      renderValue={(selected) => {
-                        // Map selected IDs to their corresponding names
-                        const selectedNames = selected.map((id) => {
-                          const item = meters.find((meter) => meter._id === id);
-                          return item ? item.name : '';
-                        });
-                        return selectedNames.join(', ');
+                      options={meters}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={meters.filter((item) => field.value.includes(item._id))}
+                      onChange={(_, newValue) => field.onChange(newValue.map((item) => item._id))}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Meters"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          error={Boolean(errors.meterIds)}
+                          helperText={errors.meterIds ? errors.meterIds.message : ''}
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.meterIds ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                      labelId="meter-select-label"
-                      id="meter-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Meters"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
-                      }}
-                    >
-                      {meters.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          <Checkbox checked={meterIds.includes(item._id)} />
-                          <ListItemText>{item.name}</ListItemText>
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.meterIds ? errors.meterIds.message : ''}</FormHelperText>
@@ -717,13 +781,19 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
         </Grid>
         <Grid size={8}>
           <FormControl fullWidth error={Boolean(errors.specification)} size="small">
-            <ChipInputField size="small" id="standard-specification-type" name="specification" control={control} label="Specifications"
-            sx={{
-              backgroundColor: '#EDF3F9',
-              borderRadius: 1,
-              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-              transition: 'box-shadow 0.3s ease'
-            }} />
+            <ChipInputField
+              size="small"
+              id="standard-specification-type"
+              name="specification"
+              control={control}
+              label="Specifications"
+              sx={{
+                backgroundColor: '#EDF3F9',
+                borderRadius: 1,
+                boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                transition: 'box-shadow 0.3s ease'
+              }}
+            />
             <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
@@ -757,31 +827,45 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       </Show.When>
                       <Show.Else>
                         <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)}>
-                          <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                           <Controller
                             name={`items.${index}.itemId`}
                             control={control}
                             render={({ field }) => (
-                              <Select
-                                labelId={`item-select-label-${index}`}
-                                id={`item-select-${index}`}
-                                {...field}
-                                variant="outlined"
-                                color="secondary"
-                                label="Item"
-                                sx={{
-                                  backgroundColor: '#EDF3F9',
-                                  borderRadius: 1,
-                                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                                  transition: 'box-shadow 0.3s ease'
+                              <Autocomplete
+                                id={`item-autocomplete-${index}`}
+                                options={spareParts}
+                                getOptionLabel={(option) => option?.name || ''}
+                                isOptionEqualToValue={(option, value) => option._id === value._id}
+                                value={spareParts.find((item) => item._id === field.value) || null}
+                                onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                                renderInput={(params) => (
+                                  <TextField
+                                    {...params}
+                                    label="Item"
+                                    variant="outlined"
+                                    color="secondary"
+                                    size="small"
+                                    error={Boolean(errors.items?.[index]?.itemId)}
+                                    sx={{
+                                      '& .MuiInputBase-root': {
+                                        backgroundColor: '#EDF3F9',
+                                        borderRadius: 1,
+                                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                                        transition: 'box-shadow 0.3s ease'
+                                      },
+                                      '& .MuiOutlinedInput-root': {
+                                        borderColor: errors.items?.[index]?.itemId ? '#d32f2f' : 'transparent'
+                                      }
+                                    }}
+                                  />
+                                )}
+                                ListboxProps={{
+                                  style: {
+                                    maxHeight: 400,
+                                    overflowY: 'auto'
+                                  }
                                 }}
-                              >
-                                {spareParts.map((item) => (
-                                  <MenuItem key={item._id} value={item._id}>
-                                    {item.name}
-                                  </MenuItem>
-                                ))}
-                              </Select>
+                              />
                             )}
                           />
                           {/* <FormHelperText>{errors.items?.[index]?.itemId ? errors.items[index].itemId.message : ''}</FormHelperText> */}
@@ -802,6 +886,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                             label="Quantity"
                             variant="outlined"
                             color="secondary"
+                            size="small"
                             helperText={errors.items?.[index]?.quantity ? errors.items[index].quantity.message : ''}
                             sx={{
                               backgroundColor: '#EDF3F9',
@@ -824,38 +909,37 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Grid>
           ))}
           <Grid size={12}>
-            <Button 
-            sx={{
-              backgroundColor: '#EDF3F9',
-              borderRadius: 1,
-              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-              transition: 'box-shadow 0.3s ease'
-            }}
-            fullWidth variant="outlined" startIcon={<IconPlus />} onClick={() => append({ itemId: '', quantity: 1 })}>
+            <Button
+              sx={{
+                backgroundColor: '#EDF3F9',
+                borderRadius: 1,
+                boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                transition: 'box-shadow 0.3s ease'
+              }}
+              fullWidth
+              variant="outlined"
+              startIcon={<IconPlus />}
+              onClick={() => append({ itemId: '', quantity: 1 })}
+            >
               Add Item
             </Button>
           </Grid>
           <Grid size={12}>
             <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-            <Button
-  variant="outlined"
-  onClick={() => {
-    replace([{ itemId: '', quantity: 1 }]);
-    handleCloseSpareParts();
-  }}
-  sx={{ padding: '2px 8px', minHeight: '28px', lineHeight: 1 }}
->
-  Cancel
-</Button>
+              <Button
+                variant="outlined"
+                onClick={() => {
+                  replace([{ itemId: '', quantity: 1 }]);
+                  handleCloseSpareParts();
+                }}
+                sx={{ padding: '2px 8px', minHeight: '28px', lineHeight: 1 }}
+              >
+                Cancel
+              </Button>
 
-<Button
-  variant="contained"
-  onClick={checkingDuplicates}
-  sx={{ padding: '2px 10px', minHeight: '28px', lineHeight: 1 }}
->
-  Save
-</Button>
-
+              <Button variant="contained" onClick={checkingDuplicates} sx={{ padding: '2px 10px', minHeight: '28px', lineHeight: 1 }}>
+                Save
+              </Button>
             </Stack>
           </Grid>
         </Grid>
