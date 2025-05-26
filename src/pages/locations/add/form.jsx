@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { Autocomplete } from '@mui/material';
 
 // @mui
 import FormControl from '@mui/material/FormControl';
@@ -152,75 +153,65 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
         <Grid size={4}>
-        <FormControl fullWidth error={Boolean(errors.code)}>
-  <Controller
-    name="code"
-    control={control}
-    render={({ field }) => (
-      <TextField
-        size="small"
-        required
-        id="standard-code-type"
-        type="text"
-        {...field}
-        label="Code"
-        variant="outlined"
-        color="secondary"
-        error={Boolean(errors.code)}
-        onChange={(e) => {
-          const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
-          field.onChange(upperCasedValue);
-        }}
-        value={field.value ? field.value.toUpperCase() : ''}
-        sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-          transition: 'box-shadow 0.3s ease'
-        }}
-      />
-    )}
-  />
-  {errors.code && (
-    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
-      {errors.code.message}
-    </FormHelperText>
-  )}
-</FormControl>
-
+          <FormControl fullWidth error={Boolean(errors.code)}>
+            <Controller
+              name="code"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  size="small"
+                  required
+                  id="standard-code-type"
+                  type="text"
+                  {...field}
+                  label="Code"
+                  variant="outlined"
+                  color="secondary"
+                  error={Boolean(errors.code)}
+                  onChange={(e) => {
+                    const upperCasedValue = e.target.value.toUpperCase().replace(/\s/g, '');
+                    field.onChange(upperCasedValue);
+                  }}
+                  value={field.value ? field.value.toUpperCase() : ''}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
+                />
+              )}
+            />
+            {errors.code && <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>{errors.code.message}</FormHelperText>}
+          </FormControl>
         </Grid>
         <Grid size={4}>
-        <FormControl fullWidth error={Boolean(errors.name)}>
-  <Controller
-    name="name"
-    control={control}
-    render={({ field }) => (
-      <TextField
-        size="small"
-        required
-        id="standard-name-type"
-        type="text"
-        {...field}
-        label="Name"
-        variant="outlined"
-        color="secondary"
-        error={Boolean(errors.name)}
-        sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-          transition: 'box-shadow 0.3s ease'
-        }}
-      />
-    )}
-  />
-  {errors.name && (
-    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
-      {errors.name.message}
-    </FormHelperText>
-  )}
-</FormControl>
-
+          <FormControl fullWidth error={Boolean(errors.name)}>
+            <Controller
+              name="name"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  size="small"
+                  required
+                  id="standard-name-type"
+                  type="text"
+                  {...field}
+                  label="Name"
+                  variant="outlined"
+                  color="secondary"
+                  error={Boolean(errors.name)}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
+                />
+              )}
+            />
+            {errors.name && <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>{errors.name.message}</FormHelperText>}
+          </FormControl>
         </Grid>
 
         <Grid size={4}>
@@ -256,33 +247,45 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.locMeterId)} size="small">
-                <InputLabel id="entity-select-label">Meter</InputLabel>
                 <Controller
                   name="locMeterId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="locMeterId-select-label"
-                      id="locMeterId-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Meter"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="meter-autocomplete"
+                      options={meters}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={meters.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Meter"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.locMeterId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {meters.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
-                  
                 />
                 <FormHelperText>{errors.locMeterId ? errors.locMeterId.message : ''}</FormHelperText>
               </FormControl>
@@ -296,31 +299,44 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.safetyTypeId)} size="small">
-                <InputLabel id="entity-select-label">Safety</InputLabel>
                 <Controller
                   name="safetyTypeId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="safetyTypeId-select-label"
-                      id="safetyTypeId-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Safety"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="safety-autocomplete"
+                      options={safetyList}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={safetyList.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Safety"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.safetyTypeId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {safetyList.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.safetyTypeId ? errors.safetyTypeId.message : ''}</FormHelperText>
@@ -335,33 +351,45 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.typeId)} required size="small">
-                <InputLabel id="entity-select-label">Type</InputLabel>
                 <Controller
                   name="typeId"
                   control={control}
                   rules={{ required: true }}
                   render={({ field }) => (
-                    <Select
-                      labelId="typeId-select-label"
-                      id="typeId-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Type"
-                      required
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="type-autocomplete"
+                      options={locationTypes}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={locationTypes.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Type"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.typeId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {locationTypes.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.typeId ? errors.typeId.message : ''}</FormHelperText>
@@ -404,33 +432,45 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.locStatusVal)} required size="small">
-                <InputLabel id="locStatusVal-select-label">Status</InputLabel>
                 <Controller
                   name="locStatusVal"
                   control={control}
                   rules={{ required: true }}
                   render={({ field }) => (
-                    <Select
-                      labelId="locStatusVal-select-label"
-                      id="locStatusVal-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Status"
-                      required
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="status-autocomplete"
+                      options={locationStatuses}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option.name === value.name}
+                      value={locationStatuses.find((item) => item.name === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue.name : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Status"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.locStatusVal ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {locationStatuses.map((item) => (
-                        <MenuItem key={item._id} value={item.name}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.locStatusVal ? errors.locStatusVal.message : ''}</FormHelperText>
@@ -484,48 +524,43 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
           </Show>
         </Grid>
         <Grid size={12}>
-        <FormControl fullWidth error={Boolean(errors.locAddress)}>
-  <Controller
-    name="locAddress"
-    control={control}
-    render={({ field }) => (
-      <TextField
-        id="standard-locAddress-type"
-        type="text"
-        multiline
-        rows={4}
-        {...field}
-        label="Address"
-        variant="outlined"
-        color="secondary"
-        error={Boolean(errors.locAddress)}
-        sx={{
-          backgroundColor: '#EDF3F9',
-          borderRadius: 1,
-          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-          transition: 'box-shadow 0.3s ease'
-        }}
-      />
-    )}
-  />
-  {errors.locAddress && (
-    <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>
-      {errors.locAddress.message}
-    </FormHelperText>
-  )}
-</FormControl>
-
+          <FormControl fullWidth error={Boolean(errors.locAddress)}>
+            <Controller
+              name="locAddress"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  id="standard-locAddress-type"
+                  type="text"
+                  multiline
+                  rows={4}
+                  {...field}
+                  label="Address"
+                  variant="outlined"
+                  color="secondary"
+                  error={Boolean(errors.locAddress)}
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
+                />
+              )}
+            />
+            {errors.locAddress && <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>{errors.locAddress.message}</FormHelperText>}
+          </FormControl>
         </Grid>
         <Grid size={12}>
           <Stack direction={'row'} justifyContent={'flex-end'} gap={1}>
-          <Button
-  variant="outlined"
-  disabled={isPending}
-  onClick={onCancel}
-  sx={{ padding: '1px 6px', minHeight: '24px', lineHeight: 1 }}
->
-  Cancel
-</Button>
+            <Button
+              variant="outlined"
+              disabled={isPending}
+              onClick={onCancel}
+              sx={{ padding: '1px 6px', minHeight: '24px', lineHeight: 1 }}
+            >
+              Cancel
+            </Button>
 
             <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
               {editObject ? 'Save Location' : 'Add Location'}
