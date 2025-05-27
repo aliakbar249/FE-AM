@@ -16,7 +16,8 @@ import {
   InputLabel,
   Select,
   MenuItem,
-  FormHelperText
+  FormHelperText,
+  Autocomplete
 } from '@mui/material';
 import { IconTrash, IconPlus } from '@tabler/icons-react';
 import Grid from '@mui/material/Grid2';
@@ -166,31 +167,39 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                               </Show.When>
                               <Show.Else>
                                 <FormControl fullWidth error={Boolean(errors.items?.[index]?.item_id)} size="small">
-                                  <InputLabel id={`item-select-label-${index}`}>Item</InputLabel>
                                   <Controller
                                     name={`items.${index}.item_id`}
                                     control={control}
                                     render={({ field }) => (
-                                      <Select
-                                        labelId={`item-select-label-${index}`}
-                                        id={`item-select-${index}`}
-                                        {...field}
-                                        variant="outlined"
-                                        color="secondary"
-                                        label="Item"
-                                        sx={{
-                                          backgroundColor: '#EDF3F9',
-                                          borderRadius: 1,
-                                          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                                          transition: 'box-shadow 0.3s ease'
+                                      <Autocomplete
+                                        id={`item-autocomplete-${index}`}
+                                        options={itemsList}
+                                        getOptionLabel={(option) => option?.name || ''}
+                                        isOptionEqualToValue={(option, value) => option._id === value._id}
+                                        value={itemsList.find((itm) => itm._id === field.value) || null}
+                                        onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                                        renderInput={(params) => (
+                                          <TextField
+                                            {...params}
+                                            label="Item"
+                                            variant="outlined"
+                                            color="secondary"
+                                            size="small"
+                                            sx={{
+                                              backgroundColor: '#EDF3F9',
+                                              borderRadius: 1,
+                                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                                              transition: 'box-shadow 0.3s ease'
+                                            }}
+                                          />
+                                        )}
+                                        ListboxProps={{
+                                          style: {
+                                            maxHeight: 400,
+                                            overflowY: 'auto'
+                                          }
                                         }}
-                                      >
-                                        {itemsList.map((item) => (
-                                          <MenuItem key={item._id} value={item._id}>
-                                            {item.name}
-                                          </MenuItem>
-                                        ))}
-                                      </Select>
+                                      />
                                     )}
                                   />
                                   <FormHelperText>
@@ -275,32 +284,40 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                       <Grid container spacing={2}>
                         <Grid size={5.5}>
                           <FormControl fullWidth error={Boolean(errors.assignees?.[index]?.user_id)} required size="small">
-                            <InputLabel id={`user_id-select-label-${index}`}>User</InputLabel>
                             <Controller
                               name={`assignees.${index}.user_id`}
                               control={control}
                               render={({ field }) => (
-                                <Select
-                                  required
-                                  labelId={`user_id-select-label-${index}`}
-                                  id={`user_id-select-${index}`}
-                                  {...field}
-                                  variant="outlined"
-                                  color="secondary"
-                                  label="User"
-                                  sx={{
-                                    backgroundColor: '#EDF3F9',
-                                    borderRadius: 1,
-                                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                                    transition: 'box-shadow 0.3s ease'
+                                <Autocomplete
+                                  id={`user-autocomplete-${index}`}
+                                  options={users}
+                                  getOptionLabel={(option) => option?.userName || ''}
+                                  isOptionEqualToValue={(option, value) => option._id === value._id}
+                                  value={users.find((u) => u._id === field.value) || null}
+                                  onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                                  renderInput={(params) => (
+                                    <TextField
+                                      {...params}
+                                      label="User"
+                                      variant="outlined"
+                                      color="secondary"
+                                      size="small"
+                                      required
+                                      sx={{
+                                        backgroundColor: '#EDF3F9',
+                                        borderRadius: 1,
+                                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                                        transition: 'box-shadow 0.3s ease'
+                                      }}
+                                    />
+                                  )}
+                                  ListboxProps={{
+                                    style: {
+                                      maxHeight: 400,
+                                      overflowY: 'auto'
+                                    }
                                   }}
-                                >
-                                  {users.map((user) => (
-                                    <MenuItem key={user._id} value={user._id}>
-                                      {user.userName}
-                                    </MenuItem>
-                                  ))}
-                                </Select>
+                                />
                               )}
                             />
                             <FormHelperText>{errors.assignees?.[index]?.user_id?.message || ''}</FormHelperText>
