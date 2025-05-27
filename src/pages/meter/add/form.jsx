@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { Autocomplete } from '@mui/material';
 
 // @mui
 import FormControl from '@mui/material/FormControl';
@@ -126,28 +127,40 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
 
         <Grid item xs={4}>
           <FormControl fullWidth error={!!errors.uomId} size="small">
-            <InputLabel>Unit of measurement</InputLabel>
             <Controller
               name="uomId"
               control={control}
               render={({ field }) => (
-                <Select
-                  {...field}
-                  label="Unit of measurement"
-                  variant="outlined"
-                  color="secondary"
-                  sx={{
-                    backgroundColor: '#EDF3F9',
-                    borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
+                <Autocomplete
+                  id="unit-autocomplete"
+                  options={units || []}
+                  getOptionLabel={(option) => option?.name ? `${option.name} (${option.code})` : ''}
+                  isOptionEqualToValue={(option, value) => option._id === value._id}
+                  value={units?.find((item) => item._id === field.value) || null}
+                  onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Unit of measurement"
+                      variant="outlined"
+                      color="secondary"
+                      size="small"
+                      error={!!errors.uomId}
+                      helperText={errors.uomId?.message}
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)'
+                      }}
+                    />
+                  )}
+                  ListboxProps={{
+                    style: {
+                      maxHeight: 400,
+                      overflowY: 'auto'
+                    }
                   }}
-                >
-                  {units?.map((unit) => (
-                    <MenuItem key={unit._id} value={unit._id}>
-                      {unit.name} ({unit.code})
-                    </MenuItem>
-                  ))}
-                </Select>
+                />
               )}
             />
             <FormHelperText>{errors.uomId?.message}</FormHelperText>

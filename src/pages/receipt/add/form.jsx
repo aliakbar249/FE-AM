@@ -13,6 +13,7 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid2';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { Autocomplete } from '@mui/material';
 
 // @project
 import LoadButton from 'components/load-button';
@@ -104,35 +105,40 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.storeId)} required>
-                <InputLabel 
-                size="small"
-                id="store-select-label">Store</InputLabel>
                 <Controller
                   name="storeId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      size="small"
-                      required
-                      labelId="store-select-label"
-                      id="store-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Store"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <Autocomplete
+                      id="store-autocomplete"
+                      options={storesList}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={storesList.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Store"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          required
+                          sx={{
+                            backgroundColor: '#EDF3F9',
+                            borderRadius: 1,
+                            boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                            transition: 'box-shadow 0.3s ease'
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 400,
+                          overflowY: 'auto'
+                        }
                       }}
-                    >
-                      {storesList.map((item) => (
-                        <MenuItem key={item._id} value={item._id}>
-                          {item.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.storeId ? errors.storeId.message : ''}</FormHelperText>
@@ -181,35 +187,40 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   </Show.When>
                   <Show.Else>
                     <FormControl fullWidth error={Boolean(errors.items?.[index]?.itemId)} required>
-                      <InputLabel 
-                      size="small"
-                      id={`item-select-label-${index}`}>Item</InputLabel>
                       <Controller
                         name={`items.${index}.itemId`}
                         control={control}
                         render={({ field }) => (
-                          <Select
-                            size="small"
-                            required
-                            labelId={`item-select-label-${index}`}
-                            id={`item-select-${index}`}
-                            {...field}
-                            variant="outlined"
-                            color="secondary"
-                            label="Item"
-                            sx={{
-                              backgroundColor: '#EDF3F9',
-                              borderRadius: 1,
-                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                              transition: 'box-shadow 0.3s ease'
+                          <Autocomplete
+                            id={`item-autocomplete-${index}`}
+                            options={itemsList}
+                            getOptionLabel={(option) => option?.name || ''}
+                            isOptionEqualToValue={(option, value) => option._id === value._id}
+                            value={itemsList.find((itm) => itm._id === field.value) || null}
+                            onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                label="Item"
+                                variant="outlined"
+                                color="secondary"
+                                size="small"
+                                required
+                                sx={{
+                                  backgroundColor: '#EDF3F9',
+                                  borderRadius: 1,
+                                  boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                                  transition: 'box-shadow 0.3s ease'
+                                }}
+                              />
+                            )}
+                            ListboxProps={{
+                              style: {
+                                maxHeight: 400,
+                                overflowY: 'auto'
+                              }
                             }}
-                          >
-                            {itemsList.map((item) => (
-                              <MenuItem key={item._id} value={item._id}>
-                                {item.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
+                          />
                         )}
                       />
                       <FormHelperText>{errors.items?.[index]?.itemId ? errors.items[index].itemId.message : ''}</FormHelperText>
