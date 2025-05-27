@@ -8,6 +8,7 @@ import Wrapper from './wrapper';
 import AuthLogin from './form';
 import { Box } from '@mui/material';
 import Feature from './feature-slider';
+import LogoContainer from 'components/logo-container';
 
 const Login = () => {
   return (
@@ -37,7 +38,7 @@ const Login = () => {
               alignItems: 'center',
               justifyContent: 'center',
               marginTop: '-50px',
-              '@media (max-width: 768px)': {
+              '@media (max-width: 1030px)': {
                 width: '100%'
               }
             }}
@@ -51,26 +52,47 @@ const Login = () => {
                 flexDirection: 'column'
               }}
             >
-              <Box
-                sx={{
-                  backgroundColor: 'white',
-                  width: '100px',
-                  height: '100px',
-                  marginBottom: '34px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: 2,
-                  marginInline: 'auto',
-                  transition: 'all 0.3s',
-                  '&:hover': {
-                    transform: 'scale(1.05)',
-                    boxShadow: 4
-                  }
-                }}
-              >
-                <AccountCircleIcon variant="contained" sx={{ fontSize: 100, color: '#1668B2' }} />
+              <Box>
+                <Box
+                  className="form-profile"
+                  sx={{
+                    backgroundColor: 'white',
+                    width: '100px',
+                    height: '100px',
+                    marginBottom: '34px',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: 2,
+                    marginInline: 'auto',
+                    transition: 'all 0.3s',
+                    '&:hover': {
+                      transform: 'scale(1.05)',
+                      boxShadow: 4
+                    },
+                    '@media (max-width: 1030px)': {
+                      display: 'none'
+                    }
+                  }}
+                >
+                  <AccountCircleIcon variant="contained" sx={{ fontSize: 100, color: '#1668B2' }} />
+                </Box>
+
+                <Box
+                  className="form-logo"
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: 3.5,
+                    '@media (min-width:1030px)': {
+                      display: 'none'
+                    }
+                  }}
+                >
+                  <LogoContainer sx={{ width: 160 }} />
+                </Box>
               </Box>
 
               {/* <Box>
@@ -96,12 +118,12 @@ const Login = () => {
               alignItems: 'center',
               justifyContent: 'center',
               height: '100%',
-              '@media (max-width: 768px)': {
+              '@media (max-width: 1030px)': {
                 display: 'none'
               }
             }}
           >
-              <Feature />
+            <Feature />
           </Box>
         </Box>
       </Wrapper>
