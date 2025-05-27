@@ -13,6 +13,7 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid2';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { Autocomplete } from '@mui/material';
 
 // @project
 import LoadButton from 'components/load-button';
@@ -261,34 +262,39 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         <Show.When isTrue={!isServiceItem}>
           <Grid size={6}>
             <FormControl fullWidth error={Boolean(errors.orderUnitId)}>
-              <InputLabel
-              size="small"
-               id="status-select-label">Purchasing Unit</InputLabel>
               <Controller
                 name="orderUnitId"
                 control={control}
                 render={({ field }) => (
-                  <Select
-                    size="small"
-                    labelId="orderUnitId-select-label"
-                    id="orderUnitId-select"
-                    {...field}
-                    variant="outlined"
-                    color="secondary"
-                    label="Purchasing Unit"
-                    sx={{
-                      backgroundColor: '#EDF3F9',
-                      borderRadius: 1,
-                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                      transition: 'box-shadow 0.3s ease'
+                  <Autocomplete
+                    id="order-unit-autocomplete"
+                    options={units || []}
+                    getOptionLabel={(option) => option?.name ? `${option.name} (${option.code})` : ''}
+                    isOptionEqualToValue={(option, value) => option._id === value._id}
+                    value={units?.find((item) => item._id === field.value) || null}
+                    onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Purchasing Unit"
+                        variant="outlined"
+                        color="secondary"
+                        size="small"
+                        sx={{
+                          backgroundColor: '#EDF3F9',
+                          borderRadius: 1,
+                          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                          transition: 'box-shadow 0.3s ease'
+                        }}
+                      />
+                    )}
+                    ListboxProps={{
+                      style: {
+                        maxHeight: 400,
+                        overflowY: 'auto'
+                      }
                     }}
-                  >
-                    {units?.map((unit) => (
-                      <MenuItem key={unit._id} value={unit._id}>
-                        {unit.name} ({unit.code})
-                      </MenuItem>
-                    ))}
-                  </Select>
+                  />
                 )}
               />
               <FormHelperText>{errors.orderUnitId ? errors.orderUnitId.message : ''}</FormHelperText>
@@ -298,34 +304,39 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
         <Show.When isTrue={!isServiceItem}>
           <Grid size={6}>
             <FormControl fullWidth error={Boolean(errors.issuedUnitId)}>
-              <InputLabel 
-              size="small"
-               id="status-select-label">Issue Unit</InputLabel>
               <Controller
                 name="issuedUnitId"
                 control={control}
                 render={({ field }) => (
-                  <Select
-                  size="small"
-                    labelId="issuedUnitId-select-label"
-                    id="issuedUnitId-select"
-                    {...field}
-                    variant="outlined"
-                    color="secondary"
-                    label="Issue Unit"
-                    sx={{
-                      backgroundColor: '#EDF3F9',
-                      borderRadius: 1,
-                      boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                      transition: 'box-shadow 0.3s ease'
+                  <Autocomplete
+                    id="issue-unit-autocomplete"
+                    options={units || []}
+                    getOptionLabel={(option) => option?.name ? `${option.name} (${option.code})` : ''}
+                    isOptionEqualToValue={(option, value) => option._id === value._id}
+                    value={units?.find((item) => item._id === field.value) || null}
+                    onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Issue Unit"
+                        variant="outlined"
+                        color="secondary"
+                        size="small"
+                        sx={{
+                          backgroundColor: '#EDF3F9',
+                          borderRadius: 1,
+                          boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                          transition: 'box-shadow 0.3s ease'
+                        }}
+                      />
+                    )}
+                    ListboxProps={{
+                      style: {
+                        maxHeight: 400,
+                        overflowY: 'auto'
+                      }
                     }}
-                  >
-                    {units?.map((unit) => (
-                      <MenuItem key={unit._id} value={unit._id}>
-                        {unit.name} ({unit.code})
-                      </MenuItem>
-                    ))}
-                  </Select>
+                  />
                 )}
               />
               <FormHelperText>{errors.issuedUnitId ? errors.issuedUnitId.message : ''}</FormHelperText>
