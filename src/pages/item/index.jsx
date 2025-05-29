@@ -9,7 +9,7 @@ import Divider from '@mui/material/Divider';
 
 // @redux
 import { useDispatch } from 'react-redux';
-import { fetchItems } from 'features/item/itemslice';
+import { fetchItems } from 'features/item/itemSlice';
 
 // @project
 import { Heading } from 'components/heading';

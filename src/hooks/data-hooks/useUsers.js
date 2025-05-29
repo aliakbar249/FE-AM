@@ -1,14 +1,20 @@
-import { useQuery } from '@tanstack/react-query';
-import { getActiveUser } from 'services/user';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchUsers, selectUserData, selectUserLoading } from 'features/user/userSlice';
+import React from 'react';
 
 const useActiveUsers = () => {
-  const response = useQuery({
-    queryKey: ['active-users-list'],
-    queryFn: async () => {
-      return await getActiveUser();
-    }
-  });
-  return response;
+  const dispatch = useDispatch();
+  const data = useSelector(selectUserData);
+  const isPending = useSelector(selectUserLoading);
+
+  React.useEffect(() => {
+    dispatch(fetchUsers());
+  }, [dispatch]);
+
+  return {
+    data,
+    isPending
+  };
 };
 
 export default useActiveUsers;
