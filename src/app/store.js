@@ -6,7 +6,7 @@ import locationReducer from 'features/locations/locationsSlice';
 import meterReducer from 'features/meter/meterSlice';
 import safetyReducer from 'features/safety/safetySlice';
 import supplierReducer from 'features/supplier/supplierSlice';
-import itemReducer from 'features/item/itemSlice';
+import itemReducer from '../features/item/itemSlice';
 import storeReducer from 'features/store/storeSlice';
 import receiptReducer from 'features/receipt/receiptSlice';
 import jobPlanReducer from 'features/jobPlan/jobPlanSlice';

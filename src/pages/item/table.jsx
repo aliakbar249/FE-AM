@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 // @redux
 import { useSelector } from 'react-redux';
-import { selectFilteredItems, selectItemLoading } from 'features/item/itemslice';
+import { selectFilteredItems, selectItemLoading } from 'features/item/itemSlice';
 
 // @project
 import useTable from 'hooks/useTable';
