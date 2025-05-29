@@ -6,7 +6,7 @@ import Stack from '@mui/material/Stack';
 
 // @redux
 import { useDispatch, useSelector } from 'react-redux';
-import { setStatusFilter, setIsSparePart, setIsServiceItem, selectItemFilters } from 'features/item/itemslice';
+import { setStatusFilter, setIsSparePart, setIsServiceItem, selectItemFilters } from 'features/item/itemSlice';
 
 // @project
 import Autocomplete from 'components/mui/autocomplete';

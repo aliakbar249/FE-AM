@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getStatuses } from 'services/status'; // Replace with your actual API call
+import { getStatuses } from 'services/status';
 
 // Async thunk to fetch status data with caching
 export const fetchStatuses = createAsyncThunk('status/fetchAll', async (_, thunkAPI) => {

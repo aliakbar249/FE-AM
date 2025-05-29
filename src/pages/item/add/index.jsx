@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { invalidateCache, fetchItems } from 'features/item/itemslice';
+import { invalidateCache, fetchItems } from 'features/item/itemSlice';
 
 // @mui
 import Stack from '@mui/material/Stack';

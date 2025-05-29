@@ -6,7 +6,7 @@ import locationReducer from 'features/locations/locationsSlice';
 import meterReducer from 'features/meter/meterSlice';
 import safetyReducer from 'features/safety/safetySlice';
 import supplierReducer from 'features/supplier/supplierSlice';
-import itemReducer from 'features/item/itemslice';
+import itemReducer from '../features/item/itemSlice';
 import storeReducer from 'features/store/storeSlice';
 import receiptReducer from 'features/receipt/receiptSlice';
 import jobPlanReducer from 'features/jobPlan/jobPlanSlice';
@@ -14,6 +14,7 @@ import typeReducer from 'features/types/typesSlice';
 import statusReducer from 'features/status/statusSlice';
 import measurementReducer from 'features/measurement/measurementSlice';
 import filterOptionsReducer from 'features/filters/filterOptionsSlice';
+import userReducer from 'features/user/userSlice';
 
 const store = configureStore({
   reducer: {
@@ -31,7 +32,8 @@ const store = configureStore({
     type: typeReducer,
     status: statusReducer,
     measurement: measurementReducer,
-    filterOptions: filterOptionsReducer
+    filterOptions: filterOptionsReducer,
+    user: userReducer
   }
 });
 

@@ -1,14 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-import { getJobPlans } from 'services/job-plan';
+import { useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { fetchJobPlans, selectJobPlanData, selectJobPlanLoading } from 'features/jobPlan/jobPlanSlice';
 
 const useJobPlans = () => {
-  const response = useQuery({
-    queryKey: ['active-jobplans-list'],
-    queryFn: async () => {
-      return await getJobPlans();
-    }
-  });
-  return response;
+  const dispatch = useDispatch();
+
+  const data = useSelector(selectJobPlanData);
+  const isPending = useSelector(selectJobPlanLoading);
+
+  useEffect(() => {
+    dispatch(fetchJobPlans());
+  }, [dispatch]);
+
+  return { data, isPending };
 };
 
 export default useJobPlans;
