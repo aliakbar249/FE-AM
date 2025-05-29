@@ -19,8 +19,25 @@ const Wrapper = ({ children }) => {
         flexDirection: 'column'
       }}
     >
-      <Stack px={4} py={2} direction={'row'} justifyContent={'space-between'}>
-        <LogoContainer sx={{ width: 200 }} />
+      <Stack
+        sx={{
+          '@media (max-width: 1030px)': {
+            display: 'none'
+          }
+        }}
+        px={4}
+        py={2}
+        direction={'row'}
+        justifyContent={'space-between'}
+      >
+        <LogoContainer
+          sx={{
+            width: {
+              md: 160, // ≥900px
+              xl: 200 // ≥1536px
+            }
+          }}
+        />
       </Stack>
       <Box
         sx={{
@@ -28,10 +45,28 @@ const Wrapper = ({ children }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          marginTop: '-64px'
+          marginTop: '-64px',
+          '@media (max-width: 1030px)': {
+            marginTop: '64px'
+          }
         }}
       >
         {children}
+      </Box>
+
+      <Box
+        sx={{
+          position: 'fixed',
+          bottom: 16,
+          left: 0,
+          width: '100%',
+          textAlign: 'center',
+          color: 'grey.600',
+          fontSize: 14,
+          zIndex: 100
+        }}
+      >
+        © {new Date().getFullYear()} Powered by FACILIFI
       </Box>
     </Box>
   );

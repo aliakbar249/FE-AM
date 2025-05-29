@@ -73,12 +73,6 @@
   }
 }
 
-@media (max-width: 768px) {
-  .feature-part {
-    display: none;
-  }
-}
-
 .feature-part {
   display: block; /* Default visibility */
 }

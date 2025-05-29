@@ -243,20 +243,6 @@ const AuthLogin = ({ ...others }) => {
           </Stack>
         </Grid>
       </Grid>
-      <Box
-        sx={{
-          position: 'fixed',
-          bottom: 16,
-          left: 0,
-          width: '100%',
-          textAlign: 'center',
-          color: 'grey.600',
-          fontSize: 14,
-          zIndex: 100,
-        }}
-      >
-        © {new Date().getFullYear()} Powered by FACILIFI
-      </Box>
     </form>
   );
 };
