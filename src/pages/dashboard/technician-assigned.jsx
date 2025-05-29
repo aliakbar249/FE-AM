@@ -26,9 +26,15 @@ const TechnicianAssigned = ({ workOrders }) => {
         size: 120
       },
       {
-        accessorFn: (row) => `${row?.priority || 'N/A'}`,
+        accessorFn: (row) => `${row?.priority || 'none'}`,
         header: 'Priority',
-        size: 120
+        size: 120,
+        sortingFn: (rowA, rowB, columnId) => {
+          const priorityOrder = { 'H': 3, 'M': 2, 'L': 1, 'none': 0 };
+          const priorityA = rowA.getValue(columnId);
+          const priorityB = rowB.getValue(columnId);
+          return priorityOrder[priorityA] - priorityOrder[priorityB];
+        }
       },
       {
         accessorFn: (row) => (row?.due_date ? new Date(row.due_date).toLocaleDateString() : 'N/A'),
