@@ -334,7 +334,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       )}
                       ListboxProps={{
                         style: {
-                          maxHeight: 400,
+                          maxHeight: 310,
                           overflowY: 'auto'
                         }
                       }}
@@ -415,7 +415,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       )}
                       ListboxProps={{
                         style: {
-                          maxHeight: 400,
+                          maxHeight: 310,
                           overflowY: 'auto'
                         }
                       }}
@@ -469,7 +469,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       )}
                       ListboxProps={{
                         style: {
-                          maxHeight: 400,
+                          maxHeight: 310,
                           overflowY: 'auto'
                         }
                       }}
@@ -523,7 +523,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       )}
                       ListboxProps={{
                         style: {
-                          maxHeight: 400,
+                          maxHeight: 310,
                           overflowY: 'auto'
                         }
                       }}
@@ -617,7 +617,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       )}
                       ListboxProps={{
                         style: {
-                          maxHeight: 400,
+                          maxHeight: 310,
                           overflowY: 'auto'
                         }
                       }}
@@ -861,7 +861,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                                 )}
                                 ListboxProps={{
                                   style: {
-                                    maxHeight: 400,
+                                    maxHeight: 310,
                                     overflowY: 'auto'
                                   }
                                 }}

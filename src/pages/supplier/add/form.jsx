@@ -155,7 +155,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
                   )}
                   ListboxProps={{
                     style: {
-                      maxHeight: 400,
+                      maxHeight: 310,
                       overflowY: 'auto'
                     }
                   }}

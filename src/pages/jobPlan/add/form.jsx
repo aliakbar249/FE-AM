@@ -195,7 +195,7 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                         )}
                                         ListboxProps={{
                                           style: {
-                                            maxHeight: 400,
+                                            maxHeight: 310,
                                             overflowY: 'auto'
                                           }
                                         }}
@@ -313,7 +313,7 @@ const JobPlanPage = ({ onSubmit, onCancel, isPending, editObject }) => {
                                   )}
                                   ListboxProps={{
                                     style: {
-                                      maxHeight: 400,
+                                      maxHeight: 310,
                                       overflowY: 'auto'
                                     }
                                   }}
