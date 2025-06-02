@@ -117,7 +117,7 @@ const Sidebar = () => {
           </NavLink>
         </ListItem>
         <Show.When isTrue={index === 2}>
-          <Divider />
+          <Divider style={{borderColor: "#BEBEBE", marginInline: "24px"}} />
         </Show.When>
       </React.Fragment>
     );
@@ -283,7 +283,7 @@ const Sidebar = () => {
                       <ListItemText
                         primary={item.label}
                         primaryTypographyProps={{
-                          sx: { color: '#fff', fontSize: '14px' },
+                          sx: { color: '#fff', fontSize: '14px', textTransform: 'capitalize' },
                         }}
                       />
                     </ListItem>
