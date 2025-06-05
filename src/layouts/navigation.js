@@ -22,7 +22,8 @@ import {
   IconReceipt,
   IconBriefcase,
   IconChartLine,
-  IconClock
+  IconClock,
+  IconMessageShare
 } from '@tabler/icons-react';
 
 export function removeLeadingSlash(route) {
@@ -44,7 +45,7 @@ export const workOrdersChartNav = {
 };
 export const assetDownTimeChartNav = {
   id: 'assetDownTime',
-  path: 'asset',
+  path: 'asset-down-time',
   label: 'Asset DownTime',
   icon: IconClock
 };
@@ -236,6 +237,18 @@ export const preventiveMaintenance_add = {
   path: '/add',
   label: 'Preventive Maintenance Add'
 };
+export const workRequest = {
+  id: 'workRequest',
+  path: '/work-request',
+  label: 'Work Request',
+  icon: IconMessageShare
+};
+export const workRequest_add = {
+  parent: workRequest,
+  id: 'workRequest_add',
+  path: '/add',
+  label: 'Work Request Add'
+};
 
 export const tenants = {
   id: 'tenants',
@@ -312,6 +325,7 @@ export const navigation = [
   dashboard,
   workOrder,
   preventiveMaintenance,
+  workRequest,
   assets,
   location,
   meter,
