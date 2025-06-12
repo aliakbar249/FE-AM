@@ -220,7 +220,6 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             <FormHelperText>{errors.assetName ? errors.assetName.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-
         <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.assetGlAccount)}>
             <Controller
