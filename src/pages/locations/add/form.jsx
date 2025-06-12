@@ -30,6 +30,8 @@ import useActiveTypes from 'hooks/data-hooks/useType';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveStatuses from 'hooks/data-hooks/useStatus';
 import { StyledFormControl } from 'components/form-fields/switch-textfield';
+import MultiSelectWithLevels from 'components/mui/deep-multi-select';
+import DeepSingleSelect from 'components/mui/deep-single-select';
 
 // @icons
 import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
@@ -485,37 +487,24 @@ const Form = ({ onSubmit, isPending, onCancel, editObject }) => {
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.parentId)} size="small">
-                <InputLabel id="parentId-select-label">Parent</InputLabel>
                 <Controller
                   name="parentId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="parentId-select-label"
-                      id="parentId-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Parent"
-                      value={getValues('parentId') || ''}
-                      onChange={(event) => {
-                        const newValue = event.target.value;
-                        setValue('parentId', newValue);
-                        handleCheckboxChange(newValue);
+                    <DeepSingleSelect
+                      buttonProps={{
+                        children: 'Parent',
+                        startIcon: null
                       }}
-                      renderValue={() => getSelectedLocationName(locations, getValues('parentId'))}
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                      loading={isLocationsLoading}
+                      autoCompleteProps={{
+                        options: locations || [],
+                        value: field.value,
+                        onChange: (_, newValue) => field.onChange(newValue?._id || ''),
+                        getOptionLabel: (option) => option?.name || '',
+                        isOptionEqualToValue: (option, value) => option._id === value
                       }}
-                    >
-                      <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
-                        No Parent
-                      </MenuItem>
-                      {renderLocations(locations)}
-                    </Select>
+                    />
                   )}
                 />
                 <FormHelperText>{errors.parentId ? errors.parentId.message : ''}</FormHelperText>
