@@ -14,7 +14,7 @@ import Tooltip from '@mui/material/Tooltip';
 import useTable from 'hooks/useTable';
 import Modal from 'components/mui/modal';
 import SimpleDataTable from 'components/simple-table';
-import AssetDetailsModal from './view/AssetDetailsModal';
+import WorkRequestDetailsModal from './view/WorkRequestDetailsModal.jsx';
 import { selectFilteredWorkRequests, selectIsLoading } from 'features/work-request/workRequestSlice';
 
 // @icons
@@ -161,7 +161,7 @@ const Table = () => {
   return (
     <>
       <MaterialReactTable table={table} />
-      <AssetDetailsModal visible={assetModalProps.visible} onClose={handleAssetModalClose} row={assetModalProps.row} />
+      <WorkRequestDetailsModal visible={assetModalProps.visible} onClose={handleAssetModalClose} row={assetModalProps.row} />
     </>
   );
 };

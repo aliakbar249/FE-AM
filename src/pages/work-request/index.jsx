@@ -18,7 +18,7 @@ import { workRequest_add } from 'layouts/navigation';
 // @icon
 import { IconPlus } from '@tabler/icons-react';
 
-const Assets = () => {
+const WorkRequests = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -49,4 +49,4 @@ const Assets = () => {
   );
 };
 
-export default Assets;
+export default WorkRequests;

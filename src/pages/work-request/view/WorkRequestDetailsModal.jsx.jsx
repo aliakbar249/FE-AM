@@ -7,7 +7,7 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import SimpleDataTable from 'components/simple-table';
 
-const AssetDetailsModal = ({ visible, onClose, row }) => {
+const WorkRequestDetailsModal = ({ visible, onClose, row }) => {
   if (!row) return null;
 
   const meterColumns = [
@@ -140,4 +140,4 @@ const AssetDetailsModal = ({ visible, onClose, row }) => {
   );
 };
 
-export default AssetDetailsModal;
+export default WorkRequestDetailsModal;
