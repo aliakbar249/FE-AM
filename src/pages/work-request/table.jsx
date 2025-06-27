@@ -15,7 +15,7 @@ import useTable from 'hooks/useTable';
 import Modal from 'components/mui/modal';
 import SimpleDataTable from 'components/simple-table';
 import AssetDetailsModal from './view/AssetDetailsModal';
-import { selectFilteredAssets, selectAssetLoading } from 'features/asset/assetSlice';
+import { selectFilteredWorkRequests, selectIsLoading } from 'features/work-request/workRequestSlice';
 
 // @icons
 import { IconPencil, IconEye, IconCornerDownRightDouble } from '@tabler/icons-react';
@@ -30,8 +30,8 @@ const Table = () => {
   const [meterModalProps, setMeterModalProps] = useState(defaultMeterModalProps);
   const [assetModalProps, setAssetModalProps] = useState(defaultAssetModalProps);
 
-  const filteredData = useSelector(selectFilteredAssets);
-  const isPending = useSelector(selectAssetLoading);
+  const filteredData = useSelector(selectFilteredWorkRequests);
+  const isPending = useSelector(selectIsLoading);
 
   // Fetch meters for a specific asset
   const { mutate: fetchAssetMeters, isPending: isMetersLoading } = useMutation({
@@ -67,8 +67,7 @@ const Table = () => {
 
   // Open Asset Details Modal
   const handleAssetModalOpen = (row) => {
-    const meters = row.meters || [];
-    setAssetModalProps({ visible: true, row: { ...row, meters } });
+    setAssetModalProps({ visible: true, row });
   };
 
   // Close Asset Details Modal
@@ -78,73 +77,54 @@ const Table = () => {
 
   // Define table columns
   const columns = useMemo(() => [
-    { accessorKey: 'assetCode', header: 'Code', size: 110 },
-    { accessorKey: 'assetName', header: 'Name', size: 140 },
+    { accessorKey: 'request_title', header: 'Title', size: 180 },
     {
-      accessorFn: (row) => (row?.locationConfig?.name ? row.locationConfig.name : 'N/A'),
+      accessorFn: (row) => row.assetConfig?.assetName || row.asset_id || 'N/A',
+      header: 'Asset',
+      size: 180,
+    },
+    {
+      accessorFn: (row) => row.locationConfig?.name || row.loc_id || 'N/A',
       header: 'Location',
-      size: 130,
+      size: 180,
+    },
+    { accessorKey: 'priority', header: 'Priority', size: 100 },
+    {
+      accessorFn: (row) => {
+        const desc = row.request_description || '';
+        return desc.length > 50 ? desc.slice(0, 50) + '...' : desc;
+      },
+      header: 'Description',
+      size: 220,
     },
     {
-      accessorFn: (row) => (row?.statusConfig?.name ? row.statusConfig.name : 'N/A'),
+      accessorFn: (row) => row.status || row.work_request_status || 'active',
       header: 'Status',
-      size: 130,
-    },
-    {
-      accessorFn: (row) => (row?.typeConfig?.name ? row.typeConfig.name : 'N/A'),
-      header: 'Type',
-      size: 130,
-    },
-    {
-      accessorFn: (row) => (
-        <Button size="small" variant="outlined" onClick={() => handleMeterModalOpen(row)}>
-          Meter
-        </Button>
-      ),
-      header: 'Meter',
-      size: 130,
-    },
-    {
-      accessorFn: (row) =>
-        row.safetyConfig?.name ? (
-          <Button size="small" variant="outlined" onClick={() => handleSafetyModalOpen(row)}>
-            {row.safetyConfig.name}
-          </Button>
-        ) : (
-          'N/A'
-        ),
-      header: 'Safety',
-      size: 130,
+      size: 100,
     },
     {
       id: 'actions',
       header: 'Actions',
-      size: 130,
+      size: 80,
       accessorFn: (row) => (
         <Box>
-          <Tooltip title="View Asset Details">
+          <Tooltip title="View Work Request Details">
             <IconButton onClick={() => handleAssetModalOpen(row)}>
               <IconEye />
-            </IconButton>
-          </Tooltip>
-          <Tooltip title="Edit Asset">
-            <IconButton disabled>
-              <IconPencil />
             </IconButton>
           </Tooltip>
         </Box>
       ),
     },
-  ], [handleMeterModalOpen, handleSafetyModalOpen, handleAssetModalOpen]);
+  ], []);
 
   const table = useTable({
     data: filteredData,
     columns,
     enableExpandAll: false,
-    enableExpanding: true,
+    enableExpanding: false,
     state: { showSkeletons: isPending },
     initialState: { density: 'compact', showGlobalFilter: true },
-    getSubRows: (originalRow) => originalRow.children,
     enableRowActions: false,
   });
 
@@ -158,25 +138,6 @@ const Table = () => {
   return (
     <>
       <MaterialReactTable table={table} />
-      <Modal open={safetyModalProps.visible} heading="Precautions" onClose={handleSafetyModalClose}>
-        <List>
-          {safetyModalProps.safetyPrecautions.map((item) => (
-            <ListItem key={item}>
-              <ListItemIcon>
-                <IconCornerDownRightDouble />
-              </ListItemIcon>
-              <ListItemText>{item}</ListItemText>
-            </ListItem>
-          ))}
-        </List>
-      </Modal>
-      <Modal open={meterModalProps.visible} heading="Meter Detail" onClose={handleMeterModalClose}>
-        <SimpleDataTable
-          data={meterModalProps.meters || []}
-          columns={meterColumns}
-          loading={isMetersLoading}
-        />
-      </Modal>
       <AssetDetailsModal visible={assetModalProps.visible} onClose={handleAssetModalClose} row={assetModalProps.row} />
     </>
   );

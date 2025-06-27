@@ -52,31 +52,8 @@ const validationSchema = Yup.object().shape({
   priority: Yup.string()
     .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
     .required('Priority is required'),
-  // requestedBy: Yup.string().required('Please provide your')
-  // requestDate
   locId: Yup.string(),
-
   requestDescription: Yup.string().required('Please provide some discription'),
-
-  parentId: Yup.string(),
-  assetName: Yup.string().required('Name is required'),
-  assetCode: Yup.string().required('Code is required'),
-  statusId: Yup.string(),
-  status: Yup.string().oneOf(['active', 'inActive']),
-  meterIds: Yup.array().of(Yup.string()),
-  assetGlAccount: Yup.string(),
-  safetyId: Yup.string(),
-  specification: Yup.array(),
-  assetManufacturerName: Yup.string(),
-  items: Yup.array()
-    .of(
-      Yup.object().shape({
-        itemId: Yup.string().nullable(),
-        quantity: Yup.number().nullable()
-      })
-    )
-    .nullable()
-    .notRequired()
 });
 
 const defaultValues = {
@@ -84,24 +61,10 @@ const defaultValues = {
   assetNameR: '',
   priority: 'none',
   locId: '',
-
-  // assetName: '',
-  assetName: '',
-  assetCode: '',
-  statusId: '',
-  parentId: '',
-  supplierId: '',
-  meterIds: [],
-  status: 'active',
-  assetGlAccount: '',
-  specification: [],
-  assetManufacturerName: '',
-  safetyId: '',
-  items: [{ itemId: '', quantity: 1 }]
+  requestDescription: '',
 };
 
-const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetImage, assetAttachments, setAssetAttachments }) => {
-  const { data: assets, isPending: isAssetsPending } = useActiveAssets();
+const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetImage, assetAttachments, setAssetAttachments, assets = [], isAssetsPending = false }) => {
   const { data: supplier, isPending: isSupplierPending } = useActiveSupplier();
   const { data: meters, isPending: isMeterLoading } = useActiveMeters();
   const { data: statuses, isPending: isStatusesLoading } = useActiveStatuses();
@@ -213,8 +176,15 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
   };
 
   const onSubmitHandler = (data) => {
-    const filteredItems = data.items?.filter((item) => item.itemId.trim() !== '') ?? [];
-    const payload = { ...data, items: filteredItems.length > 0 ? filteredItems : undefined };
+    // Map frontend fields to backend DTO
+    const payload = {
+      request_title: data.requestTitle,
+      asset_id: data.assetNameR,
+      loc_id: data.locId,
+      priority: data.priority,
+      request_description: data.requestDescription,
+    };
+    console.log('Submitting:', payload);
     onSubmit(payload);
   };
 
@@ -255,20 +225,36 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
               name="assetNameR"
               control={control}
               render={({ field }) => (
-                <TextField
-                  size="small"
-                  required
-                  id="asset-name-for-request"
-                  type="text"
-                  {...field}
-                  label="Asset Name"
-                  variant="outlined"
-                  color="secondary"
-                  sx={{
-                    backgroundColor: '#EDF3F9',
-                    borderRadius: 1,
-                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                    transition: 'box-shadow 0.3s ease'
+                <Autocomplete
+                  id="asset-autocomplete"
+                  options={assets || []}
+                  getOptionLabel={(option) => option?.assetName || ''}
+                  isOptionEqualToValue={(option, value) => option._id === value._id}
+                  value={assets?.find((item) => item._id === field.value) || null}
+                  onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                  loading={isAssetsPending}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Asset Name"
+                      variant="outlined"
+                      color="secondary"
+                      size="small"
+                      error={Boolean(errors.assetNameR)}
+                      helperText={errors.assetNameR ? errors.assetNameR.message : ''}
+                      sx={{
+                        backgroundColor: '#EDF3F9',
+                        borderRadius: 1,
+                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                        transition: 'box-shadow 0.3s ease'
+                      }}
+                    />
+                  )}
+                  ListboxProps={{
+                    style: {
+                      maxHeight: 310,
+                      overflowY: 'auto'
+                    }
                   }}
                 />
               )}
@@ -276,7 +262,6 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             <FormHelperText>{errors.assetNameR ? errors.assetNameR.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
-
 
         <Grid size={4}>
           <Show>

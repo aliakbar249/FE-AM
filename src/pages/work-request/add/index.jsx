@@ -20,6 +20,8 @@ import { bucketName } from 'config';
 import { clearPayload } from 'utils/cleanPayload';
 import MainCard from 'components/main-card';
 import { invalidateCache, fetchAssets } from 'features/asset/assetSlice';
+import { addWorkRequest } from 'services/work-request-configuration';
+import useActiveAssets from 'hooks/data-hooks/useAssets';
 
 const AddStatus = () => {
   const dispatch = useDispatch();
@@ -40,21 +42,17 @@ const AddStatus = () => {
     },
     enabled: !!id
   });
-  const { mutate: submit, isPending: isFileUploading } = useMutation({
+  const { data: assets, isPending: isAssetsPending } = useActiveAssets();
+  const { mutate: submit, isPending: isSubmitting } = useMutation({
     mutationFn: async (body) => {
-      setOverallPayload(body);
-      let firstResponse;
-      let secondResponse;
-      if (assetImage) {
-        firstResponse = await fileUploadSingle(assetImage, bucketName.assets);
-      }
-      if (assetAttachments.length > 0) {
-        secondResponse = await fileUploadMultiple(assetAttachments, bucketName.assets);
-      }
-      return { firstResponse, secondResponse };
+      return await addWorkRequest(body);
     },
-    onSuccess: (response) => {
-      saveAsset(response);
+    onSuccess: () => {
+      toast.success('Work request created successfully');
+      handleBack();
+    },
+    onError: (error) => {
+      toast.error('Failed to create work request');
     }
   });
 
@@ -132,16 +130,13 @@ const AddStatus = () => {
   }
 
   return (
-    <MainCard header={<MinimalHeader heading={id ? 'Edit Asset' : 'Add Work Request'} onClose={handleBack} />}>
+    <MainCard header={<MinimalHeader heading={id ? 'Edit Work Request' : 'Add Work Request'} onClose={handleBack} />}>
       <Form
         onSubmit={submit}
         onCancel={handleBack}
-        isPending={isFileUploading || isAssetPending || isSparePartsUploading}
-        assetImage={assetImage}
-        assetAttachments={assetAttachments}
-        setAssetAttachments={setAssetAttachments}
-        setAssetImage={setAssetImage}
-        editObject={editObject}
+        isPending={isSubmitting}
+        assets={assets}
+        isAssetsPending={isAssetsPending}
       />
     </MainCard>
   );

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { fetchAssets } from 'features/asset/assetSlice';
+import { fetchWorkRequests } from 'features/work-request/workRequestSlice';
 
 // @mui
 import Stack from '@mui/material/Stack';
@@ -23,7 +23,7 @@ const Assets = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    dispatch(fetchAssets());
+    dispatch(fetchWorkRequests());
   }, [dispatch]);
 
   const openCreateForm = () => {

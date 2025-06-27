@@ -8,14 +8,15 @@ import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import useActiveTypes from 'hooks/data-hooks/useType';
 import Autocomplete from 'components/mui/autocomplete';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
+import useActiveAssets from 'hooks/data-hooks/useAssets';
 import MultiSelectWithLevels from 'components/mui/deep-multi-select';
 import {
   setLocationFilter,
   setStatusFilter,
-  setTypeFilter,
-  setSafetyFilter,
-  selectAssetFilters
-} from 'features/asset/assetSlice';
+  setPriorityFilter,
+  setAssetFilter,
+  selectWorkRequestFilters
+} from 'features/work-request/workRequestSlice';
 // @icons
 import { status, safety, types, location } from 'layouts/navigation';
 const statuses = ['active', 'inActive'];
@@ -24,18 +25,36 @@ const Filters = () => {
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: typesList, isPending: isTypesLoading } = useActiveTypes();
   const { data: locationsList, isPending: isLocationLoading } = useActiveLocations();
+  const { data: assetsList, isPending: isAssetsLoading } = useActiveAssets();
   const {
-    typeFilter,
     statusFilter,
-    safetyFilter,
-    locationFilter
-  } = useSelector(selectAssetFilters);
+    priorityFilter,
+    locationFilter,
+    assetFilter
+  } = useSelector(selectWorkRequestFilters);
   const StatusIcon = status.icon;
   const SafetyIcon = safety.icon;
   const TypeIcon = types.icon;
   const LocationIcon = location.icon;
   return (
     <Stack direction={'row'} spacing={1} padding={2}>
+      <Autocomplete
+        buttonProps={{
+          children: 'Asset',
+          startIcon: <TypeIcon />,
+          endIcon: assetFilter.length > 0 && <Chip label={assetFilter.length} size="small" color="primary" />
+        }}
+        minWidth={'400px'}
+        autoCompleteProps={{
+          multiple: true,
+          options: assetsList?.map(a => ({ label: a.assetName, value: a._id })) || [],
+          value: assetsList?.filter(a => assetFilter.includes(a._id)).map(a => ({ label: a.assetName, value: a._id })) || [],
+          onChange: (event, newValue) => {
+            dispatch(setAssetFilter(newValue.map(v => v.value)));
+          },
+          loading: isAssetsLoading,
+        }}
+      />
       <MultiSelectWithLevels
         buttonProps={{
           children: 'Location',
@@ -68,37 +87,17 @@ const Filters = () => {
       />
       <Autocomplete
         buttonProps={{
-          children: 'Type',
+          children: 'Priority',
           startIcon: <TypeIcon />,
-          endIcon: typeFilter.length > 0 && <Chip label={typeFilter.length} size="small" color="primary" />
+          endIcon: priorityFilter.length > 0 && <Chip label={priorityFilter.length} size="small" color="primary" />
         }}
         minWidth={'400px'}
         autoCompleteProps={{
           multiple: true,
-          options: typesList,
-          getOptionLabel: (option) => option.name,
-          value: typeFilter,
-          loading: isTypesLoading,
+          options: ['none', 'L', 'M', 'H'],
+          value: priorityFilter,
           onChange: (event, newValue) => {
-            dispatch(setTypeFilter(newValue));
-          }
-        }}
-      />
-      <Autocomplete
-        buttonProps={{
-          children: 'Safety',
-          startIcon: <SafetyIcon />,
-          endIcon: safetyFilter.length > 0 && <Chip label={safetyFilter.length} size="small" color="primary" />
-        }}
-        minWidth={'400px'}
-        autoCompleteProps={{
-          multiple: true,
-          options: safetyList,
-          getOptionLabel: (option) => option.name,
-          value: safetyFilter,
-          loading: isSafetyListLoading,
-          onChange: (event, newValue) => {
-            dispatch(setSafetyFilter(newValue));
+            dispatch(setPriorityFilter(newValue));
           }
         }}
       />

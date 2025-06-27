@@ -15,6 +15,7 @@ import statusReducer from 'features/status/statusSlice';
 import measurementReducer from 'features/measurement/measurementSlice';
 import filterOptionsReducer from 'features/filters/filterOptionsSlice';
 import userReducer from 'features/user/userSlice';
+import workRequestReducer from '../features/work-request/workRequestSlice';
 
 const store = configureStore({
   reducer: {
@@ -33,7 +34,8 @@ const store = configureStore({
     status: statusReducer,
     measurement: measurementReducer,
     filterOptions: filterOptionsReducer,
-    user: userReducer
+    user: userReducer,
+    workRequest: workRequestReducer
   }
 });
 
