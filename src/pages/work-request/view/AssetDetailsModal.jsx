@@ -20,7 +20,7 @@ const AssetDetailsModal = ({ visible, onClose, row }) => {
   return (
     <Modal
       open={visible}
-      heading={`Asset Details - #${row.assetCode}`}
+      heading={`Work Request Details - #${row.request_title || row._id || ''}`}
       onClose={onClose}
       sx={{
         display: 'flex',
@@ -34,37 +34,56 @@ const AssetDetailsModal = ({ visible, onClose, row }) => {
           maxWidth: '100%',
           maxHeight: '500px',
           overflowY: 'auto',
-          p: 3,
+          p: 2,
           borderRadius: '16px',
           boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
           backgroundColor: 'white'
         }}
       >
-        {/* Asset Information Section */}
+        {/* Work Request Information Section */}
         <Accordion defaultExpanded>
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
             sx={{
               backgroundColor: '#DEE9F4',
-              p: 2
+              p: 1
             }}
           >
             <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
-              Asset Information
+              Work Request Information
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <List>
               <ListItem>
-                <ListItemText primary="Asset Code" secondary={row.assetCode} />
-                <ListItemText primary="Asset Name" secondary={row.assetName} />
-                <ListItemText primary="Location" secondary={row.locationConfig?.name ?? 'N/A'} />
-                <ListItemText primary="Status" secondary={row.statusConfig?.name} />
-                <ListItemText primary="Type" secondary={row.typeConfig?.name || 'N/A'} />
+                <ListItemText primary="Title" secondary={row.request_title} />
+                <ListItemText primary="Asset" secondary={row.assetConfig?.assetName || row.asset_id || 'N/A'} />
+                <ListItemText primary="Location" secondary={row.locationConfig?.name || row.loc_id || 'N/A'} />
+                <ListItemText primary="Status" secondary={row.status || row.work_request_status || 'active'} />
+                <ListItemText primary="Priority" secondary={row.priority} />
               </ListItem>
             </List>
           </AccordionDetails>
         </Accordion>
+
+        {/* Description Section */}
+        {row.request_description && (
+          <Accordion>
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon />}
+              sx={{ backgroundColor: '#DEE9F4', p: 1 }}
+            >
+              <Typography variant="h7" sx={{ fontWeight: 'bold' }}>
+                Description
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails>
+              <Typography variant="body2" sx={{ whiteSpace: 'pre-line', py: 2 }}>
+                {row.request_description}
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
+        )}
 
         {/* Precautions Section */}
         {row.safetyConfig?.precaution && (
@@ -100,7 +119,7 @@ const AssetDetailsModal = ({ visible, onClose, row }) => {
               sx={{
                 backgroundColor: '#e8f5e9',
                 borderRadius: '8px',
-                p: 2
+                p: 1
               }}
             >
               <Typography variant="h6" sx={{ fontWeight: 'bold' }}>

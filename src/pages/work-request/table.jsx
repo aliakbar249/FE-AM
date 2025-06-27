@@ -40,7 +40,7 @@ const Table = () => {
     },
     onSuccess: (res) => {
       setMeterModalProps((prev) => ({ ...prev, meters: res.meters }));
-    },
+    }
   });
 
   // Open Safety Modal
@@ -55,10 +55,13 @@ const Table = () => {
   };
 
   // Open Meter Modal
-  const handleMeterModalOpen = useCallback((row) => {
-    fetchAssetMeters(row._id); // Always fetch meters when opening the modal
-    setMeterModalProps({ visible: true, row });
-  }, [fetchAssetMeters]);
+  const handleMeterModalOpen = useCallback(
+    (row) => {
+      fetchAssetMeters(row._id); // Always fetch meters when opening the modal
+      setMeterModalProps({ visible: true, row });
+    },
+    [fetchAssetMeters]
+  );
 
   // Close Meter Modal
   const handleMeterModalClose = () => {
@@ -76,47 +79,57 @@ const Table = () => {
   };
 
   // Define table columns
-  const columns = useMemo(() => [
-    { accessorKey: 'request_title', header: 'Title', size: 180 },
-    {
-      accessorFn: (row) => row.assetConfig?.assetName || row.asset_id || 'N/A',
-      header: 'Asset',
-      size: 180,
-    },
-    {
-      accessorFn: (row) => row.locationConfig?.name || row.loc_id || 'N/A',
-      header: 'Location',
-      size: 180,
-    },
-    { accessorKey: 'priority', header: 'Priority', size: 100 },
-    {
-      accessorFn: (row) => {
-        const desc = row.request_description || '';
-        return desc.length > 50 ? desc.slice(0, 50) + '...' : desc;
+  const columns = useMemo(
+    () => [
+      {
+        accessorKey: 'request_title',
+        header: 'Title',
+        size: 150,
+        grow: true
       },
-      header: 'Description',
-      size: 220,
-    },
-    {
-      accessorFn: (row) => row.status || row.work_request_status || 'active',
-      header: 'Status',
-      size: 100,
-    },
-    {
-      id: 'actions',
-      header: 'Actions',
-      size: 80,
-      accessorFn: (row) => (
-        <Box>
-          <Tooltip title="View Work Request Details">
-            <IconButton onClick={() => handleAssetModalOpen(row)}>
-              <IconEye />
-            </IconButton>
-          </Tooltip>
-        </Box>
-      ),
-    },
-  ], []);
+      {
+        accessorFn: (row) => row.assetConfig?.assetName || row.asset_id || 'N/A',
+        header: 'Asset',
+        size: 180,
+        grow: true
+      },
+      {
+        accessorFn: (row) => row.locationConfig?.name || row.loc_id || 'N/A',
+        header: 'Location',
+        size: 180
+      },
+      { accessorKey: 'priority', header: 'Priority', size: 100 },
+      {
+        accessorKey: 'request_description', // Add this!
+        accessorFn: (row) => {
+          const desc = row.request_description || '';
+          return desc.length > 50 ? desc.slice(0, 50) + '...' : desc;
+        },
+        header: 'Description',
+        size: 220
+      },
+      {
+        accessorFn: (row) => row.status || row.work_request_status || 'active',
+        header: 'Status',
+        size: 100
+      },
+      {
+        id: 'actions',
+        header: 'Actions',
+        size: 80,
+        accessorFn: (row) => (
+          <Box>
+            <Tooltip title="View Work Request Details">
+              <IconButton onClick={() => handleAssetModalOpen(row)}>
+                <IconEye />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        )
+      }
+    ],
+    []
+  );
 
   const table = useTable({
     data: filteredData,
@@ -132,7 +145,7 @@ const Table = () => {
     { accessorKey: 'name', header: 'Name' },
     { accessorKey: 'code', header: 'Code' },
     { accessorKey: 'readingType', header: 'Reading Type' },
-    { accessorKey: 'meterType', header: 'Meter Type' },
+    { accessorKey: 'meterType', header: 'Meter Type' }
   ];
 
   return (

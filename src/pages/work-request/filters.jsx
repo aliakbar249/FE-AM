@@ -18,7 +18,8 @@ import {
   selectWorkRequestFilters
 } from 'features/work-request/workRequestSlice';
 // @icons
-import { status, safety, types, location } from 'layouts/navigation';
+import { status, types, location, assets } from 'layouts/navigation';
+import { IconCube } from '@tabler/icons-react';
 const statuses = ['active', 'inActive'];
 const Filters = () => {
   const dispatch = useDispatch();
@@ -33,15 +34,15 @@ const Filters = () => {
     assetFilter
   } = useSelector(selectWorkRequestFilters);
   const StatusIcon = status.icon;
-  const SafetyIcon = safety.icon;
   const TypeIcon = types.icon;
   const LocationIcon = location.icon;
+  const AssetIcon = assets.icon || IconCube;
   return (
     <Stack direction={'row'} spacing={1} padding={2}>
       <Autocomplete
         buttonProps={{
           children: 'Asset',
-          startIcon: <TypeIcon />,
+          startIcon: <AssetIcon />,
           endIcon: assetFilter.length > 0 && <Chip label={assetFilter.length} size="small" color="primary" />
         }}
         minWidth={'400px'}
