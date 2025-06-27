@@ -98,7 +98,17 @@ const Table = () => {
         header: 'Location',
         size: 180
       },
-      { accessorKey: 'priority', header: 'Priority', size: 100 },
+      {
+        accessorKey: 'priority',
+        header: 'Priority',
+        size: 100,
+        sortingFn: (rowA, rowB, columnId) => {
+          const priorityOrder = { H: 3, M: 2, L: 1, none: 0 };
+          const priorityA = rowA.getValue(columnId);
+          const priorityB = rowB.getValue(columnId);
+          return priorityOrder[priorityA] - priorityOrder[priorityB];
+        }
+      },
       {
         accessorKey: 'request_description', // Add this!
         accessorFn: (row) => {
