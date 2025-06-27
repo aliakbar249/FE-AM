@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useForm, Controller, useFieldArray } from 'react-hook-form';
+import React from 'react';
+import { useForm, Controller } from 'react-hook-form';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 
@@ -7,20 +7,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import InputLabel from '@mui/material/InputLabel';
-import Select from '@mui/material/Select';
-import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid2';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Switch from '@mui/material/Switch';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import IconButton from '@mui/material/IconButton';
-import ListItemText from '@mui/material/ListItemText';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import Checkbox from '@mui/material/Checkbox';
-import Box from '@mui/material/Box';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import { Autocomplete, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 // @project
@@ -28,21 +18,7 @@ import LoadButton from 'components/load-button';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 import Show from 'components/utils/show';
 import FormFieldSkeleton from 'components/form-fields/form-field-skeleton';
-import useActiveSupplier from 'hooks/data-hooks/useSuppliers';
-import useActiveMeters from 'hooks/data-hooks/useMeter';
-import useActiveStatuses from 'hooks/data-hooks/useStatus';
 import useActiveLocations from 'hooks/data-hooks/useLocation';
-import useActiveSafetyList from 'hooks/data-hooks/useSafety';
-import ChipInputField from 'components/form-fields/chip-inputfield';
-import { StyledFormControl } from 'components/form-fields/switch-textfield';
-import Modal from 'components/mui/modal';
-
-// @icson
-import { IconX, IconPlus } from '@tabler/icons-react';
-import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
-import { IconTrash } from '@tabler/icons-react';
-import useItems from 'hooks/data-hooks/useItems';
-import { toast } from 'sonner';
 
 // ============================|| Add Type ||============================ //
 
@@ -62,116 +38,17 @@ const defaultValues = {
   request_description: '',
 };
 
-const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetImage, assetAttachments, setAssetAttachments, assets = [], isAssetsPending = false }) => {
-  const { data: supplier, isPending: isSupplierPending } = useActiveSupplier();
-  const { data: meters, isPending: isMeterLoading } = useActiveMeters();
-  const { data: statuses, isPending: isStatusesLoading } = useActiveStatuses();
+const Form = ({ onSubmit, isPending, onCancel, id, assets = [], isAssetsPending = false }) => {
   const { data: locations, isPending: isLocationsLoading } = useActiveLocations();
-  const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
-  const { data: itemsList, isPending: isItemsLoading } = useItems();
-  const spareParts = itemsList?.filter((item) => item.isSparePart) ?? [];
-
-  const [openChildren, setOpenChildren] = useState({});
-
-  const handleToggle = (id) => {
-    setOpenChildren((prev) => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
-  };
-
-  const defaultProps = { visible: false };
-  const [sparepartModalProps, setSparepartModal] = useState(defaultProps);
-  const handleOpenSpareParts = () => setSparepartModal({ visible: true });
-  const handleCloseSpareParts = () => setSparepartModal({ visible: false });
-
-  const getAssetEntityObjects = (list) => list?.filter((item) => item.entity === 'asset') ?? [];
-  const assetStatuses = getAssetEntityObjects(statuses);
 
   const {
     control,
     handleSubmit,
-    setValue,
-    watch,
-    getValues,
-    clearErrors,
     formState: { errors }
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
   });
-
-  const { fields, append, remove, replace } = useFieldArray({
-    control,
-    name: 'items'
-  });
-
-  const handleCheckboxChange = (id) => {
-    setValue('parentId', id);
-  };
-
-  const renderAssets = (items) =>
-    items.map((item) => (
-      <div key={item._id}>
-        <MenuItem>
-          <Show.When isTrue={item.children && item.children.length > 0}>
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation();
-                handleToggle(item._id);
-              }}
-            >
-              {openChildren[item._id] ? <IconChevronDown /> : <IconChevronRight />}
-            </IconButton>
-          </Show.When>
-          <ListItemIcon>
-            <Checkbox checked={item._id === getValues('parentId')} onChange={() => handleCheckboxChange(item._id)} />
-          </ListItemIcon>
-          <ListItemText primary={item.assetName} />
-        </MenuItem>
-        {openChildren[item._id] && item.children.length > 0 && <div style={{ paddingLeft: '20px' }}>{renderAssets(item.children)}</div>}
-      </div>
-    ));
-
-  const meterIds = watch('meterIds');
-  const items = watch('items');
-
-  const checkingDuplicates = () => {
-    const itemIds = items.map((item) => item.itemId);
-    const hasDuplicates = itemIds.some((id, index) => itemIds.indexOf(id) !== index);
-    itemIds.forEach((id, index) => id && clearErrors(`items.${index}.itemId`));
-
-    if (hasDuplicates) {
-      toast.error('Each item must be unique');
-      return;
-    }
-    handleCloseSpareParts();
-  };
-
-  useEffect(() => {
-    if (editObject) {
-      setValue('assetName', editObject.name);
-      setValue('assetCode', editObject.code);
-      setValue('status', editObject.status);
-      setValue('parentId', editObject.parentId);
-    }
-  }, [editObject, setValue]);
-
-  const handleDeleteAttachments = (index) => {
-    setAssetAttachments((prevFiles) => prevFiles.filter((_, i) => i !== index));
-  };
-  const handleDeleteSingleAttachment = () => setAssetImage(null);
-
-  const getSelectedAssetName = (items, selectedId) => {
-    for (const item of items) {
-      if (item._id === selectedId) return item.assetName;
-      if (item.children) {
-        const found = getSelectedAssetName(item.children, selectedId);
-        if (found) return found;
-      }
-    }
-    return '';
-  };
 
   const onSubmitHandler = (data) => {
     onSubmit(data);
@@ -381,7 +258,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                 Cancel
               </Button>
               <LoadButton variant="contained" disabled={isPending} isLoading={isPending} type="submit">
-                {editObject ? 'Save Request' : 'Add Request'}
+                {id ? 'Save Request' : 'Add Request'}
               </LoadButton>
             </Stack>
           </Stack>
