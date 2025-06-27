@@ -19,7 +19,7 @@ import { fileUploadSingle, fileUploadMultiple } from 'services/attachment';
 import { bucketName } from 'config';
 import { clearPayload } from 'utils/cleanPayload';
 import MainCard from 'components/main-card';
-import { invalidateCache, fetchAssets } from 'features/asset/assetSlice';
+import { invalidateCache as invalidateWorkRequestCache, fetchWorkRequests } from 'features/work-request/workRequestSlice';
 import { addWorkRequest } from 'services/work-request-configuration';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 
@@ -48,6 +48,8 @@ const AddStatus = () => {
       return await addWorkRequest(body);
     },
     onSuccess: () => {
+      dispatch(invalidateWorkRequestCache());
+      dispatch(fetchWorkRequests());
       toast.success('Work request created successfully');
       handleBack();
     },
@@ -87,8 +89,8 @@ const AddStatus = () => {
   });
   const success = () => {
     // Invalidate cache and refetch data
-    dispatch(invalidateCache());
-    dispatch(fetchAssets());
+    dispatch(invalidWorkRequestCache());
+    dispatch(fetchWorkRequests());
     toast.success(`Asset ${id ? 'edited' : 'created'} successfully`);
     handleBack();
   };

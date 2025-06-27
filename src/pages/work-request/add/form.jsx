@@ -47,21 +47,19 @@ import { toast } from 'sonner';
 // ============================|| Add Type ||============================ //
 
 const validationSchema = Yup.object().shape({
-  requestTitle: Yup.string(),
-  assetNameR: Yup.string().required('Please type the asset Name'),
-  priority: Yup.string()
-    .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
-    .required('Priority is required'),
-  locId: Yup.string(),
-  requestDescription: Yup.string().required('Please provide some discription'),
+  request_title: Yup.string().required('Title is required'),
+  asset_id: Yup.string().nullable(), // optional
+  loc_id: Yup.string().required('Location is required'),
+  priority: Yup.string().oneOf(['none', 'L', 'M', 'H']).nullable(), // optional
+  request_description: Yup.string().required('Description is required').min(20, 'Description must be at least 20 characters').max(255, 'Description must be at most 255 characters'),
 });
 
 const defaultValues = {
-  requestTitle: '',
-  assetNameR: '',
+  request_title: '',
+  asset_id: '',
+  loc_id: '',
   priority: 'none',
-  locId: '',
-  requestDescription: '',
+  request_description: '',
 };
 
 const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetImage, assetAttachments, setAssetAttachments, assets = [], isAssetsPending = false }) => {
@@ -176,25 +174,16 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
   };
 
   const onSubmitHandler = (data) => {
-    // Map frontend fields to backend DTO
-    const payload = {
-      request_title: data.requestTitle,
-      asset_id: data.assetNameR,
-      loc_id: data.locId,
-      priority: data.priority,
-      request_description: data.requestDescription,
-    };
-    console.log('Submitting:', payload);
-    onSubmit(payload);
+    onSubmit(data);
   };
 
   return (
     <Stack component={'form'} noValidate onSubmit={handleSubmit(onSubmitHandler)}>
       <Grid container spacing={2}>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.requestTitle)}>
+          <FormControl fullWidth error={Boolean(errors.request_title)}>
             <Controller
-              name="requestTitle"
+              name="request_title"
               control={control}
               render={({ field }) => (
                 <TextField
@@ -215,14 +204,14 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                 />
               )}
             />
-            <FormHelperText>{errors.requestTitle ? errors.requestTitle.message : ''}</FormHelperText>
+            <FormHelperText>{errors.request_title ? errors.request_title.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
 
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.assetNameR)}>
+          <FormControl fullWidth error={Boolean(errors.asset_id)}>
             <Controller
-              name="assetNameR"
+              name="asset_id"
               control={control}
               render={({ field }) => (
                 <Autocomplete
@@ -240,8 +229,8 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       variant="outlined"
                       color="secondary"
                       size="small"
-                      error={Boolean(errors.assetNameR)}
-                      helperText={errors.assetNameR ? errors.assetNameR.message : ''}
+                      error={Boolean(errors.asset_id)}
+                      helperText={errors.asset_id ? errors.asset_id.message : ''}
                       sx={{
                         backgroundColor: '#EDF3F9',
                         borderRadius: 1,
@@ -259,7 +248,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                 />
               )}
             />
-            <FormHelperText>{errors.assetNameR ? errors.assetNameR.message : ''}</FormHelperText>
+            <FormHelperText>{errors.asset_id ? errors.asset_id.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
 
@@ -269,9 +258,9 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
               <FormFieldSkeleton />
             </Show.When>
             <Show.Else>
-              <FormControl fullWidth error={Boolean(errors.locId)} size="small">
+              <FormControl fullWidth error={Boolean(errors.loc_id)} size="small">
                 <Controller
-                  name="locId"
+                  name="loc_id"
                   control={control}
                   render={({ field }) => (
                     <Autocomplete
@@ -284,12 +273,12 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label="Location"
+                          label="Location *"
                           variant="outlined"
                           color="secondary"
                           size="small"
-                          error={Boolean(errors.locId)}
-                          helperText={errors.locId ? errors.locId.message : ''}
+                          error={Boolean(errors.loc_id)}
+                          helperText={errors.loc_id ? errors.loc_id.message : ''}
                           sx={{
                             '& .MuiInputBase-root': {
                               backgroundColor: '#EDF3F9',
@@ -298,7 +287,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                               transition: 'box-shadow 0.3s ease'
                             },
                             '& .MuiOutlinedInput-root': {
-                              borderColor: errors.locId ? '#d32f2f' : 'transparent'
+                              borderColor: errors.loc_id ? '#d32f2f' : 'transparent'
                             }
                           }}
                         />
@@ -357,33 +346,33 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
           </FormControl>
         </Grid>
 
-         <Grid size={12}>
-                  <FormControl fullWidth error={Boolean(errors.requestDescription)}>
-                    <Controller
-                      name="requestDescription"
-                      control={control}
-                      render={({ field }) => (
-                        <TextField
-                          id="request-description"
-                          type="text"
-                          multiline
-                          rows={4}
-                          {...field}
-                          label="Description"
-                          variant="outlined"
-                          color="secondary"
-                          sx={{
-                            backgroundColor: '#EDF3F9',
-                            borderRadius: 1,
-                            boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                            transition: 'box-shadow 0.3s ease'
-                          }}
-                        />
-                      )}
-                    />
-                    {errors.requestDescription && <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>{errors.requestDescription.message}</FormHelperText>}
-                  </FormControl>
-                </Grid>
+        <Grid size={12}>
+          <FormControl fullWidth error={Boolean(errors.request_description)}>
+            <Controller
+              name="request_description"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  id="request-description"
+                  type="text"
+                  multiline
+                  rows={4}
+                  {...field}
+                  label="Description *"
+                  variant="outlined"
+                  color="secondary"
+                  sx={{
+                    backgroundColor: '#EDF3F9',
+                    borderRadius: 1,
+                    boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
+                    transition: 'box-shadow 0.3s ease'
+                  }}
+                />
+              )}
+            />
+            {errors.request_description && <FormHelperText sx={{ color: '#d32f2f', fontWeight: 500 }}>{errors.request_description.message}</FormHelperText>}
+          </FormControl>
+        </Grid>
 
         <Grid size={12}>
           <Stack direction={'row'} justifyContent={'flex-end'}>
