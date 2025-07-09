@@ -12,6 +12,7 @@ import { noMatch } from './404';
 import { configuration } from './configuration';
 import { login } from './login';
 import { workOrder_add, workOrders } from './work-orders';
+import { workRequests, workRequest_add } from './work-request';
 import { locations, location_add } from './locations';
 import { inventory } from './inventory';
 import { assets, assets_add } from './assets';
@@ -55,6 +56,7 @@ export const router = createBrowserRouter([
               configuration,
               inventory,
               workOrders,
+              workRequests,
               inventory,
               integrations,
               type_add,
@@ -69,6 +71,7 @@ export const router = createBrowserRouter([
               location_add,
               assets_add,
               workOrder_add,
+              workRequest_add,
               preventiveMaintenance,
               preventiveMaintenance_add,
               Reporting,

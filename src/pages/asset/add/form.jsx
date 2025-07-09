@@ -36,6 +36,7 @@ import useActiveSafetyList from 'hooks/data-hooks/useSafety';
 import ChipInputField from 'components/form-fields/chip-inputfield';
 import { StyledFormControl } from 'components/form-fields/switch-textfield';
 import Modal from 'components/mui/modal';
+import DeepSingleSelect from 'components/mui/deep-single-select';
 
 // @icson
 import { IconX, IconPlus } from '@tabler/icons-react';
@@ -95,15 +96,6 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
   const { data: itemsList, isPending: isItemsLoading } = useItems();
   const spareParts = itemsList?.filter((item) => item.isSparePart) ?? [];
 
-  const [openChildren, setOpenChildren] = useState({});
-
-  const handleToggle = (id) => {
-    setOpenChildren((prev) => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
-  };
-
   const defaultProps = { visible: false };
   const [sparepartModalProps, setSparepartModal] = useState(defaultProps);
   const handleOpenSpareParts = () => setSparepartModal({ visible: true });
@@ -129,33 +121,6 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
     control,
     name: 'items'
   });
-
-  const handleCheckboxChange = (id) => {
-    setValue('parentId', id);
-  };
-
-  const renderAssets = (items) =>
-    items.map((item) => (
-      <div key={item._id}>
-        <MenuItem>
-          <Show.When isTrue={item.children && item.children.length > 0}>
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation();
-                handleToggle(item._id);
-              }}
-            >
-              {openChildren[item._id] ? <IconChevronDown /> : <IconChevronRight />}
-            </IconButton>
-          </Show.When>
-          <ListItemIcon>
-            <Checkbox checked={item._id === getValues('parentId')} onChange={() => handleCheckboxChange(item._id)} />
-          </ListItemIcon>
-          <ListItemText primary={item.assetName} />
-        </MenuItem>
-        {openChildren[item._id] && item.children.length > 0 && <div style={{ paddingLeft: '20px' }}>{renderAssets(item.children)}</div>}
-      </div>
-    ));
 
   const meterIds = watch('meterIds');
   const items = watch('items');
@@ -185,17 +150,6 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
     setAssetAttachments((prevFiles) => prevFiles.filter((_, i) => i !== index));
   };
   const handleDeleteSingleAttachment = () => setAssetImage(null);
-
-  const getSelectedAssetName = (items, selectedId) => {
-    for (const item of items) {
-      if (item._id === selectedId) return item.assetName;
-      if (item.children) {
-        const found = getSelectedAssetName(item.children, selectedId);
-        if (found) return found;
-      }
-    }
-    return '';
-  };
 
   const onSubmitHandler = (data) => {
     const filteredItems = data.items?.filter((item) => item.itemId.trim() !== '') ?? [];
@@ -542,31 +496,24 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.When>
             <Show.Else>
               <FormControl fullWidth error={Boolean(errors.parentId)} size="small">
-                <InputLabel id="parentId-select-label">Parent</InputLabel>
                 <Controller
                   name="parentId"
                   control={control}
                   render={({ field }) => (
-                    <Select
-                      labelId="parentId-select-label"
-                      id="parentId-select"
-                      {...field}
-                      variant="outlined"
-                      color="secondary"
-                      label="Parent"
-                      sx={{
-                        backgroundColor: '#EDF3F9',
-                        borderRadius: 1,
-                        boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', // subtle top-left inner shadow
-                        transition: 'box-shadow 0.3s ease'
+                    <DeepSingleSelect
+                      buttonProps={{
+                        children: 'Parent',
+                        startIcon: null
                       }}
-                      renderValue={() => getSelectedAssetName(assets, getValues('parentId'))}
-                    >
-                      <MenuItem value="" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
-                        No Parent
-                      </MenuItem>
-                      {renderAssets(assets)}
-                    </Select>
+                      loading={isAssetsPending}
+                      autoCompleteProps={{
+                        options: assets || [],
+                        value: field.value,
+                        onChange: (_, newValue) => field.onChange(newValue?._id || ''),
+                        getOptionLabel: (option) => option?.assetName || '',
+                        isOptionEqualToValue: (option, value) => option._id === value
+                      }}
+                    />
                   )}
                 />
                 <FormHelperText>{errors.parentId ? errors.parentId.message : ''}</FormHelperText>
