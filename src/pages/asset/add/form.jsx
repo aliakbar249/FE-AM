@@ -69,20 +69,9 @@ const validationSchema = Yup.object().shape({
     )
     .nullable()
     .notRequired(),
-  criticality_score: Yup.number()
-    .typeError('Criticality Score must be a number')
-    .min(0, 'Min is 0')
-    .max(5, 'Max is 5')
-    .nullable(),
-  rcm_strategy: Yup.string()
-    .oneOf(['RTF', 'PM', 'CBM'], 'Invalid RCM Strategy')
-    .nullable(),
-  health_score: Yup.number()
-    .typeError('Health Score must be a number')
-    .integer('Health Score must be an integer')
-    .min(0, 'Min is 0')
-    .max(100, 'Max is 100')
-    .nullable(),
+  criticality_score: Yup.number().min(0, 'Min is 0').max(5, 'Max is 5').notRequired().nullable(),
+  rcm_strategy: Yup.string().oneOf(['none', 'RTF', 'PM', 'CBM']).notRequired(),
+  health_score: Yup.number().min(0, 'Min is 0').max(100, 'Max is 100').notRequired().nullable(),
 });
 
 const defaultValues = {
@@ -99,9 +88,9 @@ const defaultValues = {
   assetManufacturerName: '',
   safetyId: '',
   items: [{ itemId: '', quantity: 1 }],
-  criticality_score: '',
-  rcm_strategy: '',
-  health_score: '',
+  criticality_score: '0.0',
+  rcm_strategy: 'none',
+  health_score: '0',
 };
 
 const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetImage, assetAttachments, setAssetAttachments }) => {
@@ -131,7 +120,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
     watch,
     getValues,
     clearErrors,
-    formState: { errors }
+    formState: { errors, touchedFields }
   } = useForm({
     defaultValues: defaultValues,
     resolver: yupResolver(validationSchema)
@@ -681,7 +670,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
           </FormControl>
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.criticality_score)} size="small">
+          <FormControl fullWidth error={Boolean(errors.criticality_score && touchedFields.criticality_score)} size="small">
             <Controller
               name="criticality_score"
               control={control}
@@ -694,16 +683,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   inputProps={{ step: 0.1, min: 0, max: 5 }}
                   variant="outlined"
                   color="secondary"
-                  error={Boolean(errors.criticality_score)}
-                  helperText={errors.criticality_score ? errors.criticality_score.message : ''}
+                  onChange={(e) => {
+                    const value = e.target.value === '' ? undefined : parseFloat(e.target.value);
+                    field.onChange(value);
+                  }}
+                  value={field.value ?? ''}
                   sx={{ backgroundColor: '#EDF3F9', borderRadius: 1, boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', transition: 'box-shadow 0.3s ease' }}
                 />
               )}
             />
+            <FormHelperText>{errors.criticality_score && touchedFields.criticality_score ? errors.criticality_score.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.rcm_strategy)} size="small">
+          <FormControl fullWidth error={Boolean(errors.rcm_strategy && touchedFields.rcm_strategy)} size="small">
             <Controller
               name="rcm_strategy"
               control={control}
@@ -715,21 +708,20 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   size="small"
                   variant="outlined"
                   color="secondary"
-                  error={Boolean(errors.rcm_strategy)}
-                  helperText={errors.rcm_strategy ? errors.rcm_strategy.message : ''}
                   sx={{ backgroundColor: '#EDF3F9', borderRadius: 1, boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', transition: 'box-shadow 0.3s ease' }}
                 >
-                  <MenuItem value="">None</MenuItem>
+                  <MenuItem value="none">None</MenuItem>
                   <MenuItem value="RTF">RTF</MenuItem>
                   <MenuItem value="PM">PM</MenuItem>
                   <MenuItem value="CBM">CBM</MenuItem>
                 </TextField>
               )}
             />
+            <FormHelperText>{errors.rcm_strategy && touchedFields.rcm_strategy ? errors.rcm_strategy.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
         <Grid size={4}>
-          <FormControl fullWidth error={Boolean(errors.health_score)} size="small">
+          <FormControl fullWidth error={Boolean(errors.health_score && touchedFields.health_score)} size="small">
             <Controller
               name="health_score"
               control={control}
@@ -739,15 +731,19 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
                   label="Health Score"
                   type="number"
                   size="small"
-                  inputProps={{ step: 1, min: 0, max: 100 }}
+                  inputProps={{ step: 10, min: 0, max: 100 }}
                   variant="outlined"
                   color="secondary"
-                  error={Boolean(errors.health_score)}
-                  helperText={errors.health_score ? errors.health_score.message : ''}
+                  onChange={(e) => {
+                    const value = e.target.value === '' ? undefined : parseFloat(e.target.value);
+                    field.onChange(value);
+                  }}
+                  value={field.value ?? ''}
                   sx={{ backgroundColor: '#EDF3F9', borderRadius: 1, boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', transition: 'box-shadow 0.3s ease' }}
                 />
               )}
             />
+            <FormHelperText>{errors.health_score && touchedFields.health_score ? errors.health_score.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
         <Grid size={4}>

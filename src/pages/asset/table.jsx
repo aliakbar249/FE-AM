@@ -117,19 +117,22 @@ const Table = () => {
       size: 130,
     },
     {
-        accessorFn: (row) => (row?.criticality_score ? row.criticality_score : 'N/A'),
+        accessorKey: 'criticality_score',
         header: 'Critical Score',
-        size: 130
+        size: 130,
+        enableSorting: true
     },
     {
-        accessorFn: (row) => (row?.rcm_strategy ? row.rcm_strategy : 'N/A'),
+        accessorKey: 'rcm_strategy',
         header: 'RCM Strategy',
-        size: 130
+        size: 130,
+        enableSorting: true
     },
     {
-        accessorFn: (row) => (row?.health_score ? row.health_score : 'N/A'),
+        accessorKey: 'health_score',
         header: 'Health Score',
-        size: 130
+        size: 130,
+        enableSorting: true
     },
     {
       id: 'actions',
