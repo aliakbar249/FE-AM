@@ -37,6 +37,7 @@ import ChipInputField from 'components/form-fields/chip-inputfield';
 import { StyledFormControl } from 'components/form-fields/switch-textfield';
 import Modal from 'components/mui/modal';
 import DeepSingleSelect from 'components/mui/deep-single-select';
+import useActiveTypes from 'hooks/data-hooks/useType';
 
 // @icson
 import { IconX, IconPlus } from '@tabler/icons-react';
@@ -67,7 +68,21 @@ const validationSchema = Yup.object().shape({
       })
     )
     .nullable()
-    .notRequired()
+    .notRequired(),
+  criticality_score: Yup.number()
+    .typeError('Criticality Score must be a number')
+    .min(0, 'Min is 0')
+    .max(5, 'Max is 5')
+    .nullable(),
+  rcm_strategy: Yup.string()
+    .oneOf(['RTF', 'PM', 'CBM'], 'Invalid RCM Strategy')
+    .nullable(),
+  health_score: Yup.number()
+    .typeError('Health Score must be a number')
+    .integer('Health Score must be an integer')
+    .min(0, 'Min is 0')
+    .max(100, 'Max is 100')
+    .nullable(),
 });
 
 const defaultValues = {
@@ -83,7 +98,10 @@ const defaultValues = {
   specification: [],
   assetManufacturerName: '',
   safetyId: '',
-  items: [{ itemId: '', quantity: 1 }]
+  items: [{ itemId: '', quantity: 1 }],
+  criticality_score: '',
+  rcm_strategy: '',
+  health_score: '',
 };
 
 const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetImage, assetAttachments, setAssetAttachments }) => {
@@ -94,6 +112,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
   const { data: locations, isPending: isLocationsLoading } = useActiveLocations();
   const { data: safetyList, isPending: isSafetyListLoading } = useActiveSafetyList();
   const { data: itemsList, isPending: isItemsLoading } = useItems();
+  const { data: types, isPending: isTypesLoading } = useActiveTypes();
   const spareParts = itemsList?.filter((item) => item.isSparePart) ?? [];
 
   const defaultProps = { visible: false };
@@ -103,6 +122,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
 
   const getAssetEntityObjects = (list) => list?.filter((item) => item.entity === 'asset') ?? [];
   const assetStatuses = getAssetEntityObjects(statuses);
+  const assetTypes = types?.filter((item) => item.entity === 'asset') ?? [];
 
   const {
     control,
@@ -143,6 +163,10 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
       setValue('assetCode', editObject.code);
       setValue('status', editObject.status);
       setValue('parentId', editObject.parentId);
+      setValue('typeId', editObject.typeId || '');
+      setValue('criticality_score', editObject.criticality_score ?? '');
+      setValue('rcm_strategy', editObject.rcm_strategy ?? '');
+      setValue('health_score', editObject.health_score ?? '');
     }
   }, [editObject, setValue]);
 
@@ -435,6 +459,60 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             </Show.Else>
           </Show>
         </Grid>
+
+        <Grid size={4}>
+          <Show>
+            <Show.When isTrue={isTypesLoading}>
+              <FormFieldSkeleton />
+            </Show.When>
+            <Show.Else>
+              <FormControl fullWidth error={Boolean(errors.typeId)} size="small">
+                <Controller
+                  name="typeId"
+                  control={control}
+                  render={({ field }) => (
+                    <Autocomplete
+                      id="type-autocomplete"
+                      options={assetTypes}
+                      getOptionLabel={(option) => option?.name || ''}
+                      isOptionEqualToValue={(option, value) => option._id === value._id}
+                      value={assetTypes.find((item) => item._id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue._id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Type"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          helperText={errors.typeId ? errors.typeId.message : ''}
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.typeId ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 310,
+                          overflowY: 'auto'
+                        }
+                      }}
+                    />
+                  )}
+                />
+                <FormHelperText>{errors.typeId ? errors.typeId.message : ''}</FormHelperText>
+              </FormControl>
+            </Show.Else>
+          </Show>
+        </Grid>
         <Grid size={4}>
           <Show>
             <Show.When isTrue={isSafetyListLoading}>
@@ -603,6 +681,76 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
           </FormControl>
         </Grid>
         <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.criticality_score)} size="small">
+            <Controller
+              name="criticality_score"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  label="Criticality Score"
+                  type="number"
+                  size="small"
+                  inputProps={{ step: 0.1, min: 0, max: 5 }}
+                  variant="outlined"
+                  color="secondary"
+                  error={Boolean(errors.criticality_score)}
+                  helperText={errors.criticality_score ? errors.criticality_score.message : ''}
+                  sx={{ backgroundColor: '#EDF3F9', borderRadius: 1, boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', transition: 'box-shadow 0.3s ease' }}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.rcm_strategy)} size="small">
+            <Controller
+              name="rcm_strategy"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  select
+                  label="RCM Strategy"
+                  size="small"
+                  variant="outlined"
+                  color="secondary"
+                  error={Boolean(errors.rcm_strategy)}
+                  helperText={errors.rcm_strategy ? errors.rcm_strategy.message : ''}
+                  sx={{ backgroundColor: '#EDF3F9', borderRadius: 1, boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', transition: 'box-shadow 0.3s ease' }}
+                >
+                  <MenuItem value="">None</MenuItem>
+                  <MenuItem value="RTF">RTF</MenuItem>
+                  <MenuItem value="PM">PM</MenuItem>
+                  <MenuItem value="CBM">CBM</MenuItem>
+                </TextField>
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={4}>
+          <FormControl fullWidth error={Boolean(errors.health_score)} size="small">
+            <Controller
+              name="health_score"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  label="Health Score"
+                  type="number"
+                  size="small"
+                  inputProps={{ step: 1, min: 0, max: 100 }}
+                  variant="outlined"
+                  color="secondary"
+                  error={Boolean(errors.health_score)}
+                  helperText={errors.health_score ? errors.health_score.message : ''}
+                  sx={{ backgroundColor: '#EDF3F9', borderRadius: 1, boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)', transition: 'box-shadow 0.3s ease' }}
+                />
+              )}
+            />
+          </FormControl>
+        </Grid>
+        <Grid size={4}>
           <FormControl fullWidth>
             <TextField
               size="small"
@@ -726,7 +874,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             )}
           </FormControl>
         </Grid>
-        <Grid size={8}>
+        <Grid size={4}>
           <FormControl fullWidth error={Boolean(errors.specification)} size="small">
             <ChipInputField
               size="small"
@@ -744,6 +892,7 @@ const Form = ({ onSubmit, isPending, onCancel, editObject, assetImage, setAssetI
             <FormHelperText>{errors.specification ? errors.specification.message : ''}</FormHelperText>
           </FormControl>
         </Grid>
+
         <Grid size={12}>
           <Stack direction={'row'} justifyContent={'space-between'}>
             <Button startIcon={<IconPlus />} onClick={handleOpenSpareParts}>
