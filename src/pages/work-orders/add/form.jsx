@@ -30,6 +30,7 @@ import useActiveLocations from 'hooks/data-hooks/useLocation';
 import useActiveAssets from 'hooks/data-hooks/useAssets';
 import useActiveUsers from 'hooks/data-hooks/useUsers';
 import useJobPlans from 'hooks/data-hooks/useJobPlan';
+import useActiveWorkRequests from 'hooks/data-hooks/useWorkRequests';
 
 // @icons
 import { IconTrash, IconPlus } from '@tabler/icons-react';
@@ -50,6 +51,7 @@ const validationSchema = Yup.object().shape({
   priority: Yup.string()
     .oneOf(['none', 'L', 'M', 'H'], 'priority must be one of the following values: none, Low, Medium, High')
     .required('Priority is required'),
+  work_request_id: Yup.string(),
   // asset_downtime: Yup.number()
   //   .typeError('Must be a number')
   //   .positive('Must be a positive number')
@@ -98,7 +100,8 @@ const defaultValues = {
     }
   ],
   // items: [],
-  status: 'active'
+  status: 'active',
+  work_request_id: ''
   // task_detail: []
 };
 
@@ -109,6 +112,7 @@ const Form = ({ onSubmit, isPending, editObject }) => {
   const { data: jobplans, isPending: isJobplansPending } = useJobPlans();
   const { data: users, isPending: isUsersLoading } = useActiveUsers();
   const { data: itemsList, isPending: isItemsLoading } = useItems();
+  const { data: workRequests, isPending: isWorkRequestsPending } = useActiveWorkRequests();
 
   const {
     control,
@@ -501,6 +505,52 @@ const Form = ({ onSubmit, isPending, editObject }) => {
                   </FormControl>
                 </Show.Else>
               </Show>
+            </Grid>
+            <Grid size={12}>
+              <FormControl fullWidth error={Boolean(errors.work_request_id)} size="small">
+                <Controller
+                  name="work_request_id"
+                  control={control}
+                  render={({ field }) => (
+                    <Autocomplete
+                      id="work-request-autocomplete"
+                      options={workRequests}
+                      getOptionLabel={(option) => option?.request_title || ''}
+                      isOptionEqualToValue={(option, value) => option.work_request_id === value.work_request_id}
+                      value={workRequests.find((item) => item.work_request_id === field.value) || null}
+                      onChange={(_, newValue) => field.onChange(newValue ? newValue.work_request_id : '')}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Work Request"
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                          error={Boolean(errors.work_request_id)}
+                          helperText={errors.work_request_id ? errors.work_request_id.message : ''}
+                          sx={{
+                            '& .MuiInputBase-root': {
+                              backgroundColor: '#EDF3F9',
+                              borderRadius: 1,
+                              boxShadow: 'inset -2px -2px 6px rgba(51, 31, 183, 0.2)',
+                              transition: 'box-shadow 0.3s ease'
+                            },
+                            '& .MuiOutlinedInput-root': {
+                              borderColor: errors.work_request_id ? '#d32f2f' : 'transparent'
+                            }
+                          }}
+                        />
+                      )}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 310,
+                          overflowY: 'auto'
+                        }
+                      }}
+                    />
+                  )}
+                />
+              </FormControl>
             </Grid>
             <Grid size={4}>
               <InputLabel>Use Job Plan</InputLabel>
