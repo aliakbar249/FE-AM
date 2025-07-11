@@ -324,8 +324,8 @@ export const login = {
 export const navigation = [
   dashboard,
   workOrder,
-  preventiveMaintenance,
   workRequest,
+  preventiveMaintenance,
   assets,
   location,
   meter,
