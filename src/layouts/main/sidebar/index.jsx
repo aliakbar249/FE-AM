@@ -116,7 +116,7 @@ const Sidebar = () => {
             )}
           </NavLink>
         </ListItem>
-        <Show.When isTrue={index === 2}>
+        <Show.When isTrue={index === 3}>
           <Divider style={{borderColor: "#BEBEBE", marginInline: "24px"}} />
         </Show.When>
       </React.Fragment>

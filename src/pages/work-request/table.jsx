@@ -16,6 +16,7 @@ import Modal from 'components/mui/modal';
 import SimpleDataTable from 'components/simple-table';
 import WorkRequestDetailsModal from './view/WorkRequestDetailsModal.jsx';
 import { selectFilteredWorkRequests, selectIsLoading } from 'features/work-request/workRequestSlice';
+import Chip from 'components/mui/chip';
 
 // @icons
 import { IconPencil, IconEye, IconCornerDownRightDouble } from '@tabler/icons-react';
@@ -42,6 +43,13 @@ const Table = () => {
       setMeterModalProps((prev) => ({ ...prev, meters: res.meters }));
     }
   });
+
+  const PriorityEnum = {
+    none: <Chip color="primary" skin="light" label="None" sx={{ py: 1, px: 2 }} />,
+    L: <Chip color="success" skin="light" label="Low" sx={{ py: 1, px: 2 }} />,
+    M: <Chip color="warning" skin="light" label="Medium" sx={{ py: 1, px: 2 }} />,
+    H: <Chip color="error" skin="light" label="High" sx={{ py: 1, px: 2 }} />
+  };
 
   // Open Safety Modal
   const handleSafetyModalOpen = (row) => {
@@ -102,6 +110,11 @@ const Table = () => {
         accessorKey: 'priority',
         header: 'Priority',
         size: 100,
+        Cell: ({ cell }) => (
+          <Box display="flex" justifyContent="center">
+            {PriorityEnum[cell.getValue()] || PriorityEnum.none}
+          </Box>
+        ),
         sortingFn: (rowA, rowB, columnId) => {
           const priorityOrder = { H: 3, M: 2, L: 1, none: 0 };
           const priorityA = rowA.getValue(columnId);

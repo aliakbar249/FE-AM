@@ -117,6 +117,24 @@ const Table = () => {
       size: 130,
     },
     {
+        accessorKey: 'criticality_score',
+        header: 'Critical Score',
+        size: 130,
+        enableSorting: true
+    },
+    {
+        accessorKey: 'rcm_strategy',
+        header: 'RCM Strategy',
+        size: 130,
+        enableSorting: true
+    },
+    {
+        accessorKey: 'health_score',
+        header: 'Health Score',
+        size: 130,
+        enableSorting: true
+    },
+    {
       id: 'actions',
       header: 'Actions',
       size: 130,

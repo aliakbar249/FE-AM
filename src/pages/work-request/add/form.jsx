@@ -184,7 +184,7 @@ const Form = ({ onSubmit, isPending, onCancel, id, assets = [], isAssetsPending 
         </Grid>
 
         <Grid size={12}>
-          <InputLabel>Urgency</InputLabel>
+          <InputLabel>Priority</InputLabel>
           <FormControl fullWidth>
             <Controller
               name="priority"
