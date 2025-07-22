@@ -8,7 +8,7 @@ const AssetInfo = ({ assets, loading }) => {
   const navigate = useNavigate();
 
   const handleNavigate = () => {
-    navigate('/asset');
+    navigate('/assets');
   };
   return (
     <UtilityCard
