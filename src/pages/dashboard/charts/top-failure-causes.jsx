@@ -29,11 +29,15 @@ const TopFailureCausesChart = () => {
   // Map backend data to chart format
   const chartData = React.useMemo(() => {
     if (Array.isArray(data) && data.length > 0) {
-      return data
-        .map(item => ({
-          cause: item.name || item.cause || item.title || 'Unknown',
-          count: item.count || item.frequency || item.total || 1
-        }))
+      const counts = {};
+      data.forEach(item => {
+        const cause = item.name || item.cause || item.title || 'Unknown';
+        counts[cause] = (counts[cause] || 0) + 1;
+      });
+      // Convert to array and sort by count descending
+      return Object.entries(counts)
+        .map(([cause, count]) => ({ cause, count }))
+        .sort((a, b) => b.count - a.count)
         .slice(0, 5); // Top 5
     }
     return [];
