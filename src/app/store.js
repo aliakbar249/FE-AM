@@ -16,6 +16,7 @@ import measurementReducer from 'features/measurement/measurementSlice';
 import filterOptionsReducer from 'features/filters/filterOptionsSlice';
 import userReducer from 'features/user/userSlice';
 import workRequestReducer from '../features/work-request/workRequestSlice';
+import failureCauseReducer from 'features/failure-causes/failureCauseSlice';
 
 const store = configureStore({
   reducer: {
@@ -35,8 +36,9 @@ const store = configureStore({
     measurement: measurementReducer,
     filterOptions: filterOptionsReducer,
     user: userReducer,
-    workRequest: workRequestReducer
-  }
+    workRequest: workRequestReducer,
+    failureCause: failureCauseReducer,
+  },
 });
 
 export default store;

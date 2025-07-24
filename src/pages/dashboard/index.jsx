@@ -22,6 +22,9 @@ import RadarChartK from './charts/supplier-scores';
 import LineBar from './charts/line-bar';
 import ScatterChartK from './charts/pm-status';
 import VerticalComposedChartK from './charts/location-type';
+import MtbfTrendChart from './charts/mtbf-trend';
+import TopFailureCausesChart from './charts/top-failure-causes';
+import CostPerFailureTypeChart from './charts/cost-per-failure';
 
 const DataFetcher = () => {
   const dispatch = useDispatch();
@@ -95,6 +98,18 @@ const Dashboard = () => {
 
         <Grid size={4}>
           <ScatterChartK isLoading={data.isLoading} />
+        </Grid>
+
+        <Grid size={4}>
+          <CostPerFailureTypeChart isLoading={data.isLoading} />
+        </Grid>
+
+        <Grid size={4}>
+          <MtbfTrendChart isLoading={data.isLoading} />
+        </Grid>
+
+        <Grid size={4}>
+          <TopFailureCausesChart isLoading={data.isLoading} />
         </Grid>
 
         <Grid size={7.3}>
