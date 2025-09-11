@@ -70,7 +70,7 @@ const AuthLogin = ({ ...others }) => {
                   id="standard-username-login"
                   type="text"
                   {...field}
-                  label="Username"
+                  label="admin_main"
                   helperText={errors.username ? errors.username.message : '\u00A0'}
                   FormHelperTextProps={{
                     sx: {
@@ -130,7 +130,7 @@ const AuthLogin = ({ ...others }) => {
                   id="standard-password-login"
                   type={showPassword ? 'text' : 'password'}
                   {...field}
-                  label="Password"
+                  label="Demo@1234"
                   helperText={errors.password ? errors.password.message : '\u00A0'}
                   FormHelperTextProps={{
                     sx: {
